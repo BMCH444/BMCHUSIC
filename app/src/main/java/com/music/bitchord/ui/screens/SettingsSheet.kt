@@ -14,6 +14,7 @@ import android.widget.Toast
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -121,7 +122,11 @@ import kotlin.math.abs
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
@@ -167,11 +172,15 @@ import com.music.bitchord.data.settings.AutomixPerformanceMode
 import com.music.bitchord.playback.smart.AutomixModels
 import com.music.bitchord.R
 import com.music.bitchord.data.sources.DeviceCodecs
+import com.music.bitchord.data.settings.AccentTheme
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.data.settings.AppFont
 import com.music.bitchord.data.settings.PlayerTheme
+import com.music.bitchord.ui.theme.LocalAmoledTheme
+import com.music.bitchord.ui.theme.onSwatchColor
+import com.music.bitchord.ui.theme.swatchColor
 import com.music.bitchord.data.stats.Backup
 import com.music.bitchord.playback.AudioCache
 import com.music.bitchord.ui.player.fullBleedArtworkAvailable
@@ -257,6 +266,7 @@ fun SettingsScreen(
     val progressiveBlur by AppSettings.progressiveBlur.collectAsStateWithLifecycle()
     val liquidGlassSupported = isGlassSupported()
     val lyricsBlur by AppSettings.lyricsBlur.collectAsStateWithLifecycle()
+    val animatedLyricsBackdrop by AppSettings.animatedLyricsBackdrop.collectAsStateWithLifecycle()
     val animatedCanvas by AppSettings.animatedCanvas.collectAsStateWithLifecycle()
     val canvasOverCellular by AppSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val signatureApiEnabled by AppSettings.signatureApiEnabled.collectAsStateWithLifecycle()
@@ -270,6 +280,7 @@ fun SettingsScreen(
     val lyricsSources by AppSettings.lyricsSources.collectAsStateWithLifecycle()
     val translationLanguage by AppSettings.translationLanguage.collectAsStateWithLifecycle()
     val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
+    val accentTheme by AppSettings.accentTheme.collectAsStateWithLifecycle()
     val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
     val sessionId by AppSettings.audioSessionId.collectAsStateWithLifecycle()
     val outputPcmMode by AppSettings.outputPcmMode.collectAsStateWithLifecycle()
@@ -1116,13 +1127,26 @@ fun SettingsScreen(
 
         if (shows(SettingsCategory.APPEARANCE)) SearchableSettingsGroup(search, header = stringResource(R.string.appearance)) {
             val themeTitle = stringResource(R.string.theme)
-            row(themeTitle, "dark mode", "light mode") {
+            row(themeTitle, "dark mode", "light mode", "amoled", "black", "oled") {
                 SettingsRow(icon = Icons.Rounded.Brightness4, title = themeTitle)
                 SegmentedControl(
                     options = ThemeMode.entries.map { it.localizedLabel() },
                     selectedIndex = ThemeMode.entries.indexOf(theme),
                     onSelect = { AppSettings.setThemeMode(ThemeMode.entries[it]) },
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
+            val accentTitle = stringResource(R.string.accent_color)
+            val selectedAccentLabel = accentTheme.localizedLabel()
+            row(accentTitle, selectedAccentLabel, "accent", "color", "colour", "ruby", "violet", "ocean", "emerald") {
+                SettingsRow(
+                    icon = SfIcons.Appearance,
+                    title = accentTitle,
+                    subtitle = selectedAccentLabel,
+                )
+                AccentSwatchRow(
+                    selectedAccent = accentTheme,
+                    onSelect = AppSettings::setAccentTheme,
                 )
             }
             val fontTitle = stringResource(R.string.font)
@@ -1427,6 +1451,21 @@ fun SettingsScreen(
                             )
                         },
                         onClick = { AppSettings.setLyricsBlur(!lyricsBlur) },
+                    )
+                }
+                val animatedLyricsBackdropTitle = stringResource(R.string.animated_lyrics_backdrop)
+                row(animatedLyricsBackdropTitle, "lyrics", "backdrop", "gradient", "mesh", "animate", "colour", "color") {
+                    SettingsRow(
+                        icon = SfIcons.Waves,
+                        title = animatedLyricsBackdropTitle,
+                        subtitle = stringResource(R.string.animated_lyrics_backdrop_subtitle),
+                        trailing = {
+                            IosSwitch(
+                                checked = animatedLyricsBackdrop,
+                                onCheckedChange = AppSettings::setAnimatedLyricsBackdrop,
+                            )
+                        },
+                        onClick = { AppSettings.setAnimatedLyricsBackdrop(!animatedLyricsBackdrop) },
                     )
                 }
                 val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
@@ -2193,8 +2232,83 @@ private fun ThemeMode.localizedLabel(): String = stringResource(
         ThemeMode.SYSTEM -> R.string.system
         ThemeMode.LIGHT -> R.string.light
         ThemeMode.DARK -> R.string.dark
+        ThemeMode.AMOLED -> R.string.theme_amoled
     },
 )
+
+@Composable
+private fun AccentTheme.localizedLabel(): String = stringResource(
+    when (this) {
+        AccentTheme.DEFAULT -> R.string.accent_default
+        AccentTheme.RUBY -> R.string.accent_ruby
+        AccentTheme.CRIMSON -> R.string.accent_crimson
+        AccentTheme.VIOLET -> R.string.accent_violet
+        AccentTheme.OCEAN -> R.string.accent_ocean
+        AccentTheme.EMERALD -> R.string.accent_emerald
+        AccentTheme.AMBER -> R.string.accent_amber
+    },
+)
+
+@Composable
+private fun AccentSwatchRow(
+    selectedAccent: AccentTheme,
+    onSelect: (AccentTheme) -> Unit,
+) {
+    val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val haptics = LocalHapticFeedback.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        AccentTheme.entries.forEach { accent ->
+            val selected = accent == selectedAccent
+            val label = accent.localizedLabel()
+            val fill = accent.swatchColor(dark)
+            val checkTint = accent.onSwatchColor(dark)
+            Box(
+                modifier = Modifier
+                    .size(36.dp)
+                    .clip(CircleShape)
+                    .border(
+                        width = if (selected) 2.dp else 1.dp,
+                        color = if (selected) {
+                            MaterialTheme.colorScheme.onBackground
+                        } else {
+                            MaterialTheme.colorScheme.outline
+                        },
+                        shape = CircleShape,
+                    )
+                    .padding(4.dp)
+                    .clip(CircleShape)
+                    .background(fill)
+                    .clickable {
+                        if (!selected) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelect(accent)
+                        }
+                    }
+                    .semantics {
+                        this.contentDescription = label
+                        this.selected = selected
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (selected) {
+                    Icon(
+                        imageVector = SfIcons.Check,
+                        contentDescription = null,
+                        tint = checkTint,
+                        modifier = Modifier.size(16.dp),
+                    )
+                }
+            }
+        }
+    }
+}
 
 @Composable
 private fun PlayerTheme.localizedLabel(): String = stringResource(
@@ -2631,12 +2745,16 @@ internal fun SettingsGroup(
     } else {
         Spacer(Modifier.height(topSpacing))
     }
+    val amoled = LocalAmoledTheme.current
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = GROUP_INSET)
             .clip(GroupShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .then(
+                if (amoled) Modifier.border(0.5.dp, MaterialTheme.colorScheme.outline, GroupShape) else Modifier,
+            ),
     ) {
         content()
     }

@@ -310,6 +310,9 @@ private const val MESH_REFRESH_MS = 3_000L
 /** How long the mesh's seam takes to reach a clip's edge, in step with the clip's own fade. */
 private const val MESH_SEAM_MOVE_MS = 320
 
+/** Full orbit period divisor (~48s loop) for Apple Music-style ambient lyrics drift. */
+private const val LYRICS_MESH_DRIFT_MS = 12_000
+
 /**
  * The widest portrait clip that still gets [PortraitClipScrim]. Narrower than a
  * 3:4 cover, which stops above the controls and has the mesh to stand on there.
@@ -394,6 +397,47 @@ private fun LegacyMeshBackdrop(
         palette = palette,
         trackKey = trackKey,
         modifier = modifier,
+        mix = mix,
+        snapKey = snapKey,
+        settled = requestedSnap != null,
+        currentIsOutgoing = entry == mix?.outgoing,
+        directStill = ambient.direct != null && frame == null,
+    )
+}
+
+/**
+ * Slow continuous artwork colour drift behind full-screen lyrics, inspired by
+ * Apple Music's animated lyric backdrop. Uses the soft 16-stop radial blobs
+ * directly (`blurRadius = 0.dp`) to stay smooth at display refresh rate.
+ */
+@Composable
+private fun AnimatedLyricsMeshBackdrop(
+    imageUrl: String?,
+    canvasFrame: () -> ImageBitmap?,
+    canvasKey: Any?,
+    trackKey: String,
+    paused: Boolean,
+    alpha: () -> Float,
+    modifier: Modifier = Modifier,
+    ambient: AutoMixAmbient,
+    entry: QueueEntryIdentity?,
+) {
+    val url = imageUrl ?: ambient.incoming?.resolvedUrl
+    val settled = ambient.incoming?.palette
+    val requestedSnap = ambient.snapKey(settled != null)
+    val snapKey = rememberAmbientSnapKey(requestedSnap)
+    val seed = settled ?: cachedArtworkPalette(url).takeIf { ambient.cancelled || ambient.direct != null }
+    val frame = canvasFrame()
+    val palette = key(snapKey) { rememberArtworkColors(url, frame, seed, canvasKey) }
+    val mix = ambient.mixFor(settled != null)
+    MeshGradientBackground(
+        palette = palette,
+        trackKey = trackKey,
+        driftMillis = LYRICS_MESH_DRIFT_MS,
+        continuous = true,
+        blurRadius = 0.dp,
+        paused = paused,
+        modifier = modifier.graphicsLayer { this.alpha = alpha() },
         mix = mix,
         snapKey = snapKey,
         settled = requestedSnap != null,
@@ -2092,6 +2136,14 @@ fun NowPlayingScreen(
     // the trip, as for the collapse into the lyrics or the queue; a paused
     // clip keeps its last frame, so nothing blinks.
     val dockMoving by remember { derivedStateOf { docking() } }
+    val animatedLyricsBackdrop by PlayerSettings.animatedLyricsBackdrop.collectAsStateWithLifecycle()
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val lyricsMeshActive = lyricsOpen && animatedLyricsBackdrop && !reduceAnimation
+    val lyricsMeshAlpha by animateFloatAsState(
+        targetValue = if (lyricsMeshActive) 1f else 0f,
+        animationSpec = tween(durationMillis = 420, easing = FastOutSlowInEasing),
+        label = "lyricsMeshBackdropAlpha",
+    )
     // The rest of the player gets out of the way a little ahead of the artwork,
     // so the cover lands on the bar rather than on a ghost of the player.
     val dockFade: () -> Float = { ((dockT() - DOCK_FADE_LEAD) / (1f - DOCK_FADE_LEAD)).coerceIn(0f, 1f) }
@@ -2387,12 +2439,27 @@ fun NowPlayingScreen(
                     background = { backgroundModifier ->
                         // The whole screen is the sheets' frost source: there is
                         // no full-bleed banner here to be it instead.
-                        fullArtworkBlurContent(
+                        Box(
                             backgroundModifier
                                 .recordBackdrop(backdropLayer)
                                 .hazeSource(playerHaze)
                                 .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier),
-                        )
+                        ) {
+                            fullArtworkBlurContent(Modifier.fillMaxSize())
+                            if (lyricsMeshAlpha > 0.001f) {
+                                AnimatedLyricsMeshBackdrop(
+                                    imageUrl = remoteArt,
+                                    canvasFrame = { canvasFrame.takeIf { canvasOwnsAmbient } },
+                                    canvasKey = ambientCanvasKey,
+                                    trackKey = song.videoId,
+                                    paused = !isPlaying || lyricsScrolling || dockMoving || overlayOpen.value,
+                                    alpha = { lyricsMeshAlpha },
+                                    modifier = Modifier.fillMaxSize(),
+                                    ambient = ambient,
+                                    entry = coverEntry,
+                                )
+                            }
+                        }
                     },
                     artwork = { artworkModifier ->
                         LandscapeArtwork(
@@ -2810,6 +2877,19 @@ fun NowPlayingScreen(
                             .then(if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier)
                             .graphicsLayer { alpha = fullArtworkBackdropAlpha },
                     )
+                    if (lyricsMeshAlpha > 0.001f) {
+                        AnimatedLyricsMeshBackdrop(
+                            imageUrl = remoteArt,
+                            canvasFrame = { canvasFrame.takeIf { canvasOwnsAmbient } },
+                            canvasKey = ambientCanvasKey,
+                            trackKey = song.videoId,
+                            paused = !isPlaying || lyricsScrolling || dockMoving || overlayOpen.value,
+                            alpha = { lyricsMeshAlpha },
+                            modifier = if (!frostOff) Modifier.hazeSource(queueHaze, zIndex = -1f) else Modifier,
+                            ambient = ambient,
+                            entry = coverEntry,
+                        )
+                    }
                 }
 
                 // Mount once, behind the controls. A known portrait aspect changes the

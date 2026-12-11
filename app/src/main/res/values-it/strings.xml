@@ -1564,4 +1564,16 @@
     <string name="replay_year_summary_minutes">Minuti ascoltati</string>
     <string name="replay_year_mute">Disattiva l’audio della storia</string>
     <string name="replay_year_unmute">Riattiva l’audio della storia</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Colore principale</string>
+    <string name="accent_default">Monocromo</string>
+    <string name="accent_ruby">Rubino BMCHUSIC</string>
+    <string name="accent_crimson">Cremisi</string>
+    <string name="accent_violet">Viola</string>
+    <string name="accent_ocean">Oceano</string>
+    <string name="accent_emerald">Smeraldo</string>
+    <string name="accent_amber">Ambra</string>
+    <string name="animated_lyrics_backdrop">Sfondo animato dei testi</string>
+    <string name="animated_lyrics_backdrop_subtitle">Muove lentamente i colori della copertina dietro i testi a schermo intero</string>
 </resources>

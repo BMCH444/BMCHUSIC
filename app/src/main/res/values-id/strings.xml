@@ -1591,4 +1591,16 @@
     <string name="replay_year_summary_minutes">Menit didengarkan</string>
     <string name="replay_year_mute">Bisukan cerita</string>
     <string name="replay_year_unmute">Bunyikan cerita</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Warna aksen</string>
+    <string name="accent_default">Monokrom</string>
+    <string name="accent_ruby">BMCHUSIC Ruby</string>
+    <string name="accent_crimson">Krimson</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_ocean">Samudra</string>
+    <string name="accent_emerald">Zamrud</string>
+    <string name="accent_amber">Amber</string>
+    <string name="animated_lyrics_backdrop">Latar lirik beranimasi</string>
+    <string name="animated_lyrics_backdrop_subtitle">Gerakkan warna sampul perlahan di balik lirik layar penuh</string>
 </resources>

@@ -212,7 +212,7 @@ internal fun MeshGradientBackground(
             ) else Modifier.drawBehind {
                 drawRect(ambientColor(held.base, target?.base, mix.ease()))
             })
-            .blur(blurRadius),
+            .then(if (blurRadius > 0.dp) Modifier.blur(blurRadius) else Modifier),
     ) {
         val anchors = listOf(
             Offset(0.20f, 0.25f),

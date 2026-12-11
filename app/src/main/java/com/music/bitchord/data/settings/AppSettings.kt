@@ -129,7 +129,18 @@ enum class DownloadQuality(
 }
 
 enum class ThemeMode(val label: String) {
-    SYSTEM("System"), LIGHT("Light"), DARK("Dark")
+    SYSTEM("System"), LIGHT("Light"), DARK("Dark"), AMOLED("AMOLED")
+}
+
+/** Curated accent palette applied across interactive controls, tabs, and highlights. */
+enum class AccentTheme {
+    DEFAULT,
+    RUBY,
+    CRIMSON,
+    VIOLET,
+    OCEAN,
+    EMERALD,
+    AMBER,
 }
 
 /**
@@ -445,6 +456,7 @@ object AppSettings {
 
     val playbackSpeed = MutableStateFlow(1.0f)
     val themeMode = MutableStateFlow(ThemeMode.DARK)
+    val accentTheme = MutableStateFlow(AccentTheme.DEFAULT)
     val appFont = MutableStateFlow(AppFont.DEFAULT)
 
     /** Keep playing similar music once the queue runs out. */
@@ -560,6 +572,9 @@ object AppSettings {
 
     /** Blurs unfocused lyric lines, keeping the active line sharp. */
     val lyricsBlur = MutableStateFlow(true)
+
+    /** Slowly orbits artwork colours behind the full-screen lyrics sheet. */
+    val animatedLyricsBackdrop = MutableStateFlow(true)
 
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
@@ -1099,6 +1114,9 @@ object AppSettings {
         themeMode.value = runCatching {
             ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
         }.getOrDefault(ThemeMode.DARK)
+        accentTheme.value = runCatching {
+            AccentTheme.valueOf(prefs.getString(KEY_ACCENT_THEME, null) ?: AccentTheme.DEFAULT.name)
+        }.getOrDefault(AccentTheme.DEFAULT)
         appFont.value = runCatching {
             AppFont.valueOf(prefs.getString(KEY_APP_FONT, null) ?: AppFont.DEFAULT.name)
         }.getOrDefault(AppFont.DEFAULT)
@@ -1137,6 +1155,7 @@ object AppSettings {
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
         progressiveBlur.value = prefs.getBoolean(KEY_PROGRESSIVE_BLUR, false)
         lyricsBlur.value = prefs.getBoolean(KEY_LYRICS_BLUR, true)
+        animatedLyricsBackdrop.value = prefs.getBoolean(KEY_ANIMATED_LYRICS_BACKDROP, true)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
@@ -1546,6 +1565,11 @@ object AppSettings {
         prefs.edit().putString(KEY_THEME, value.name).apply()
     }
 
+    fun setAccentTheme(value: AccentTheme) {
+        accentTheme.value = value
+        prefs.edit().putString(KEY_ACCENT_THEME, value.name).apply()
+    }
+
     fun setAppFont(value: AppFont) {
         appFont.value = value
         prefs.edit().putString(KEY_APP_FONT, value.name).apply()
@@ -1696,6 +1720,11 @@ object AppSettings {
     fun setLyricsBlur(value: Boolean) {
         lyricsBlur.value = value
         prefs.edit().putBoolean(KEY_LYRICS_BLUR, value).apply()
+    }
+
+    fun setAnimatedLyricsBackdrop(value: Boolean) {
+        animatedLyricsBackdrop.value = value
+        prefs.edit().putBoolean(KEY_ANIMATED_LYRICS_BACKDROP, value).apply()
     }
 
     fun setLyricsOffsetMs(value: Int) {
@@ -2442,6 +2471,7 @@ object AppSettings {
     private const val KEY_EQ_BANDS = "equalizer_bands"
     private const val KEY_SPEED = "playback_speed"
     private const val KEY_THEME = "theme_mode"
+    private const val KEY_ACCENT_THEME = "accent_theme"
     private const val KEY_APP_FONT = "app_font"
     private const val KEY_AUTOPLAY = "autoplay"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"
@@ -2476,6 +2506,7 @@ object AppSettings {
     private const val KEY_GLASS_PERFORMANCE = "glass_performance"
     private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
+    private const val KEY_ANIMATED_LYRICS_BACKDROP = "animated_lyrics_backdrop"
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"

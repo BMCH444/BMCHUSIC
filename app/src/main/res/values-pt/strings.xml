@@ -1630,4 +1630,16 @@
     <string name="replay_year_summary_minutes">Minutos ouvidos</string>
     <string name="replay_year_mute">Silenciar a história</string>
     <string name="replay_year_unmute">Ativar o som da história</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Cor de destaque</string>
+    <string name="accent_default">Monocromático</string>
+    <string name="accent_ruby">Rubi BMCHUSIC</string>
+    <string name="accent_crimson">Carmesim</string>
+    <string name="accent_violet">Violeta</string>
+    <string name="accent_ocean">Oceano</string>
+    <string name="accent_emerald">Esmeralda</string>
+    <string name="accent_amber">Âmbar</string>
+    <string name="animated_lyrics_backdrop">Fundo animado das letras</string>
+    <string name="animated_lyrics_backdrop_subtitle">Desliza suavemente as cores da capa atrás das letras em tela cheia</string>
 </resources>

@@ -1630,4 +1630,16 @@
     <string name="replay_year_summary_minutes">דקות האזנה</string>
     <string name="replay_year_mute">השתקת הסיפור</string>
     <string name="replay_year_unmute">ביטול השתקת הסיפור</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">צבע הדגשה</string>
+    <string name="accent_default">מונוכרום</string>
+    <string name="accent_ruby">רובי BMCHUSIC</string>
+    <string name="accent_crimson">ארגמן</string>
+    <string name="accent_violet">סגול</string>
+    <string name="accent_ocean">אוקיינוס</string>
+    <string name="accent_emerald">אזמרגד</string>
+    <string name="accent_amber">ענבר</string>
+    <string name="animated_lyrics_backdrop">רקע מונפש למילים</string>
+    <string name="animated_lyrics_backdrop_subtitle">מניע באיטיות את צבעי העטיפה מאחורי מילים במסך מלא</string>
 </resources>

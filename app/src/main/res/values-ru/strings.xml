@@ -1664,4 +1664,16 @@
     <string name="replay_year_summary_minutes">Минут прослушано</string>
     <string name="replay_year_mute">Выключить звук истории</string>
     <string name="replay_year_unmute">Включить звук истории</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Акцентный цвет</string>
+    <string name="accent_default">Монохромный</string>
+    <string name="accent_ruby">Рубин BMCHUSIC</string>
+    <string name="accent_crimson">Малиновый</string>
+    <string name="accent_violet">Фиолетовый</string>
+    <string name="accent_ocean">Океан</string>
+    <string name="accent_emerald">Изумрудный</string>
+    <string name="accent_amber">Янтарный</string>
+    <string name="animated_lyrics_backdrop">Анимированный фон текста</string>
+    <string name="animated_lyrics_backdrop_subtitle">Медленно переливает цвета обложки за полноэкранным текстом песни</string>
 </resources>

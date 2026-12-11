@@ -1577,4 +1577,16 @@
     <string name="replay_year_summary_minutes">Dinlenen dakika</string>
     <string name="replay_year_mute">Hikâyenin sesini kapat</string>
     <string name="replay_year_unmute">Hikâyenin sesini aç</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Vurgu rengi</string>
+    <string name="accent_default">Tek renk</string>
+    <string name="accent_ruby">BMCHUSIC Yakut</string>
+    <string name="accent_crimson">Kızıl</string>
+    <string name="accent_violet">Menekşe</string>
+    <string name="accent_ocean">Okyanus</string>
+    <string name="accent_emerald">Zümrüt</string>
+    <string name="accent_amber">Kehribar</string>
+    <string name="animated_lyrics_backdrop">Hareketli söz arka planı</string>
+    <string name="animated_lyrics_backdrop_subtitle">Tam ekran şarkı sözlerinin arkasında kapak renklerini yavaşça kaydırır</string>
 </resources>

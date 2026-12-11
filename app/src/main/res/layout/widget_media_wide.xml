@@ -22,11 +22,47 @@
         android:scaleType="fitXY" />
 
     <LinearLayout
+        android:id="@+id/widget_quick_actions"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        android:background="@drawable/widget_badge_pill"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="4dp"
+        android:paddingTop="2dp"
+        android:paddingRight="4dp"
+        android:paddingBottom="2dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_like"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/widget_transport_button"
+            android:contentDescription="@string/like"
+            android:padding="7dp"
+            android:src="@drawable/ic_widget_star" />
+
+        <ImageView
+            android:id="@+id/widget_shuffle"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/widget_transport_button"
+            android:contentDescription="@string/shuffle_off"
+            android:padding="7dp"
+            android:src="@drawable/ic_widget_shuffle" />
+    </LinearLayout>
+
+    <LinearLayout
         android:id="@+id/widget_band"
         android:layout_width="match_parent"
         android:layout_height="@dimen/widget_band_wide"
         android:layout_gravity="bottom"
         android:gravity="center_vertical"
+        android:layoutDirection="ltr"
         android:orientation="horizontal"
         android:paddingLeft="14dp"
         android:paddingRight="4dp">
@@ -47,6 +83,7 @@
                 android:fontFamily="@font/sf_pro_display_semibold"
                 android:includeFontPadding="false"
                 android:maxLines="1"
+                android:textAlignment="viewStart"
                 android:textColor="#FFFFFFFF"
                 android:textSize="14sp" />
 
@@ -59,6 +96,7 @@
                 android:fontFamily="@font/sf_pro_display_regular"
                 android:includeFontPadding="false"
                 android:maxLines="1"
+                android:textAlignment="viewStart"
                 android:textColor="#B3FFFFFF"
                 android:textSize="12sp" />
         </LinearLayout>

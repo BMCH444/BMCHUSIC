@@ -1467,4 +1467,16 @@
     <string name="replay_year_summary_minutes">감상한 시간(분)</string>
     <string name="replay_year_mute">스토리 음소거</string>
     <string name="replay_year_unmute">스토리 음소거 해제</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">강조 색상</string>
+    <string name="accent_default">모노크롬</string>
+    <string name="accent_ruby">BMCHUSIC 루비</string>
+    <string name="accent_crimson">크림슨</string>
+    <string name="accent_violet">바이올렛</string>
+    <string name="accent_ocean">오션</string>
+    <string name="accent_emerald">에메랄드</string>
+    <string name="accent_amber">앰버</string>
+    <string name="animated_lyrics_backdrop">움직이는 가사 배경</string>
+    <string name="animated_lyrics_backdrop_subtitle">전체 화면 가사 뒤에서 앨범 표지 색상이 천천히 흐릅니다</string>
 </resources>

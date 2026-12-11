@@ -8,8 +8,10 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 import com.music.bitchord.MainActivity
@@ -22,6 +24,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 
 /**
  * The home-screen widget: the cover of what's playing, with a transport across
@@ -115,7 +118,7 @@ abstract class MediaWidget : AppWidgetProvider() {
          * variance in both directions before a four-cell widget falls to compact
          * or a three-cell one is promoted to a layout it has no room for.
          */
-        const val WIDE_LAYOUT_MIN_DP = 215
+        const val WIDE_LAYOUT_MIN_DP = 195
 
         /**
          * Redraws every placed widget of any kind, the 4×1 included.
@@ -248,6 +251,41 @@ abstract class MediaWidget : AppWidgetProvider() {
                     R.id.widget_artist,
                     if (snapshot.artist.isBlank()) View.GONE else View.VISIBLE,
                 )
+                views.setViewVisibility(
+                    R.id.widget_quick_actions,
+                    if (snapshot.hasTrack) View.VISIBLE else View.GONE,
+                )
+                if (snapshot.hasTrack) {
+                    views.setViewVisibility(
+                        R.id.widget_like,
+                        if (snapshot.canLike) View.VISIBLE else View.GONE,
+                    )
+                    views.setImageViewResource(
+                        R.id.widget_like,
+                        if (snapshot.isLiked) R.drawable.ic_widget_star_filled else R.drawable.ic_widget_star,
+                    )
+                    views.setContentDescription(
+                        R.id.widget_like,
+                        context.getString(if (snapshot.isLiked) R.string.remove_from_liked else R.string.like),
+                    )
+                    views.setOnClickPendingIntent(
+                        R.id.widget_like,
+                        MediaWidgetActions.pendingIntent(context, MediaWidgetActions.ACTION_LIKE),
+                    )
+                    views.setInt(
+                        R.id.widget_shuffle,
+                        "setBackgroundResource",
+                        if (snapshot.shuffleEnabled) R.drawable.widget_toggle_on else R.drawable.widget_transport_button,
+                    )
+                    views.setContentDescription(
+                        R.id.widget_shuffle,
+                        context.getString(if (snapshot.shuffleEnabled) R.string.shuffle_on else R.string.shuffle_off),
+                    )
+                    views.setOnClickPendingIntent(
+                        R.id.widget_shuffle,
+                        MediaWidgetActions.pendingIntent(context, MediaWidgetActions.ACTION_SHUFFLE),
+                    )
+                }
             }
 
             views.setImageViewResource(
@@ -344,7 +382,7 @@ abstract class MediaWidget : AppWidgetProvider() {
 
         // ---- measuring ----
 
-        private class WidgetSize(
+        internal data class WidgetSize(
             val wide: Boolean,
             val widthPx: Int,
             val heightPx: Int,
@@ -352,17 +390,35 @@ abstract class MediaWidget : AppWidgetProvider() {
             val cornerRadiusPx: Float,
         )
 
-        /**
-         * The size to draw this instance at, in bitmap pixels.
-         *
-         * The options bundle reports a range, not a size: the smallest the host
-         * will make the widget in one orientation and the largest in the other.
-         * Portrait wants min-width and max-height, landscape the reverse. Read
-         * for the orientation in force now, so what is drawn matches what is on
-         * screen — a widget rendered for the wrong orientation is stretched by
-         * `fitXY`, and a vertical stretch is the one that shows, because it slides
-         * the baked blur out of line with the band drawn over it.
-         */
+        /** Computes scaled bitmap dimensions capped for both longest edge and RemoteViews IPC memory budget. */
+        internal fun computeWidgetSize(
+            widthDp: Int,
+            heightDp: Int,
+            density: Float,
+            wideBandPx: Int,
+            compactBandPx: Int,
+            cornerRadiusPx: Float,
+        ): WidgetSize {
+            val wide = widthDp >= WIDE_LAYOUT_MIN_DP
+            val rawWidth = (widthDp * density).coerceAtLeast(1f)
+            val rawHeight = (heightDp * density).coerceAtLeast(1f)
+            val longest = maxOf(rawWidth, rawHeight)
+            val edgeScale = if (longest > MAX_BITMAP_PX) MAX_BITMAP_PX / longest else 1f
+            val totalPixels = rawWidth * rawHeight
+            val areaScale = if (totalPixels > MAX_BITMAP_PIXELS) sqrt(MAX_BITMAP_PIXELS / totalPixels) else 1f
+            val scale = minOf(edgeScale, areaScale)
+            val band = if (wide) wideBandPx else compactBandPx
+            return WidgetSize(
+                wide = wide,
+                widthPx = (rawWidth * scale).roundToInt().coerceAtLeast(1),
+                heightPx = (rawHeight * scale).roundToInt().coerceAtLeast(1),
+                // Scaled by the same factor as the bitmap, or the blurred region
+                // would stop lining up with the band laid over it.
+                bandPx = (band * scale).roundToInt().coerceAtLeast(1),
+                cornerRadiusPx = cornerRadiusPx * scale,
+            )
+        }
+
         private fun measure(
             context: Context,
             manager: AppWidgetManager,
@@ -372,43 +428,49 @@ abstract class MediaWidget : AppWidgetProvider() {
             val options = runCatching { manager.getAppWidgetOptions(id) }.getOrNull()
             val landscape =
                 context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-            val widthDp = options?.getInt(
-                if (landscape) {
-                    AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
+            val sizes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    options?.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
                 } else {
-                    AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
-                },
-            )?.takeIf { it > 0 } ?: fallbackWidthDp
-            val heightDp = options?.getInt(
-                if (landscape) {
-                    AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
-                } else {
-                    AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
-                },
-            )?.takeIf { it > 0 } ?: FALLBACK_HEIGHT_DP
+                    @Suppress("DEPRECATION")
+                    options?.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+                }
+            } else {
+                null
+            }
+            val matchedSize = sizes
+                ?.filter { it.width > 0f && it.height > 0f }
+                ?.takeIf { it.isNotEmpty() }
+                ?.let { valid ->
+                    if (landscape) valid.maxByOrNull { it.width } else valid.maxByOrNull { it.height }
+                }
+            val widthDp = matchedSize?.width?.roundToInt()?.takeIf { it > 0 }
+                ?: options?.getInt(
+                    if (landscape) {
+                        AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
+                    } else {
+                        AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
+                    },
+                )?.takeIf { it > 0 }
+                ?: fallbackWidthDp
+            val heightDp = matchedSize?.height?.roundToInt()?.takeIf { it > 0 }
+                ?: options?.getInt(
+                    if (landscape) {
+                        AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
+                    } else {
+                        AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
+                    },
+                )?.takeIf { it > 0 }
+                ?: FALLBACK_HEIGHT_DP
 
-            val wide = widthDp >= WIDE_LAYOUT_MIN_DP
             val resources = context.resources
-            val density = resources.displayMetrics.density
-            val rawWidth = widthDp * density
-            val rawHeight = heightDp * density
-            // Every widget update parcels this bitmap to the host, which keeps it
-            // for as long as the widget is on screen. Bounded so a tablet-sized
-            // instance can't hand over something absurd; at phone sizes it never
-            // binds.
-            val longest = maxOf(rawWidth, rawHeight)
-            val scale = if (longest > MAX_BITMAP_PX) MAX_BITMAP_PX / longest else 1f
-            val band = resources.getDimensionPixelSize(
-                if (wide) R.dimen.widget_band_wide else R.dimen.widget_band_compact,
-            )
-            return WidgetSize(
-                wide = wide,
-                widthPx = (rawWidth * scale).roundToInt().coerceAtLeast(1),
-                heightPx = (rawHeight * scale).roundToInt().coerceAtLeast(1),
-                // Scaled by the same factor as the bitmap, or the blurred region
-                // would stop lining up with the band laid over it.
-                bandPx = (band * scale).roundToInt().coerceAtLeast(1),
-                cornerRadiusPx = resources.getDimension(R.dimen.widget_corner_radius) * scale,
+            return computeWidgetSize(
+                widthDp = widthDp,
+                heightDp = heightDp,
+                density = resources.displayMetrics.density,
+                wideBandPx = resources.getDimensionPixelSize(R.dimen.widget_band_wide),
+                compactBandPx = resources.getDimensionPixelSize(R.dimen.widget_band_compact),
+                cornerRadiusPx = resources.getDimension(R.dimen.widget_corner_radius),
             )
         }
 
@@ -451,6 +513,7 @@ abstract class MediaWidget : AppWidgetProvider() {
         private val lastArt = ConcurrentHashMap<Int, Bitmap>()
 
         private const val MAX_BITMAP_PX = 1_200f
+        private const val MAX_BITMAP_PIXELS = 900_000f
 
         private const val ALPHA_ENABLED = 255
         private const val ALPHA_DISABLED = 90

@@ -2,12 +2,15 @@ package com.music.bitchord.ui.theme
 
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -17,11 +20,15 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
+import com.music.bitchord.data.settings.AccentTheme
 import com.music.bitchord.data.settings.AppFont
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
 val AccentRed = Color(0xFFFA2D48)
+
+val LocalAmoledTheme = staticCompositionLocalOf { false }
+val LocalAccentTheme = staticCompositionLocalOf { AccentTheme.DEFAULT }
 
 private val DarkColors = darkColorScheme(
     primary = Color.White,
@@ -33,6 +40,18 @@ private val DarkColors = darkColorScheme(
     surfaceVariant = Color(0xFF1C1C1E),
     onSurfaceVariant = Color(0xFF8E8E93),
     outline = Color(0xFF2C2C2E),
+)
+
+private val AmoledColors = darkColorScheme(
+    primary = Color.White,
+    onPrimary = Color.Black,
+    background = Color.Black,
+    onBackground = Color.White,
+    surface = Color.Black,
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF08080A),
+    onSurfaceVariant = Color(0xFF8E8E93),
+    outline = Color(0xFF1E1E22),
 )
 
 private val LightColors = lightColorScheme(
@@ -138,20 +157,70 @@ private fun Typography.withFamily(family: FontFamily) = Typography(
     labelSmall = labelSmall.copy(fontFamily = family),
 )
 
+/** Primary swatch colour for [this] accent under light or dark chrome. */
+fun AccentTheme.swatchColor(darkTheme: Boolean): Color = when (this) {
+    AccentTheme.DEFAULT -> if (darkTheme) Color.White else Color.Black
+    AccentTheme.RUBY -> if (darkTheme) Color(0xFFF43F5E) else Color(0xFFE11D48)
+    AccentTheme.CRIMSON -> if (darkTheme) Color(0xFFFA2D48) else Color(0xFFD91E3B)
+    AccentTheme.VIOLET -> if (darkTheme) Color(0xFFA78BFA) else Color(0xFF7C3AED)
+    AccentTheme.OCEAN -> if (darkTheme) Color(0xFF38BDF8) else Color(0xFF0284C7)
+    AccentTheme.EMERALD -> if (darkTheme) Color(0xFF34D399) else Color(0xFF059669)
+    AccentTheme.AMBER -> if (darkTheme) Color(0xFFFBBF24) else Color(0xFFD97706)
+}
+
+/** High-contrast foreground rendered over [swatchColor]. */
+fun AccentTheme.onSwatchColor(darkTheme: Boolean): Color = when (this) {
+    AccentTheme.DEFAULT -> if (darkTheme) Color.Black else Color.White
+    AccentTheme.RUBY, AccentTheme.CRIMSON -> Color.White
+    AccentTheme.VIOLET -> if (darkTheme) Color(0xFF160B2B) else Color.White
+    AccentTheme.OCEAN -> if (darkTheme) Color(0xFF041C2C) else Color.White
+    AccentTheme.EMERALD -> if (darkTheme) Color(0xFF042219) else Color.White
+    AccentTheme.AMBER -> if (darkTheme) Color(0xFF231600) else Color.White
+}
+
+/** Resolves the Material3 [ColorScheme] for dark, AMOLED pure-black, and accent settings. */
+internal fun colorSchemeFor(
+    darkTheme: Boolean,
+    amoled: Boolean = false,
+    accent: AccentTheme = AccentTheme.DEFAULT,
+): ColorScheme {
+    val base = when {
+        !darkTheme -> LightColors
+        amoled -> AmoledColors
+        else -> DarkColors
+    }
+    if (accent == AccentTheme.DEFAULT) return base
+    val primary = accent.swatchColor(darkTheme)
+    val onPrimary = accent.onSwatchColor(darkTheme)
+    return base.copy(
+        primary = primary,
+        onPrimary = onPrimary,
+        secondary = primary,
+        onSecondary = onPrimary,
+    )
+}
+
 @Composable
 fun BitChordTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
+    amoled: Boolean = false,
+    accent: AccentTheme = AccentTheme.DEFAULT,
     font: AppFont = AppFont.DEFAULT,
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = when (font) {
-            AppFont.DEFAULT -> BitChordTypography
-            AppFont.LEGACY -> LegacyTypography
-        },
-        content = content,
-    )
+    CompositionLocalProvider(
+        LocalAmoledTheme provides (darkTheme && amoled),
+        LocalAccentTheme provides accent,
+    ) {
+        MaterialTheme(
+            colorScheme = colorSchemeFor(darkTheme = darkTheme, amoled = amoled, accent = accent),
+            typography = when (font) {
+                AppFont.DEFAULT -> BitChordTypography
+                AppFont.LEGACY -> LegacyTypography
+            },
+            content = content,
+        )
+    }
 }
 
 /**

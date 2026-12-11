@@ -1591,4 +1591,16 @@
     <string name="replay_year_summary_minutes">收聽分鐘數</string>
     <string name="replay_year_mute">將故事靜音</string>
     <string name="replay_year_unmute">取消故事靜音</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">強調色</string>
+    <string name="accent_default">單色</string>
+    <string name="accent_ruby">BMCHUSIC 寶石紅</string>
+    <string name="accent_crimson">緋紅</string>
+    <string name="accent_violet">紫羅蘭</string>
+    <string name="accent_ocean">深海藍</string>
+    <string name="accent_emerald">翡翠綠</string>
+    <string name="accent_amber">琥珀金</string>
+    <string name="animated_lyrics_backdrop">動態歌詞背景</string>
+    <string name="animated_lyrics_backdrop_subtitle">在全螢幕歌詞後方緩慢流動封面色彩</string>
 </resources>

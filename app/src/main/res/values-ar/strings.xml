@@ -1505,4 +1505,16 @@
     <string name="replay_year_summary_minutes">دقائق الاستماع</string>
     <string name="replay_year_mute">كتم صوت القصة</string>
     <string name="replay_year_unmute">إلغاء كتم صوت القصة</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">لون التمييز</string>
+    <string name="accent_default">أحادي اللون</string>
+    <string name="accent_ruby">ياقوتي BMCHUSIC</string>
+    <string name="accent_crimson">قرمزي</string>
+    <string name="accent_violet">بنفسجي</string>
+    <string name="accent_ocean">أزرق محيطي</string>
+    <string name="accent_emerald">زمردي</string>
+    <string name="accent_amber">كهرماني</string>
+    <string name="animated_lyrics_backdrop">خلفية كلمات متحركة</string>
+    <string name="animated_lyrics_backdrop_subtitle">تحريك ألوان الغلاف ببطء خلف شاشة الكلمات الكاملة</string>
 </resources>

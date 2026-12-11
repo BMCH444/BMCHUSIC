@@ -1597,4 +1597,16 @@
     <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
     <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
     <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">สีเน้น</string>
+    <string name="accent_default">โมโนโครม</string>
+    <string name="accent_ruby">BMCHUSIC รูบี้</string>
+    <string name="accent_crimson">คริมสัน</string>
+    <string name="accent_violet">ไวโอเล็ต</string>
+    <string name="accent_ocean">โอเชียน</string>
+    <string name="accent_emerald">มรกต</string>
+    <string name="accent_amber">อำพัน</string>
+    <string name="animated_lyrics_backdrop">พื้นหลังเนื้อเพลงแบบเคลื่อนไหว</string>
+    <string name="animated_lyrics_backdrop_subtitle">เลื่อนสีของภาพปกอย่างช้าๆ ด้านหลังหน้าเนื้อเพลงเต็มจอ</string>
 </resources>

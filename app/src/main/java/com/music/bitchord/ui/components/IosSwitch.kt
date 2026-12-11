@@ -31,8 +31,10 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.music.bitchord.data.settings.AccentTheme
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
+import com.music.bitchord.ui.theme.LocalAccentTheme
 
 /**
  * The iOS 26 switch: a wide green capsule and a white pill of a thumb, which
@@ -68,6 +70,8 @@ fun IosSwitch(
     @Suppress("UNUSED_PARAMETER") colors: SwitchColors? = null,
 ) {
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
+    val accent = LocalAccentTheme.current
+    val accentPrimary = MaterialTheme.colorScheme.primary
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val position by animateFloatAsState(
@@ -82,6 +86,7 @@ fun IosSwitch(
     )
     val track by animateColorAsState(
         targetValue = when {
+            checked && accent != AccentTheme.DEFAULT -> accentPrimary
             checked && dark -> Color(0xFF30D158)
             checked -> Color(0xFF34C759)
             else -> Color(0xFF8E8E93).copy(alpha = if (dark) 0.36f else 0.22f)

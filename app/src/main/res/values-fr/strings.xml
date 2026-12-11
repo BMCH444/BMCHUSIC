@@ -1626,4 +1626,16 @@
     <string name="replay_year_summary_minutes">Minutes écoutées</string>
     <string name="replay_year_mute">Couper le son de la story</string>
     <string name="replay_year_unmute">Réactiver le son de la story</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Couleur d\'accent</string>
+    <string name="accent_default">Monochrome</string>
+    <string name="accent_ruby">Rubis BMCHUSIC</string>
+    <string name="accent_crimson">Cramoisi</string>
+    <string name="accent_violet">Violet</string>
+    <string name="accent_ocean">Océan</string>
+    <string name="accent_emerald">Émeraude</string>
+    <string name="accent_amber">Ambre</string>
+    <string name="animated_lyrics_backdrop">Arrière-plan animé des paroles</string>
+    <string name="animated_lyrics_backdrop_subtitle">Fait doucement dériver les couleurs de la pochette derrière les paroles plein écran</string>
 </resources>

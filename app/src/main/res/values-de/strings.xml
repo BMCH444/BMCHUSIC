@@ -1620,4 +1620,16 @@
     <string name="replay_year_summary_minutes">Gehörte Minuten</string>
     <string name="replay_year_mute">Story stummschalten</string>
     <string name="replay_year_unmute">Story-Ton einschalten</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">Akzentfarbe</string>
+    <string name="accent_default">Monochrom</string>
+    <string name="accent_ruby">BMCHUSIC Rubin</string>
+    <string name="accent_crimson">Karmesin</string>
+    <string name="accent_violet">Violett</string>
+    <string name="accent_ocean">Ozean</string>
+    <string name="accent_emerald">Smaragd</string>
+    <string name="accent_amber">Bernstein</string>
+    <string name="animated_lyrics_backdrop">Animierter Liedtext-Hintergrund</string>
+    <string name="animated_lyrics_backdrop_subtitle">Lässt die Coverfarben im Vollbild-Liedtext langsam schweben</string>
 </resources>

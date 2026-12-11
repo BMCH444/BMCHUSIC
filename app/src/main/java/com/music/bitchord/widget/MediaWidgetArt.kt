@@ -377,7 +377,7 @@ internal object MediaWidgetArt {
             Paint().apply {
                 shader = LinearGradient(
                     0f, 0f, 0f, height.toFloat(),
-                    intArrayOf(0xFF2E3446.toInt(), 0xFF1B2130.toInt(), 0xFF07090E.toInt()),
+                    intArrayOf(0xFF2A152E.toInt(), 0xFF160B1D.toInt(), 0xFF07050A.toInt()),
                     floatArrayOf(0f, 0.45f, 1f),
                     Shader.TileMode.CLAMP,
                 )
@@ -725,7 +725,7 @@ internal object MediaWidgetArt {
      * would mean a cover decode and four scaling passes to draw the identical
      * bitmap again. Sized for a handful of widgets' worth at phone resolutions.
      */
-    private val composites = object : LruCache<String, Bitmap>(8 * 1024 * 1024) {
+    private val composites = object : LruCache<String, Bitmap>(12 * 1024 * 1024) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
     }
 

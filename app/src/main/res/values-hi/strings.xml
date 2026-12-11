@@ -1620,4 +1620,16 @@
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
     <string name="replay_year_mute">स्टोरी म्यूट करें</string>
     <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+
+    <string name="theme_amoled">AMOLED</string>
+    <string name="accent_color">एक्सेंट रंग</string>
+    <string name="accent_default">मोनोक्रोम</string>
+    <string name="accent_ruby">BMCHUSIC रूबी</string>
+    <string name="accent_crimson">क्रिमसन</string>
+    <string name="accent_violet">वायलेट</string>
+    <string name="accent_ocean">ओशन</string>
+    <string name="accent_emerald">एमरल्ड</string>
+    <string name="accent_amber">एम्बर</string>
+    <string name="animated_lyrics_backdrop">एनिमेटेड लिरिक्स बैकड्रॉप</string>
+    <string name="animated_lyrics_backdrop_subtitle">फ़ुल-स्क्रीन लिरिक्स के पीछे कवर के रंग धीरे-धीरे प्रवाहित करें</string>
 </resources>

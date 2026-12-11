@@ -75,11 +75,13 @@ object LyricsTranslation {
     private const val MAX_PARALLEL_REQUESTS = 2
     // Match legacy PUA markers and pipe-delimited batch markers (including Arabic-Indic digits, bidi marks, and fullwidth pipes).
     private val markerRegex = Regex(
-        "(?:\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]|[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[\\p{Nd}0-9]+[\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C])",
+        "(?:\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]|[\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[\\p{Nd}0-9]+[\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\u200E\\u200F\\u061C]*)",
     )
 
     /** A batch's answer, cut back into one string per line it was sent. */
-    internal fun splitMarked(body: String): List<String> = body.split(markerRegex).map(String::trim)
+    internal fun splitMarked(body: String): List<String> = body.split(markerRegex).map { part ->
+        part.trim { ch -> ch.isWhitespace() || ch == '\u200E' || ch == '\u200F' || ch == '\u061C' }
+    }
     private val json = Json { ignoreUnknownKeys = true }
     private val diskMutex = Mutex()
     private val memory = object {

@@ -254,6 +254,19 @@ android {
             isReturnDefaultValues = true
         }
     }
+    lint {
+        abortOnError = true
+        // Keep real error gates (NewApi, StringFormatInvalid, MissingTranslation,
+        // StateFlowValueCalledInComposition, FlowOperatorInvokedInComposition, etc.) fatal,
+        // while keeping pre-existing upstream Media3 opt-in, Compose context resource calls,
+        // and non-Arabic/non-English plural quantity hints as visible warnings.
+        warning += setOf(
+            "UnsafeOptInUsageError",
+            "LocalContextGetResourceValueCall",
+            "MissingQuantity",
+            "ImpliedQuantity",
+        )
+    }
 }
 
 kotlin {

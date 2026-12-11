@@ -5968,22 +5968,25 @@ private fun BitChordApp(
 
         if (showWebDavEditor) {
             BackHandler { showWebDavEditor = false }
+            val currentWebdavUrl by AppSettings.webdavUrl.collectAsStateWithLifecycle()
+            val currentWebdavUsername by AppSettings.webdavUsername.collectAsStateWithLifecycle()
+            val currentWebdavPassword by AppSettings.webdavPassword.collectAsStateWithLifecycle()
             ServerEditorHost(
                 hazeState = hazeState,
                 title = stringResource(R.string.webdav),
                 description = stringResource(R.string.webdav_description),
                 fields = listOf(
                     FieldConfig(
-                        initial = AppSettings.webdavUrl.value,
+                        initial = currentWebdavUrl,
                         placeholder = stringResource(R.string.webdav_server_url_hint),
                         keyboardType = KeyboardType.Uri,
                     ),
                     FieldConfig(
-                        initial = AppSettings.webdavUsername.value,
+                        initial = currentWebdavUsername,
                         placeholder = stringResource(R.string.username),
                     ),
                     FieldConfig(
-                        initial = AppSettings.webdavPassword.value,
+                        initial = currentWebdavPassword,
                         placeholder = stringResource(R.string.password),
                         keyboardType = KeyboardType.Password,
                         isPassword = true,
@@ -6010,30 +6013,35 @@ private fun BitChordApp(
 
         if (showSmbEditor) {
             BackHandler { showSmbEditor = false }
+            val currentSmbHost by AppSettings.smbHost.collectAsStateWithLifecycle()
+            val currentSmbShare by AppSettings.smbShare.collectAsStateWithLifecycle()
+            val currentSmbBasePath by AppSettings.smbBasePath.collectAsStateWithLifecycle()
+            val currentSmbUsername by AppSettings.smbUsername.collectAsStateWithLifecycle()
+            val currentSmbPassword by AppSettings.smbPassword.collectAsStateWithLifecycle()
             ServerEditorHost(
                 hazeState = hazeState,
                 title = stringResource(R.string.smb),
                 description = stringResource(R.string.smb_description),
                 fields = listOf(
                     FieldConfig(
-                        initial = AppSettings.smbHost.value,
+                        initial = currentSmbHost,
                         placeholder = stringResource(R.string.smb_server_hint),
                         keyboardType = KeyboardType.Uri,
                     ),
                     FieldConfig(
-                        initial = AppSettings.smbShare.value,
+                        initial = currentSmbShare,
                         placeholder = stringResource(R.string.smb_share_hint),
                     ),
                     FieldConfig(
-                        initial = AppSettings.smbBasePath.value,
+                        initial = currentSmbBasePath,
                         placeholder = stringResource(R.string.smb_folder_hint),
                     ),
                     FieldConfig(
-                        initial = AppSettings.smbUsername.value,
+                        initial = currentSmbUsername,
                         placeholder = stringResource(R.string.username),
                     ),
                     FieldConfig(
-                        initial = AppSettings.smbPassword.value,
+                        initial = currentSmbPassword,
                         placeholder = stringResource(R.string.password),
                         keyboardType = KeyboardType.Password,
                         isPassword = true,

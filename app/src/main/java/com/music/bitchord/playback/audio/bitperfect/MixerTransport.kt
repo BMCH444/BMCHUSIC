@@ -22,6 +22,12 @@ import android.os.SystemClock
 import androidx.annotation.RequiresApi
 import java.nio.ByteBuffer
 
+/** Finds an attached USB DAC/headset output using API-23+ AudioManager queries (safe below API 34). */
+internal fun findUsbAudioDevice(manager: AudioManager): AudioDeviceInfo? =
+    manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull {
+        it.type == AudioDeviceInfo.TYPE_USB_DEVICE || it.type == AudioDeviceInfo.TYPE_USB_HEADSET
+    }
+
 /**
  * Android 14's bit-perfect mixer: the app asks AudioFlinger to open the USB
  * output at exactly the track's format and stop mixing, resampling and
@@ -140,10 +146,7 @@ internal class MixerTransport private constructor(
             .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
             .build()
 
-        fun usbDevice(manager: AudioManager): AudioDeviceInfo? =
-            manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS).firstOrNull {
-                it.type == AudioDeviceInfo.TYPE_USB_DEVICE || it.type == AudioDeviceInfo.TYPE_USB_HEADSET
-            }
+        fun usbDevice(manager: AudioManager): AudioDeviceInfo? = findUsbAudioDevice(manager)
 
         /**
          * The format this DAC would open at for the track: its own when offered.

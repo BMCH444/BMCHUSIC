@@ -77,6 +77,7 @@ import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.backdrop.backdrops.SnapshotBackdrop
+import com.music.bitchord.ui.theme.LocalAmoledTheme
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -118,6 +119,16 @@ private val PlainDarkMenu = DarkMenu.copy(
     secondaryLabel = Color.White.copy(alpha = 0.70f),
 )
 
+private val AmoledMenu = DarkMenu.copy(
+    fill = Color(0xFF0A0A0C),
+    rim = Color.White.copy(alpha = 0.12f),
+)
+
+private val PlainAmoledMenu = PlainDarkMenu.copy(
+    fill = Color(0xFF0A0A0C),
+    rim = Color.White.copy(alpha = 0.12f),
+)
+
 private val LightMenu = IosMenuColors(
     dark = false,
     fill = Color(0xFFF6F6F7),
@@ -132,8 +143,11 @@ private val LightMenu = IosMenuColors(
 @Composable
 fun iosMenuColors(): IosMenuColors {
     val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
+    val amoled = LocalAmoledTheme.current
     return when {
         MaterialTheme.colorScheme.background.luminance() >= 0.5f -> LightMenu
+        amoled && plain -> PlainAmoledMenu
+        amoled -> AmoledMenu
         plain -> PlainDarkMenu
         else -> DarkMenu
     }

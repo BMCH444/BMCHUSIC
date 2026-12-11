@@ -7,7 +7,9 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.os.Build
 import android.os.Bundle
+import android.util.SizeF
 import android.graphics.Bitmap
 import android.view.View
 import android.widget.RemoteViews
@@ -16,10 +18,12 @@ import com.music.bitchord.R
 import com.music.bitchord.playback.PlayerDeepLink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 
 /**
@@ -52,6 +56,11 @@ class MediaWidgetPill : AppWidgetProvider() {
         for (id in ids) lastBody.remove(id)
     }
 
+    override fun onDisabled(context: Context) {
+        lastDisc = null
+        lastBody.clear()
+    }
+
     private fun renderAsync(context: Context, ids: IntArray) {
         val pending = goAsync()
         val app = context.applicationContext
@@ -69,7 +78,7 @@ class MediaWidgetPill : AppWidgetProvider() {
         /** Redraws every placed 4×1 widget. Called from [MediaWidget.refresh]. */
         internal fun refresh(context: Context) {
             val app = context.applicationContext
-            scope.launch {
+            val job = scope.launch {
                 val manager = runCatching { AppWidgetManager.getInstance(app) }.getOrNull() ?: return@launch
                 val ids = runCatching {
                     manager.getAppWidgetIds(ComponentName(app, MediaWidgetPill::class.java))
@@ -77,6 +86,7 @@ class MediaWidgetPill : AppWidgetProvider() {
                 if (ids == null || ids.isEmpty()) return@launch
                 render(app, ids)
             }
+            refreshJob.getAndSet(job)?.cancel()
         }
 
         /**
@@ -126,7 +136,26 @@ class MediaWidgetPill : AppWidgetProvider() {
             val options = runCatching { manager.getAppWidgetOptions(id) }.getOrNull()
             val landscape =
                 context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-            val widthDp = options?.getInt(
+            val sizes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    options?.getParcelableArrayList(AppWidgetManager.OPTION_APPWIDGET_SIZES, SizeF::class.java)
+                } else {
+                    @Suppress("DEPRECATION")
+                    options?.getParcelableArrayList<SizeF>(AppWidgetManager.OPTION_APPWIDGET_SIZES)
+                }
+            } else {
+                null
+            }
+            val matchedWidthDp = sizes
+                ?.filter { it.width > 0f && it.height > 0f }
+                ?.takeIf { it.isNotEmpty() }
+                ?.let { valid ->
+                    if (landscape) valid.maxByOrNull { it.width } else valid.maxByOrNull { it.height }
+                }
+                ?.width
+                ?.roundToInt()
+                ?.takeIf { it > 0 }
+            val widthDp = matchedWidthDp ?: options?.getInt(
                 if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH,
             )?.takeIf { it > 0 } ?: FALLBACK_WIDTH_DP
             return (widthDp * context.resources.displayMetrics.density).roundToInt().coerceIn(1, MAX_WIDTH_PX)
@@ -243,6 +272,9 @@ class MediaWidgetPill : AppWidgetProvider() {
         )
 
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+        /** Latest queued refresh; older in-flight renders are cancelled on rapid track changes. */
+        private val refreshJob = AtomicReference<Job?>(null)
 
         /** The disc all instances currently show. @see render */
         @Volatile

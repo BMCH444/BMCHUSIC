@@ -85,6 +85,7 @@
                 android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="#FFFFFFFF"
+                android:textDirection="anyRtl"
                 android:textSize="14sp" />
 
             <TextView
@@ -98,6 +99,7 @@
                 android:maxLines="1"
                 android:textAlignment="viewStart"
                 android:textColor="#B3FFFFFF"
+                android:textDirection="anyRtl"
                 android:textSize="12sp" />
         </LinearLayout>
 

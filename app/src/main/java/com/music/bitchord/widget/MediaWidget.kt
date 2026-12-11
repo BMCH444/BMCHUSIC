@@ -19,10 +19,12 @@ import com.music.bitchord.R
 import com.music.bitchord.playback.PlayerDeepLink
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
@@ -133,7 +135,7 @@ abstract class MediaWidget : AppWidgetProvider() {
         fun refresh(context: Context) {
             val app = context.applicationContext
             MediaWidgetPill.refresh(app)
-            scope.launch {
+            val job = scope.launch {
                 val manager = runCatching { AppWidgetManager.getInstance(app) }.getOrNull() ?: return@launch
                 for ((provider, fallbackWidthDp) in PROVIDERS) {
                     val ids = runCatching {
@@ -147,6 +149,7 @@ abstract class MediaWidget : AppWidgetProvider() {
                     render(app, ids, fallbackWidthDp, deadline = null)
                 }
             }
+            refreshJob.getAndSet(job)?.cancel()
         }
 
         /**
@@ -490,6 +493,9 @@ abstract class MediaWidget : AppWidgetProvider() {
          * [refresh] is not called from a receiver at all.
          */
         private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
+
+        /** Latest queued refresh; older in-flight renders are cancelled on rapid track changes. */
+        private val refreshJob = AtomicReference<Job?>(null)
 
         /** How long any one widget's artwork may take before it is given up on. */
         private const val RENDER_TIMEOUT_MS = 8_000L

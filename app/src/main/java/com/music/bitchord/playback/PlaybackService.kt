@@ -7036,6 +7036,7 @@ class PlaybackService : MediaLibraryService() {
             // Clearing the queue is a real state: do not leave the launcher
             // and the watch showing the last track's controls forever.
             MediaWidgetSnapshot.save(this, MediaWidgetSnapshot.EMPTY)
+            MediaWidget.refresh(this)
             return
         }
         // LikeState only knows ratings this process has seen: a fresh service

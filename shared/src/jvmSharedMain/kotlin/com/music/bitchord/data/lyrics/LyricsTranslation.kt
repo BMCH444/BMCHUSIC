@@ -73,8 +73,10 @@ object LyricsTranslation {
     private const val MAX_CACHE_BYTES = 2L * 1024L * 1024L
     private const val MAX_BATCH_CHARS = 3_500
     private const val MAX_PARALLEL_REQUESTS = 2
-    // Match both legacy PUA markers and pipe-delimited batch markers (supporting Unicode/Arabic digits).
-    private val markerRegex = Regex("(?:\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]|\\|\\|\\|\\s*[\\p{Nd}0-9]+\\s*\\|\\|\\|)")
+    // Match legacy PUA markers and pipe-delimited batch markers (including Arabic-Indic digits, bidi marks, and fullwidth pipes).
+    private val markerRegex = Regex(
+        "(?:\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]|[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[\\p{Nd}0-9]+[\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C][\\s\\u200E\\u200F\\u061C]*[|\\uFF5C])",
+    )
 
     /** A batch's answer, cut back into one string per line it was sent. */
     internal fun splitMarked(body: String): List<String> = body.split(markerRegex).map(String::trim)
@@ -318,7 +320,7 @@ object LyricsTranslation {
         }
 
         slots.forEach { slot ->
-            val added = slot.text.length + if (current.isEmpty()) 0 else 8
+            val added = slot.text.length + if (current.isEmpty()) 0 else 14
             if (current.isNotEmpty() && length + added > MAX_BATCH_CHARS) flush()
             current += slot
             length += added
@@ -350,7 +352,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(ENDPOINT)
-            .header("User-Agent", "BMCHUSIC/1.2.0")
+            .header("User-Agent", "BMCHUSIC/1.2.1")
             .header("Accept", "application/json")
             .post(body)
             .build()
@@ -383,7 +385,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(ENDPOINT)
-            .header("User-Agent", "BMCHUSIC/1.2.0")
+            .header("User-Agent", "BMCHUSIC/1.2.1")
             .header("Accept", "application/json")
             .post(body)
             .build()
@@ -438,7 +440,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(INPUT_TOOLS_ENDPOINT)
-            .header("User-Agent", "BMCHUSIC/1.2.0")
+            .header("User-Agent", "BMCHUSIC/1.2.1")
             .header("Accept", "application/json")
             .post(body)
             .build()

@@ -18,6 +18,7 @@
         android:layout_height="@dimen/widget_band_wide"
         android:layout_gravity="bottom"
         android:gravity="center_vertical"
+        android:layoutDirection="ltr"
         android:orientation="horizontal"
         android:paddingLeft="14dp"
         android:paddingRight="4dp">

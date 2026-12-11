@@ -34,6 +34,7 @@ import androidx.compose.material3.Icon
 import android.view.KeyEvent
 import android.view.Window
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -53,12 +54,15 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.window.DialogWindowProvider
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.playback.audio.bitperfect.DacVolume
+import com.music.bitchord.ui.theme.LocalAmoledTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -225,106 +229,110 @@ fun DacVolumeHud(hazeState: HazeState) {
     if (!present || VolumeHud.suppressed) return
 
     val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+    val hudSurface = if (LocalAmoledTheme.current) Color(0xFF0A0A0C) else Color(0xFF1C1C1E)
     val offscreenPx = with(density) { (EXPANDED_WIDTH + EDGE_GAP * 2).roundToPx() }
     val heightPx = with(density) { HUD_HEIGHT.toPx() }
-    // Lays out nothing but the capsule, so the page under the rest of the
-    // screen keeps every touch.
-    Box(Modifier.fillMaxSize()) {
-        Box(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                // Level with a phone's volume keys, about a fifth of the way down.
-                .padding(top = screenHeight * 0.2f, end = EDGE_GAP)
-                .height(HUD_HEIGHT)
-                .width(EXPANDED_WIDTH),
-            contentAlignment = Alignment.CenterEnd,
-        ) {
+    // Anchor on physical right beside hardware volume rockers and preserve LTR slide-off geometry.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        // Lays out nothing but the capsule, so the page under the rest of the
+        // screen keeps every touch.
+        Box(Modifier.fillMaxSize()) {
             Box(
                 modifier = Modifier
-                    .graphicsLayer {
-                        translationX = slide.value * offscreenPx
-                        alpha = 1f - slide.value
-                        scaleY = stretch.value
-                        // Thinner as it stretches, as rubber does.
-                        scaleX = 1f - (stretch.value - 1f) * 1.2f
-                        transformOrigin = TransformOrigin(0.5f, if (stretchFromTop) 0f else 1f)
-                    }
-                    .width(width)
-                    .fillMaxHeight()
-                    .shadow(10.dp, RoundedCornerShape(percent = 50), clip = false)
-                    .clip(RoundedCornerShape(percent = 50))
-                    .then(
-                        if (reduceBlur) {
-                            Modifier.background(Color(0xFF1C1C1E).copy(alpha = 0.82f))
-                        } else {
-                            // A light frost, as iOS draws it: the page shows
-                            // through, blurred and only slightly darkened.
-                            Modifier.optimizedHazeEffect(
-                                state = hazeState,
-                                style = HazeMaterials.ultraThin(Color(0xFF1C1C1E)),
-                            )
-                        },
-                    )
-                    .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(percent = 50))
-                    .pointerInput(Unit) {
-                        var start = 0f
-                        var travelled = 0f
-                        detectVerticalDragGestures(
-                            onDragStart = {
-                                dragging = true
-                                hideJob?.cancel()
-                                start = DacVolume.level.value ?: 0f
-                                travelled = 0f
-                            },
-                            onDragEnd = {
-                                dragging = false
-                                scope.launch { stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f)) }
-                                scheduleHide()
-                            },
-                            onDragCancel = {
-                                dragging = false
-                                scope.launch { stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f)) }
-                                scheduleHide()
-                            },
-                        ) { change, dragAmount ->
-                            change.consume()
-                            travelled -= dragAmount
-                            val wanted = start + travelled / heightPx
-                            DacVolume.set(wanted.coerceIn(0f, 1f))
-                            // Past either end the capsule follows the finger a little,
-                            // with diminishing give, then springs back on release.
-                            val over = when {
-                                wanted > 1f -> wanted - 1f
-                                wanted < 0f -> -wanted
-                                else -> 0f
-                            }
-                            stretchFromTop = wanted < 0f
-                            scope.launch { stretch.snapTo(1f + minOf(0.12f, over * 0.35f)) }
-                        }
-                    },
+                    .align(Alignment.TopEnd)
+                    // Level with a phone's volume keys, about a fifth of the way down.
+                    .padding(top = screenHeight * 0.2f, end = EDGE_GAP)
+                    .height(HUD_HEIGHT)
+                    .width(EXPANDED_WIDTH),
+                contentAlignment = Alignment.CenterEnd,
             ) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .fillMaxWidth()
-                        .fillMaxHeight(fill.coerceIn(0f, 1f))
-                        .background(Color.White),
-                )
-                if (width > COMPACT_WIDTH + 18.dp) {
-                    Icon(
-                        imageVector = when {
-                            current <= 0f -> Icons.AutoMirrored.Rounded.VolumeMute
-                            current < 0.5f -> Icons.AutoMirrored.Rounded.VolumeDown
-                            else -> Icons.AutoMirrored.Rounded.VolumeUp
+                        .graphicsLayer {
+                            translationX = slide.value * offscreenPx
+                            alpha = 1f - slide.value
+                            scaleY = stretch.value
+                            // Thinner as it stretches, as rubber does.
+                            scaleX = 1f - (stretch.value - 1f) * 1.2f
+                            transformOrigin = TransformOrigin(0.5f, if (stretchFromTop) 0f else 1f)
+                        }
+                        .width(width)
+                        .fillMaxHeight()
+                        .shadow(10.dp, RoundedCornerShape(percent = 50), clip = false)
+                        .clip(RoundedCornerShape(percent = 50))
+                        .then(
+                            if (reduceBlur) {
+                                Modifier.background(hudSurface.copy(alpha = 0.86f))
+                            } else {
+                                // A light frost, as iOS draws it: the page shows
+                                // through, blurred and only slightly darkened.
+                                Modifier.optimizedHazeEffect(
+                                    state = hazeState,
+                                    style = HazeMaterials.ultraThin(hudSurface),
+                                )
+                            },
+                        )
+                        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(percent = 50))
+                        .pointerInput(Unit) {
+                            var start = 0f
+                            var travelled = 0f
+                            detectVerticalDragGestures(
+                                onDragStart = {
+                                    dragging = true
+                                    hideJob?.cancel()
+                                    start = DacVolume.level.value ?: 0f
+                                    travelled = 0f
+                                },
+                                onDragEnd = {
+                                    dragging = false
+                                    scope.launch { stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f)) }
+                                    scheduleHide()
+                                },
+                                onDragCancel = {
+                                    dragging = false
+                                    scope.launch { stretch.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = 380f)) }
+                                    scheduleHide()
+                                },
+                            ) { change, dragAmount ->
+                                change.consume()
+                                travelled -= dragAmount
+                                val wanted = start + travelled / heightPx
+                                DacVolume.set(wanted.coerceIn(0f, 1f))
+                                // Past either end the capsule follows the finger a little,
+                                // with diminishing give, then springs back on release.
+                                val over = when {
+                                    wanted > 1f -> wanted - 1f
+                                    wanted < 0f -> -wanted
+                                    else -> 0f
+                                }
+                                stretchFromTop = wanted < 0f
+                                scope.launch { stretch.snapTo(1f + minOf(0.12f, over * 0.35f)) }
+                            }
                         },
-                        contentDescription = null,
-                        // Dark where the white fill is behind it, as on iOS.
-                        tint = if (fill > 0.12f) Color(0xFF3A3A3C) else Color.White,
+                ) {
+                    Box(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
-                            .padding(bottom = 12.dp)
-                            .size(20.dp),
+                            .fillMaxWidth()
+                            .fillMaxHeight(fill.coerceIn(0f, 1f))
+                            .background(Color.White),
                     )
+                    if (width > COMPACT_WIDTH + 18.dp) {
+                        Icon(
+                            imageVector = when {
+                                current <= 0f -> Icons.AutoMirrored.Rounded.VolumeMute
+                                current < 0.5f -> Icons.AutoMirrored.Rounded.VolumeDown
+                                else -> Icons.AutoMirrored.Rounded.VolumeUp
+                            },
+                            contentDescription = null,
+                            // Dark where the white fill is behind it, as on iOS.
+                            tint = if (fill > 0.12f) Color(0xFF3A3A3C) else Color.White,
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 12.dp)
+                                .size(20.dp),
+                        )
+                    }
                 }
             }
         }

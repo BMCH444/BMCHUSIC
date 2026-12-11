@@ -61,8 +61,11 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Run shared & app unit tests
-        run: ./gradlew :shared:jvmTest :app:testDevDebugUnitTest -Pbitchord.bundleWear=false
+      - name: Run shared, sharedUi & app unit tests
+        run: ./gradlew :shared:jvmTest :sharedUi:jvmTest :app:testDevDebugUnitTest -Pbitchord.bundleWear=false
+
+      - name: Run Android Lint
+        run: ./gradlew :app:lintDevDebug -Pbitchord.bundleWear=false
 
       - name: Build signed phone prod release APKs
         run: ./gradlew :app:assembleProdRelease -Pbitchord.bundleWear=false

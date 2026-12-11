@@ -34,6 +34,7 @@ import androidx.compose.material3.MaterialTheme
 import com.music.bitchord.ui.components.IosSwitch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -50,8 +51,10 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -513,44 +516,47 @@ private fun BandSliders(
     enabled: Boolean,
     onChange: (List<Float>) -> Unit,
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = ROW_INSET - 4.dp, vertical = 14.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        EqLayout.MANUAL_BANDS_HZ.forEachIndexed { index, hz ->
-            val value = bands.getOrElse(index) { 0f }
-            Column(
-                modifier = Modifier.weight(1f),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text(
-                    text = formatGain(value),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (abs(value) < 0.05f) {
-                        MaterialTheme.colorScheme.onSurfaceVariant
-                    } else {
-                        MaterialTheme.colorScheme.primary
-                    },
-                    maxLines = 1,
-                )
-                Spacer(Modifier.height(8.dp))
-                BandFader(
-                    enabled = enabled,
-                    value = value,
-                    onChange = { updated ->
-                        onChange(bands.toMutableList().also { it[index] = updated })
-                    },
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = formatFrequency(hz),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                )
+    // Frequency bands always order low-to-high (60Hz -> 16kHz) left-to-right, matching TonePad.
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = ROW_INSET - 4.dp, vertical = 14.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            EqLayout.MANUAL_BANDS_HZ.forEachIndexed { index, hz ->
+                val value = bands.getOrElse(index) { 0f }
+                Column(
+                    modifier = Modifier.weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(
+                        text = formatGain(value),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (abs(value) < 0.05f) {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        } else {
+                            MaterialTheme.colorScheme.primary
+                        },
+                        maxLines = 1,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    BandFader(
+                        enabled = enabled,
+                        value = value,
+                        onChange = { updated ->
+                            onChange(bands.toMutableList().also { it[index] = updated })
+                        },
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        text = formatFrequency(hz),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                    )
+                }
             }
         }
     }
@@ -705,92 +711,95 @@ private fun BalanceControl(
     val latest by rememberUpdatedState(balance)
     val currentOnChange by rememberUpdatedState(onChange)
 
-    Column(Modifier.padding(horizontal = ROW_INSET, vertical = 14.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                text = stringResource(R.string.equalizer_balance_left),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-            Text(
-                text = String.format(Locale.getDefault(), "%.2f", balance),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.weight(1f),
-            )
-            Text(
-                text = stringResource(R.string.equalizer_balance_right),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground,
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        Canvas(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(KNOB_RADIUS * 2 + 8.dp)
-                .pointerInput(enabled) {
-                    if (!enabled) return@pointerInput
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        down.consume()
-                        var last = latest
-                        fun report(offset: Offset) {
-                            val inset = KNOB_RADIUS.toPx()
-                            val usable = (size.width - inset * 2).coerceAtLeast(1f)
-                            val fraction = ((offset.x - inset) / usable).coerceIn(0f, 1f)
-                            val raw = fraction * 2f - 1f
-                            val snapped = if (abs(raw) < BALANCE_DETENT) 0f else raw
-                            if (abs(snapped - last) > 0.004f) {
-                                if (snapped == 0f && last != 0f) haptics.play(Haptic.Tick)
-                                last = snapped
-                                currentOnChange(snapped)
-                            }
-                        }
-                        report(down.position)
-                        while (true) {
-                            val event = awaitPointerEvent()
-                            val change = event.changes.firstOrNull { it.id == down.id } ?: break
-                            if (!change.pressed) {
-                                change.consume()
-                                break
-                            }
-                            if (change.positionChanged()) {
-                                change.consume()
-                                report(change.position)
-                            }
-                        }
-                    }
-                },
-        ) {
-            val inset = KNOB_RADIUS.toPx()
-            val usable = size.width - inset * 2
-            val centreY = size.height / 2
-            val centreX = inset + usable / 2
-            val trackHeight = TRACK_WIDTH.toPx()
-            val knobX = inset + usable * (balance + 1f) / 2f
-
-            drawRoundRect(
-                color = trackColor,
-                topLeft = Offset(inset, centreY - trackHeight / 2),
-                size = Size(usable, trackHeight),
-                cornerRadius = CornerRadius(trackHeight / 2),
-            )
-            if (abs(balance) > 0.004f) {
-                drawRoundRect(
-                    color = fillColor,
-                    topLeft = Offset(minOf(centreX, knobX), centreY - trackHeight / 2),
-                    size = Size(abs(centreX - knobX), trackHeight),
-                    cornerRadius = CornerRadius(trackHeight / 2),
+    // Stereo Left/Right channels are physical axes matching the canvas pan direction (-1..+1).
+    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+        Column(Modifier.padding(horizontal = ROW_INSET, vertical = 14.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    text = stringResource(R.string.equalizer_balance_left),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                Text(
+                    text = String.format(Locale.getDefault(), "%.2f", balance),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.weight(1f),
+                )
+                Text(
+                    text = stringResource(R.string.equalizer_balance_right),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
                 )
             }
-            drawCircle(
-                color = Color.Black.copy(alpha = 0.18f),
-                radius = inset + 1.5f,
-                center = Offset(knobX, centreY + 1.5f),
-            )
-            drawCircle(color = knobColor, radius = inset, center = Offset(knobX, centreY))
+            Spacer(Modifier.height(10.dp))
+            Canvas(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(KNOB_RADIUS * 2 + 8.dp)
+                    .pointerInput(enabled) {
+                        if (!enabled) return@pointerInput
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            down.consume()
+                            var last = latest
+                            fun report(offset: Offset) {
+                                val inset = KNOB_RADIUS.toPx()
+                                val usable = (size.width - inset * 2).coerceAtLeast(1f)
+                                val fraction = ((offset.x - inset) / usable).coerceIn(0f, 1f)
+                                val raw = fraction * 2f - 1f
+                                val snapped = if (abs(raw) < BALANCE_DETENT) 0f else raw
+                                if (abs(snapped - last) > 0.004f) {
+                                    if (snapped == 0f && last != 0f) haptics.play(Haptic.Tick)
+                                    last = snapped
+                                    currentOnChange(snapped)
+                                }
+                            }
+                            report(down.position)
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                if (!change.pressed) {
+                                    change.consume()
+                                    break
+                                }
+                                if (change.positionChanged()) {
+                                    change.consume()
+                                    report(change.position)
+                                }
+                            }
+                        }
+                    },
+            ) {
+                val inset = KNOB_RADIUS.toPx()
+                val usable = size.width - inset * 2
+                val centreY = size.height / 2
+                val centreX = inset + usable / 2
+                val trackHeight = TRACK_WIDTH.toPx()
+                val knobX = inset + usable * (balance + 1f) / 2f
+
+                drawRoundRect(
+                    color = trackColor,
+                    topLeft = Offset(inset, centreY - trackHeight / 2),
+                    size = Size(usable, trackHeight),
+                    cornerRadius = CornerRadius(trackHeight / 2),
+                )
+                if (abs(balance) > 0.004f) {
+                    drawRoundRect(
+                        color = fillColor,
+                        topLeft = Offset(minOf(centreX, knobX), centreY - trackHeight / 2),
+                        size = Size(abs(centreX - knobX), trackHeight),
+                        cornerRadius = CornerRadius(trackHeight / 2),
+                    )
+                }
+                drawCircle(
+                    color = Color.Black.copy(alpha = 0.18f),
+                    radius = inset + 1.5f,
+                    center = Offset(knobX, centreY + 1.5f),
+                )
+                drawCircle(color = knobColor, radius = inset, center = Offset(knobX, centreY))
+            }
         }
     }
 }

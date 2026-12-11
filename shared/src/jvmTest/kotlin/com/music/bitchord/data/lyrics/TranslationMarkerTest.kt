@@ -30,4 +30,18 @@ class TranslationMarkerTest {
             LyricsTranslation.splitMarked(indicBody),
         )
     }
+
+    @Test
+    fun spacedBidiAndFullwidthPipeMarkersSplitCleanly() {
+        val bidiBody = "السطر الأول\n\u200F| | | ٠٠٠١ | | |\u200F\nالسطر الثاني"
+        assertEquals(
+            listOf("السطر الأول", "السطر الثاني"),
+            LyricsTranslation.splitMarked(bidiBody),
+        )
+        val fullwidthBody = "一行目\n｜｜｜０００１｜｜｜\n二行目"
+        assertEquals(
+            listOf("一行目", "二行目"),
+            LyricsTranslation.splitMarked(fullwidthBody),
+        )
+    }
 }

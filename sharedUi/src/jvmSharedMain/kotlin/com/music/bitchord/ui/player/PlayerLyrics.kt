@@ -606,11 +606,14 @@ internal fun CurrentLyricStrip(
     // Compute the active lyric text so we can determine RTL direction at the
     // strip level.  This lets us override the parent Column's forced
     // CenterHorizontally alignment and flush RTL lines to the right edge.
+    val parentDirection = LocalLayoutDirection.current
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
-    var stripRtl by remember { mutableStateOf(false) }
-    var activeText by remember { mutableStateOf("") }
+    var stripRtl = false
+    var stripClock: MutableLongState? = null
+    var stripIntroLine: String? = null
     if (isSynced) {
         val clock = rememberLyricClock(trackKey, playhead, isPlaying)
+        stripClock = clock
         val index by remember(lines) {
             derivedStateOf { lines.indexOfLast { it.timeMs <= clock.longValue } }
         }
@@ -620,7 +623,8 @@ internal fun CurrentLyricStrip(
         val intro = instrumental && firstSung >= 0 && index < firstSung
         val introLines = stringArrayResource(Res.array.lyrics_intro_lines)
         val introLine = remember(trackKey) { introLines.random() }
-        activeText = when {
+        stripIntroLine = introLine
+        val activeText = when {
             intro -> introLine
             instrumental -> stringResource(Res.string.instrumental)
             else -> current.text
@@ -628,9 +632,13 @@ internal fun CurrentLyricStrip(
         stripRtl = isRtl(activeText)
     }
 
-    val align: Alignment = if (stripRtl) Alignment.CenterStart else Alignment.CenterStart
+    val stripDirection = if (isSynced) {
+        if (stripRtl) LayoutDirection.Rtl else LayoutDirection.Ltr
+    } else {
+        parentDirection
+    }
 
-    CompositionLocalProvider(LocalLayoutDirection provides if (stripRtl) LayoutDirection.Rtl else LayoutDirection.Ltr) {
+    CompositionLocalProvider(LocalLayoutDirection provides stripDirection) {
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -648,22 +656,23 @@ internal fun CurrentLyricStrip(
                     isPlaying = isPlaying,
                     durationMs = durationMs,
                     onClick = onClick,
-                    modifier = Modifier
-                        .align(align),
+                    sharedClock = stripClock,
+                    introLineOverride = stripIntroLine,
+                    modifier = Modifier.align(Alignment.CenterStart),
                 )
             } else if (lyricsUnavailable) {
                 LyricsUnavailableLine(
                     trackKey = trackKey,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .align(align),
+                        .align(Alignment.CenterStart),
                 )
             } else {
                 LyricsLoadingLine(
                     text = loadingText,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .align(align),
+                        .align(Alignment.CenterStart),
                 )
             }
         }
@@ -1039,23 +1048,25 @@ private fun ContentDrawScope.glowGrown(
             // Row-aware, for the same reason the sweep is; see [xOn].
             val from = layout.xOn(char, visualLine, inset)
             val to = layout.xOn(char + 1, visualLine, inset)
-            if (to <= from) continue
+            val left = minOf(from, to)
+            val right = maxOf(from, to)
+            if (right <= left) continue
             val dx = growth.shift * em
             val dy = -growth.rise * peak * fall
             val rowTop = layout.getLineTop(visualLine) + inset
             val bottom = layout.getLineBottom(visualLine) + inset
-            val overhang = (to - from) * (growth.scale - 1f) / 2f
+            val overhang = (right - left) * (growth.scale - 1f) / 2f
             clipRect(
-                left = from - overhang + dx,
+                left = left - overhang + dx,
                 top = rowTop - peak * GROW_HEADROOM,
-                right = to + overhang + dx,
+                right = right + overhang + dx,
                 bottom = bottom,
             ) {
                 translate(left = dx, top = dy) {
                     scale(
                         growth.scale,
                         growth.scale,
-                        Offset((from + to) / 2f, (rowTop + bottom) / 2f),
+                        Offset((left + right) / 2f, (rowTop + bottom) / 2f),
                     ) {
                         this@glowGrown.drawContent()
                     }
@@ -1324,7 +1335,7 @@ private fun horizontalAt(
         if (rawNext > lineEndVisible) {
             // At or past the visible end: use the all-end edge.
             val rtl = layout.getParagraphDirection(
-                visualLine.coerceAtMost(lineEndAll).coerceIn(0, textLen - 1)
+                lineStart.coerceIn(0, (textLen - 1).coerceAtLeast(0)),
             ) == androidx.compose.ui.text.style.ResolvedTextDirection.Rtl
             val farLeft = layout.getLineLeft(visualLine)
             val farRight = layout.getLineRight(visualLine)
@@ -2826,6 +2837,8 @@ private fun CurrentLyricLine(
     durationMs: Long,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    sharedClock: MutableLongState? = null,
+    introLineOverride: String? = null,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // One line box whatever the script: left to the font, a Devanagari or
@@ -2872,7 +2885,7 @@ private fun CurrentLyricLine(
         return
     }
 
-    val clock = rememberLyricClock(trackKey, playhead, isPlaying)
+    val clock = sharedClock ?: rememberLyricClock(trackKey, playhead, isPlaying)
 
     val index by remember(lines) {
         derivedStateOf { lines.indexOfLast { it.timeMs <= clock.longValue } }
@@ -2884,12 +2897,14 @@ private fun CurrentLyricLine(
     // bare [00:00.00] gap, so that stretch is gap lines rather than nothing.
     val firstSung = remember(lines) { lines.indexOfFirst { !it.isGap } }
     val intro = instrumental && firstSung >= 0 && index < firstSung
-    // The intro gets one of the slang lines; mid-song breaks stay plain.
-    val introLines = stringArrayResource(Res.array.lyrics_intro_lines)
-    // `stringArrayResource` may return a new array on every recomposition.
-    // Keying this selection to that array made the intro copy change whenever
-    // the playback clock recomposed the strip. Pick it once for this track.
-    val introLine = remember(trackKey) { introLines.random() }
+    val introLine = introLineOverride ?: run {
+        // The intro gets one of the slang lines; mid-song breaks stay plain.
+        val introLines = stringArrayResource(Res.array.lyrics_intro_lines)
+        // `stringArrayResource` may return a new array on every recomposition.
+        // Keying this selection to that array made the intro copy change whenever
+        // the playback clock recomposed the strip. Pick it once for this track.
+        remember(trackKey) { introLines.random() }
+    }
     // The strip is one line and switches the moment the next one is due, so
     // the answering vocal — where there is one — has nowhere to go: showing
     // it would mean either cutting it short when the next line arrives or
@@ -2917,11 +2932,9 @@ private fun CurrentLyricLine(
         animationSpec = tween(durationMillis = 420),
         label = "stripLyricGlow",
     )
-    val stripRtl = isRtl(text)
-
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = if (stripRtl) Arrangement.End else Arrangement.Start,
+        horizontalArrangement = Arrangement.Start,
         modifier = modifier
             .then(if (glow > 0.01f) Modifier else Modifier.clip(RoundedCornerShape(8.dp)))
             .clickable(onClick = onClick)
@@ -2988,7 +3001,7 @@ private fun CurrentLyricLine(
                 SweptLyricLine(
                     line = swept,
                     clock = clock,
-                    style = voiceStyle(stripStyle, text, alignEnd = false, laneLocked = false),
+                    style = voiceStyle(stripStyle, lineText, alignEnd = false, laneLocked = false),
                     dimAlpha = UNSUNG_ALPHA_STRIP,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -3016,26 +3029,14 @@ private fun CurrentLyricLine(
             }
         }
 
-        if (!stripRtl) {
-            Spacer(Modifier.width(6.dp))
-            // Disclosure hint: this strip opens the full lyrics screen.
-            Icon(
-                imageVector = BitChordIcons.ChevronRight,
-                contentDescription = null,
-                tint = Color.White.copy(alpha = 0.5f),
-                modifier = Modifier.size(14.dp),
-            )
-        } else {
-            Spacer(Modifier.width(6.dp))
-            Icon(
-                imageVector = BitChordIcons.ChevronRight,
-                contentDescription = null,
-                tint = Color.White.copy(alpha = 0.5f),
-                modifier = Modifier
-                    .size(14.dp)
-                    .graphicsLayer { scaleX = -1f },
-            )
-        }
+        Spacer(Modifier.width(6.dp))
+        // Disclosure hint: this strip opens the full lyrics screen (auto-mirrors in RTL).
+        Icon(
+            imageVector = BitChordIcons.ChevronRight,
+            contentDescription = null,
+            tint = Color.White.copy(alpha = 0.5f),
+            modifier = Modifier.size(14.dp),
+        )
     }
 }
 

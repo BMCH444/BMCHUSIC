@@ -28,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -48,7 +49,9 @@ import androidx.compose.ui.input.pointer.util.VelocityTracker
 import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -413,7 +416,7 @@ fun MiniPlayer(
                     )
                 },
             )
-            .border(0.5.dp, Color.White.copy(alpha = 0.10f), shape)
+            .border(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f), shape)
             // Deliberately silent: the whole bar is the target, so it catches
             // stray taps meant for the page behind it, and the sheet rising is
             // its own confirmation. The glyphs on it still buzz.
@@ -474,52 +477,56 @@ fun MiniPlayer(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            if (isLoading) {
-                Box(Modifier.size(GLYPH_SLOT), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(
-                        color = MaterialTheme.colorScheme.onBackground,
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(SPINNER_SIZE),
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (isLoading) {
+                        Box(Modifier.size(GLYPH_SLOT), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                color = MaterialTheme.colorScheme.onBackground,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(SPINNER_SIZE),
+                            )
+                        }
+                    } else {
+                        IconButton(
+                            onClick = {
+                                haptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
+                                playPauseMotion.onTap()
+                                onPlayPause()
+                            },
+                            modifier = Modifier.size(GLYPH_SLOT),
+                        ) {
+                            PlayerPlayPauseGlyph(
+                                motion = playPauseMotion,
+                                play = Icons.Rounded.PlayArrow,
+                                pause = Icons.Rounded.Pause,
+                                playPainter = rememberVectorPainter(Icons.Rounded.PlayArrow),
+                                pausePainter = rememberVectorPainter(Icons.Rounded.Pause),
+                                contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
+                                tint = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.size(GLYPH_SIZE),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(TRANSPORT_GAP))
+                    // Faded and inert rather than removed while the host holds the
+                    // controls, so the bar keeps its shape — see [controlsLocked].
+                    IconButton(
+                        onClick = {
+                            haptics.play(Haptic.SkipNext)
+                            nextMotion.onTap()
+                            onNext()
+                        },
+                        enabled = !controlsLocked,
+                        modifier = Modifier.size(GLYPH_SLOT),
+                    ) {
+                        MiniPlayerNextGlyph(
+                            motion = nextMotion,
+                            tint = MaterialTheme.colorScheme.onBackground
+                                .copy(alpha = if (controlsLocked) 0.3f else 1f),
+                        )
+                    }
                 }
-            } else {
-                IconButton(
-                    onClick = {
-                        haptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
-                        playPauseMotion.onTap()
-                        onPlayPause()
-                    },
-                    modifier = Modifier.size(GLYPH_SLOT),
-                ) {
-                    PlayerPlayPauseGlyph(
-                        motion = playPauseMotion,
-                        play = Icons.Rounded.PlayArrow,
-                        pause = Icons.Rounded.Pause,
-                        playPainter = rememberVectorPainter(Icons.Rounded.PlayArrow),
-                        pausePainter = rememberVectorPainter(Icons.Rounded.Pause),
-                        contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
-                        tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.size(GLYPH_SIZE),
-                    )
-                }
-            }
-            Spacer(Modifier.width(TRANSPORT_GAP))
-            // Faded and inert rather than removed while the host holds the
-            // controls, so the bar keeps its shape — see [controlsLocked].
-            IconButton(
-                onClick = {
-                    haptics.play(Haptic.SkipNext)
-                    nextMotion.onTap()
-                    onNext()
-                },
-                enabled = !controlsLocked,
-                modifier = Modifier.size(GLYPH_SLOT),
-            ) {
-                MiniPlayerNextGlyph(
-                    motion = nextMotion,
-                    tint = MaterialTheme.colorScheme.onBackground
-                        .copy(alpha = if (controlsLocked) 0.3f else 1f),
-                )
             }
         }
     }

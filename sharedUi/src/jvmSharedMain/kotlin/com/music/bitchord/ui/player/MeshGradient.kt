@@ -39,6 +39,7 @@ import com.music.bitchord.ui.graphics.toImageBitmap
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.ui.graphics.ColorUtils
+import com.music.bitchord.ui.rememberIsForeground
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.SingletonImageLoader
 import coil3.PlatformContext
@@ -161,13 +162,15 @@ internal fun MeshGradientBackground(
         mix?.prepared?.palette?.tunedSlots()?.let { LegacyAmbientColors(it, it.first().dimmed()) }
     }
 
+    val foreground = rememberIsForeground()
+
     // Read in the draw lambda, not here: an Animatable read during draw
     // invalidates only the drawing, leaving composition out of the loop.
     val phase = remember { Animatable(0f) }
-    LaunchedEffect(trackKey, reduceAnimation, continuous, animated, paused, mix, settled) {
+    LaunchedEffect(trackKey, reduceAnimation, continuous, animated, paused, foreground, mix, settled) {
         when {
             !animated || reduceAnimation -> phase.snapTo(0f)
-            paused || mix != null || settled -> Unit
+            paused || !foreground || mix != null || settled -> Unit
             // A full turn at a time, restarted rather than looped with an
             // infinite spec: the blobs' speeds are irrational multiples of each
             // other, so the pattern never repeats, and a linear phase keeps the
@@ -214,13 +217,6 @@ internal fun MeshGradientBackground(
             })
             .then(if (blurRadius > 0.dp) Modifier.blur(blurRadius) else Modifier),
     ) {
-        val anchors = listOf(
-            Offset(0.20f, 0.25f),
-            Offset(0.80f, 0.20f),
-            Offset(0.75f, 0.80f),
-            Offset(0.25f, 0.75f),
-        )
-        val speeds = listOf(1f, -0.7f, 0.85f, -1.15f)
         val drift = phase.value
 
         val e = mix?.ease() ?: 0f
@@ -230,10 +226,11 @@ internal fun MeshGradientBackground(
         }
         slots.forEachIndexed { index, slot ->
             val color = ambientColor(slot, target?.slots?.get(index), e)
-            val anchor = anchors[index]
+            val anchor = MESH_ANCHORS[index]
+            val speed = MESH_SPEEDS[index]
             val center = Offset(
-                x = (anchor.x + 0.16f * cos(drift * speeds[index] + index * 1.7f)) * size.width,
-                y = (anchor.y + 0.16f * sin(drift * speeds[index] * 0.9f + index * 2.3f)) * size.height,
+                x = (anchor.x + 0.16f * cos(drift * speed + index * 1.7f)) * size.width,
+                y = (anchor.y + 0.16f * sin(drift * speed * 0.9f + index * 2.3f)) * size.height,
             )
             val radius = size.maxDimension * 0.62f
             drawCircle(
@@ -264,6 +261,15 @@ internal fun MeshGradientBackground(
         )
     }
 }
+
+private val MESH_ANCHORS = listOf(
+    Offset(0.20f, 0.25f),
+    Offset(0.80f, 0.20f),
+    Offset(0.75f, 0.80f),
+    Offset(0.25f, 0.75f),
+)
+
+private val MESH_SPEEDS = floatArrayOf(1f, -0.7f, 0.85f, -1.15f)
 
 private class LastLegacyAmbientColors(var colors: LegacyAmbientColors? = null)
 private class LegacyAmbientColors(val slots: List<Color>, val base: Color)
@@ -320,9 +326,10 @@ fun cyclingMeshPalette(
     running: Boolean = true,
 ): MeshPalette {
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val foreground = rememberIsForeground()
     var step by remember { mutableIntStateOf(0) }
-    LaunchedEffect(reduceAnimation, stepMillis, running) {
-        if (reduceAnimation || !running) return@LaunchedEffect
+    LaunchedEffect(reduceAnimation, stepMillis, running, foreground) {
+        if (reduceAnimation || !running || !foreground) return@LaunchedEffect
         while (isActive) {
             delay(stepMillis.toLong())
             step++

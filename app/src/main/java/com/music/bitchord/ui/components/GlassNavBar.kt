@@ -39,6 +39,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -48,9 +49,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -448,54 +451,58 @@ private fun GlassNowPlaying(
                     color = secondary,
                 )
             }
-            if (isLoading) {
-                Box(Modifier.size(glyphSlot), contentAlignment = Alignment.Center) {
-                    CircularProgressIndicator(
-                        color = contentColor,
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(if (isInline) 18.dp else 20.dp),
-                    )
-                }
-            } else {
-                IconButton(
-                    onClick = {
-                        haptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
-                        playPauseMotion.onTap()
-                        onPlayPause()
-                    },
-                    modifier = Modifier.size(glyphSlot),
-                ) {
-                    PlayerPlayPauseGlyph(
-                        motion = playPauseMotion,
-                        play = Icons.Rounded.PlayArrow,
-                        pause = Icons.Rounded.Pause,
-                        playPainter = rememberVectorPainter(Icons.Rounded.PlayArrow),
-                        pausePainter = rememberVectorPainter(Icons.Rounded.Pause),
-                        contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
-                        tint = contentColor,
-                        modifier = Modifier.size(glyphSize),
-                    )
-                }
-            }
-            // Dropped inline: the collapsed row is sharing its width with the
-            // tab pill and the Search circle, and the title is what has to
-            // survive that, not a second transport button.
-            if (!isInline) {
-                // Glyph centres 44dp apart, as Apple's are.
-                Spacer(Modifier.width(4.dp))
-                IconButton(
-                    onClick = {
-                        haptics.play(Haptic.SkipNext)
-                        nextMotion.onTap()
-                        onNext()
-                    },
-                    enabled = !controlsLocked,
-                    modifier = Modifier.size(glyphSlot),
-                ) {
-                    MiniPlayerNextGlyph(
-                        motion = nextMotion,
-                        tint = contentColor.copy(alpha = if (controlsLocked) 0.3f else 1f),
-                    )
+            CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (isLoading) {
+                        Box(Modifier.size(glyphSlot), contentAlignment = Alignment.Center) {
+                            CircularProgressIndicator(
+                                color = contentColor,
+                                strokeWidth = 2.dp,
+                                modifier = Modifier.size(if (isInline) 18.dp else 20.dp),
+                            )
+                        }
+                    } else {
+                        IconButton(
+                            onClick = {
+                                haptics.play(if (isPlaying) Haptic.Pause else Haptic.Resume)
+                                playPauseMotion.onTap()
+                                onPlayPause()
+                            },
+                            modifier = Modifier.size(glyphSlot),
+                        ) {
+                            PlayerPlayPauseGlyph(
+                                motion = playPauseMotion,
+                                play = Icons.Rounded.PlayArrow,
+                                pause = Icons.Rounded.Pause,
+                                playPainter = rememberVectorPainter(Icons.Rounded.PlayArrow),
+                                pausePainter = rememberVectorPainter(Icons.Rounded.Pause),
+                                contentDescription = stringResource(if (isPlaying) R.string.pause else R.string.play),
+                                tint = contentColor,
+                                modifier = Modifier.size(glyphSize),
+                            )
+                        }
+                    }
+                    // Dropped inline: the collapsed row is sharing its width with the
+                    // tab pill and the Search circle, and the title is what has to
+                    // survive that, not a second transport button.
+                    if (!isInline) {
+                        // Glyph centres 44dp apart, as Apple's are.
+                        Spacer(Modifier.width(4.dp))
+                        IconButton(
+                            onClick = {
+                                haptics.play(Haptic.SkipNext)
+                                nextMotion.onTap()
+                                onNext()
+                            },
+                            enabled = !controlsLocked,
+                            modifier = Modifier.size(glyphSlot),
+                        ) {
+                            MiniPlayerNextGlyph(
+                                motion = nextMotion,
+                                tint = contentColor.copy(alpha = if (controlsLocked) 0.3f else 1f),
+                            )
+                        }
+                    }
                 }
             }
         }

@@ -474,13 +474,14 @@ private fun HomeTitle(
             modifier = Modifier.padding(bottom = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                painter = painterResource(Res.drawable.ic_logo),
+            Image(
+                painter = painterResource(Res.drawable.bmchusic_logo),
                 contentDescription = null,
-                tint = MaterialTheme.colorScheme.onBackground,
+                contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .height(logoHeight)
-                    .aspectRatio(LOGO_ASPECT),
+                    .height(logoHeight * 1.15f)
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(8.dp)),
             )
             if (replayYear != null) {
                 Spacer(Modifier.width(14.dp))
@@ -499,8 +500,8 @@ private fun HomeTitle(
 /** The wordmark's height against the heading's font size. */
 private const val LOGO_TO_FONT = 0.9f
 
-/** ic_logo's viewport, 730 x 484. */
-private const val LOGO_ASPECT = 730f / 484f
+/** Square aspect for the official BMCHUSIC mark. */
+private const val LOGO_ASPECT = 1f
 
 /**
  * Shared by the home feed, Explore and Library so headings line up across tabs.

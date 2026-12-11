@@ -7,6 +7,7 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.Path
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
@@ -701,13 +702,16 @@ private fun drawRuns(
  */
 internal fun drawLogo(canvas: Canvas, context: Context, right: Float, baseline: Float) {
     val logo = runCatching {
-        ResourcesCompat.getDrawable(context.resources, R.drawable.ic_logo, null)
+        ResourcesCompat.getDrawable(context.resources, R.drawable.bmchusic_logo, null)
     }.getOrNull() ?: return
     val left = right - LOGO_W
-    val top = baseline - LOGO_H
-    logo.setTint(0xE6FFFFFF.toInt())
+    val top = baseline - LOGO_H + 8f
+    val bounds = RectF(left, top, left + LOGO_W, top + LOGO_H)
+    canvas.save()
+    canvas.clipPath(Path().apply { addRoundRect(bounds, LOGO_W * 0.22f, LOGO_W * 0.22f, Path.Direction.CW) })
     logo.setBounds(left.toInt(), top.toInt(), (left + LOGO_W).toInt(), (top + LOGO_H).toInt())
     logo.draw(canvas)
+    canvas.restore()
 }
 
 /** Trims [text] to [width], with an ellipsis, the way a single-line row would. */
@@ -767,9 +771,9 @@ private const val POSTER_H = 1920
 
 private const val MARGIN = 72f
 
-/** The mark's drawn size. 730×484 in the vector, so this keeps its proportions. */
-private const val LOGO_W = 48f
-private const val LOGO_H = 48f
+/** Official BMCHUSIC square badge drawn cleanly next to the header brand text. */
+private const val LOGO_W = 54f
+private const val LOGO_H = 54f
 private const val LOGO_GAP = 20f
 
 /** The width type and artwork are laid out in. */

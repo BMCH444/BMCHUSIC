@@ -1,8 +1,14 @@
 package com.music.bitchord.data.lyrics
 
+import android.content.ContentUris
 import android.content.Context
 import android.net.Uri
+import android.os.Build
+import android.provider.DocumentsContract
+import android.provider.MediaStore
+import android.provider.OpenableColumns
 import com.music.bitchord.data.DebugLog as Log
+import com.music.bitchord.data.settings.AppSettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
@@ -98,36 +104,155 @@ object EmbeddedLyrics {
      */
     fun isSynced(lines: List<LyricLine>): Boolean = lines.any { it.timeMs > 0L }
 
-    /** The raw LRC text for the file, preferring this app's word-timed field. */
+    /** The raw LRC text for the file, preferring sidecar `.lrc` then embedded word-timed/standard tags. */
     private fun read(context: Context, uri: Uri): String? =
-        sidecar(uri.path.takeIf { uri.scheme == "file" })
+        sidecarForUri(context, uri)
             ?: open(context, uri)?.use { fromBytes(it.readAtMost(MAX_TAG_BYTES)) }
 
     /**
-     * The `lyrics.lrc` written next to the offline package playlist at [path].
-     *
-     * Recognised by the playlist rather than by the directory it sits in: the
-     * package lives under a path this module has no business knowing, and a
-     * local `.m3u8` is only ever one of these packages — nothing else in the
-     * app saves a playlist to disk. What the sidecar holds is the enhanced A2
-     * form where the download found one, which is why it is preferred over a
-     * container search rather than used as a fallback to it.
-     *
-     * Takes the path rather than the `Uri` it came out of so the pairing with
-     * the writers can be tested on a real directory, without a device.
+     * Decodes raw `.lrc` bytes while honouring UTF-8, UTF-16LE, and UTF-16BE BOMs.
      */
-    internal fun sidecar(path: String?): String? {
-        val playlist = path?.let(::File)?.takeIf { it.name.endsWith(".m3u8", ignoreCase = true) }
-            ?: return null
-        val file = File(playlist.parentFile ?: return null, "lyrics.lrc")
-        // Bounded for the same reason [MAX_TAG_BYTES] is: this is read into a
-        // string, and the size on disk is the only thing that says how big one.
+    internal fun decodeLyricsBytes(bytes: ByteArray): String {
+        return when {
+            bytes.size >= 3 &&
+                bytes[0] == 0xEF.toByte() &&
+                bytes[1] == 0xBB.toByte() &&
+                bytes[2] == 0xBF.toByte() ->
+                String(bytes, 3, bytes.size - 3, Charsets.UTF_8)
+            bytes.size >= 2 &&
+                bytes[0] == 0xFF.toByte() &&
+                bytes[1] == 0xFE.toByte() ->
+                String(bytes, 2, bytes.size - 2, Charsets.UTF_16LE)
+            bytes.size >= 2 &&
+                bytes[0] == 0xFE.toByte() &&
+                bytes[1] == 0xFF.toByte() ->
+                String(bytes, 2, bytes.size - 2, Charsets.UTF_16BE)
+            else -> String(bytes, Charsets.UTF_8).removePrefix("\uFEFF")
+        }
+    }
+
+    private fun readLrcFile(file: File): String? {
         if (!file.isFile || file.length() !in 1..MAX_TAG_BYTES.toLong()) return null
-        return runCatching { file.readText() }
+        return runCatching { decodeLyricsBytes(file.readBytes()) }
             .onFailure { Log.d(TAG, "could not read $file: ${it.message}") }
             .getOrNull()
             ?.takeIf { it.isNotBlank() }
     }
+
+    /**
+     * Resolves a sidecar `.lrc` beside [path]:
+     * - `.m3u8` offline HLS/DASH packages read `lyrics.lrc` in the package folder.
+     * - Audio files read `<stem>.lrc` (case-insensitive) in the same directory.
+     */
+    internal fun sidecar(path: String?): String? {
+        val target = path?.let(::File) ?: return null
+        val parent = target.parentFile ?: return null
+        if (target.name.endsWith(".m3u8", ignoreCase = true)) {
+            return readLrcFile(File(parent, "lyrics.lrc"))
+        }
+        if ('.' !in target.name) return null
+        val stem = target.nameWithoutExtension.takeIf { it.isNotBlank() } ?: return null
+        val direct = File(parent, "$stem.lrc").takeIf { it.isFile }
+            ?: File(parent, "$stem.LRC").takeIf { it.isFile }
+            ?: parent.listFiles()?.firstOrNull { it.isFile && it.name.equals("$stem.lrc", ignoreCase = true) }
+            ?: return null
+        return readLrcFile(direct)
+    }
+
+    private fun sidecarForUri(context: Context, uri: Uri): String? = runCatching {
+        if (uri.scheme == "file") return@runCatching sidecar(uri.path)
+        val resolver = context.contentResolver
+
+        val mediaUri = when {
+            uri.authority == MediaStore.AUTHORITY -> uri
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && DocumentsContract.isDocumentUri(context, uri) ->
+                runCatching { MediaStore.getMediaUri(context, uri) }.getOrNull()
+            else -> null
+        }
+
+        if (mediaUri != null) {
+            var dataPath: String? = null
+            var displayName: String? = null
+            var relativePath: String? = null
+            @Suppress("DEPRECATION")
+            val projection = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                arrayOf(
+                    MediaStore.MediaColumns.DATA,
+                    MediaStore.MediaColumns.DISPLAY_NAME,
+                    MediaStore.MediaColumns.RELATIVE_PATH,
+                )
+            } else {
+                arrayOf(
+                    MediaStore.MediaColumns.DATA,
+                    MediaStore.MediaColumns.DISPLAY_NAME,
+                )
+            }
+            resolver.query(mediaUri, projection, null, null, null)?.use { cursor ->
+                if (cursor.moveToFirst()) {
+                    @Suppress("DEPRECATION")
+                    val dataIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DATA)
+                    if (dataIdx >= 0) dataPath = cursor.getString(dataIdx)
+                    val nameIdx = cursor.getColumnIndex(MediaStore.MediaColumns.DISPLAY_NAME)
+                    if (nameIdx >= 0) displayName = cursor.getString(nameIdx)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                        val relIdx = cursor.getColumnIndex(MediaStore.MediaColumns.RELATIVE_PATH)
+                        if (relIdx >= 0) relativePath = cursor.getString(relIdx)
+                    }
+                }
+            }
+            sidecar(dataPath)?.let { return@runCatching it }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && !relativePath.isNullOrBlank() && !displayName.isNullOrBlank()) {
+                val stem = displayName!!.substringBeforeLast('.', "").takeIf { '.' in displayName!! && it.isNotBlank() }
+                if (stem != null) {
+                    val filesUri = MediaStore.Files.getContentUri("external")
+                    val sel = "${MediaStore.MediaColumns.RELATIVE_PATH} = ? AND (${MediaStore.MediaColumns.DISPLAY_NAME} = ? OR ${MediaStore.MediaColumns.DISPLAY_NAME} = ?)"
+                    val args = arrayOf(relativePath!!, "$stem.lrc", "$stem.LRC")
+                    resolver.query(filesUri, arrayOf(MediaStore.MediaColumns._ID), sel, args, null)?.use { fCursor ->
+                        if (fCursor.moveToFirst()) {
+                            val id = fCursor.getLong(0)
+                            val lrcUri = ContentUris.withAppendedId(filesUri, id)
+                            val raw = resolver.openInputStream(lrcUri)?.use { decodeLyricsBytes(it.readAtMost(MAX_TAG_BYTES)) }
+                            if (!raw.isNullOrBlank()) return@runCatching raw
+                        }
+                    }
+                }
+            }
+        }
+
+        val treeUriStr = AppSettings.localMusicFolderUri.value
+        if (treeUriStr.isNotBlank() && DocumentsContract.isDocumentUri(context, uri)) {
+            val docName = resolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+                if (c.moveToFirst()) c.getString(0) else null
+            } ?: uri.lastPathSegment?.substringAfterLast('/')
+            val stem = docName?.takeIf { '.' in it }?.substringBeforeLast('.')?.takeIf { it.isNotBlank() }
+            if (stem != null) {
+                val treeUri = Uri.parse(treeUriStr)
+                val docId = runCatching { DocumentsContract.getDocumentId(uri) }.getOrNull()
+                val parentId = if (docId != null && '/' in docId) docId.substringBeforeLast('/')
+                else runCatching { DocumentsContract.getTreeDocumentId(treeUri) }.getOrNull()
+                if (!parentId.isNullOrBlank()) {
+                    val childrenUri = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId)
+                    val targetName = "$stem.lrc"
+                    val childProj = arrayOf(
+                        DocumentsContract.Document.COLUMN_DOCUMENT_ID,
+                        DocumentsContract.Document.COLUMN_DISPLAY_NAME,
+                    )
+                    resolver.query(childrenUri, childProj, null, null, null)?.use { childCursor ->
+                        while (childCursor.moveToNext()) {
+                            val childId = childCursor.getString(0) ?: continue
+                            val childName = childCursor.getString(1) ?: continue
+                            if (childName.equals(targetName, ignoreCase = true)) {
+                                val lrcDocUri = DocumentsContract.buildDocumentUriUsingTree(treeUri, childId)
+                                val raw = resolver.openInputStream(lrcDocUri)?.use { decodeLyricsBytes(it.readAtMost(MAX_TAG_BYTES)) }
+                                if (!raw.isNullOrBlank()) return@runCatching raw
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        null
+    }.getOrNull()
 
     /**
      * The raw LRC text in [head], whichever of the three containers it is.

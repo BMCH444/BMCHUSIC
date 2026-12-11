@@ -133,7 +133,7 @@ object SfIcons {
     val Animation: ImageVector by lazy { bold(SfSymbols.Monochrome.SFFigureWalkMotion) }
     val Appearance: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPaintbrushPointed) }
     val Apps: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSquareGrid2x2) }
-    val ArrowBack: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronBackward) }
+    val ArrowBack: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronBackward, autoMirror = true) }
     val AutoAwesome: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSparkles) }
     val BarChart: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChartBar) }
     val Bluetooth: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeadphones) }
@@ -142,7 +142,7 @@ object SfIcons {
     val Brightness: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSunMax) }
     val Cached: ImageVector by lazy { bold(SfSymbols.Monochrome.SFArrowTrianglehead2Clockwise) }
     val Check: ImageVector by lazy { bold(SfSymbols.Monochrome.SFCheckmark) }
-    val ChevronRight: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight) }
+    val ChevronRight: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight, autoMirror = true) }
     val Clock: ImageVector by lazy { bold(SfSymbols.Monochrome.SFClock) }
     val Cloud: ImageVector by lazy { bold(SfSymbols.Monochrome.SFIcloud) }
     val CloudUpload: ImageVector by lazy { bold(SfSymbols.Monochrome.SFIcloudAndArrowUp) }
@@ -218,7 +218,7 @@ object SfIcons {
     val Heart: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeart) }
     val HeartFill: ImageVector by lazy { bold(SfSymbols.Monochrome.SFHeartFill) }
     val Info: ImageVector by lazy { bold(SfSymbols.Monochrome.SFInfoCircle) }
-    val Open: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight) }
+    val Open: ImageVector by lazy { bold(SfSymbols.Monochrome.SFChevronRight, autoMirror = true) }
     val Pencil: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPencil) }
     val Pin: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPin) }
     val Play: ImageVector by lazy { bold(SfSymbols.Monochrome.SFPlay) }
@@ -227,7 +227,7 @@ object SfIcons {
     val Radio: ImageVector by lazy { bold(SfSymbols.Monochrome.SFDotRadiowavesLeftAndRight) }
     val RemoveFromPlaylist: ImageVector by lazy { bold(SfSymbols.Monochrome.SFTextBadgeMinus) }
     val Reorder: ImageVector by lazy { bold(SfSymbols.Monochrome.SFArrowUpArrowDown) }
-    val Revert: ImageVector by lazy { bold(SfSymbols.Monochrome.SFArrowUturnBackward) }
+    val Revert: ImageVector by lazy { bold(SfSymbols.Monochrome.SFArrowUturnBackward, autoMirror = true) }
     val Shuffle: ImageVector by lazy { bold(SfSymbols.Monochrome.SFShuffle) }
     val SleepTimer: ImageVector by lazy { bold(SfSymbols.Monochrome.SFMoonZzz) }
     val Sliders: ImageVector by lazy { bold(SfSymbols.Monochrome.SFSliderHorizontal3) }
@@ -280,13 +280,13 @@ object SfIcons {
     }
 
     /** Grown by half the stroke on every side, which the added line reaches into. */
-    private fun bold(regular: ImageVector): ImageVector {
+    private fun bold(regular: ImageVector, autoMirror: Boolean = regular.autoMirror): ImageVector {
         val pad = BOLD_STROKE / 2f
         return canvas(
             name = regular.name + ".bold",
             width = regular.viewportWidth + pad * 2f,
             height = regular.viewportHeight + pad * 2f,
-            autoMirror = regular.autoMirror,
+            autoMirror = autoMirror,
         ) {
             addGroup(translationX = pad, translationY = pad)
             copyInto(this, regular.root)

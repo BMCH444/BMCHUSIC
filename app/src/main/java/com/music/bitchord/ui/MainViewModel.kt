@@ -395,7 +395,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         album: String? = null,
         localUri: String? = null,
     ) {
-        val sources = if (AppSettings.syncedLyrics.value) {
+        val syncedEnabled = AppSettings.syncedLyrics.value
+        val sources = if (syncedEnabled) {
             AppSettings.lyricsSources.value
         } else {
             emptySet()
@@ -425,35 +426,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _lyrics.value = null
         _lyricsSource.value = null
         lyricsJob?.cancel()
-        if (sources.isEmpty()) {
-            // Switched off, or every source unticked. Nothing to look up, and
-            // nothing to say about it — the player drops the lyric strip
-            // rather than reporting a track with no lyrics.
+        if (!syncedEnabled || (sources.isEmpty() && localUri == null)) {
+            // Switched off, or every source unticked without a local file.
             _lyricsChecked.value = true
             return
         }
         _lyricsChecked.value = false
         lyricsJob = viewModelScope.launch {
-            // The file first, and without the duration gate below: a length is
-            // only needed to *match* a track against a stranger's database, and
-            // nothing is being matched here — these lyrics were written into
-            // this exact file, for this exact recording.
-            // Plain words from the file: shown at once, but they only stand in
-            // until a source answers with timing. Most taggers store lyrics
-            // untimed (an MP3's USLT nearly always is), and ending the lookup
-            // on them would cost every such file the synced lyrics it got
-            // before the file's own words were read at all.
             var embeddedPlain: List<LyricLine>? = null
             if (localUri != null) {
                 EmbeddedLyrics.forUri(getApplication(), localUri)?.let { embedded ->
                     _lyrics.value = embedded
-                    // No source to name: what the file records is the lyrics,
-                    // not which of the eight services they came from months ago.
                     _lyricsSource.value = null
                     _lyricsChecked.value = true
                     if (EmbeddedLyrics.isSynced(embedded)) return@launch
                     embeddedPlain = embedded
                 }
+            }
+            if (sources.isEmpty()) {
+                _lyricsChecked.value = true
+                return@launch
             }
             if (durationMs <= 0L) {
                 // Duration arrives a beat after the track does; wait for it.

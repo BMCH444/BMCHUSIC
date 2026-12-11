@@ -167,6 +167,7 @@
     <string name="app_language">App-Sprache</string>
     <string name="app_language_description">Wähle die von BMCHUSIC verwendete Sprache.</string>
     <string name="english">Englisch</string>
+    <string name="arabic">Arabisch</string>
     <string name="spanish">Spanisch</string>
     <string name="french">Französisch</string>
     <string name="german">Deutsch</string>

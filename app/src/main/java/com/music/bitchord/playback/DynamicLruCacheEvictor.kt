@@ -79,7 +79,8 @@ class DynamicLruCacheEvictor(
     }
 
     override fun onSpanAdded(cache: Cache, span: CacheSpan) {
-        if (isHead(span) && protectedSize + span.length <= headBudgetBytes) {
+        val effectiveHeadBudget = minOf(headBudgetBytes, maxBytes / 4)
+        if (isHead(span) && protectedSize + span.length <= effectiveHeadBudget) {
             protectedHeads.add(span)
             protectedSize += span.length
         } else {

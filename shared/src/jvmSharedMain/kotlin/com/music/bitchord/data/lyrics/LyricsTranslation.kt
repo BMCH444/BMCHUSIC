@@ -67,21 +67,14 @@ object LyricsTranslation {
 
     private const val ENDPOINT = "https://translate.googleapis.com/translate_a/single"
     private const val INPUT_TOOLS_ENDPOINT = "https://inputtools.google.com/request"
-    // Version 3 invalidates answers cached before the Latin-script retry existed;
-    // otherwise a song that once came back untranslated would never take the
-    // repaired path after the app is updated.
-    private const val CACHE_VERSION = 3
-    private const val CACHE_DIRECTORY = "lyrics_translation_v3"
+    // Version 4 replaces PUA batch markers with pipe-delimited markers that survive Arabic translation.
+    private const val CACHE_VERSION = 4
+    private const val CACHE_DIRECTORY = "lyrics_translation_v4"
     private const val MAX_CACHE_BYTES = 2L * 1024L * 1024L
     private const val MAX_BATCH_CHARS = 3_500
     private const val MAX_PARALLEL_REQUESTS = 2
-    // Input Tools changes ASCII digits to the destination script, so match the
-    // private-use wrapper rather than assuming the counter remains ASCII.
-    // Either private-use character closes it: a Chinese answer (zh-CN, zh-TW)
-    // comes back with the closing U+E001 turned into a second U+E000, and a
-    // marker that never closed left the whole song as one part, so every
-    // translation into Chinese came back Unavailable.
-    private val markerRegex = Regex("\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]")
+    // Match both legacy PUA markers and pipe-delimited batch markers (supporting Unicode/Arabic digits).
+    private val markerRegex = Regex("(?:\\uE000[^\\uE000\\uE001]*[\\uE000\\uE001]|\\|\\|\\|\\s*[\\p{Nd}0-9]+\\s*\\|\\|\\|)")
 
     /** A batch's answer, cut back into one string per line it was sent. */
     internal fun splitMarked(body: String): List<String> = body.split(markerRegex).map(String::trim)
@@ -341,7 +334,7 @@ object LyricsTranslation {
         }
     }
 
-    private fun marker(index: Int): String = "\uE000${index.toString().padStart(4, '0')}\uE001"
+    private fun marker(index: Int): String = "|||${index.toString().padStart(4, '0')}|||"
 
     private suspend fun requestBatch(
         batch: Batch,
@@ -357,7 +350,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(ENDPOINT)
-            .header("User-Agent", "BitChord/1.7.1")
+            .header("User-Agent", "BMCHUSIC/1.1.0")
             .header("Accept", "application/json")
             .post(body)
             .build()
@@ -390,7 +383,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(ENDPOINT)
-            .header("User-Agent", "BitChord/1.7.1")
+            .header("User-Agent", "BMCHUSIC/1.1.0")
             .header("Accept", "application/json")
             .post(body)
             .build()
@@ -445,7 +438,7 @@ object LyricsTranslation {
             .build()
         val request = Request.Builder()
             .url(INPUT_TOOLS_ENDPOINT)
-            .header("User-Agent", "BitChord/1.7.1")
+            .header("User-Agent", "BMCHUSIC/1.1.0")
             .header("Accept", "application/json")
             .post(body)
             .build()

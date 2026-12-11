@@ -269,6 +269,49 @@ class EmbeddedLyricsTest {
         assertNull(EmbeddedLyrics.sidecar(null))
     }
 
+    @Test
+    fun `local audio files load sibling stem lrc with UTF-8 BOM and case-insensitive names`() {
+        val dir = createTempDirectory("local-lrc").toFile().also(File::deleteOnExit)
+        val mp3 = File(dir, "Song.mp3").apply { writeBytes(ByteArray(16)) }
+        val arabicLrc = "[00:01.00]أهلاً بكم\n[00:04.50]موسيقى جميلة"
+        File(dir, "Song.lrc").writeBytes(
+            byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + arabicLrc.toByteArray(Charsets.UTF_8),
+        )
+        assertEquals(arabicLrc, EmbeddedLyrics.sidecar(mp3.path))
+
+        val flac = File(dir, "Track.flac").apply { writeBytes(ByteArray(16)) }
+        File(dir, "Track.LRC").writeBytes(
+            byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + lrc.toByteArray(Charsets.UTF_16LE),
+        )
+        assertEquals(lrc, EmbeddedLyrics.sidecar(flac.path))
+
+        val blankAudio = File(dir, "Blank.mp3").apply { writeBytes(ByteArray(16)) }
+        File(dir, "Blank.lrc").writeText("   \n\t ")
+        assertNull(EmbeddedLyrics.sidecar(blankAudio.path))
+    }
+
+    @Test
+    fun `decodeLyricsBytes strips UTF-8 BOM and decodes UTF-16 BOMs`() {
+        assertEquals(
+            "مرحبا",
+            EmbeddedLyrics.decodeLyricsBytes(
+                byteArrayOf(0xEF.toByte(), 0xBB.toByte(), 0xBF.toByte()) + "مرحبا".toByteArray(Charsets.UTF_8),
+            ),
+        )
+        assertEquals(
+            "hello",
+            EmbeddedLyrics.decodeLyricsBytes(
+                byteArrayOf(0xFF.toByte(), 0xFE.toByte()) + "hello".toByteArray(Charsets.UTF_16LE),
+            ),
+        )
+        assertEquals(
+            "hello",
+            EmbeddedLyrics.decodeLyricsBytes(
+                byteArrayOf(0xFE.toByte(), 0xFF.toByte()) + "hello".toByteArray(Charsets.UTF_16BE),
+            ),
+        )
+    }
+
     /** A package directory holding a playlist plus whatever [files] the case needs. */
     private fun packageDir(vararg files: Pair<String, String>): File {
         val root = createTempDirectory("offline").toFile().also(File::deleteOnExit)

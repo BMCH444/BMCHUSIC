@@ -12,6 +12,14 @@ import javax.xml.parsers.DocumentBuilderFactory
 class LocalizationTest {
 
     @Test
+    fun supportedLanguages_containsArabic() {
+        val arLanguage = SUPPORTED_LANGUAGES.firstOrNull { it.tag == "ar" }
+        assertNotNull("Arabic language must be in SUPPORTED_LANGUAGES", arLanguage)
+        assertEquals(R.string.arabic, arLanguage?.nameRes)
+        assertEquals(R.string.arabic, languageDisplayNameRes("ar"))
+    }
+
+    @Test
     fun supportedLanguages_containsVietnamese() {
         val viLanguage = SUPPORTED_LANGUAGES.firstOrNull { it.tag == "vi" }
         assertNotNull("Vietnamese language must be in SUPPORTED_LANGUAGES", viLanguage)

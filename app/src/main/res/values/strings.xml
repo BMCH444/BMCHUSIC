@@ -239,6 +239,7 @@
     <string name="tester_code_saved" translatable="false">Tester code saved</string>
     <string name="tester_code_removed" translatable="false">Tester code removed</string>
     <string name="english">English</string>
+    <string name="arabic">Arabic</string>
     <string name="spanish">Spanish</string>
     <string name="french">French</string>
     <string name="german">German</string>

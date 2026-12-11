@@ -162,6 +162,7 @@
     <string name="app_language">應用語言</string>
     <string name="app_language_description">選擇 BMCHUSIC 使用的語言。</string>
     <string name="english">英語</string>
+    <string name="arabic">阿拉伯語</string>
     <string name="spanish">西班牙語</string>
     <string name="french">法語</string>
     <string name="german">德語</string>

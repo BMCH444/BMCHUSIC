@@ -16,4 +16,18 @@ class TranslationMarkerTest {
         val body = "Je t'aimerai toujours\n0001\nNe pleure pas ce soir"
         assertEquals(listOf("Je t'aimerai toujours", "Ne pleure pas ce soir"), LyricsTranslation.splitMarked(body))
     }
+
+    @Test
+    fun arabicPipeMarkersSplitWithAsciiAndArabicIndicDigits() {
+        val asciiBody = "السطر الأول\n|||0001|||\nالسطر الثاني\n||| 0002 |||\nالسطر الثالث"
+        assertEquals(
+            listOf("السطر الأول", "السطر الثاني", "السطر الثالث"),
+            LyricsTranslation.splitMarked(asciiBody),
+        )
+        val indicBody = "السطر الأول\n|||٠٠٠١|||\nالسطر الثاني"
+        assertEquals(
+            listOf("السطر الأول", "السطر الثاني"),
+            LyricsTranslation.splitMarked(indicBody),
+        )
+    }
 }

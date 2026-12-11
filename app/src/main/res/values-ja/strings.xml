@@ -162,6 +162,7 @@
     <string name="app_language">アプリの言語</string>
     <string name="app_language_description">BitChordで使用する言語を選択してください。</string>
     <string name="english">英語</string>
+    <string name="arabic">アラビア語</string>
     <string name="spanish">スペイン語</string>
     <string name="french">フランス語</string>
     <string name="german">ドイツ語</string>

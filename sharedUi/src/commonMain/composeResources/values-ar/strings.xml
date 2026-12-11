@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="analysis_complete">تم التحليل</string>
+    <string name="analysis_in_progress">جارٍ التحليل…</string>
+    <string name="analysis_refining">تم التحليل، جارٍ التحسين…</string>
+    <string name="audio_output">مخرج الصوت</string>
+    <string name="audio_output_playing">يتم التشغيل هنا</string>
+    <string name="audio_pipeline">مسار الصوت</string>
+    <string name="automix_analysis_status">Automix · هذه الأغنية: %1$s · التالية: %2$s</string>
+    <string name="automix_not_supported_video">Automix غير مدعوم في أغاني الفيديو</string>
+    <string name="best_part">أفضل جزء</string>
+    <string name="best_part_description">الانتقال إلى أفضل جزء</string>
+    <string name="automix_stopped_in_party">Automix: متوقف في الاستماع معًا</string>
+    <string name="autoplay">التشغيل التلقائي</string>
+    <string name="autoplay_empty_description">سيستمر تشغيل موسيقى مشابهة</string>
+    <string name="autoplay_off">التشغيل التلقائي متوقف</string>
+    <string name="autoplay_on">التشغيل التلقائي مفعّل</string>
+    <string name="autoplay_queue_description">موسيقى مشابهة، مختارة للتشغيل تاليًا</string>
+    <string name="bit_depth">%1$d بت</string>
+    <string name="cancel">إلغاء</string>
+    <string name="cast">البث</string>
+    <string name="cast_casting">جارٍ البث</string>
+    <string name="cast_connecting">جارٍ الاتصال…</string>
+    <string name="cast_row_subtitle">مكبرات صوت Chromecast وGoogle Cast</string>
+    <string name="watch_output">الساعة</string>
+    <string name="watch_output_subtitle">التشغيل عبر مكبر صوت ساعتك أو سماعاتها</string>
+    <string name="channel_count">%1$d قناة</string>
+    <string name="choose_lyrics_provider">اختر مزود كلمات الأغاني</string>
+    <string name="clear">مسح</string>
+    <string name="close_lyrics">إغلاق كلمات الأغاني</string>
+    <string name="data_saver">توفير البيانات</string>
+    <string name="decrease_lyrics_offset">تقليل إزاحة كلمات الأغاني</string>
+    <string name="downgraded_from">↓ من %1$s</string>
+    <string name="drag_to_reorder">اسحب لإعادة الترتيب</string>
+    <string name="failed">فشل</string>
+    <string name="hi_res_lossless">عالي الدقة بدون فقدان</string>
+    <string name="high_quality">جودة عالية</string>
+    <string name="high_quality_upgrading">جودة عالية، جارٍ الترقية</string>
+    <string name="increase_lyrics_offset">زيادة إزاحة كلمات الأغاني</string>
+    <string name="instrumental">موسيقى فقط</string>
+    <string name="like">إعجاب</string>
+    <string name="listen_together">الاستماع معًا</string>
+    <string name="listen_together_away">غائب — مكانه محفوظ</string>
+    <string name="listen_together_host">المضيف</string>
+    <string name="listen_together_in_party">في جلسة استماع · %1$s</string>
+    <string name="listen_together_jam">جلسة %1$s</string>
+    <string name="listen_together_jam_unnamed">الاستماع معًا</string>
+    <string name="listen_together_manage">إدارة</string>
+    <string name="listen_together_open">الاستماع معًا</string>
+    <string name="listen_together_open_count">الاستماع معًا · %1$d</string>
+    <string name="listen_together_you">أنت</string>
+    <string name="mixing">جارٍ المزج</string>
+    <string name="lossless">بدون فقدان</string>
+    <string name="lyrics_already_in_language">هذه الكلمات مكتوبة بـ %1$s بالفعل</string>
+    <string name="lyrics_already_romanized">تستخدم هذه الكلمات أحرفًا لاتينية بالفعل</string>
+    <string name="lyrics_by">الكلمات من %1$s</string>
+    <string-array name="lyrics_intro_lines">
+        <item>الإيقاع على وشك الانطلاق</item>
+        <item>الأغنية تبدأ الآن</item>
+        <item>تهيئة الأجواء</item>
+        <item>ضبط المزاج الموسيقي</item>
+        <item>الجهير أولاً، ثم الكلمات</item>
+        <item>ترقّب اللحظة</item>
+        <item>اشعر بتصاعد اللحن</item>
+        <item>استمتع بالإيقاع الآن</item>
+        <item>المقطع الرئيسي قادم</item>
+        <item>دع الموسيقى تتنفس</item>
+        <item>حان وقت الغناء</item>
+        <item>النغمات الأولى تبدأ</item>
+    </string-array>
+    <string-array name="lyrics_loading_lines">
+        <item>جارٍ جلب كلمات الأغنية</item>
+        <item>جارٍ البحث عن الكلمات</item>
+        <item>جارٍ إحضار المقاطع</item>
+        <item>جارٍ تحميل كلمات الأغنية</item>
+        <item>جارٍ تفقد صفحة الكلمات</item>
+        <item>جارٍ البحث في دفتر الأغاني</item>
+        <item>جارٍ تنسيق الكلمات</item>
+        <item>الكلمات في الطريق</item>
+        <item>جارٍ مراجعة الأرشيف</item>
+        <item>جارٍ العثور على الكلمات المناسبة</item>
+        <item>جارٍ تجميع كلمات الأغنية</item>
+        <item>اقتربنا من العثور على الكلمات</item>
+    </string-array>
+    <string name="lyrics_not_available">كلمات الأغنية غير متوفرة</string>
+    <string name="lyrics_offset">إزاحة كلمات الأغاني</string>
+    <string name="lyrics_offset_description">القيم الموجبة تؤخر ظهور الكلمات</string>
+    <string name="lyrics_offset_reset">إعادة ضبط</string>
+    <string name="lyrics_provider_current">المزود الحالي</string>
+    <string name="lyrics_provider_fetching">جارٍ جلب الكلمات…</string>
+    <string name="lyrics_provider_found">تم العثور على الكلمات · انقر للاستخدام</string>
+    <string name="lyrics_provider_not_fetched">انقر للجلب</string>
+    <string name="lyrics_provider_not_found">لم يتم العثور على الكلمات</string>
+    <string name="lyrics_romanization_unavailable">النطق بالحروف اللاتينية غير متوفر لهذه الكلمات</string>
+    <string name="lyrics_romanized">النطق بالحروف اللاتينية</string>
+    <string name="lyrics_saved_with_download">تم حفظ الكلمات مع هذا التنزيل</string>
+    <string name="lyrics_share_pick_limit">البطاقة ممتلئة</string>
+    <string name="lyrics_translated_to">مترجمة إلى %1$s</string>
+    <string name="lyrics_translation_unavailable">الترجمة غير متوفرة حاليًا</string>
+    <string name="medium_quality">جودة متوسطة</string>
+    <string name="mono">أحادي</string>
+    <string name="more">المزيد</string>
+    <string name="next_from">التالي من: %1$s</string>
+    <string name="next_in_queue">التالي في قائمة الانتظار</string>
+    <string name="no_lyrics_for_track">لا تتوفر كلمات لهذا المقطع</string>
+    <string name="no_lyrics_found">لم يتم العثور على كلمات</string>
+    <string name="now_playing">قيد التشغيل الآن</string>
+    <string name="previously_played">تم تشغيله سابقًا</string>
+    <string name="open_lyrics">كلمات الأغنية</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="play">تشغيل</string>
+    <string name="played_by">تم التشغيل بواسطة %1$s</string>
+    <string name="playing_from">قيد التشغيل من %1$s</string>
+    <string name="playing_radio">قيد تشغيل راديو %1$s</string>
+    <string name="queue">قائمة الانتظار</string>
+    <string name="remove_from_liked">إزالة من الموسيقى المفضلة</string>
+    <string name="add_to_queue">إضافة إلى قائمة الانتظار</string>
+    <string name="remove_from_queue">إزالة من قائمة الانتظار</string>
+    <string name="repeat_all">تكرار الكل</string>
+    <string name="repeat_off">التكرار متوقف</string>
+    <string name="repeat_one">تكرار أغنية واحدة</string>
+    <string name="romanize_lyrics">عرض النطق بالحروف اللاتينية</string>
+    <string name="romanizing_lyrics">جارٍ تحويل النطق للحروف اللاتينية…</string>
+    <string name="show_original_lyrics">إظهار الكلمات الأصلية</string>
+    <string name="shuffle_off">التشغيل العشوائي متوقف</string>
+    <string name="shuffle_on">التشغيل العشوائي مفعّل</string>
+    <string name="stereo">ستيريو</string>
+    <string name="translate_lyrics">ترجمة كلمات الأغنية</string>
+    <string name="translating_lyrics_to">جارٍ الترجمة إلى %1$s…</string>
+    <string name="up_next">التالي</string>
+    <string name="upgrading_quality">جارٍ ترقية الجودة</string>
+    <string name="waiting">في الانتظار</string>
+    <string name="widget_next">التالي</string>
+    <string name="widget_previous">السابق</string>
+    <string name="wired_headphones">سماعات سلكية</string>
+    <string name="usb_audio">صوت USB</string>
+    <string name="hdmi_output">HDMI</string>
+    <string name="personal_phone">هاتف %1$s</string>
+    <string name="this_phone">هذا الهاتف</string>
+    <string name="albums">الألبومات</string>
+    <string name="artists">الفنانون</string>
+    <string name="card_plays_format">%1$s استماع</string>
+    <string name="card_songs_format">%1$s أغنية</string>
+    <string name="card_views_format">%1$s مشاهدة</string>
+    <string name="clear_search">مسح البحث</string>
+    <string name="downloaded">التنزيلات</string>
+    <string name="explore">استكشاف</string>
+    <string name="library">المكتبة</string>
+    <string name="library_sign_in_description">سجّل الدخول إلى حسابك في Google لعرض أغانيك المعجب بها، وقوائم التشغيل، وسجل YouTube Music.</string>
+    <string name="new_playlist">قائمة تشغيل جديدة</string>
+    <string name="on_device">على الجهاز</string>
+    <string name="personalized_recommendations">احصل على توصيات مخصصة لك</string>
+    <string name="pinned">المثبتة</string>
+    <string name="play_next">التشغيل تاليًا</string>
+    <string name="playlist">قائمة تشغيل</string>
+    <string name="playlist_action">قائمة تشغيل</string>
+    <string name="playlists">قوائم التشغيل</string>
+    <string name="recent_search_edit">تعديل “%1$s”</string>
+    <string name="recent_search_remove">إزالة “%1$s” من عمليات البحث الأخيرة</string>
+    <string name="recent_searches">عمليات البحث الأخيرة</string>
+    <string name="replay_subtitle">أفضل أغانيك، والفنانين، والألبومات، والأنواع الموسيقية</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="saved_to_youtube_music">تم الحفظ في YouTube Music</string>
+    <string name="search">بحث</string>
+    <string name="search_empty">ابحث عن ملايين الأغاني على YouTube Music.</string>
+    <string name="search_hint">فنانون، أغانٍ، كلمات والمزيد</string>
+    <string name="search_library_empty">ابحث في الأغاني الموجودة في مجلد الموسيقى المحلي.</string>
+    <string name="search_library_hint">أغانٍ، فنانون وألبومات</string>
+    <string name="search_addons_hint">ابحث في إضافاتك</string>
+    <string name="search_addons_empty">ابحث في جميع الإضافات المفعّلة دفعة واحدة. تُشغَّل المقاطع مباشرة من الإضافة.</string>
+    <string name="search_addons_no_results">لا تحتوي أي إضافة على “%1$s”.</string>
+    <string name="search_library_no_results">لا يوجد ما يطابق “%1$s” في الموسيقى المحلية.</string>
+    <string name="selected">محدد</string>
+    <string name="share">مشاركة</string>
+    <string name="shelf_artists_on_the_rise">فنانون صاعدون</string>
+    <string name="shelf_chart">قائمة الترتيب</string>
+    <string name="shelf_charts">قوائم الترتيب</string>
+    <string name="shelf_concerts">الحفلات الموسيقية</string>
+    <string name="shelf_featured_playlists_for_you">قوائم تشغيل مميزة لك</string>
+    <string name="shelf_for_you">لأجلك</string>
+    <string name="shelf_forgotten_favorites">مفضلات منسية</string>
+    <string name="shelf_from_the_community">من المجتمع</string>
+    <string name="shelf_from_your_library">من مكتبتك</string>
+    <string name="shelf_hits_today">أبرز أغاني اليوم</string>
+    <string name="shelf_listen_again">استمع مجددًا</string>
+    <string name="shelf_mixed_for_you">تشكيلات لك</string>
+    <string name="shelf_new_releases">إصدارات جديدة</string>
+    <string name="shelf_quick_picks">اختيارات سريعة</string>
+    <string name="shelf_recents">الأخيرة</string>
+    <string name="shelf_recommended_music_videos">مقاطع فيديو موسيقية مقترحة</string>
+    <string name="shelf_shorts">مقاطع قصيرة</string>
+    <string name="shelf_similar_to">مشابه لـ %1$s</string>
+    <string name="shelf_single">أغنية منفردة</string>
+    <string name="shelf_song_item">أغنية</string>
+    <string name="shelf_top_music_videos">أفضل مقاطع الفيديو الموسيقية</string>
+    <string name="shelf_top_tunes_right_now">أبرز الأغاني حاليًا</string>
+    <string name="shelf_trending">الرائج</string>
+    <string name="shelf_trending_community_playlists">قوائم تشغيل المجتمع الرائجة</string>
+    <string name="shelf_youtube_charts">قوائم ترتيب YouTube</string>
+    <string name="show_all">عرض الكل</string>
+    <string name="sign_in">تسجيل الدخول</string>
+    <string name="sign_in_youtube_music">تسجيل الدخول إلى YouTube Music</string>
+    <string name="subscriptions">الاشتراكات</string>
+    <string name="your_replay">Replay الخاص بك</string>
+    <string name="your_listening_experience">تجربة استماعك</string>
+    <string name="default_replay_holder">مستمع BMCHUSIC</string>
+    <string name="member_since">عضو منذ</string>
+    <string name="import_spotify">استيراد من Spotify</string>
+    <string name="import_spotify_subtitle">من رابط قائمة تشغيل</string>
+    <string name="sign_in_with_google">تسجيل الدخول باستخدام Google</string>
+    <string name="top_picks_for_you">أبرز الاختيارات لك</string>
+    <string name="top_pick_made_for_you">صُمّم لك</string>
+    <string name="mixes_yours">تشكيلاتك</string>
+    <string name="mixes_none">لا توجد تشكيلات بعد. واصل الاستماع وسيُعدّ YouTube Music تشكيلات لك.</string>
+    <string name="top_pick_mood_for_you">أجواء تناسبك</string>
+    <string name="top_pick_featuring">بمشاركة %1$s</string>
+    <string name="top_pick_and_similar">%1$s وفنانون مشابهون</string>
+    <string name="top_pick_named_station">محطة %1$s</string>
+    <string name="top_pick_your_station">محطتك</string>
+    <string name="top_pick_discovery_station">محطة الاكتشاف</string>
+    <string name="top_pick_new_from">جديد %1$s</string>
+    <string name="mood_energy">طاقة</string>
+    <string name="mood_energy_line">مقاطع صاخبة ومفعمة بالطاقة لتواصل الحركة.</string>
+    <string name="mood_relax">استرخاء</string>
+    <string name="mood_relax_line">أنغام هادئة ومريحة لتخفيف إيقاع يومك.</string>
+    <string name="mood_feeling_blue">مزاج حزين</string>
+    <string name="mood_feeling_blue_line">أغانٍ حزينة عندما تحتاج إليها.</string>
+    <string name="mood_feel_good">أجواء مبهجة</string>
+    <string name="mood_feel_good_line">أغانٍ مشرقة ومبهجة ترفع معنويات يومك.</string>
+    <string name="mood_focus">تركيز</string>
+    <string name="mood_focus_line">موسيقى متزنة تحافظ على تركيزك العميق.</string>
+    <string name="mood_heartbreak">ألم الفراق</string>
+    <string name="mood_heartbreak_line">أغاني الفراق، دمعةً تلو الأخرى.</string>
+    <string name="mood_love">حب</string>
+    <string name="mood_love_line">أغانٍ رومانسية تعيش بها اللحظة.</string>
+    <string name="find_your_mood">اختر حالتك المزاجية</string>
+    <string name="mood_after_hours">ساعات متأخرة</string>
+    <string name="mood_after_hours_line">إيقاعات ليلية متأخرة حين يسود الهدوء في المدينة.</string>
+    <string name="mood_alone_time">وقت لنفسك</string>
+    <string name="mood_alone_time_line">أغانٍ ناعمة لأوقاتك الخاصة مع نفسك.</string>
+    <string name="mood_chill">أجواء هادئة</string>
+    <string name="mood_chill_line">أصوات سلسة ومريحة لتمضي وقتك بهدوء.</string>
+    <string name="mood_commuting">أثناء التنقل</string>
+    <string name="mood_commuting_line">الموسيقى المثالية للطريق.</string>
+    <string name="mood_eating_cooking">الطهي وتناول الطعام</string>
+    <string name="mood_eating_cooking_line">موسيقى دافئة ولطيفة للمطبخ والمائدة.</string>
+    <string name="mood_evening">المساء</string>
+    <string name="mood_evening_line">أغانٍ لطيفة لتختتم بها يومك بهدوء.</string>
+    <string name="mood_fitness">لياقة بدنية</string>
+    <string name="mood_fitness_line">مقاطع حماسية قوية تدفعك لبذل المزيد.</string>
+    <string name="mood_gaming">الألعاب</string>
+    <string name="mood_gaming_line">موسيقى تصويرية ترتقي بتجربة لعبك.</string>
+    <string name="mood_home">في المنزل</string>
+    <string name="mood_home_line">أغانٍ خفيفة ليوم هادئ في المنزل.</string>
+    <string name="mood_morning">الصباح</string>
+    <string name="mood_morning_line">أغانٍ مشرقة لبداية يوم رائعة.</string>
+    <string name="mood_motivation">تحفيز</string>
+    <string name="mood_motivation_line">أغانٍ حماسية تمنحك الدافع للانطلاق.</string>
+    <string name="mood_outdoors">في الهواء الطلق</string>
+    <string name="mood_outdoors_line">موسيقى للهواء النقي والطرق المفتوحة.</string>
+    <string name="mood_party">حفلة</string>
+    <string name="mood_party_line">أغانٍ محبوبة لدى الجميع تواصل بها سهرة الليل.</string>
+    <string name="mood_sleep">النوم</string>
+    <string name="mood_sleep_line">أصوات ناعمة ومهدئة تساعدك على النوم.</string>
+    <string name="mood_social">تجمّعات</string>
+    <string name="mood_social_line">أغانٍ يعرفها الجميع في الجلسة.</string>
+    <string name="mood_sports">الرياضة</string>
+    <string name="mood_sports_line">حماس يوم المباراة، من البداية حتى النهاية.</string>
+    <string name="mood_summertime">أصوات الصيف</string>
+    <string name="mood_summertime_line">أغانٍ مشمسة لأيام الصيف الدافئة والطويلة.</string>
+    <string name="mood_holiday">الأعياد والعطلات</string>
+    <string name="mood_holiday_line">مختارات احتفالية مفضلة لهذا الموسم.</string>
+    <string name="mood_weekend">عطلة نهاية الأسبوع</string>
+    <string name="mood_weekend_line">موسيقى مبهجة لأيام عطلتك.</string>
+    <string name="mood_wellbeing">العافية والصفاء</string>
+    <string name="mood_wellbeing_line">موسيقى هادئة للتأمل واليوغا.</string>
+    <string name="mood_work">العمل</string>
+    <string name="mood_work_line">معزوفات متزنة تساعدك على إنجاز مهامك.</string>
+    <string name="video_quality">جودة الفيديو</string>
+    <string name="video_quality_auto">تلقائي</string>
+    <string name="mix_view_bars">%1$d مازورة</string>
+    <string name="mix_view_one_bar">مازورة واحدة</string>
+    <string name="mix_view_seconds">%1$d ث</string>
+    <string name="mix_view_bpm">%1$d نبضة/د</string>
+    <string name="automix_overview_unavailable">لا يوجد انتقال Automix قادم</string>
+    <string name="queue_selected_count">تم تحديد %1$d</string>
+    <string name="queue_select_all">تحديد الكل</string>
+    <string name="queue_select">تحديد</string>
+    <string name="queue_close_selection">إغلاق وضع التحديد</string>
+    <string name="queue_add_to_playlist">قائمة تشغيل</string>
+    <string name="queue_download">تنزيل</string>
+    <string name="queue_selection_remove">إزالة</string>
+    <string name="queue_add_all_to_playlist">إضافة الكل إلى قائمة تشغيل</string>
+</resources>

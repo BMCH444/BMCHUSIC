@@ -166,6 +166,9 @@ internal class StableSessionPlayer(
 
     override fun handleSetTrackSelectionParameters(parameters: TrackSelectionParameters): ListenableFuture<*> {
         delegate.trackSelectionParameters = parameters
+            .buildUpon()
+            .setTrackTypeDisabled(androidx.media3.common.C.TRACK_TYPE_VIDEO, true)
+            .build()
         return done()
     }
 

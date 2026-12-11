@@ -25,19 +25,41 @@ class YouTubeThumbnailFallback : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult {
         val request = chain.request
         val url = request.data as? String ?: return chain.proceed()
-        val fallback = youTubeThumbnailFallback(url) ?: return chain.proceed()
-        if (url !in missing) {
-            val result = chain.proceed()
+        val finalFallback = youTubeThumbnailFallback(url) ?: return chain.proceed()
+        val chainUrls = highResChain(url, finalFallback)
+        for ((index, candidate) in chainUrls.withIndex()) {
+            if (candidate in missing && index < chainUrls.lastIndex) continue
+            val result = if (index == 0 && candidate == url) {
+                chain.proceed()
+            } else {
+                chain.withRequest(request.newBuilder().data(candidate).build()).proceed()
+            }
             if (result !is ErrorResult) return result
-            // Only YouTube saying the size doesn't exist is worth remembering.
-            // A dropped connection falls back this once, and the large copy is
-            // tried again next time rather than given up on until a restart.
-            if ((result.throwable as? HttpException)?.response?.code == 404) missing.add(url)
+            val is404 = (result.throwable as? HttpException)?.response?.code == 404
+            if (is404 && index < chainUrls.lastIndex) {
+                missing.add(candidate)
+                continue
+            }
+            if (index == 0 && candidate != finalFallback) {
+                return chain.withRequest(request.newBuilder().data(finalFallback).build()).proceed()
+            }
+            return result
         }
-        return chain.withRequest(request.newBuilder().data(fallback).build()).proceed()
+        return chain.withRequest(request.newBuilder().data(finalFallback).build()).proceed()
     }
 
     private companion object {
         val missing: MutableSet<String> = ConcurrentHashMap.newKeySet()
+        private val THUMB_RENDITION_REGEX = Regex("/(maxresdefault|hq720|sddefault|hqdefault)\\.([a-zA-Z0-9]+)")
+        private val RENDITIONS = listOf("maxresdefault", "hq720", "sddefault", "hqdefault")
+
+        fun highResChain(url: String, finalFallback: String): List<String> {
+            val match = THUMB_RENDITION_REGEX.find(url) ?: return listOf(url, finalFallback).distinct()
+            val startIndex = RENDITIONS.indexOf(match.groupValues[1]).takeIf { it >= 0 } ?: return listOf(url, finalFallback).distinct()
+            val ext = match.groupValues[2]
+            val prefix = url.substring(0, match.range.first)
+            val suffix = url.substring(match.range.last + 1).substringBefore('?')
+            return RENDITIONS.drop(startIndex).map { "$prefix/$it.$ext$suffix" }
+        }
     }
 }

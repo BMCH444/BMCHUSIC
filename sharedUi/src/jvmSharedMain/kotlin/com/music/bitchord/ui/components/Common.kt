@@ -178,7 +178,7 @@ fun Modifier.trackArtSize(height: Dp, isVideo: Boolean): Modifier =
  * included, without each caller collecting it.
  */
 object VideoThumbnails {
-    var square by mutableStateOf(false)
+    var square by mutableStateOf(true)
 }
 
 /** Share of the row a page of tracks takes, so the next page peeks in past it. */

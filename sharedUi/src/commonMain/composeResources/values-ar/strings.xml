@@ -276,8 +276,6 @@
     <string name="mood_wellbeing_line">موسيقى هادئة للتأمل واليوغا.</string>
     <string name="mood_work">العمل</string>
     <string name="mood_work_line">معزوفات متزنة تساعدك على إنجاز مهامك.</string>
-    <string name="video_quality">جودة الفيديو</string>
-    <string name="video_quality_auto">تلقائي</string>
     <string name="mix_view_bars">%1$d مازورة</string>
     <string name="mix_view_one_bar">مازورة واحدة</string>
     <string name="mix_view_seconds">%1$d ث</string>

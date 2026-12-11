@@ -57,8 +57,9 @@ object MusicOnlyPlayback {
     fun isActive(): Boolean =
         AppSettings.preferMusicOnly.value && !ListenTogether.state.value.inParty
 
-    /** Whether [videoId], a music video, shows its picture rather than its artwork. */
-    fun showsPicture(videoId: String): Boolean = !isActive() || videoId in kept.value
+    /** Strict audio-only mode: music videos never display a video surface. */
+    @Suppress("UNUSED_PARAMETER")
+    fun showsPicture(videoId: String): Boolean = false
 
     /** Whether this playback URI is a music video still owed its answer. */
     fun holds(uri: Uri): Boolean {

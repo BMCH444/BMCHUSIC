@@ -45,3 +45,29 @@ enum class LastPlayerScreen {
     LYRICS,
     QUEUE,
 }
+
+/** Font scaling presets for the expanded player lyrics view. */
+enum class LyricsFontSize(val scale: Float) {
+    SMALL(0.85f),
+    DEFAULT(1.0f),
+    LARGE(1.18f),
+    EXTRA_LARGE(1.36f),
+}
+
+/** Horizontal alignment preference for player lyrics lines. */
+enum class LyricsTextAlignment {
+    AUTO,
+    CENTER,
+}
+
+/** Quick sound effect presets (speed, pitch, stereo reverb mix). */
+enum class AudioEffectPreset(
+    val speed: Float,
+    val pitch: Float,
+    val reverb: Float,
+) {
+    NORMAL(1.0f, 1.0f, 0.0f),
+    SLOWED_REVERB(0.82f, 0.90f, 0.45f),
+    NIGHTCORE(1.22f, 1.18f, 0.12f),
+    CONCERT_HALL(1.0f, 1.0f, 0.65f),
+}

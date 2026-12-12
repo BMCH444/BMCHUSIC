@@ -44,6 +44,8 @@ internal class StableSessionPlayer(
     @Volatile private var delegate: Player = initial
     @Volatile private var released = false
 
+    internal val currentDelegate: Player get() = delegate
+
     /**
      * Why playWhenReady last changed on the delegate. Controllers act on it
      * (audio focus loss, becoming noisy, end of item), so it is relayed rather

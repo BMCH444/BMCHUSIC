@@ -293,4 +293,11 @@
     <string name="queue_selection_remove">Remove</string>
     <string name="queue_add_all_to_playlist">Add all to playlist</string>
     <string name="export_lyrics_video">Export video</string>
+    <string name="audio_effects">Sound Effects</string>
+    <string name="pocket_lock">Pocket lock</string>
+    <string name="pocket_lock_unlock_hint">Double-tap to unlock controls</string>
+    <string name="pocket_lock_enabled">Pocket lock active</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Save for this song only</string>
+    <string name="lyrics_offset_use_global">Using global timing</string>
 </resources>

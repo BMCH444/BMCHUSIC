@@ -36,6 +36,7 @@ class DspChain(
     val equalizer: EqualizerProcessor = EqualizerProcessor(),
     val transition: TransitionFilterProcessor = TransitionFilterProcessor(),
     val loudness: LoudnessProcessor = LoudnessProcessor(),
+    val reverb: ReverbAudioProcessor = ReverbAudioProcessor(),
 ) : FloatAudioProcessor {
 
     private var currentSampleRate: Int = 0
@@ -45,6 +46,7 @@ class DspChain(
         this.currentSampleRate = sampleRate
         spatial.configure(sampleRate, channelCount)
         equalizer.configure(sampleRate, channelCount)
+        reverb.configure(sampleRate, channelCount)
         transition.configure(sampleRate, channelCount)
         loudness.configure(sampleRate, channelCount)
     }
@@ -79,16 +81,18 @@ class DspChain(
 
         spatial.process(block)
         equalizer.process(block)
+        reverb.process(block)
         transition.process(block)
         // The equaliser leaves its overs in place for the stages after it to
         // see; the loudness stage's limiter is what catches whatever survives.
-        // Spatial width, transition filtering and echo can all push the mix
-        // past full scale; keep the end-of-chain limiter engaged for them too.
+        // Spatial width, reverb, transition filtering and echo can all push
+        // the mix past full scale; keep the end-of-chain limiter engaged for them too.
         loudness.holdLimiter = dspNeedsLimiter(
             equalizerShaping = equalizer.isShaping,
             spatialEnabled = spatial.enabled,
             transitionFiltering = transition.isFiltering,
             echoEngaged = transition.isEchoing,
+            reverbEnabled = reverb.isActive,
         )
 
         loudness.process(block)
@@ -98,6 +102,7 @@ class DspChain(
     override fun flush() {
         spatial.flush()
         equalizer.flush()
+        reverb.flush()
         transition.flush()
         loudness.flush()
     }
@@ -106,6 +111,7 @@ class DspChain(
         processCounter = 0L
         spatial.reset()
         equalizer.reset()
+        reverb.reset()
         transition.reset()
         loudness.reset()
     }
@@ -121,4 +127,5 @@ internal fun dspNeedsLimiter(
     spatialEnabled: Boolean,
     transitionFiltering: Boolean,
     echoEngaged: Boolean,
-): Boolean = equalizerShaping || spatialEnabled || transitionFiltering || echoEngaged
+    reverbEnabled: Boolean = false,
+): Boolean = equalizerShaping || spatialEnabled || transitionFiltering || echoEngaged || reverbEnabled

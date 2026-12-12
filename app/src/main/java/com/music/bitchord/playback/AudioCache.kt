@@ -72,6 +72,14 @@ import kotlin.coroutines.coroutineContext
  * original `bitchord://watch?v=<id>` request, and a cache hit never resolves a
  * URL at all.
  */
+enum class PrefetchMode { FULL, LIGHT, OFF }
+
+internal fun resolvePrefetchMode(ecoActive: Boolean, metered: Boolean?): PrefetchMode = when {
+    ecoActive -> PrefetchMode.OFF
+    metered == true -> PrefetchMode.LIGHT
+    else -> PrefetchMode.FULL
+}
+
 @UnstableApi
 object AudioCache {
 
@@ -1396,9 +1404,17 @@ object AudioCache {
      * of skips only wherever the listener actually lands is worth chasing.
      */
     fun prefetchQueue(upcoming: List<Upcoming>) {
-        val mediaIds = upcoming.map { it.mediaId }
+        val mode = resolvePrefetchMode(
+            ecoActive = AppSettings.effectiveEcoMode.value,
+            metered = AppSettings.meteredConnection.value,
+        )
+        if (mode == PrefetchMode.OFF) {
+            cancel()
+            return
+        }
+        val cappedUpcoming = if (mode == PrefetchMode.LIGHT) upcoming.take(1) else upcoming
+        val mediaIds = cappedUpcoming.map { it.mediaId }
         if (mediaIds == pendingQueue) return
-        android.util.Log.d("BCFetchDebug", "prefetchQueue: head ${pendingQueue.firstOrNull()} -> ${mediaIds.firstOrNull()}")
         pendingQueue = mediaIds
         job?.cancel()
         // Both halves of the read-ahead below go through [StreamResolver],
@@ -1433,7 +1449,7 @@ object AudioCache {
         // race worth running at all.
         val substitutable = SourceResolver.canSubstituteForYouTube()
         job = videoIds.firstOrNull()?.let { next ->
-            val target = upcoming.firstOrNull { it.mediaId == next }?.target
+            val target = cappedUpcoming.firstOrNull { it.mediaId == next }?.target
             // A track the listener reverted plays from its own `#original`
             // rendition — see [OriginalVersion] — while read-ahead builds its
             // spec from an id alone and so writes under the plain key. Every
@@ -1589,6 +1605,15 @@ object AudioCache {
         pendingQueue = emptyList()
         job?.cancel()
         job = null
+        directJob?.cancel()
+        directJob = null
+    }
+
+    fun trimMemory(level: Int) {
+        if (level >= android.content.ComponentCallbacks2.TRIM_MEMORY_BACKGROUND) {
+            notedSongs.clear()
+            playedIds.clear()
+        }
     }
 
     /**

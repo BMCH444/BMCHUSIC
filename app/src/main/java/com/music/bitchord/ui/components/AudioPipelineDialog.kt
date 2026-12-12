@@ -76,6 +76,7 @@ import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.roundToInt
 
 private val PIPELINE_ICON_TINT = Color.White.copy(alpha = 0.6f)
 
@@ -129,6 +130,7 @@ internal fun bitExactVerdict(
     spatialActive: Boolean,
     bluetooth: Boolean = false,
     bluetoothCodec: String? = null,
+    reverbActive: Boolean = false,
 ): String = when {
     // Not a fault to fix: there is no DSD output path (native DSD or DoP)
     // here, so the PCM conversion is a deviation every DSD track carries,
@@ -149,6 +151,7 @@ internal fun bitExactVerdict(
     bitPerfect.active -> "No — source isn't lossless PCM"
     loudnessActive -> "No — loudness normalization"
     eqActive -> "No — equalizer"
+    reverbActive -> "No — stereo reverb"
     spatialActive -> "No — spatial audio"
     // aptX Lossless is the one bit-exact A2DP codec; calling it a
     // lossy re-encode here would be wrong. LDAC/LHDC pass the addon gate but are lossy.
@@ -185,6 +188,7 @@ fun AudioPipelineDialog(
     val eqEnabled by AppSettings.equalizerEnabled.collectAsStateWithLifecycle()
     val eqPreset by AppSettings.equalizerPreset.collectAsStateWithLifecycle()
     val spatialAudio by AppSettings.spatialAudio.collectAsStateWithLifecycle()
+    val reverbAmount by AppSettings.reverbAmount.collectAsStateWithLifecycle()
     val loudnessNormalization by AppSettings.loudnessNormalization.collectAsStateWithLifecycle()
 
     val context = LocalContext.current
@@ -453,6 +457,12 @@ fun AudioPipelineDialog(
                 PipelineRow(stringResource(R.string.pipeline_loudness_gain), loudnessGainText)
                 PipelineRow(stringResource(R.string.pipeline_loudness_measured), loudnessMeasuredText)
                 PipelineRow(stringResource(R.string.pipeline_eq_preset), eqPresetText)
+                if (reverbAmount > 0.001f) {
+                    PipelineRow(
+                        stringResource(R.string.reverb_dsp_label),
+                        stringResource(R.string.reverb_dsp_status, (reverbAmount * 100f).roundToInt()),
+                    )
+                }
                 PipelineRow(stringResource(R.string.pipeline_stereo_expand), stereoExpandText)
                 PipelineRow(stringResource(R.string.pipeline_buffers), buffersText)
                 PipelineRow(stringResource(R.string.pipeline_output_api), outputStatus.sink.ifBlank { "AAudio" })
@@ -473,6 +483,7 @@ fun AudioPipelineDialog(
                         spatialActive = spatialAudio,
                         bluetooth = outputStatus.routeKind == AudioRouting.Kind.BLUETOOTH,
                         bluetoothCodec = outputStatus.bluetoothTelemetry?.codecName,
+                        reverbActive = reverbAmount > 0.001f,
                     ),
                 )
             }

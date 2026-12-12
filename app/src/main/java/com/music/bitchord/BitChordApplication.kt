@@ -1,7 +1,14 @@
 package com.music.bitchord
 
 import android.app.Application
+import android.content.BroadcastReceiver
+import android.content.ComponentCallbacks2
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.PowerManager
 import androidx.annotation.OptIn
+import androidx.core.content.ContextCompat
 import androidx.compose.ui.ComposeUiFlags
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.media3.common.util.UnstableApi
@@ -67,6 +74,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
     @kotlin.OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate() {
         super.onCreate()
+        CrashReporter.install(this)
         // Re-enable LauncherDefault if an upgrade disabled it under legacy icon aliases.
         runCatching { AppIcon.ensureDefaultEnabled(this) }
         // The player is drawn by the shared UI module; this is what it reads
@@ -153,6 +161,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             CoroutineScope(Dispatchers.IO).launch { Innertube.ensureSessionScope() }
         }
         AppSettings.init(this, authStore)
+        installPowerSaveObserver()
         // The durable scrobble queue: it has to be open before the first listen
         // can be accepted, and delivery starts from the flush below.
         ScrobbleRetry.install(this)
@@ -250,6 +259,33 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // waiting for the next play to trigger a flush. Off the joined thread:
         // a service that is slow to answer must not delay the first frame.
         ScrobbleRetry.flushAsync()
+    }
+
+    private fun installPowerSaveObserver() {
+        val powerManager = getSystemService(PowerManager::class.java)
+        AppSettings.setSystemPowerSaveActive(powerManager?.isPowerSaveMode == true)
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context?, intent: Intent?) {
+                val mgr = context?.getSystemService(PowerManager::class.java) ?: powerManager
+                AppSettings.setSystemPowerSaveActive(mgr?.isPowerSaveMode == true)
+            }
+        }
+        runCatching {
+            ContextCompat.registerReceiver(
+                this,
+                receiver,
+                IntentFilter(PowerManager.ACTION_POWER_SAVE_MODE_CHANGED),
+                ContextCompat.RECEIVER_NOT_EXPORTED,
+            )
+        }
+    }
+
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
+            runCatching { SingletonImageLoader.get(this).memoryCache?.clear() }
+        }
+        AudioCache.trimMemory(level)
     }
 
     /**

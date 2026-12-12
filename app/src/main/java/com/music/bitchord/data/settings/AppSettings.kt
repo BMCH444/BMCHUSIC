@@ -455,6 +455,9 @@ object AppSettings {
     val equalizerPreset = MutableStateFlow(EqualizerPreset.FLAT)
 
     val playbackSpeed = MutableStateFlow(1.0f)
+    val playbackPitch = MutableStateFlow(1.0f)
+    val reverbAmount = MutableStateFlow(0.0f)
+    val audioEffectPreset = MutableStateFlow<AudioEffectPreset?>(AudioEffectPreset.NORMAL)
     val themeMode = MutableStateFlow(ThemeMode.DARK)
     val accentTheme = MutableStateFlow(AccentTheme.DEFAULT)
     val appFont = MutableStateFlow(AppFont.DEFAULT)
@@ -480,8 +483,29 @@ object AppSettings {
     /** Show the output / Listen Together pill under the player's transport. */
     val showListenTogetherButton = MutableStateFlow(false)
 
+    /** Show Shuffle and Repeat buttons directly alongside playback buttons in player. */
+    val showDirectQueueControls = MutableStateFlow(false)
+
     /** Freezes the main player's mesh gradient instead of letting it drift/crossfade. */
     val reduceAnimation = MutableStateFlow(false)
+
+    /** Manual Eco & Battery Saver toggle. */
+    val ecoMode = MutableStateFlow(false)
+
+    /** Automatically engage Eco optimizations while Android Battery Saver is active. */
+    val ecoFollowSystemBatterySaver = MutableStateFlow(true)
+
+    /** System PowerManager Battery Saver active flag synced from BitChordApplication. */
+    val systemPowerSaveActive = MutableStateFlow(false)
+
+    /** Derived: true when either manual Eco Mode or system Battery Saver (with auto-follow) is active. */
+    val effectiveEcoMode = MutableStateFlow(false)
+
+    /** Derived visual gates combining user preferences with [effectiveEcoMode] without overwriting prefs. */
+    val effectiveReduceAnimation = MutableStateFlow(false)
+    val effectiveReduceDynamicBlur = MutableStateFlow(false)
+    val effectiveDisableBlendEffects = MutableStateFlow(false)
+    val effectiveAnimatedLyricsBackdrop = MutableStateFlow(true)
 
     /**
      * Whether the welcome pages (party name, then YouTube sign-in) have been
@@ -578,6 +602,15 @@ object AppSettings {
 
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
+
+    /** Per-song manual lyrics timing overrides (`videoId -> offsetMs`), capped at 250 entries. */
+    val songLyricsOffsets = MutableStateFlow<Map<String, Int>>(emptyMap())
+
+    /** Font size preset in the expanded player lyrics screen. */
+    val lyricsFontSize = MutableStateFlow(LyricsFontSize.DEFAULT)
+
+    /** Horizontal alignment mode in the expanded player lyrics screen. */
+    val lyricsTextAlignment = MutableStateFlow(LyricsTextAlignment.AUTO)
 
     /**
      * Which language the lyrics translate button translates *into*.
@@ -1116,7 +1149,10 @@ object AppSettings {
         equalizerBalance.value = prefs.getFloat(KEY_EQ_BALANCE, 0f).coerceIn(-1f, 1f)
         equalizerBands.value = readEqualizerBands()
         equalizerPreset.value = EqualizerPreset.matching(equalizerBands.value)
-        playbackSpeed.value = prefs.getFloat(KEY_SPEED, 1.0f)
+        playbackSpeed.value = prefs.getFloat(KEY_SPEED, 1.0f).coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        playbackPitch.value = prefs.getFloat(KEY_PITCH, 1.0f).coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        reverbAmount.value = prefs.getFloat(KEY_REVERB_AMOUNT, 0.0f).coerceIn(0.0f, 1.0f)
+        updateAudioEffectPresetState()
         themeMode.value = runCatching {
             ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
         }.getOrDefault(ThemeMode.DARK)
@@ -1132,7 +1168,10 @@ object AppSettings {
         showNerdStats.value = prefs.getBoolean(KEY_NERD_STATS, false)
         showBestPart.value = prefs.getBoolean(KEY_BEST_PART, true)
         showListenTogetherButton.value = prefs.getBoolean(KEY_LISTEN_TOGETHER_BUTTON, false)
+        showDirectQueueControls.value = prefs.getBoolean(KEY_SHOW_DIRECT_QUEUE_CONTROLS, false)
         reduceAnimation.value = prefs.getBoolean(KEY_REDUCE_ANIMATION, false)
+        ecoMode.value = prefs.getBoolean(KEY_ECO_MODE, false)
+        ecoFollowSystemBatterySaver.value = prefs.getBoolean(KEY_ECO_FOLLOW_SYSTEM, true)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
         highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         performanceRefreshRate.value = normalizePerformanceRefreshRate(
@@ -1164,6 +1203,13 @@ object AppSettings {
         animatedLyricsBackdrop.value = prefs.getBoolean(KEY_ANIMATED_LYRICS_BACKDROP, true)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
+        songLyricsOffsets.value = readSongLyricsOffsets()
+        lyricsFontSize.value = runCatching {
+            LyricsFontSize.valueOf(prefs.getString(KEY_LYRICS_FONT_SIZE, null) ?: LyricsFontSize.DEFAULT.name)
+        }.getOrDefault(LyricsFontSize.DEFAULT)
+        lyricsTextAlignment.value = runCatching {
+            LyricsTextAlignment.valueOf(prefs.getString(KEY_LYRICS_ALIGNMENT, null) ?: LyricsTextAlignment.AUTO.name)
+        }.getOrDefault(LyricsTextAlignment.AUTO)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
         if (highPerformanceMode.value) {
             reduceAnimation.value = false
@@ -1263,6 +1309,7 @@ object AppSettings {
         discordButton2Text.value = prefs.getString(KEY_DISCORD_BUTTON_2_TEXT, "").orEmpty()
         discordButton2Visible.value = prefs.getBoolean(KEY_DISCORD_BUTTON_2_VISIBLE, true)
         discordInfoDismissed.value = prefs.getBoolean(KEY_DISCORD_INFO_DISMISSED, false)
+        updateEffectiveEcoSettings()
     }
 
     /**
@@ -1549,8 +1596,54 @@ object AppSettings {
     }
 
     fun setPlaybackSpeed(value: Float) {
-        playbackSpeed.value = value
-        prefs.edit().putFloat(KEY_SPEED, value).apply()
+        val clamped = value.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        playbackSpeed.value = clamped
+        updateAudioEffectPresetState()
+        prefs.edit().putFloat(KEY_SPEED, clamped).apply()
+    }
+
+    fun setPlaybackPitch(value: Float) {
+        val clamped = value.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        playbackPitch.value = clamped
+        updateAudioEffectPresetState()
+        prefs.edit().putFloat(KEY_PITCH, clamped).apply()
+    }
+
+    fun setReverbAmount(value: Float) {
+        val clamped = value.coerceIn(0.0f, 1.0f)
+        reverbAmount.value = clamped
+        updateAudioEffectPresetState()
+        prefs.edit().putFloat(KEY_REVERB_AMOUNT, clamped).apply()
+    }
+
+    fun applyAudioEffectPreset(preset: AudioEffectPreset) {
+        val speed = preset.speed.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        val pitch = preset.pitch.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
+        val reverb = preset.reverb.coerceIn(0.0f, 1.0f)
+        playbackSpeed.value = speed
+        playbackPitch.value = pitch
+        reverbAmount.value = reverb
+        audioEffectPreset.value = preset
+        prefs.edit()
+            .putFloat(KEY_SPEED, speed)
+            .putFloat(KEY_PITCH, pitch)
+            .putFloat(KEY_REVERB_AMOUNT, reverb)
+            .apply()
+    }
+
+    internal fun matchingAudioEffectPreset(speed: Float, pitch: Float, reverb: Float): AudioEffectPreset? =
+        AudioEffectPreset.entries.firstOrNull { preset ->
+            kotlin.math.abs(speed - preset.speed) < 0.015f &&
+                kotlin.math.abs(pitch - preset.pitch) < 0.015f &&
+                kotlin.math.abs(reverb - preset.reverb) < 0.015f
+        }
+
+    private fun updateAudioEffectPresetState() {
+        audioEffectPreset.value = matchingAudioEffectPreset(
+            speed = playbackSpeed.value,
+            pitch = playbackPitch.value,
+            reverb = reverbAmount.value,
+        )
     }
 
     fun setShowNerdStats(value: Boolean) {
@@ -1586,9 +1679,52 @@ object AppSettings {
     fun setReduceAnimation(value: Boolean) {
         reduceAnimation.value = value
         if (value) highPerformanceMode.value = false
+        updateEffectiveEcoSettings()
         val editor = prefs.edit().putBoolean(KEY_REDUCE_ANIMATION, value)
         if (value) editor.putBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         editor.apply()
+    }
+
+    fun setEcoMode(value: Boolean) {
+        ecoMode.value = value
+        updateEffectiveEcoSettings()
+        prefs.edit().putBoolean(KEY_ECO_MODE, value).apply()
+    }
+
+    fun setEcoFollowSystemBatterySaver(value: Boolean) {
+        ecoFollowSystemBatterySaver.value = value
+        updateEffectiveEcoSettings()
+        prefs.edit().putBoolean(KEY_ECO_FOLLOW_SYSTEM, value).apply()
+    }
+
+    fun setSystemPowerSaveActive(value: Boolean) {
+        if (systemPowerSaveActive.value == value) return
+        systemPowerSaveActive.value = value
+        updateEffectiveEcoSettings()
+    }
+
+    fun setShowDirectQueueControls(value: Boolean) {
+        showDirectQueueControls.value = value
+        prefs.edit().putBoolean(KEY_SHOW_DIRECT_QUEUE_CONTROLS, value).apply()
+    }
+
+    internal fun computeEffectiveEco(
+        manualEco: Boolean,
+        followSystem: Boolean,
+        systemPowerSave: Boolean,
+    ): Boolean = manualEco || (followSystem && systemPowerSave)
+
+    private fun updateEffectiveEcoSettings() {
+        val eco = computeEffectiveEco(
+            manualEco = ecoMode.value,
+            followSystem = ecoFollowSystemBatterySaver.value,
+            systemPowerSave = systemPowerSaveActive.value,
+        )
+        effectiveEcoMode.value = eco
+        effectiveReduceAnimation.value = reduceAnimation.value || eco
+        effectiveReduceDynamicBlur.value = reduceDynamicBlur.value || eco
+        effectiveDisableBlendEffects.value = disableBlendEffects.value || eco
+        effectiveAnimatedLyricsBackdrop.value = animatedLyricsBackdrop.value && !eco
     }
 
     fun setOnboardingComplete() {
@@ -1679,12 +1815,14 @@ object AppSettings {
 
     fun setDisableBlendEffects(value: Boolean) {
         disableBlendEffects.value = value
+        updateEffectiveEcoSettings()
         prefs.edit().putBoolean(KEY_DISABLE_BLEND_EFFECTS, value).apply()
     }
 
     fun setReduceDynamicBlur(value: Boolean) {
         reduceDynamicBlur.value = value
         if (value) highPerformanceMode.value = false
+        updateEffectiveEcoSettings()
         val editor = prefs.edit().putBoolean(KEY_REDUCE_BLUR, value)
         if (value) editor.putBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
         editor.apply()
@@ -1711,6 +1849,7 @@ object AppSettings {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
         }
+        updateEffectiveEcoSettings()
         val editor = prefs.edit().putBoolean(KEY_HIGH_PERFORMANCE_MODE, value)
         if (value) {
             editor.putBoolean(KEY_REDUCE_ANIMATION, false)
@@ -1732,6 +1871,7 @@ object AppSettings {
 
     fun setAnimatedLyricsBackdrop(value: Boolean) {
         animatedLyricsBackdrop.value = value
+        updateEffectiveEcoSettings()
         prefs.edit().putBoolean(KEY_ANIMATED_LYRICS_BACKDROP, value).apply()
     }
 
@@ -1740,6 +1880,61 @@ object AppSettings {
         if (lyricsOffsetMs.value == normalized) return
         lyricsOffsetMs.value = normalized
         prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
+    }
+
+    fun effectiveLyricsOffsetMs(songId: String?): Int =
+        songId?.let { songLyricsOffsets.value[it] } ?: lyricsOffsetMs.value
+
+    fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?) {
+        if (songId.isBlank()) return
+        val next = LinkedHashMap(songLyricsOffsets.value)
+        if (offsetMs == null) {
+            next.remove(songId)
+        } else {
+            val normalized = offsetMs.coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
+            next.remove(songId)
+            next[songId] = normalized
+            while (next.size > MAX_SONG_LYRICS_OFFSETS) {
+                val eldest = next.keys.firstOrNull() ?: break
+                next.remove(eldest)
+            }
+        }
+        songLyricsOffsets.value = next
+        if (next.isEmpty()) {
+            prefs.edit().remove(KEY_SONG_LYRICS_OFFSETS).apply()
+        } else {
+            val encoded = org.json.JSONObject().apply {
+                next.forEach { (id, v) -> put(id, v) }
+            }.toString()
+            prefs.edit().putString(KEY_SONG_LYRICS_OFFSETS, encoded).apply()
+        }
+    }
+
+    private fun readSongLyricsOffsets(): Map<String, Int> {
+        val raw = prefs.getString(KEY_SONG_LYRICS_OFFSETS, null).orEmpty()
+        if (raw.isBlank()) return emptyMap()
+        return runCatching {
+            val obj = org.json.JSONObject(raw)
+            val result = LinkedHashMap<String, Int>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val id = keys.next()
+                if (id.isNotBlank()) {
+                    result[id] = obj.optInt(id, 0).coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
+                }
+            }
+            result
+        }.getOrDefault(emptyMap())
+    }
+
+    fun setLyricsFontSize(value: LyricsFontSize) {
+        lyricsFontSize.value = value
+        prefs.edit().putString(KEY_LYRICS_FONT_SIZE, value.name).apply()
+    }
+
+    fun setLyricsTextAlignment(value: LyricsTextAlignment) {
+        lyricsTextAlignment.value = value
+        prefs.edit().putString(KEY_LYRICS_ALIGNMENT, value.name).apply()
     }
 
     /** Blank restores "follow the app language"; see [translationLanguage]. */
@@ -2547,6 +2742,10 @@ object AppSettings {
     private const val KEY_EQ_BALANCE = "equalizer_balance"
     private const val KEY_EQ_BANDS = "equalizer_bands"
     private const val KEY_SPEED = "playback_speed"
+    private const val KEY_PITCH = "playback_pitch"
+    private const val KEY_REVERB_AMOUNT = "reverb_amount"
+    private const val MIN_EFFECT_RATE = 0.5f
+    private const val MAX_EFFECT_RATE = 2.0f
     private const val KEY_THEME = "theme_mode"
     private const val KEY_ACCENT_THEME = "accent_theme"
     private const val KEY_APP_FONT = "app_font"
@@ -2558,6 +2757,9 @@ object AppSettings {
     private const val KEY_LISTEN_TOGETHER_BUTTON = "show_listen_together_button"
     private const val KEY_CACHE_LIMIT = "audio_cache_limit_bytes"
     private const val KEY_REDUCE_ANIMATION = "reduce_animation"
+    private const val KEY_ECO_MODE = "eco_mode"
+    private const val KEY_ECO_FOLLOW_SYSTEM = "eco_follow_system_battery_saver"
+    private const val KEY_SHOW_DIRECT_QUEUE_CONTROLS = "show_direct_queue_controls"
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
     private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
     private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
@@ -2585,6 +2787,10 @@ object AppSettings {
     private const val KEY_LYRICS_BLUR = "lyrics_blur"
     private const val KEY_ANIMATED_LYRICS_BACKDROP = "animated_lyrics_backdrop"
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
+    private const val KEY_SONG_LYRICS_OFFSETS = "song_lyrics_offsets"
+    private const val MAX_SONG_LYRICS_OFFSETS = 250
+    private const val KEY_LYRICS_FONT_SIZE = "lyrics_font_size"
+    private const val KEY_LYRICS_ALIGNMENT = "lyrics_alignment"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"
     private const val KEY_CANVAS_OVER_CELLULAR = "canvas_over_cellular"

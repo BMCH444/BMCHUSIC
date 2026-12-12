@@ -10,8 +10,11 @@ import com.music.bitchord.data.listentogether.PartyMember
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.settings.AudioEffectPreset
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.LastPlayerScreen
+import com.music.bitchord.data.settings.LyricsFontSize
+import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.data.settings.PlayerTheme
 import com.music.bitchord.data.settings.SmartAnalysis
 import com.music.bitchord.data.settings.MixBlend
@@ -171,11 +174,41 @@ interface PlayerHost {
         request: LyricsVideoExportRequest,
         onDismiss: () -> Unit,
     ) = Unit
+
+    /** Whether the expanded sound effects sheet (speed, pitch, reverb, A–B loop) is available. */
+    val audioEffectsAvailable: Boolean get() = false
+
+    @Composable
+    fun AudioEffectsSheet(
+        hazeState: HazeState,
+        songTitle: String,
+        songArtist: String,
+        positionMs: Long,
+        durationMs: Long,
+        trackId: String?,
+        onDismiss: () -> Unit,
+    ) = Unit
+
+    /** Active A–B repeat loop region for the current song. */
+    val abLoopState: StateFlow<AbLoopUi> get() = NoAbLoop
+
+    fun setAbLoopPointA(trackId: String, positionMs: Long) = Unit
+    fun setAbLoopPointB(trackId: String, positionMs: Long) = Unit
+    fun clearAbLoop() = Unit
 }
 
 private val NoCast = MutableStateFlow(CastUi())
 
 private val NoWatch = MutableStateFlow(WatchOutputUi())
+
+private val NoAbLoop = MutableStateFlow(AbLoopUi())
+private val DefaultFalseFlow = MutableStateFlow(false)
+private val DefaultUnityFloatFlow = MutableStateFlow(1.0f)
+private val DefaultZeroFloatFlow = MutableStateFlow(0.0f)
+private val DefaultLyricsFontSizeFlow = MutableStateFlow(LyricsFontSize.DEFAULT)
+private val DefaultLyricsAlignmentFlow = MutableStateFlow(LyricsTextAlignment.AUTO)
+private val DefaultEmptyIntMapFlow = MutableStateFlow<Map<String, Int>>(emptyMap())
+private val DefaultNullPresetFlow = MutableStateFlow<AudioEffectPreset?>(null)
 
 /** What the output drawer needs to draw the watch's row. */
 data class WatchOutputUi(
@@ -269,9 +302,25 @@ interface PlayerSettingsSource {
     val spotifyCanvasAutoHide: StateFlow<Boolean>
     val syncedLyrics: StateFlow<Boolean>
     val translationLanguage: StateFlow<String>
+    val showDirectQueueControls: StateFlow<Boolean> get() = DefaultFalseFlow
+    val lyricsFontSize: StateFlow<LyricsFontSize> get() = DefaultLyricsFontSizeFlow
+    val lyricsTextAlignment: StateFlow<LyricsTextAlignment> get() = DefaultLyricsAlignmentFlow
+    val songLyricsOffsets: StateFlow<Map<String, Int>> get() = DefaultEmptyIntMapFlow
+    val ecoMode: StateFlow<Boolean> get() = DefaultFalseFlow
+    val playbackSpeed: StateFlow<Float> get() = DefaultUnityFloatFlow
+    val playbackPitch: StateFlow<Float> get() = DefaultUnityFloatFlow
+    val reverbAmount: StateFlow<Float> get() = DefaultZeroFloatFlow
+    val audioEffectPreset: StateFlow<AudioEffectPreset?> get() = DefaultNullPresetFlow
 
     fun setLastPlayerScreen(value: LastPlayerScreen)
     fun setLyricsOffsetMs(value: Int)
+    fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?) = Unit
+    fun setLyricsFontSize(value: LyricsFontSize) = Unit
+    fun setLyricsTextAlignment(value: LyricsTextAlignment) = Unit
+    fun setPlaybackSpeed(value: Float) = Unit
+    fun setPlaybackPitch(value: Float) = Unit
+    fun setReverbAmount(value: Float) = Unit
+    fun applyAudioEffectPreset(preset: AudioEffectPreset) = Unit
     /** Whether the mix popup is up, so the host lays out [smartMixPreview] for it. */
     fun setMixViewOpen(open: Boolean)
 }
@@ -359,6 +408,17 @@ sealed interface LyricsRomanizationResult {
 enum class CanvasContentMode {
     CROP,
     FIT_PORTRAIT,
+}
+
+/** UI snapshot of the current song's A–B loop points. */
+data class AbLoopUi(
+    val trackId: String? = null,
+    val startMs: Long? = null,
+    val endMs: Long? = null,
+    val enabled: Boolean = false,
+) {
+    val hasA: Boolean get() = startMs != null
+    val isComplete: Boolean get() = startMs != null && endMs != null && endMs > startMs
 }
 
 /** Everything [CanvasArtworkPlayer] is asked, handed to the platform's decoder as one value. */

@@ -4,17 +4,25 @@
 
 # BMCHUSIC
 
-### Custom Audio-Only Android YouTube Music Client
+### iPhone USB development branch
 
 [![License](https://img.shields.io/github/license/BMCH444/BMCHUSIC?style=for-the-badge&labelColor=0d1117)](LICENSE)
 
 </div>
 
+## Install on iPhone
+
+**[Step-by-step USB guide for Windows and Mac](docs/IOS-USB.md)** · [iPhone builds](https://github.com/BMCH444/BMCHUSIC/actions?query=branch%3Aios)
+
+This branch adds a native SwiftUI app for iOS 16+ in [ios/](ios/). Search for music, import audio files, save favorites and control playback from the Lock Screen. Windows users can sign the temporary unsigned IPA locally. Mac users can open the Xcode project directly. Free Apple signing normally needs renewal every seven days.
+
+## Android app
+
 > **BMCHUSIC** is a custom, phone-focused audio-only Android music client forked from [BitChord](https://github.com/kushagrasinghx/BitChord) and licensed under the **GNU General Public License v3.0** (`GPL-3.0`).
 
 ---
 
-## Key Features (`v1.4.0`)
+## Android Key Features (`v1.4.0`)
 - **Full-Bleed Official BMCHUSIC Visual Identity:** Edge-to-edge custom red/pink/white/black Play + M monogram launcher icons, adaptive icon layers, splash screen branding, and in-app marks with zero black launcher padding.
 - **Strict Audio-Only Playback:** Disables YouTube music-video stream decoding and surfaces while showcasing full-screen album artwork with smooth bottom fade blending, dynamic mesh colors, animated cover canvases, and progressive YouTube thumbnail fallback (`maxresdefault -> hq720 -> sddefault -> hqdefault`).
 - **Sound Effects Studio & A–B Section Loop:** Live **Speed**, **Pitch**, stereo hall **Reverb** DSP, quick presets (*Normal*, *Slowed + Reverb*, *Nightcore*, *Concert Hall*), and interactive **A–B loop** markers directly in the player.

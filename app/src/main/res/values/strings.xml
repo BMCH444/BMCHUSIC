@@ -1529,4 +1529,26 @@
     <string name="lyrics_providers_remembered_songs">Per-song remembered choices</string>
     <string name="lyrics_providers_clear_remembered">Clear</string>
     <string name="reset_to_default_priorities">Reset to default priorities</string>
+    <string name="export_lyrics_video">Export lyrics video</string>
+    <string name="export_lyrics_video_action">Export 9:16 MP4</string>
+    <string name="lyrics_video_segment_label">30s clip segment</string>
+    <string name="lyrics_video_arabic_translation">Include Arabic translation</string>
+    <string name="lyrics_video_translating">Translating lyrics to Arabic…</string>
+    <string name="lyrics_video_translation_unavailable">Arabic translation is unavailable right now</string>
+    <string name="lyrics_video_already_arabic">These lyrics are already in Arabic</string>
+    <string name="lyrics_video_watermark">BMCHUSIC watermark</string>
+    <string name="lyrics_video_include_audio">Include synced song audio</string>
+    <string name="lyrics_video_resolution">Resolution</string>
+    <string name="lyrics_video_fps">Frame rate</string>
+    <string name="lyrics_video_30fps">30 FPS</string>
+    <string name="lyrics_video_60fps">60 FPS</string>
+    <string name="lyrics_video_60fps_unsupported">60 FPS not supported on this device</string>
+    <string name="lyrics_video_rendering">Rendering lyrics video…</string>
+    <string name="lyrics_video_missing_lyrics">No lyrics available to export a video</string>
+    <string name="lyrics_video_insufficient_storage">Not enough free storage (needs %1$d MB, only %2$d MB free)</string>
+    <string name="lyrics_video_audio_unavailable">Song audio is unavailable offline or blocked</string>
+    <string name="lyrics_video_export_cancelled">Video export was cancelled</string>
+    <string name="lyrics_video_export_failed">Could not export lyrics video</string>
+    <string name="lyrics_video_reexport">Export another clip</string>
+    <string name="save_to_device">Save to device</string>
 </resources>

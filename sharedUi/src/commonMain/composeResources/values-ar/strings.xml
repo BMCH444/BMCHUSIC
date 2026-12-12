@@ -292,4 +292,5 @@
     <string name="queue_download">تنزيل</string>
     <string name="queue_selection_remove">إزالة</string>
     <string name="queue_add_all_to_playlist">إضافة الكل إلى قائمة تشغيل</string>
+    <string name="export_lyrics_video">تصدير فيديو</string>
 </resources>

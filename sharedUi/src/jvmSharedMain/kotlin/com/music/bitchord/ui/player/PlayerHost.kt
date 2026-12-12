@@ -157,6 +157,20 @@ interface PlayerHost {
      */
     @Composable
     fun LyricsShareSheet(hazeState: HazeState, request: LyricsShareRequest, onDismiss: () -> Unit) = Unit
+
+    /** Whether local 9:16 BMCH Lyrics Video export is supported on this platform. */
+    val lyricsVideoExportAvailable: Boolean get() = false
+
+    /**
+     * Full BMCH Lyrics Video studio sheet: 30s segment selector, WYSIWYG 9:16
+     * preview, resolution/FPS configuration, and Media3 MP4 export.
+     */
+    @Composable
+    fun LyricsVideoExportSheet(
+        hazeState: HazeState,
+        request: LyricsVideoExportRequest,
+        onDismiss: () -> Unit,
+    ) = Unit
 }
 
 private val NoCast = MutableStateFlow(CastUi())

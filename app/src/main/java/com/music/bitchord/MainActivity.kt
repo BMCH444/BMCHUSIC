@@ -723,6 +723,7 @@ private fun BitChordApp(
     var discordDialog by remember { mutableStateOf<DiscordDialog?>(null) }
     var songActions by remember { mutableStateOf<Song?>(null) }
     var showLyricsOffset by remember { mutableStateOf(false) }
+    var lyricsVideoExportTrigger by remember { mutableIntStateOf(0) }
     /**
      * Whether the track menu that is up was opened from the player.
      *
@@ -2740,6 +2741,7 @@ private fun BitChordApp(
             lyricsUnavailable = lyricsChecked && lyrics.isNullOrEmpty(),
             lyricsOffsetOpen = showLyricsOffset,
             onDismissLyricsOffset = { showLyricsOffset = false },
+            lyricsVideoExportTrigger = lyricsVideoExportTrigger,
             onListenTogether = {
                 // The player is a sheet over the page, so it has to come down
                 // for the page to be read at all.
@@ -4590,6 +4592,22 @@ private fun BitChordApp(
                     {
                         songActions = null
                         showLyricsOffset = true
+                    }
+                } else {
+                    null
+                },
+                onExportLyricsVideo = if (fromPlayer && !fromQueue) {
+                    {
+                        songActions = null
+                        if (lyrics.isNullOrEmpty()) {
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.lyrics_video_missing_lyrics),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        } else {
+                            lyricsVideoExportTrigger++
+                        }
                     }
                 } else {
                     null

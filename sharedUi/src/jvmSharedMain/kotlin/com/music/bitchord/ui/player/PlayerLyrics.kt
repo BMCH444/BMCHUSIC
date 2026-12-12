@@ -51,6 +51,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Language
+import androidx.compose.material.icons.rounded.Movie
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -1594,6 +1595,77 @@ internal fun RomanizationToggleButton(
                 ),
                 tint = tint,
                 modifier = Modifier.size(19.dp),
+            )
+        }
+    }
+}
+
+/**
+ * Compact glass pill/disc inside the lyrics overlay that opens the 9:16
+ * BMCH Lyrics Video Export studio for the currently playing song.
+ */
+@Composable
+internal fun VideoExportToggleButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    compactDiscOnly: Boolean = false,
+) {
+    val chrome = LocalPlayerChrome.current
+    val tint = if (enabled) {
+        Color.White.copy(alpha = if (chrome) CHROME_FULL_ALPHA else 0.92f)
+    } else {
+        chromeWhite(0.42f)
+    }
+    if (compactDiscOnly) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .clip(CircleShape)
+                .additiveChrome(chrome)
+                .background(Color.White.copy(alpha = 0.18f))
+                .clickable(
+                    enabled = enabled,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Movie,
+                contentDescription = stringResource(Res.string.export_lyrics_video),
+                tint = tint,
+                modifier = Modifier.size(18.dp),
+            )
+        }
+    } else {
+        Row(
+            modifier = Modifier
+                .height(34.dp)
+                .clip(CircleShape)
+                .additiveChrome(chrome)
+                .background(Color.White.copy(alpha = 0.18f))
+                .clickable(
+                    enabled = enabled,
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null,
+                    onClick = onClick,
+                )
+                .padding(horizontal = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Icon(
+                imageVector = Icons.Rounded.Movie,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(17.dp),
+            )
+            Text(
+                text = stringResource(Res.string.export_lyrics_video),
+                style = MaterialTheme.typography.labelLarge,
+                color = tint,
+                maxLines = 1,
             )
         }
     }

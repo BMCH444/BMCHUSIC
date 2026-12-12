@@ -1535,4 +1535,26 @@
     <string name="lyrics_providers_remembered_songs">اختيارات الأغاني المحفوظة</string>
     <string name="lyrics_providers_clear_remembered">مسح</string>
     <string name="reset_to_default_priorities">إعادة الترتيب الافتراضي</string>
+    <string name="export_lyrics_video">تصدير فيديو الكلمات</string>
+    <string name="export_lyrics_video_action">تصدير فيديو 9:16 MP4</string>
+    <string name="lyrics_video_segment_label">مقطع 30 ثانية</string>
+    <string name="lyrics_video_arabic_translation">تضمين الترجمة العربية</string>
+    <string name="lyrics_video_translating">جارٍ ترجمة الكلمات إلى العربية…</string>
+    <string name="lyrics_video_translation_unavailable">الترجمة العربية غير متاحة حاليًا</string>
+    <string name="lyrics_video_already_arabic">الكلمات مكتوبة بالعربية بالفعل</string>
+    <string name="lyrics_video_watermark">علامة BMCHUSIC المائية</string>
+    <string name="lyrics_video_include_audio">تضمين صوت الأغنية المتزامن</string>
+    <string name="lyrics_video_resolution">الدقة</string>
+    <string name="lyrics_video_fps">معدل الإطارات</string>
+    <string name="lyrics_video_30fps">30 إطار/ث</string>
+    <string name="lyrics_video_60fps">60 إطار/ث</string>
+    <string name="lyrics_video_60fps_unsupported">معدل 60 إطارًا غير مدعوم على هذا الجهاز</string>
+    <string name="lyrics_video_rendering">جارٍ تصيير فيديو الكلمات…</string>
+    <string name="lyrics_video_missing_lyrics">لا توجد كلمات متاحة لتصدير الفيديو</string>
+    <string name="lyrics_video_insufficient_storage">مساحة التخزين غير كافية (يتطلب %1$d م.ب، المتاح %2$d م.ب فقط)</string>
+    <string name="lyrics_video_audio_unavailable">صوت الأغنية غير متاح دون اتصال أو متعذر جلبه</string>
+    <string name="lyrics_video_export_cancelled">تم إلغاء تصدير الفيديو</string>
+    <string name="lyrics_video_export_failed">تعذر تصدير فيديو الكلمات</string>
+    <string name="lyrics_video_reexport">تصدير مقطع آخر</string>
+    <string name="save_to_device">حفظ على الجهاز</string>
 </resources>

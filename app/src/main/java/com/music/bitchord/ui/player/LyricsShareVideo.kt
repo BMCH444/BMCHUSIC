@@ -297,7 +297,7 @@ private class ShareAudio(val factory: DataSource.Factory, val uri: Uri, val time
  * device) is matched to its YouTube recording first, the way Automix's analysis
  * is, and has no audio when nothing matches. See [AudioCache.opusShareSource].
  */
-private suspend fun shareOpusFor(song: Song): Pair<DataSource.Factory, Uri>? {
+internal suspend fun shareOpusFor(song: Song): Pair<DataSource.Factory, Uri>? {
     val id = youTubeIdOf(song) ?: return null
     return AudioCache.opusShareSource(id)
 }

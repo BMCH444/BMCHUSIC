@@ -266,6 +266,15 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         request: LyricsShareRequest,
         onDismiss: () -> Unit,
     ) = AndroidLyricsShareSheet(hazeState = hazeState, request = request, onDismiss = onDismiss)
+
+    override val lyricsVideoExportAvailable: Boolean get() = true
+
+    @Composable
+    override fun LyricsVideoExportSheet(
+        hazeState: HazeState,
+        request: LyricsVideoExportRequest,
+        onDismiss: () -> Unit,
+    ) = BmchLyricsVideoSheet(hazeState = hazeState, request = request, onDismiss = onDismiss)
 }
 
 /**

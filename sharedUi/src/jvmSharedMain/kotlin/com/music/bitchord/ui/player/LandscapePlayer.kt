@@ -556,6 +556,7 @@ internal fun LandscapeLyricsPane(
     pickBar: @Composable () -> Unit = {},
     romanizationToggle: @Composable () -> Unit,
     translationToggle: @Composable () -> Unit,
+    exportVideoButton: (@Composable () -> Unit)? = null,
     modifier: Modifier = Modifier,
     panel: @Composable (Modifier) -> Unit,
 ) {
@@ -607,6 +608,10 @@ internal fun LandscapeLyricsPane(
                     status = status,
                     onStatusClick = onStatusClick,
                 )
+            }
+            if (hasLyrics && exportVideoButton != null) {
+                exportVideoButton()
+                Spacer(Modifier.width(8.dp))
             }
             Box(Modifier.size(34.dp)) { if (hasLyrics) translationToggle() }
         }

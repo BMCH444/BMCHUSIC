@@ -171,6 +171,7 @@ import com.music.bitchord.data.model.PlaybackSourceType
 import com.music.bitchord.data.model.PLAYER_ART_PX
 import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.model.durationMillis
 import com.music.bitchord.playback.BACK_RESTARTS_AFTER_MS
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.HazeInputScale
@@ -982,6 +983,8 @@ fun NowPlayingScreen(
     lyricsUnavailable: Boolean,
     lyricsOffsetOpen: Boolean,
     onDismissLyricsOffset: () -> Unit,
+    /** Incremented by the host action menu to open the 9:16 BMCH Lyrics Video sheet. */
+    lyricsVideoExportTrigger: Int = 0,
     /** The width of the window the player is in — see [fullBleedArtworkAvailable]. */
     windowWidth: Dp,
     /**
@@ -1269,6 +1272,25 @@ fun NowPlayingScreen(
     // phone's to make, so the request is handed down and the sheet comes back
     // through [PlayerHost.LyricsShareSheet].
     var lyricsShare by remember { mutableStateOf<LyricsShareRequest?>(null) }
+    var lyricsVideoExport by remember { mutableStateOf<LyricsVideoExportRequest?>(null) }
+    LaunchedEffect(song.videoId) { lyricsVideoExport = null }
+    val openLyricsVideoExport: () -> Unit = {
+        val currentLines = lyrics.orEmpty()
+        if (currentLines.isNotEmpty() && PlayerPlatform.host.lyricsVideoExportAvailable) {
+            lyricsVideoExport = LyricsVideoExportRequest(
+                song = song,
+                artworkUrl = remoteArt,
+                durationMs = durationMs.takeIf { it > 0L } ?: song.durationMillis(),
+                lines = currentLines,
+                translatedLines = lyricsTranslation.subLines?.takeIf { it.isNotEmpty() },
+                initialPositionMs = position.positionMs.coerceAtLeast(0L),
+                lyricsOffsetMs = lyricsOffsetMs,
+            )
+        }
+    }
+    LaunchedEffect(lyricsVideoExportTrigger) {
+        if (lyricsVideoExportTrigger > 0) openLyricsVideoExport()
+    }
     // The backdrop the lyrics and queue sit on, kept as it draws, so a shared
     // card carries the player's own background rather than a redrawing of it.
     val backdropLayer = rememberGraphicsLayer()
@@ -1285,7 +1307,8 @@ fun NowPlayingScreen(
     val overlayOpen = remember {
         derivedStateOf {
             currentMenuOpen() || showAudioPipeline || showCast || showAudioOutput ||
-                showLyricsProviders || showListenTogetherMembers || lyricsShare != null || currentLyricsOffsetOpen
+                showLyricsProviders || showListenTogetherMembers || lyricsShare != null ||
+                lyricsVideoExport != null || currentLyricsOffsetOpen
         }
     }
     val lyricsShareEnabled = lyricsShareAvailable
@@ -1375,6 +1398,8 @@ fun NowPlayingScreen(
     // instead of it: back should take away whichever of them is up and leave the
     // lyrics underneath exactly where the reader left them.
     PlayerBackHandler(enabled = lyricsShare != null) { lyricsShare = null }
+
+    PlayerBackHandler(enabled = lyricsVideoExport != null) { lyricsVideoExport = null }
 
     // Backing out of a pick drops the pick, not the panel: somebody who changed
     // their mind lands on the same verses they started from rather than having
@@ -1946,6 +1971,13 @@ fun NowPlayingScreen(
                 hazeState = playerHaze,
                 request = request,
                 onDismiss = { lyricsShare = null },
+            )
+        }
+        lyricsVideoExport?.let { request ->
+            PlayerPlatform.host.LyricsVideoExportSheet(
+                hazeState = playerHaze,
+                request = request,
+                onDismiss = { lyricsVideoExport = null },
             )
         }
         MixViewOverlay(hazeState = playerHaze)
@@ -2539,6 +2571,20 @@ fun NowPlayingScreen(
                                     enabled = !lyrics.isNullOrEmpty(),
                                     onClick = lyricsTranslation.toggleTranslation,
                                 )
+                            },
+                            exportVideoButton = if (PlayerPlatform.host.lyricsVideoExportAvailable) {
+                                {
+                                    VideoExportToggleButton(
+                                        enabled = !lyrics.isNullOrEmpty(),
+                                        compactDiscOnly = true,
+                                        onClick = {
+                                            haptics.play(Haptic.Select)
+                                            openLyricsVideoExport()
+                                        },
+                                    )
+                                }
+                            } else {
+                                null
                             },
                         ) { panelModifier ->
                             LyricsTranslationMotion(
@@ -4215,6 +4261,21 @@ fun NowPlayingScreen(
                                         enabled = translateShown && !lyrics.isNullOrEmpty(),
                                         onClick = lyricsTranslation.toggleRomanization,
                                     )
+                                }
+                                if (PlayerPlatform.host.lyricsVideoExportAvailable && !lyrics.isNullOrEmpty()) {
+                                    Box(
+                                        modifier = Modifier
+                                            .align(Alignment.BottomCenter)
+                                            .graphicsLayer { alpha = translateFade },
+                                    ) {
+                                        VideoExportToggleButton(
+                                            enabled = translateShown,
+                                            onClick = {
+                                                haptics.play(Haptic.Select)
+                                                openLyricsVideoExport()
+                                            },
+                                        )
+                                    }
                                 }
                                 Box(
                                     modifier = Modifier

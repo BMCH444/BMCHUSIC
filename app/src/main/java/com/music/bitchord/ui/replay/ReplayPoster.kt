@@ -22,6 +22,7 @@ import coil3.request.allowHardware
 import coil3.toBitmap
 import com.music.bitchord.R
 import com.music.bitchord.data.model.CARD_ART_PX
+import com.music.bitchord.ui.player.hasArabicScript
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.stats.ReplaySummary
 import kotlinx.coroutines.Dispatchers
@@ -735,11 +736,27 @@ internal class Fonts(context: Context) {
     private val heavy = font(context, R.font.sf_pro_display_heavy) ?: Typeface.DEFAULT_BOLD
     private val semibold = font(context, R.font.sf_pro_display_semibold) ?: Typeface.DEFAULT_BOLD
     private val regular = font(context, R.font.sf_pro_display_regular) ?: Typeface.DEFAULT
+    private val arabic = font(context, R.font.vazirmatn_regular) ?: regular
 
     fun heading(size: Float, color: Int) = paint(heavy, size, color)
 
     fun body(size: Float, color: Int, bold: Boolean = false) =
         paint(if (bold) semibold else regular, size, color)
+
+    fun bodyFor(text: String, size: Float, color: Int, bold: Boolean = false) = paint(
+        face = when {
+            hasArabicScript(text) -> arabic
+            bold -> semibold
+            else -> regular
+        },
+        size = size,
+        color = color,
+    )
+
+    fun headingFace(): Typeface = heavy
+    fun semiboldFace(): Typeface = semibold
+    fun regularFace(): Typeface = regular
+    fun arabicFace(): Typeface = arabic
 
     fun label(size: Float, color: Int, tracking: Float = 0.10f) =
         paint(semibold, size, color).apply { letterSpacing = tracking }

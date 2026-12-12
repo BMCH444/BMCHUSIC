@@ -93,6 +93,20 @@ data class LyricsShareRequest(
 )
 
 /**
+ * Inputs for exporting a vertical 9:16 lyrics clip matching the player's
+ * full-screen lyric style over any user-selected up-to-30s segment.
+ */
+data class LyricsVideoExportRequest(
+    val song: Song,
+    val artworkUrl: String?,
+    val durationMs: Long,
+    val lines: List<LyricLine>,
+    val translatedLines: List<LyricLine>? = null,
+    val initialPositionMs: Long = 0L,
+    val lyricsOffsetMs: Int = 0,
+)
+
+/**
  * How much text one card is allowed to hold: the picked words, in characters.
  *
  * About five short lines — the point where the size ladder still lands near its

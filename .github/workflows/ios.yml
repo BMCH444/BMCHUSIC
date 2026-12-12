@@ -1,0 +1,33 @@
+name: BMCHUSIC iPhone USB build
+
+on:
+  push:
+    branches: [ios]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test music responses
+        run: |
+          MACOSX_DEPLOYMENT_TARGET=13.0 swiftc ios/BMCHUSIC/{Track,MusicService}.swift ios/Tests/MusicServiceTests.swift -o "$RUNNER_TEMP/music-tests"
+          "$RUNNER_TEMP/music-tests"
+      - name: Build unsigned device app
+        run: bash ios/build-unsigned.sh
+      - name: Keep temporary unsigned IPA for USB signing
+        uses: actions/upload-artifact@v4
+        with:
+          name: BMCHUSIC-iPhone-USB
+          path: ios/DerivedData/BMCHUSIC-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7

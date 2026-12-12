@@ -50,3 +50,12 @@ AGENTS.md
 
 # Claude Code session files (launch configs, worktrees)
 .claude/
+
+# Xcode, local signing and iPhone builds
+ios/**/xcuserdata/
+ios/DerivedData/
+*.xcuserstate
+*.xcarchive
+*.ipa
+*.mobileprovision
+*.p12

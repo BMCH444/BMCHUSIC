@@ -2,9 +2,11 @@ package com.music.bitchord.ui.player
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ImageDecoder
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
@@ -13,6 +15,8 @@ import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.net.Uri
+import android.os.Build
 import android.text.Layout
 import android.text.StaticLayout
 import android.text.TextPaint
@@ -56,6 +60,14 @@ internal data class BmchLyricsVideoRenderSpec(
     val lyricsOffsetMs: Int,
     val width: Int,
     val height: Int,
+    val backgroundMode: LyricsVideoBackgroundMode = LyricsVideoBackgroundMode.ANIMATED_COVER,
+    val customMediaUri: String? = null,
+    val customPreviewBitmap: Bitmap? = null,
+    val solidColorArgb: Int = SOLID_COLOR_PRESETS.first(),
+    val backgroundBlur: Float = 0.35f,
+    val backgroundDim: Float = 0.40f,
+    val lyricFontScale: Float = 1.0f,
+    val drawBackground: Boolean = true,
 )
 
 /**
@@ -76,6 +88,7 @@ internal class BmchLyricsVideoRenderer private constructor(
     private val spec: BmchLyricsVideoRenderSpec,
     private val coverBitmap: Bitmap?,
     private val blurredBackdrop: Bitmap?,
+    private val ownsBlurredBackdrop: Boolean,
     private val meshColors: IntArray,
     private val baseColor: Int,
     private val watermarkBitmap: Bitmap?,
@@ -91,16 +104,17 @@ internal class BmchLyricsVideoRenderer private constructor(
     private val w = spec.width.toFloat()
     private val h = spec.height.toFloat()
     private val scale = w / 1080f
+    private val isSquare = h <= w * 1.1f
 
-    // Layout metrics scaled proportionally from a 1080x1920 reference canvas.
+    // Layout metrics scaled proportionally from 1080px reference width (tightened header in 1:1 mode).
     private val marginX = 72f * scale
-    private val headerTop = 136f * scale
-    private val thumbSize = 152f * scale
-    private val thumbRadius = 18f * scale
+    private val headerTop = (if (isSquare) 56f else 136f) * scale
+    private val thumbSize = (if (isSquare) 118f else 152f) * scale
+    private val thumbRadius = (if (isSquare) 15f else 18f) * scale
     private val textX = marginX + thumbSize + 28f * scale
     private val headerTextMaxW = (w - marginX - textX).coerceAtLeast(120f * scale)
-    private val stageTop = headerTop + thumbSize + 36f * scale
-    private val stageBottom = h - (if (spec.showWatermark) 124f else 76f) * scale
+    private val stageTop = headerTop + thumbSize + (if (isSquare) 24f else 36f) * scale
+    private val stageBottom = h - (if (spec.showWatermark) (if (isSquare) 104f else 124f) else (if (isSquare) 56f else 76f)) * scale
     private val stageHeight = (stageBottom - stageTop).coerceAtLeast(240f * scale)
     private val stageAnchorY = stageTop + stageHeight * 0.44f
     private val centerX = w * 0.5f
@@ -226,7 +240,9 @@ internal class BmchLyricsVideoRenderer private constructor(
             rawTrackMs
         }
 
-        drawBackdrop(canvas, elapsedVideoMs)
+        if (spec.drawBackground) {
+            drawBackdrop(canvas, elapsedVideoMs)
+        }
         drawHeader(canvas)
         if (preparedLines.isNotEmpty()) {
             drawLyricsStage(canvas, songMs)
@@ -237,6 +253,36 @@ internal class BmchLyricsVideoRenderer private constructor(
     }
 
     private fun drawBackdrop(canvas: Canvas, elapsedVideoMs: Long) {
+        when (spec.backgroundMode) {
+            LyricsVideoBackgroundMode.SOLID_COLOR -> {
+                canvas.drawColor(spec.solidColorArgb)
+                val dimAlpha = (spec.backgroundDim.coerceIn(0f, 0.85f) * 140f).roundToInt().coerceIn(0, 220)
+                if (dimAlpha > 0) {
+                    canvas.drawColor(Color.argb(dimAlpha, 0, 0, 0))
+                }
+                return
+            }
+            LyricsVideoBackgroundMode.GALLERY_IMAGE, LyricsVideoBackgroundMode.GALLERY_VIDEO -> {
+                canvas.drawColor(Color.BLACK)
+                val media = blurredBackdrop
+                if (media != null && !media.isRecycled) {
+                    val s = maxOf(w / media.width.toFloat(), h / media.height.toFloat())
+                    val bw = media.width * s
+                    val bh = media.height * s
+                    dstRect.set((w - bw) / 2f, (h - bh) / 2f, (w + bw) / 2f, (h + bh) / 2f)
+                    bitmapPaint.alpha = 255
+                    canvas.drawBitmap(media, null, dstRect, bitmapPaint)
+                }
+                val dimAlpha = (spec.backgroundDim.coerceIn(0f, 0.85f) * 255f).roundToInt().coerceIn(0, 230)
+                if (dimAlpha > 0) {
+                    canvas.drawColor(Color.argb(dimAlpha, 0, 0, 0))
+                }
+                canvas.drawRect(0f, 0f, w, h, scrimPaint)
+                return
+            }
+            LyricsVideoBackgroundMode.ANIMATED_COVER -> Unit
+        }
+
         canvas.drawColor(baseColor)
         val blur = blurredBackdrop
         if (blur != null && !blur.isRecycled) {
@@ -654,10 +700,12 @@ internal class BmchLyricsVideoRenderer private constructor(
         return here + (next - here) * (chars - k)
     }
 
-    /** Releases internally owned bitmaps (blurred backdrop, cover copy, watermark bitmap). */
+    /** Releases internally owned bitmaps without touching caller or Coil caches. */
     fun dispose() {
-        runCatching {
-            if (blurredBackdrop != null && !blurredBackdrop.isRecycled) blurredBackdrop.recycle()
+        if (ownsBlurredBackdrop) {
+            runCatching {
+                if (blurredBackdrop != null && !blurredBackdrop.isRecycled) blurredBackdrop.recycle()
+            }
         }
         runCatching {
             if (coverBitmap != null && !coverBitmap.isRecycled) coverBitmap.recycle()
@@ -724,19 +772,53 @@ internal class BmchLyricsVideoRenderer private constructor(
             spec: BmchLyricsVideoRenderSpec,
         ): BmchLyricsVideoRenderer = withContext(Dispatchers.Default) {
             val loadedCover = spec.artworkUrl?.let { loadBitmap(context, it) }
-            // Own a scaled ARGB_8888 copy of the cover so dispose() never touches shared Coil caches.
+            // Always own a distinct copy of the cover so dispose() never recycles shared Coil cache entries.
             val ownedCover = loadedCover?.let { src ->
-                val targetPx = (spec.width * 0.28f).roundToInt().coerceIn(160, 420)
-                Bitmap.createScaledBitmap(src, targetPx, targetPx, true)
+                val targetPx = (spec.width * 0.28f).roundToInt().coerceIn(140, 420)
+                val scaled = Bitmap.createScaledBitmap(src, targetPx, targetPx, true)
+                if (scaled === src) src.copy(Bitmap.Config.ARGB_8888, false) else scaled
             }
-            val blurred = loadedCover?.let(::boxBlurredBackdrop)
+
+            var ownsBlurred = true
+            val backdropBitmap: Bitmap? = when {
+                !spec.drawBackground -> {
+                    ownsBlurred = false
+                    null
+                }
+                spec.backgroundMode == LyricsVideoBackgroundMode.SOLID_COLOR -> {
+                    ownsBlurred = false
+                    null
+                }
+                spec.backgroundMode == LyricsVideoBackgroundMode.GALLERY_IMAGE -> {
+                    val customSrc = spec.customPreviewBitmap ?: spec.customMediaUri?.let { loadGalleryBitmap(context, it) }
+                    if (customSrc != null) {
+                        prepareCustomBackdrop(customSrc, spec.backgroundBlur)
+                    } else {
+                        ownsBlurred = false
+                        null
+                    }
+                }
+                spec.backgroundMode == LyricsVideoBackgroundMode.GALLERY_VIDEO -> {
+                    spec.customPreviewBitmap?.let { poster ->
+                        prepareCustomBackdrop(poster, spec.backgroundBlur)
+                    } ?: run {
+                        ownsBlurred = false
+                        null
+                    }
+                }
+                else -> loadedCover?.let(::boxBlurredBackdrop)
+            }
             val rawColors = loadedCover?.let { bmp ->
                 runCatching { artworkMeshColors(bmp.asImageBitmap()).map { it.toArgb() } }.getOrNull()
             }.orEmpty()
             val meshColors = IntArray(4) { i ->
                 tuneMeshColor(rawColors.getOrElse(i) { FALLBACK_COLORS[i] })
             }
-            val baseColor = dimColor(meshColors[0])
+            val baseColor = if (spec.backgroundMode == LyricsVideoBackgroundMode.SOLID_COLOR) {
+                spec.solidColorArgb
+            } else {
+                dimColor(meshColors[0])
+            }
 
             val watermarkBmp = if (spec.showWatermark) {
                 runCatching {
@@ -750,16 +832,20 @@ internal class BmchLyricsVideoRenderer private constructor(
 
             val fonts = Fonts(context)
             val scale = spec.width / 1080f
+            val fontScale = spec.lyricFontScale.coerceIn(0.8f, 1.3f)
             val marginX = 72f * scale
             val contentW = (spec.width - marginX * 2f).coerceAtLeast(180f * scale)
             val contentWInt = contentW.roundToInt().coerceAtLeast(180)
-            val mainSize = 52f * scale
-            val mainLead = 64f * scale
-            val bgSize = 36f * scale
-            val bgLead = 44f * scale
-            val subSize = 33f * scale
-            val subLead = 42f * scale
-            val blockGap = 44f * scale
+            val mainSize = 52f * scale * fontScale
+            val mainLead = 64f * scale * fontScale
+            val bgSize = 36f * scale * fontScale
+            val bgLead = 44f * scale * fontScale
+            val subSize = 33f * scale * fontScale
+            val subLead = 42f * scale * fontScale
+            val blockGap = 44f * scale * fontScale.coerceAtLeast(0.95f)
+            val needsShadow = spec.backgroundMode != LyricsVideoBackgroundMode.ANIMATED_COVER || !spec.drawBackground
+            val shadowRadius = if (needsShadow) (4f * scale).coerceAtLeast(1f) else 0f
+            val shadowDy = if (needsShadow) (1.5f * scale) else 0f
 
             val rawLines = spec.lines
             val hasSynced = rawLines.any { it.timeMs > 0L }
@@ -799,9 +885,12 @@ internal class BmchLyricsVideoRenderer private constructor(
                 }
 
                 var localY = 0f
-                val mainRtl = isRtlText(raw.text)
+                val mainRtl = hasArabicScript(raw.text) || isRtlText(raw.text)
                 val mainPaint = fonts.bodyFor(raw.text, mainSize, Color.WHITE, bold = true).apply {
                     letterSpacing = if (mainRtl) 0f else -0.02f
+                    if (needsShadow) {
+                        setShadowLayer(shadowRadius, 0f, shadowDy, Color.argb(145, 0, 0, 0))
+                    }
                 }
 
                 var mainStatic: StaticLayout? = null
@@ -872,7 +961,10 @@ internal class BmchLyricsVideoRenderer private constructor(
                     val subPaint = TextPaint(
                         fonts.bodyFor(translatedText, subSize, Color.WHITE, bold = false),
                     ).apply {
-                        letterSpacing = if (isRtlText(translatedText)) 0f else -0.02f
+                        letterSpacing = if (hasArabicScript(translatedText) || isRtlText(translatedText)) 0f else -0.02f
+                        if (needsShadow) {
+                            setShadowLayer(shadowRadius, 0f, shadowDy, Color.argb(145, 0, 0, 0))
+                        }
                     }
                     val sl = StaticLayout.Builder.obtain(
                         translatedText,
@@ -927,7 +1019,8 @@ internal class BmchLyricsVideoRenderer private constructor(
             BmchLyricsVideoRenderer(
                 spec = spec,
                 coverBitmap = ownedCover,
-                blurredBackdrop = blurred,
+                blurredBackdrop = backdropBitmap,
+                ownsBlurredBackdrop = ownsBlurred,
                 meshColors = meshColors,
                 baseColor = baseColor,
                 watermarkBitmap = watermarkBmp,
@@ -998,37 +1091,79 @@ internal class BmchLyricsVideoRenderer private constructor(
 
         private fun lerpFloat(a: Float, b: Float, t: Float): Float = a + (b - a) * t
 
-        private fun boxBlurredBackdrop(cover: Bitmap): Bitmap {
-            val size = 128
-            val scaled = Bitmap.createScaledBitmap(cover, size, size, true)
-            val src = IntArray(size * size)
-            val dst = IntArray(size * size)
-            scaled.getPixels(src, 0, size, 0, 0, size, size)
-            if (scaled !== cover && !scaled.isRecycled) scaled.recycle()
-
-            val radius = (size / 12).coerceAtLeast(2)
-            repeat(3) {
-                boxBlurPass(src, dst, size, radius, horizontal = true)
-                boxBlurPass(dst, src, size, radius, horizontal = false)
+        internal suspend fun loadGalleryBitmap(context: Context, uriString: String): Bitmap? =
+            withContext(Dispatchers.IO) {
+                runCatching {
+                    val parsed = Uri.parse(uriString)
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                        val source = ImageDecoder.createSource(context.contentResolver, parsed)
+                        ImageDecoder.decodeBitmap(source) { decoder, info, _ ->
+                            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+                            val w = info.size.width
+                            val h = info.size.height
+                            val longest = maxOf(w, h)
+                            if (longest > 1080) {
+                                val factor = 1080f / longest
+                                decoder.setTargetSize(
+                                    (w * factor).roundToInt().coerceAtLeast(1),
+                                    (h * factor).roundToInt().coerceAtLeast(1),
+                                )
+                            }
+                        }
+                    } else {
+                        context.contentResolver.openInputStream(parsed)?.use { stream ->
+                            BitmapFactory.decodeStream(stream)
+                        }
+                    }
+                }.getOrNull()
             }
-            return Bitmap.createBitmap(src, size, size, Bitmap.Config.ARGB_8888)
+
+        private fun prepareCustomBackdrop(source: Bitmap, blurAmount: Float): Bitmap {
+            val blur = blurAmount.coerceIn(0f, 1f)
+            if (blur <= 0.02f) {
+                val maxSide = 720f
+                val longest = maxOf(source.width, source.height).coerceAtLeast(1)
+                val scale = if (longest > maxSide) maxSide / longest else 1f
+                val tw = (source.width * scale).roundToInt().coerceAtLeast(2)
+                val th = (source.height * scale).roundToInt().coerceAtLeast(2)
+                val scaled = Bitmap.createScaledBitmap(source, tw, th, true)
+                return if (scaled === source) source.copy(Bitmap.Config.ARGB_8888, false) else scaled
+            }
+            val size = (192f - blur * 96f).roundToInt().coerceIn(72, 192)
+            val ratio = source.height.toFloat() / source.width.coerceAtLeast(1).toFloat()
+            val bw = if (ratio <= 1f) size else (size / ratio).roundToInt().coerceIn(48, size)
+            val bh = if (ratio <= 1f) (size * ratio).roundToInt().coerceIn(48, size) else size
+            val scaled = Bitmap.createScaledBitmap(source, bw, bh, true)
+            val src = IntArray(bw * bh)
+            val dst = IntArray(bw * bh)
+            scaled.getPixels(src, 0, bw, 0, 0, bw, bh)
+            if (scaled !== source && !scaled.isRecycled) scaled.recycle()
+            val radius = (1 + (blur * 14f).roundToInt()).coerceIn(1, 18)
+            repeat(3) {
+                boxBlurRectPass(src, dst, bw, bh, radius, horizontal = true)
+                boxBlurRectPass(dst, src, bw, bh, radius, horizontal = false)
+            }
+            return Bitmap.createBitmap(src, bw, bh, Bitmap.Config.ARGB_8888)
         }
 
-        private fun boxBlurPass(
+        private fun boxBlurRectPass(
             src: IntArray,
             dst: IntArray,
-            size: Int,
+            w: Int,
+            h: Int,
             radius: Int,
             horizontal: Boolean,
         ) {
             val window = radius * 2 + 1
-            for (fixed in 0 until size) {
+            val outerLimit = if (horizontal) h else w
+            val innerLimit = if (horizontal) w else h
+            for (fixed in 0 until outerLimit) {
                 var r = 0
                 var g = 0
                 var b = 0
                 fun px(at: Int): Int {
-                    val clamped = at.coerceIn(0, size - 1)
-                    return if (horizontal) src[fixed * size + clamped] else src[clamped * size + fixed]
+                    val clamped = at.coerceIn(0, innerLimit - 1)
+                    return if (horizontal) src[fixed * w + clamped] else src[clamped * w + fixed]
                 }
                 for (offset in -radius..radius) {
                     val c = px(offset)
@@ -1036,8 +1171,8 @@ internal class BmchLyricsVideoRenderer private constructor(
                     g += (c shr 8) and 0xFF
                     b += c and 0xFF
                 }
-                for (moving in 0 until size) {
-                    val outIdx = if (horizontal) fixed * size + moving else moving * size + fixed
+                for (moving in 0 until innerLimit) {
+                    val outIdx = if (horizontal) fixed * w + moving else moving * w + fixed
                     dst[outIdx] = Color.rgb(
                         (r + window / 2) / window,
                         (g + window / 2) / window,
@@ -1050,6 +1185,22 @@ internal class BmchLyricsVideoRenderer private constructor(
                     b += (entering and 0xFF) - (leaving and 0xFF)
                 }
             }
+        }
+
+        private fun boxBlurredBackdrop(cover: Bitmap): Bitmap {
+            val size = 128
+            val scaled = Bitmap.createScaledBitmap(cover, size, size, true)
+            val src = IntArray(size * size)
+            val dst = IntArray(size * size)
+            scaled.getPixels(src, 0, size, 0, 0, size, size)
+            if (scaled !== cover && !scaled.isRecycled) scaled.recycle()
+
+            val radius = (size / 12).coerceAtLeast(2)
+            repeat(3) {
+                boxBlurRectPass(src, dst, size, size, radius, horizontal = true)
+                boxBlurRectPass(dst, src, size, size, radius, horizontal = false)
+            }
+            return Bitmap.createBitmap(src, size, size, Bitmap.Config.ARGB_8888)
         }
     }
 }

@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.media.MediaCodecList
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
@@ -14,16 +15,22 @@ import android.os.Looper
 import android.os.StatFs
 import android.provider.MediaStore
 import androidx.core.net.toUri
+import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.common.util.Clock
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DataSourceBitmapLoader
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.effect.BitmapOverlay
+import androidx.media3.effect.GaussianBlur
 import androidx.media3.effect.OverlayEffect
 import androidx.media3.effect.Presentation
+import androidx.media3.effect.RgbAdjustment
+import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.drm.DrmSessionManagerProvider
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.source.MediaSource
@@ -44,14 +51,20 @@ import com.music.bitchord.data.DebugLog as Log
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.download.Downloads
 import java.io.File
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 internal sealed interface LyricsVideoExportError {
     data object MissingLyrics : LyricsVideoExportError
+    data object TooShort : LyricsVideoExportError
+    data object NoMediaSelected : LyricsVideoExportError
+    data object MediaLoadFailed : LyricsVideoExportError
     data class InsufficientStorage(val requiredMb: Long, val availableMb: Long) : LyricsVideoExportError
     data object AudioUnavailable : LyricsVideoExportError
     data object Cancelled : LyricsVideoExportError
@@ -72,8 +85,9 @@ internal data class ResolvedVideoAudio(
  * Local Media3 Transformer pipeline for BMCH Lyrics Video Export.
  *
  * Uses [BmchLyricsVideoRenderer] inside a GL [BitmapOverlay] so every exported
- * MP4 frame matches the live preview pixel-for-pixel, muxed cleanly with synced
- * song audio (local file, download, or YouTube audio stream) when authorized.
+ * MP4 frame matches the live preview pixel-for-pixel across all background styles
+ * (`ANIMATED_COVER`, `GALLERY_IMAGE`, `GALLERY_VIDEO`, `SOLID_COLOR`) and
+ * muxes cleanly with synced song audio when authorized.
  */
 internal object BmchLyricsVideoExporter {
     private const val TAG = "BmchLyricsVideoExporter"
@@ -82,18 +96,20 @@ internal object BmchLyricsVideoExporter {
     private const val BASE_PNG_NAME = "bmchusic-video-base.png"
     private const val VIDEO_MIME = "video/mp4"
     private const val PROGRESS_POLL_MS = 120L
+    private const val MAX_VIDEO_REPEATS = 20
+    private const val PROBE_TIMEOUT_MS = 5_000L
 
-    /** Queries platform AVC codec capabilities to verify 60fps support at [resolution]. */
-    fun supports60FpsExport(resolution: LyricsVideoResolution): Boolean = runCatching {
+    /** Queries platform AVC codec capabilities to verify 60fps support at [resolution]/[aspectRatio]. */
+    fun supports60FpsExport(
+        resolution: LyricsVideoResolution,
+        aspectRatio: LyricsVideoAspectRatio = LyricsVideoAspectRatio.PORTRAIT_9_16,
+    ): Boolean = runCatching {
+        val (w, h) = aspectRatio.dimensions(resolution)
         val list = MediaCodecList(MediaCodecList.REGULAR_CODECS)
         list.codecInfos.any { info ->
             if (!info.isEncoder || MimeTypes.VIDEO_H264 !in info.supportedTypes) return@any false
             val caps = info.getCapabilitiesForType(MimeTypes.VIDEO_H264).videoCapabilities ?: return@any false
-            caps.areSizeAndRateSupported(
-                resolution.width,
-                resolution.height,
-                LyricsVideoFrameRate.FPS_60.fps.toDouble(),
-            )
+            caps.areSizeAndRateSupported(w, h, LyricsVideoFrameRate.FPS_60.fps.toDouble())
         }
     }.getOrDefault(false)
 
@@ -140,25 +156,90 @@ internal object BmchLyricsVideoExporter {
             }.getOrDefault(false)
         }
 
+    internal suspend fun probeVideoDurationMs(context: Context, uriString: String): Long? {
+        val fromRetriever = withContext(Dispatchers.IO) {
+            runCatching {
+                val mmr = MediaMetadataRetriever()
+                try {
+                    mmr.setDataSource(context, uriString.toUri())
+                    mmr.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull()
+                } finally {
+                    runCatching { mmr.release() }
+                }
+            }.getOrNull()?.takeIf { it > 0L }
+        }
+        if (fromRetriever != null) return fromRetriever
+
+        return withContext(Dispatchers.Main) {
+            val player = ExoPlayer.Builder(context).build()
+            try {
+                withTimeoutOrNull(PROBE_TIMEOUT_MS) {
+                    suspendCancellableCoroutine<Long?> { cont ->
+                        player.addListener(object : Player.Listener {
+                            override fun onPlaybackStateChanged(state: Int) {
+                                if (state == Player.STATE_READY && cont.isActive) {
+                                    cont.resume(player.duration.takeIf { it != C.TIME_UNSET && it > 0L })
+                                }
+                            }
+
+                            override fun onPlayerError(error: PlaybackException) {
+                                if (cont.isActive) cont.resume(null)
+                            }
+                        })
+                        player.setMediaItem(MediaItem.fromUri(uriString))
+                        player.prepare()
+                    }
+                }
+            } finally {
+                player.release()
+            }
+        }
+    }
+
+    internal suspend fun extractVideoPosterBitmap(context: Context, uriString: String): Bitmap? =
+        withContext(Dispatchers.IO) {
+            runCatching {
+                val mmr = MediaMetadataRetriever()
+                try {
+                    mmr.setDataSource(context, uriString.toUri())
+                    mmr.getFrameAtTime(0L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+                } finally {
+                    runCatching { mmr.release() }
+                }
+            }.getOrNull()
+        }
+
     @androidx.annotation.OptIn(UnstableApi::class)
     suspend fun export(
         context: Context,
         request: LyricsVideoExportRequest,
         segment: LyricsVideoSegment,
-        resolution: LyricsVideoResolution,
-        frameRate: LyricsVideoFrameRate,
-        includeTranslation: Boolean,
-        includeWatermark: Boolean,
-        blurUnfocusedLines: Boolean,
-        animatedBackdrop: Boolean,
-        includeAudio: Boolean,
+        config: LyricsVideoExportConfig,
         onProgress: (Float) -> Unit,
     ): LyricsVideoExportOutcome {
         if (request.lines.isEmpty()) {
             return LyricsVideoExportOutcome.Error(LyricsVideoExportError.MissingLyrics)
         }
-        val clipDurationMs = segment.durationMs.coerceAtLeast(LYRICS_VIDEO_CLIP_MIN_MS)
-        val estimatedBytes = estimateLyricsVideoRequiredBytes(resolution, frameRate, clipDurationMs)
+        if (request.durationMs in 1L until LYRICS_VIDEO_CLIP_MIN_MS &&
+            segment.durationMs < LYRICS_VIDEO_CLIP_MIN_MS
+        ) {
+            return LyricsVideoExportOutcome.Error(LyricsVideoExportError.TooShort)
+        }
+        val needsCustomMedia = config.backgroundMode == LyricsVideoBackgroundMode.GALLERY_IMAGE ||
+            config.backgroundMode == LyricsVideoBackgroundMode.GALLERY_VIDEO
+        val customUri = config.customMediaUri?.takeIf { it.isNotBlank() }
+        if (needsCustomMedia && customUri == null) {
+            return LyricsVideoExportOutcome.Error(LyricsVideoExportError.NoMediaSelected)
+        }
+
+        val (outW, outH) = config.outputDimensions()
+        val clipDurationMs = segment.durationMs.coerceIn(LYRICS_VIDEO_CLIP_MIN_MS, LYRICS_VIDEO_CLIP_MAX_MS)
+        val estimatedBytes = estimateLyricsVideoRequiredBytes(
+            resolution = config.resolution,
+            frameRate = config.frameRate,
+            durationMs = clipDurationMs,
+            aspectRatio = config.aspectRatio,
+        )
         val availableBytes = availableCacheBytes(context)
         if (availableBytes < estimatedBytes + LYRICS_VIDEO_STORAGE_HEADROOM_BYTES) {
             return LyricsVideoExportOutcome.Error(
@@ -169,7 +250,20 @@ internal object BmchLyricsVideoExporter {
             )
         }
 
-        val resolvedAudio = if (includeAudio) {
+        val customImage = if (config.backgroundMode == LyricsVideoBackgroundMode.GALLERY_IMAGE && customUri != null) {
+            BmchLyricsVideoRenderer.loadGalleryBitmap(context, customUri)
+                ?: return LyricsVideoExportOutcome.Error(LyricsVideoExportError.MediaLoadFailed)
+        } else {
+            null
+        }
+        val galleryVideoDurationMs = if (config.backgroundMode == LyricsVideoBackgroundMode.GALLERY_VIDEO && customUri != null) {
+            probeVideoDurationMs(context, customUri)
+                ?: return LyricsVideoExportOutcome.Error(LyricsVideoExportError.MediaLoadFailed)
+        } else {
+            null
+        }
+
+        val resolvedAudio = if (config.includeAudio) {
             resolveAuthorizedAudio(context, request.song)
                 ?: return LyricsVideoExportOutcome.Error(LyricsVideoExportError.AudioUnavailable)
         } else {
@@ -183,15 +277,9 @@ internal object BmchLyricsVideoExporter {
 
         var renderer: BmchLyricsVideoRenderer? = null
         var overlay: ExportFrameOverlay? = null
-        try {
-            withContext(Dispatchers.IO) {
-                val blank = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888).apply {
-                    eraseColor(Color.BLACK)
-                }
-                basePng.outputStream().use { blank.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                blank.recycle()
-            }
+        val isVideoBg = config.backgroundMode == LyricsVideoBackgroundMode.GALLERY_VIDEO && customUri != null
 
+        try {
             renderer = BmchLyricsVideoRenderer.prepare(
                 context = context,
                 spec = BmchLyricsVideoRenderSpec(
@@ -200,45 +288,114 @@ internal object BmchLyricsVideoExporter {
                     durationMs = request.durationMs,
                     lines = request.lines,
                     translatedLines = request.translatedLines,
-                    showTranslation = includeTranslation,
-                    showWatermark = includeWatermark,
-                    blurUnfocusedLines = blurUnfocusedLines,
-                    animatedBackdrop = animatedBackdrop,
+                    showTranslation = config.includeTranslation,
+                    showWatermark = config.includeWatermark,
+                    blurUnfocusedLines = config.blurUnfocusedLines,
+                    animatedBackdrop = config.animatedBackdrop,
                     lyricsOffsetMs = request.lyricsOffsetMs,
-                    width = resolution.width,
-                    height = resolution.height,
+                    width = outW,
+                    height = outH,
+                    backgroundMode = config.backgroundMode,
+                    customMediaUri = customUri,
+                    customPreviewBitmap = customImage,
+                    solidColorArgb = config.solidColorArgb,
+                    backgroundBlur = config.backgroundBlur,
+                    backgroundDim = config.backgroundDim,
+                    lyricFontScale = config.lyricFontScale,
+                    drawBackground = !isVideoBg,
                 ),
             )
             overlay = ExportFrameOverlay(
                 renderer = renderer,
                 segmentStartMs = segment.startMs,
-                width = resolution.width,
-                height = resolution.height,
+                width = outW,
+                height = outH,
+                transparentBackground = isVideoBg,
             )
 
-            val stillItem = EditedMediaItem.Builder(
-                MediaItem.Builder()
-                    .setUri(Uri.fromFile(basePng))
-                    .setMimeType(MimeTypes.IMAGE_PNG)
-                    .setImageDurationMs(clipDurationMs)
-                    .build(),
-            )
-                .setFrameRate(frameRate.fps)
-                .setEffects(
-                    Effects(
-                        emptyList(),
-                        listOf(
-                            Presentation.createForWidthAndHeight(
-                                resolution.width,
-                                resolution.height,
-                                Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP,
+            val videoSequence = if (isVideoBg && customUri != null && galleryVideoDurationMs != null) {
+                val videoEffectsList = buildList {
+                    add(Presentation.createForWidthAndHeight(outW, outH, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+                    val blurSigma = config.backgroundBlur.coerceIn(0f, 1f) * 26f
+                    if (blurSigma >= 1f) {
+                        val qW = ((outW / 4) and 1.inv()).coerceAtLeast(32)
+                        val qH = ((outH / 4) and 1.inv()).coerceAtLeast(32)
+                        add(Presentation.createForWidthAndHeight(qW, qH, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+                        add(GaussianBlur(blurSigma))
+                        add(Presentation.createForWidthAndHeight(outW, outH, Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP))
+                    }
+                    val dimScale = (1f - config.backgroundDim.coerceIn(0f, 0.85f)).coerceIn(0.15f, 1f)
+                    if (dimScale < 0.99f) {
+                        add(RgbAdjustment.Builder().setRedScale(dimScale).setGreenScale(dimScale).setBlueScale(dimScale).build())
+                    }
+                }
+                val gpuBgEffects = Effects(emptyList(), videoEffectsList)
+                val fullVideoItem = EditedMediaItem.Builder(MediaItem.fromUri(customUri))
+                    .setRemoveAudio(true)
+                    .setFrameRate(config.frameRate.fps)
+                    .setEffects(gpuBgEffects)
+                    .build()
+                if (resolvedAudio != null) {
+                    EditedMediaItemSequence.Builder(fullVideoItem).setIsLooping(true).build()
+                } else {
+                    val singleLen = galleryVideoDurationMs.coerceAtLeast(1_000L)
+                    val wholeRepeats = (clipDurationMs / singleLen).toInt().coerceIn(0, MAX_VIDEO_REPEATS)
+                    val remainderMs = (clipDurationMs - wholeRepeats * singleLen).coerceAtLeast(0L)
+                    val items = ArrayList<EditedMediaItem>(wholeRepeats + 1)
+                    repeat(wholeRepeats) { items += fullVideoItem }
+                    if (remainderMs >= 200L || items.isEmpty()) {
+                        val clipEnd = (if (remainderMs >= 200L) remainderMs else clipDurationMs).coerceAtMost(singleLen)
+                        items += EditedMediaItem.Builder(
+                            MediaItem.Builder()
+                                .setUri(customUri)
+                                .setClippingConfiguration(
+                                    MediaItem.ClippingConfiguration.Builder()
+                                        .setStartPositionMs(0L)
+                                        .setEndPositionMs(clipEnd.coerceAtLeast(200L))
+                                        .build(),
+                                )
+                                .build(),
+                        )
+                            .setRemoveAudio(true)
+                            .setFrameRate(config.frameRate.fps)
+                            .setEffects(gpuBgEffects)
+                            .build()
+                    }
+                    EditedMediaItemSequence.Builder(items).build()
+                }
+            } else {
+                withContext(Dispatchers.IO) {
+                    val blank = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888).apply {
+                        eraseColor(Color.BLACK)
+                    }
+                    basePng.outputStream().use { blank.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    blank.recycle()
+                }
+                val stillItem = EditedMediaItem.Builder(
+                    MediaItem.Builder()
+                        .setUri(Uri.fromFile(basePng))
+                        .setMimeType(MimeTypes.IMAGE_PNG)
+                        .setImageDurationMs(clipDurationMs)
+                        .build(),
+                )
+                    .setFrameRate(config.frameRate.fps)
+                    .setEffects(
+                        Effects(
+                            emptyList(),
+                            listOf(
+                                Presentation.createForWidthAndHeight(
+                                    outW,
+                                    outH,
+                                    Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP,
+                                ),
                             ),
                         ),
-                    ),
-                )
-                .build()
+                    )
+                    .build()
+                EditedMediaItemSequence.Builder(stillItem).build()
+            }
 
-            val sequences = mutableListOf(EditedMediaItemSequence.Builder(stillItem).build())
+            val sequences = mutableListOf(videoSequence)
             var songSourceFactory: MediaSource.Factory = DefaultMediaSourceFactory(context)
             if (resolvedAudio != null) {
                 val audioClip = EditedMediaItem.Builder(
@@ -263,7 +420,9 @@ internal object BmchLyricsVideoExporter {
                 .setEffects(Effects(emptyList(), listOf(OverlayEffect(listOf(overlay)))))
                 .build()
 
-            val bitrate = (resolution.bitrateBps30Fps * if (frameRate == LyricsVideoFrameRate.FPS_60) 1.35 else 1.0)
+            val ratioScale = if (config.aspectRatio == LyricsVideoAspectRatio.SQUARE_1_1) 0.72 else 1.0
+            val fpsScale = if (config.frameRate == LyricsVideoFrameRate.FPS_60) 1.35 else 1.0
+            val bitrate = (config.resolution.bitrateBps30Fps * fpsScale * ratioScale)
                 .toInt()
                 .coerceAtLeast(3_000_000)
 
@@ -297,9 +456,14 @@ internal object BmchLyricsVideoExporter {
             partialFile.delete()
             return LyricsVideoExportOutcome.Error(LyricsVideoExportError.Failed(t.message))
         } finally {
-            runCatching { basePng.delete() }
-            runCatching { overlay?.releaseBitmap() }
-            runCatching { renderer?.dispose() }
+            withContext(NonCancellable) {
+                runCatching { basePng.delete() }
+                runCatching { overlay?.releaseBitmap() }
+                runCatching { renderer?.dispose() }
+                runCatching {
+                    if (customImage != null && !customImage.isRecycled) customImage.recycle()
+                }
+            }
         }
     }
 
@@ -311,16 +475,16 @@ internal object BmchLyricsVideoExporter {
         outFile: File,
         bitrate: Int,
         onProgress: (Float) -> Unit,
-    ): LyricsVideoExportError? = withContext(Dispatchers.Main) {
+    ): LyricsVideoExportError? = withContext(Dispatchers.Main.immediate) {
         suspendCancellableCoroutine { cont ->
             val mainHandler = Handler(Looper.getMainLooper())
             val progressHolder = ProgressHolder()
+            val finished = AtomicBoolean(false)
             lateinit var transformer: Transformer
-            var finished = false
 
             val poll = object : Runnable {
                 override fun run() {
-                    if (finished || !cont.isActive) return
+                    if (finished.get() || !cont.isActive) return
                     val state = runCatching { transformer.getProgress(progressHolder) }.getOrNull()
                     if (state == Transformer.PROGRESS_STATE_AVAILABLE) {
                         onProgress((progressHolder.progress / 100f).coerceIn(0f, 1f))
@@ -350,7 +514,7 @@ internal object BmchLyricsVideoExporter {
                 )
                 .addListener(object : Transformer.Listener {
                     override fun onCompleted(composition: Composition, exportResult: ExportResult) {
-                        finished = true
+                        if (!finished.compareAndSet(false, true)) return
                         mainHandler.removeCallbacks(poll)
                         onProgress(1f)
                         if (cont.isActive) cont.resume(null)
@@ -361,7 +525,7 @@ internal object BmchLyricsVideoExporter {
                         exportResult: ExportResult,
                         exportException: ExportException,
                     ) {
-                        finished = true
+                        if (!finished.compareAndSet(false, true)) return
                         mainHandler.removeCallbacks(poll)
                         Log.w(TAG, "Transformer export error", exportException)
                         if (cont.isActive) {
@@ -385,10 +549,16 @@ internal object BmchLyricsVideoExporter {
             mainHandler.postDelayed(poll, PROGRESS_POLL_MS)
 
             cont.invokeOnCancellation {
-                finished = true
-                mainHandler.post {
-                    mainHandler.removeCallbacks(poll)
-                    runCatching { transformer.cancel() }
+                if (finished.compareAndSet(false, true)) {
+                    val cancelBlock = Runnable {
+                        mainHandler.removeCallbacks(poll)
+                        runCatching { transformer.cancel() }
+                    }
+                    if (Looper.myLooper() == Looper.getMainLooper()) {
+                        cancelBlock.run()
+                    } else {
+                        mainHandler.post(cancelBlock)
+                    }
                 }
             }
         }
@@ -451,23 +621,33 @@ internal object BmchLyricsVideoExporter {
         private val segmentStartMs: Long,
         width: Int,
         height: Int,
+        private val transparentBackground: Boolean,
     ) : BitmapOverlay() {
+        private val lock = Any()
+        private val released = AtomicBoolean(false)
         private val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        private val releasedFallback by lazy { Bitmap.createBitmap(4, 4, Bitmap.Config.ARGB_8888) }
         private val canvas = Canvas(bitmap)
         private var lastElapsedMs = Long.MIN_VALUE
 
         override fun getBitmap(presentationTimeUs: Long): Bitmap {
-            val elapsedMs = (presentationTimeUs / 1_000L).coerceAtLeast(0L)
-            if (elapsedMs != lastElapsedMs) {
-                bitmap.eraseColor(Color.BLACK)
-                renderer.drawFrame(canvas, elapsedMs, segmentStartMs)
-                lastElapsedMs = elapsedMs
+            synchronized(lock) {
+                if (released.get() || bitmap.isRecycled) return releasedFallback
+                val elapsedMs = (presentationTimeUs / 1_000L).coerceAtLeast(0L)
+                if (elapsedMs != lastElapsedMs) {
+                    bitmap.eraseColor(if (transparentBackground) Color.TRANSPARENT else Color.BLACK)
+                    renderer.drawFrame(canvas, elapsedMs, segmentStartMs)
+                    lastElapsedMs = elapsedMs
+                }
+                return bitmap
             }
-            return bitmap
         }
 
         fun releaseBitmap() {
-            if (!bitmap.isRecycled) bitmap.recycle()
+            synchronized(lock) {
+                released.set(true)
+                if (!bitmap.isRecycled) bitmap.recycle()
+            }
         }
     }
 

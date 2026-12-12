@@ -12,7 +12,38 @@ const val LYRICS_VIDEO_CLIP_MIN_MS = 3_000L
 /** Extra storage headroom required in cache before starting an encode. */
 const val LYRICS_VIDEO_STORAGE_HEADROOM_BYTES = 50L * 1024L * 1024L
 
-/** Vertical 9:16 resolution presets supported by [BmchLyricsVideoExporter]. */
+/** Curated solid background colors (starting with true AMOLED black). */
+val SOLID_COLOR_PRESETS: List<Int> = listOf(
+    0xFF000000.toInt(),
+    0xFF141118.toInt(),
+    0xFF280912.toInt(),
+    0xFF0D1B2A.toInt(),
+    0xFF1A1423.toInt(),
+    0xFF0F241B.toInt(),
+    0xFF2A1810.toInt(),
+    0xFF1F242D.toInt(),
+)
+
+/** Optional background sources selectable in BMCH Lyrics Video Studio. */
+enum class LyricsVideoBackgroundMode {
+    ANIMATED_COVER,
+    GALLERY_IMAGE,
+    GALLERY_VIDEO,
+    SOLID_COLOR,
+}
+
+/** Supported canvas aspect ratios for exported lyrics videos. */
+enum class LyricsVideoAspectRatio(val labelRatio: String) {
+    PORTRAIT_9_16("9:16"),
+    SQUARE_1_1("1:1");
+
+    fun dimensions(resolution: LyricsVideoResolution): Pair<Int, Int> = when (this) {
+        PORTRAIT_9_16 -> resolution.width to resolution.height
+        SQUARE_1_1 -> resolution.width to resolution.width
+    }
+}
+
+/** Resolution presets supported by [BmchLyricsVideoExporter]. */
 enum class LyricsVideoResolution(
     val width: Int,
     val height: Int,
@@ -27,6 +58,26 @@ enum class LyricsVideoResolution(
 enum class LyricsVideoFrameRate(val fps: Int) {
     FPS_30(30),
     FPS_60(60),
+}
+
+/** Complete configuration bundle shared by preview and MP4 export. */
+data class LyricsVideoExportConfig(
+    val resolution: LyricsVideoResolution = LyricsVideoResolution.FHD_1080,
+    val frameRate: LyricsVideoFrameRate = LyricsVideoFrameRate.FPS_30,
+    val aspectRatio: LyricsVideoAspectRatio = LyricsVideoAspectRatio.PORTRAIT_9_16,
+    val backgroundMode: LyricsVideoBackgroundMode = LyricsVideoBackgroundMode.ANIMATED_COVER,
+    val customMediaUri: String? = null,
+    val solidColorArgb: Int = SOLID_COLOR_PRESETS.first(),
+    val backgroundBlur: Float = 0.35f,
+    val backgroundDim: Float = 0.40f,
+    val lyricFontScale: Float = 1.0f,
+    val includeTranslation: Boolean = false,
+    val includeWatermark: Boolean = true,
+    val includeAudio: Boolean = true,
+    val blurUnfocusedLines: Boolean = true,
+    val animatedBackdrop: Boolean = true,
+) {
+    fun outputDimensions(): Pair<Int, Int> = aspectRatio.dimensions(resolution)
 }
 
 /** Closed `[startMs, endMs]` slice of the song to render and mux into the video. */
@@ -89,10 +140,12 @@ fun estimateLyricsVideoRequiredBytes(
     resolution: LyricsVideoResolution,
     frameRate: LyricsVideoFrameRate,
     durationMs: Long,
+    aspectRatio: LyricsVideoAspectRatio = LyricsVideoAspectRatio.PORTRAIT_9_16,
 ): Long {
     val clampedMs = durationMs.coerceAtLeast(1_000L)
     val fpsMultiplier = if (frameRate == LyricsVideoFrameRate.FPS_60) 1.35 else 1.0
-    val videoBps = resolution.bitrateBps30Fps * fpsMultiplier
+    val ratioScale = if (aspectRatio == LyricsVideoAspectRatio.SQUARE_1_1) 0.7 else 1.0
+    val videoBps = resolution.bitrateBps30Fps * fpsMultiplier * ratioScale
     val audioBps = 192_000.0
     val rawBytes = ((videoBps + audioBps) / 8.0) * (clampedMs / 1000.0)
     return (rawBytes * 1.15).toLong().coerceAtLeast(256_000L)

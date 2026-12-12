@@ -130,7 +130,7 @@ class LyricsProviderManagementTest {
         var emissions = 0
         val job = launch(UnconfinedTestDispatcher(testScheduler)) {
             lyricsSettingChanges(
-                syncedLyrics = synced,
+                synced = synced,
                 sources = sources,
                 order = order,
                 prioritizeSyllableSync = prioritize,

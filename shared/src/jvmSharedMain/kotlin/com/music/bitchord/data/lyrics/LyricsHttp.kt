@@ -48,7 +48,7 @@ internal fun lyricsGetOrThrow(url: String): String? {
     try {
         lyricsHttpClient.newCall(request).execute().use { response ->
             return when {
-                response.isSuccessful -> response.body?.string()
+                response.isSuccessful -> response.body.string()
                 response.code == 404 || response.code == 204 || response.code == 410 -> null
                 else -> throw LyricsFetchException(statusCode = response.code)
             }

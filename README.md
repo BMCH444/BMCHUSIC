@@ -12,9 +12,9 @@
 
 ## Install on iPhone
 
-**[Step-by-step USB guide for Windows and Mac](docs/IOS-USB.md)** · [iPhone builds](https://github.com/BMCH444/BMCHUSIC/actions?query=branch%3Aios)
+**[Step-by-step USB guide for Linux, Windows and Mac](docs/IOS-USB.md)** · [iPhone builds](https://github.com/BMCH444/BMCHUSIC/actions?query=branch%3Aios)
 
-This branch adds a native SwiftUI app for iOS 16+ in [ios/](ios/). Search for music, import audio files, save favorites and control playback from the Lock Screen. Windows users can sign the temporary unsigned IPA locally. Mac users can open the Xcode project directly. Free Apple signing normally needs renewal every seven days.
+This branch adds a native SwiftUI app for iOS 16+ in [ios/](ios/). Search for music, import audio files, save favorites and control playback from the Lock Screen. On [Linux](docs/IOS-USB.md#linux), use iloader to sign the IPA and install it over USB. On Windows, use Sideloadly. Mac users can open the Xcode project directly. Free Apple signing normally needs renewal every seven days.
 
 ## Android app
 

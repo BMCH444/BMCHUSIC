@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">全部新增到播放列表</string>
     <string name="mixes_yours">你的混音</string>
     <string name="mixes_none">暫無混音。繼續收聽，YouTube Music 會為你生成混音。</string>
+    <string name="audio_effects">音效與速度</string>
+    <string name="pocket_lock">防誤觸鎖定</string>
+    <string name="pocket_lock_unlock_hint">連點兩下以解鎖控制項</string>
+    <string name="pocket_lock_enabled">防誤觸鎖定已開啟</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">僅儲存給這首歌曲</string>
+    <string name="lyrics_offset_use_global">使用全域時軸微調</string>
 </resources>

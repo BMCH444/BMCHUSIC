@@ -209,4 +209,11 @@
     <string name="add_to_queue">הוסף לתור</string>
     <string name="mixes_yours">המיקסים שלך</string>
     <string name="mixes_none">עדיין אין מיקסים. המשיכו להאזין ו-YouTube Music ייצור עבורכם מיקסים.</string>
+    <string name="audio_effects">אפקטי סאונד</string>
+    <string name="pocket_lock">נעילת כיס</string>
+    <string name="pocket_lock_unlock_hint">הקש פעמיים לשחרור הפקדים</string>
+    <string name="pocket_lock_enabled">נעילת כיס פעילה</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">שמור לשיר זה בלבד</string>
+    <string name="lyrics_offset_use_global">משתמש בתזמון הגלובלי</string>
 </resources>

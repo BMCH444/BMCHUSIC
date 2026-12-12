@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">Tümünü çalma listesine ekle</string>
     <string name="mixes_yours">Mikslerin</string>
     <string name="mixes_none">Henüz miks yok. Dinlemeye devam et, YouTube Music senin için miksler oluşturacak.</string>
+    <string name="audio_effects">Ses Efektleri</string>
+    <string name="pocket_lock">Cep kilidi</string>
+    <string name="pocket_lock_unlock_hint">Kilidi açmak için çift dokunun</string>
+    <string name="pocket_lock_enabled">Cep kilidi etkin</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Yalnızca bu şarkı için kaydet</string>
+    <string name="lyrics_offset_use_global">Genel zamanlama kullanılıyor</string>
 </resources>

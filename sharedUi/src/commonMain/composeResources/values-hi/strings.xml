@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">सभी को प्लेलिस्ट में जोड़ें</string>
     <string name="mixes_yours">आपके मिक्स</string>
     <string name="mixes_none">अभी कोई मिक्स नहीं है। सुनते रहें, YouTube Music आपके लिए मिक्स बनाएगा।</string>
+    <string name="audio_effects">साउंड इफ़ेक्ट्स</string>
+    <string name="pocket_lock">पॉकेट लॉक</string>
+    <string name="pocket_lock_unlock_hint">नियंत्रण अनलॉक करने के लिए दो बार टैप करें</string>
+    <string name="pocket_lock_enabled">पॉकेट लॉक सक्रिय</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">केवल इस गाने के लिए सहेजें</string>
+    <string name="lyrics_offset_use_global">वैश्विक समय उपयोग में है</string>
 </resources>

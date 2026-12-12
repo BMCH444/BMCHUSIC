@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">Добавить все в плейлист</string>
     <string name="mixes_yours">Ваши миксы</string>
     <string name="mixes_none">Миксов пока нет. Продолжайте слушать, и YouTube Music создаст их для вас.</string>
+    <string name="audio_effects">Звуковые эффекты</string>
+    <string name="pocket_lock">Карманная блокировка</string>
+    <string name="pocket_lock_unlock_hint">Нажмите дважды для разблокировки</string>
+    <string name="pocket_lock_enabled">Карманная блокировка включена</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Сохранить только для этого трека</string>
+    <string name="lyrics_offset_use_global">Используется общий сдвиг</string>
 </resources>

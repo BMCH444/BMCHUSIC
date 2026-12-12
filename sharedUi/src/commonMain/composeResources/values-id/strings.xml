@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">Tambahkan semua ke playlist</string>
     <string name="mixes_yours">Mix Anda</string>
     <string name="mixes_none">Belum ada mix. Terus dengarkan dan YouTube Music akan membuatkannya untuk Anda.</string>
+    <string name="audio_effects">Efek Suara</string>
+    <string name="pocket_lock">Kunci saku</string>
+    <string name="pocket_lock_unlock_hint">Ketuk dua kali untuk membuka kontrol</string>
+    <string name="pocket_lock_enabled">Kunci saku aktif</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Simpan khusus lagu ini saja</string>
+    <string name="lyrics_offset_use_global">Menggunakan waktu global</string>
 </resources>

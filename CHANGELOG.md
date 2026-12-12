@@ -1,5 +1,22 @@
 # Changelog
 
+## v1.4.0 (`versionCode = 7`)
+
+### Added
+- **Eco & Battery Saver Mode:** Added **Settings → Battery & performance** with manual Eco toggle and optional **Follow Android Battery Saver** (`PowerManager.ACTION_POWER_SAVE_MODE_CHANGED` live listener). Eco throttles expensive blurs, idle shimmer/reveal animations, and network prefetching to extend battery life and keep devices cool.
+- **Sound Effects Studio & A–B Section Loop:** Added **Sound Effects** (`AudioEffectsSheet`) accessible from Settings, the player menu, and the queue header, featuring **Speed** (`0.50x–2.00x`), **Pitch** (`0.50x–2.00x`), stereo Freeverb **Reverb** (`ReverbAudioProcessor` in `DspChain` with limiter integration and bit-perfect bypass), quick presets (*Normal*, *Slowed + Reverb*, *Nightcore*, *Concert Hall*), and **A–B section loop** with scrubber highlight, end-ticks, and tappable `A–B` badge.
+- **BMCH Lyrics Video Pro:** Added custom **Photo** (`GALLERY_IMAGE`), **Video** (`GALLERY_VIDEO`), and **Solid color** (`SOLID_COLOR`) backgrounds, background blur and dim sliders, `9:16` Story and `1:1` Square aspect ratio modes, adjustable lyric font scale, Media3 GPU effects pipeline, and BiDi Arabic rendering improvements.
+- **Direct Player Queue Controls & Pocket Lock:** Added optional **Shuffle & repeat buttons in player** directly flanking transport controls, plus **Pocket Lock** overlay in the player (`SongActionsMenu` / Now Playing) that blocks accidental screen touches and unlocks cleanly via double-tap.
+- **Local Crash Reports & Per-Song Lyrics Timing:** Added local-only `CrashReporter` + **Settings → Miscellaneous → Crash reports** (`CrashReportsScreen`) to view, copy, share, and clear uncaught crash logs offline, plus per-song vs. global **Lyrics timing offset** in `LyricsOffsetSheet`.
+- **Lyrics Appearance:** Added **Lyrics text size** (*Small*, *Default*, *Large*, *Extra large*) and **Lyrics alignment** (*Auto*, *Center*) in Settings.
+- **Automated Regression Suite:** Added `V14FeaturesAndRegressionTest` covering `ReverbAudioProcessor`, `dspNeedsLimiter`, `AbLoop`, Eco/preset settings, exclusive DAC wake lock gating, metered/Eco cache prefetching, `CrashReporter`, and Lyrics Video Pro configuration.
+
+### Changed & Fixed
+- **Full-Bleed Official Logo:** Cropped and rebuilt `Logo.png`, Play Store icon, `bmchusic_logo`, monochrome icon, and splash assets full-bleed across all densities so launchers no longer show an unwanted black frame.
+- **Battery, Memory & Playback Stability:** Eliminated idle 150 ms playback-position polling, made the second crossfade `spare` ExoPlayer lazy until crossfade or Automix actually needs it, gated `WAKE_MODE_LOCAL` to active USB/DAP exclusive DAC output, integrated `ComponentCallbacks2.onTrimMemory` image/LRU trimming, and resolved race/cancel bugs in `PlaybackService`, `CrossfadeController`, `BmchLyricsVideoExporter`, `BmchLyricsVideoRenderer`, `BmchLyricsVideoSheet`, `LyricsProvidersScreen` drag reordering, and RTL collapsed header/lyrics transitions.
+- **Mini-Player & Nav Pill:** Added horizontal swipe track-skip gesture with rubber-band spring feedback and a zero-recomposition draw-phase bottom progress hairline on both the floating `MiniPlayer` and `GlassNavBar`.
+- **21-Locale Parity:** Translated and validated all 66 new app strings and 7 `sharedUi` strings cleanly across every supported locale.
+
 ## v1.3.1 (`versionCode = 6`)
 
 ### Fixed

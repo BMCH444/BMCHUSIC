@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">Alle zur Playlist hinzufügen</string>
     <string name="mixes_yours">Deine Mixe</string>
     <string name="mixes_none">Noch keine Mixe. Hör weiter Musik, dann erstellt YouTube Music welche für dich.</string>
+    <string name="audio_effects">Klangeffekte</string>
+    <string name="pocket_lock">Taschensperre</string>
+    <string name="pocket_lock_unlock_hint">Doppeltippen zum Entsperren</string>
+    <string name="pocket_lock_enabled">Taschensperre aktiv</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Nur für diesen Titel speichern</string>
+    <string name="lyrics_offset_use_global">Globales Timing verwenden</string>
 </resources>

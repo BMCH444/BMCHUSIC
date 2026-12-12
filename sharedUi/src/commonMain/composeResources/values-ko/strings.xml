@@ -287,4 +287,11 @@
     <string name="queue_download">다운로드</string>
     <string name="queue_selection_remove">제거</string>
     <string name="queue_add_all_to_playlist">모두 재생목록에 추가</string>
+    <string name="audio_effects">사운드 효과</string>
+    <string name="pocket_lock">포켓 잠금</string>
+    <string name="pocket_lock_unlock_hint">두 번 탭하여 잠금 해제</string>
+    <string name="pocket_lock_enabled">포켓 잠금 활성화됨</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">이 곡에만 저장</string>
+    <string name="lyrics_offset_use_global">전체 타이밍 사용 중</string>
 </resources>

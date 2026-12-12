@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">すべてプレイリストに追加</string>
     <string name="mixes_yours">あなたのミックス</string>
     <string name="mixes_none">まだミックスはありません。聴き続けると、YouTube Music があなた向けのミックスを作成します。</string>
+    <string name="audio_effects">サウンドエフェクト</string>
+    <string name="pocket_lock">ポケットロック</string>
+    <string name="pocket_lock_unlock_hint">ダブルタップでロック解除</string>
+    <string name="pocket_lock_enabled">ポケットロック有効</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">この曲のみに保存</string>
+    <string name="lyrics_offset_use_global">全体のタイミングを使用中</string>
 </resources>

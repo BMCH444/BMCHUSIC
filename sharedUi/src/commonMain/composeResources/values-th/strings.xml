@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">เพิ่มทั้งหมดลงเพลย์ลิสต์</string>
     <string name="mixes_yours">มิกซ์ของคุณ</string>
     <string name="mixes_none">ยังไม่มีมิกซ์ ฟังต่อไปแล้ว YouTube Music จะสร้างมิกซ์ให้คุณ</string>
+    <string name="audio_effects">เอฟเฟกต์เสียง</string>
+    <string name="pocket_lock">ล็อกกันสัมผัส</string>
+    <string name="pocket_lock_unlock_hint">แตะสองครั้งเพื่อปลดล็อกปุ่มควบคุม</string>
+    <string name="pocket_lock_enabled">เปิดใช้ล็อกกันสัมผัสแล้ว</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">บันทึกเฉพาะเพลงนี้เท่านั้น</string>
+    <string name="lyrics_offset_use_global">ใช้เวลาซิงก์ส่วนกลาง</string>
 </resources>

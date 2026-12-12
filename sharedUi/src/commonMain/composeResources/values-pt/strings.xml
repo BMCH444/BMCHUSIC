@@ -209,4 +209,11 @@
     <string name="queue_add_all_to_playlist">Adicionar todas à playlist</string>
     <string name="mixes_yours">Seus mixes</string>
     <string name="mixes_none">Ainda não há mixes. Continue ouvindo e o YouTube Music criará alguns para você.</string>
+    <string name="audio_effects">Efeitos sonoros</string>
+    <string name="pocket_lock">Bloqueio de bolso</string>
+    <string name="pocket_lock_unlock_hint">Toque duas vezes para desbloquear</string>
+    <string name="pocket_lock_enabled">Bloqueio de bolso ativo</string>
+    <string name="ab_loop_badge">A–B</string>
+    <string name="lyrics_offset_per_song">Guardar apenas para esta música</string>
+    <string name="lyrics_offset_use_global">A usar temporização global</string>
 </resources>

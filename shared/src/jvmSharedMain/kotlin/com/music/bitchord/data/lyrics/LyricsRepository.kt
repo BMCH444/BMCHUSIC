@@ -116,7 +116,7 @@ object LyricsRepository {
         },
     )
 
-    internal fun clearCache() {
+    fun clearCache() {
         resultCache.clear()
         inFlightFetches.values.forEach { it.deferred.cancel() }
         inFlightFetches.clear()

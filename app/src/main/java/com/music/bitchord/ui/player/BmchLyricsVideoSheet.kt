@@ -86,6 +86,8 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+private val VIDEO_CARD_SHAPE = RoundedCornerShape(16.dp)
+
 /**
  * Studio sheet for configuring, previewing, rendering, saving, and sharing a
  * vertical 9:16 BMCH Lyrics Video clip from up to 30 seconds of a song.
@@ -407,7 +409,7 @@ internal fun BmchLyricsVideoSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(ROW_SHAPE)
+                    .clip(VIDEO_CARD_SHAPE)
                     .background(Color.White.copy(alpha = 0.06f))
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -487,7 +489,7 @@ internal fun BmchLyricsVideoSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(ROW_SHAPE)
+                    .clip(VIDEO_CARD_SHAPE)
                     .background(Color.White.copy(alpha = 0.06f))
                     .padding(horizontal = 14.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -776,7 +778,7 @@ private fun ErrorBanner(message: String) {
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(ROW_SHAPE)
+            .clip(VIDEO_CARD_SHAPE)
             .background(Color(0x33FF5252))
             .padding(horizontal = 12.dp, vertical = 10.dp),
     ) {

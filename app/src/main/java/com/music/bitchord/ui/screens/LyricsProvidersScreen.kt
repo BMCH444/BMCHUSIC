@@ -343,7 +343,7 @@ private fun PreferredOptionRow(
             .fillMaxWidth()
             .clickable(onClick = onClick)
             .heightIn(min = 48.dp)
-            .padding(start = ROW_INSET + 12.dp, end = ROW_INSET, vertical = 10.dp),
+            .padding(start = ROW_INSET + 12.dp, end = ROW_INSET, top = 10.dp, bottom = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.1 (`versionCode = 6`)
+
+### Fixed
+- **Startup & Playback Crash Fix:** Isolated per-provider HTTP/network errors in `LyricsRepository.SharedDocuments` inside a supervisor-backed, reference-counted `kotlin.Result` wrapper and switched `LyricsRepository` and `LyricsPlus` from `coroutineScope` to `supervisorScope`, preventing failed or timed-out lyrics mirrors from cancelling sibling lookups or crashing `PlaybackService` / `MainViewModel` on app launch.
+- **Concurrent Lookup Race & Caller Guards:** Synchronized in-flight lyrics deduplication in `LyricsRepository.awaitDeduped` so cancelling one caller does not abort a shared request for another, and added cancellation-preserving exception guards around `LyricsRepository.lyrics` calls in `MainViewModel` and `PlaybackService`.
+- **Android 12+ Dark-Mode Splash & Upgrade Safety:** Added `values-night-v31/themes.xml` so Android 12+ dark mode inherits the native adaptive splash icon properly, replaced the raw color background layer in `splash_background_legacy.xml` with an explicit `<shape>`, and added `AppIcon.ensureDefaultEnabled` on startup for users upgrading from `v1.2.1` alternate launcher icon aliases.
+
 ## v1.3.0 (`versionCode = 5`)
 
 ### Added

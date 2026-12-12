@@ -2,8 +2,8 @@ package com.music.bitchord.data.lyrics
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -48,14 +48,20 @@ object LyricsPlus {
         album: String? = null,
         isrc: String? = null,
         get: suspend (String) -> String? = { lyricsGet(it) },
-    ): List<LyricLine>? = coroutineScope {
+    ): List<LyricLine>? = supervisorScope {
         val hosts = lastGood.get()
             ?.let { listOf(it) + MIRRORS.filterNot { mirror -> mirror == it } }
             ?: MIRRORS
 
         val pending = hosts.map { host ->
             host to async(Dispatchers.IO) {
-                runCatching { fetch(host, title, artist, durationMs, album, isrc, get) }
+                try {
+                    kotlin.Result.success(fetch(host, title, artist, durationMs, album, isrc, get))
+                } catch (c: kotlinx.coroutines.CancellationException) {
+                    throw c
+                } catch (e: Throwable) {
+                    kotlin.Result.failure(e)
+                }
             }
         }.toMutableList()
 
@@ -74,7 +80,7 @@ object LyricsPlus {
                     onSuccess = { lines ->
                         if (!lines.isNullOrEmpty()) {
                             lastGood.set(host)
-                            return@coroutineScope lines
+                            return@supervisorScope lines
                         }
                         anyCleanMiss = true
                     },

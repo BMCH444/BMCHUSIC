@@ -25,5 +25,25 @@ enum class AppIcon(val alias: String, val iconRes: Int, val labelRes: Int, val p
                 PackageManager.DONT_KILL_APP,
             )
         }
+
+        /**
+         * Ensures the primary [Default] launcher alias is enabled on startup so users
+         * upgrading from builds that previously selected a removed alternate alias
+         * retain a launchable entry.
+         */
+        fun ensureDefaultEnabled(context: Context) {
+            val pm = context.packageManager
+            val state = pm.getComponentEnabledSetting(Default.component(context))
+            if (state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED ||
+                state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER ||
+                state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_UNTIL_USED
+            ) {
+                pm.setComponentEnabledSetting(
+                    Default.component(context),
+                    PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
+                    PackageManager.DONT_KILL_APP,
+                )
+            }
+        }
     }
 }

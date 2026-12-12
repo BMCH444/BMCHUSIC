@@ -2273,15 +2273,21 @@ class PlaybackService : MediaLibraryService() {
             // Only timed lines say when a loop is sung; the file's plain words can't.
             song.localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
                 ?.takeIf(EmbeddedLyrics::isSynced)
-                ?: LyricsRepository.lyrics(
-                    videoId = song.videoId,
-                    title = song.title,
-                    artist = song.artist,
-                    durationMs = durationMs,
-                    album = song.albumName,
-                    sources = plan.sources,
-                    order = plan.order,
-                )?.lines
+                ?: try {
+                    LyricsRepository.lyrics(
+                        videoId = song.videoId,
+                        title = song.title,
+                        artist = song.artist,
+                        durationMs = durationMs,
+                        album = song.albumName,
+                        sources = plan.sources,
+                        order = plan.order,
+                    )?.lines
+                } catch (c: CancellationException) {
+                    throw c
+                } catch (_: Throwable) {
+                    null
+                }
         }
     }
 
@@ -8802,16 +8808,22 @@ class PlaybackService : MediaLibraryService() {
             }
             var lines: List<LyricLine>? = embedded?.takeIf(EmbeddedLyrics::isSynced)
             if (lines == null) {
-                val found = LyricsRepository.lyrics(
-                    videoId = currentSong.videoId,
-                    title = currentSong.title,
-                    artist = currentSong.artist,
-                    durationMs = trackDurationMs,
-                    album = currentSong.albumName,
-                    sources = plan.sources,
-                    order = plan.order,
-                    prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
-                )
+                val found = try {
+                    LyricsRepository.lyrics(
+                        videoId = currentSong.videoId,
+                        title = currentSong.title,
+                        artist = currentSong.artist,
+                        durationMs = trackDurationMs,
+                        album = currentSong.albumName,
+                        sources = plan.sources,
+                        order = plan.order,
+                        prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
+                    )
+                } catch (c: CancellationException) {
+                    throw c
+                } catch (_: Throwable) {
+                    null
+                }
                 lines = found?.lines?.takeIf(EmbeddedLyrics::isSynced) ?: embedded ?: found?.lines
             }
             withContext(Dispatchers.Main) {

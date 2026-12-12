@@ -448,24 +448,30 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 lyricsFor = null
                 return@launch
             }
-            val found = LyricsRepository.lyrics(
-                videoId = videoId,
-                title = title,
-                artist = artist,
-                durationMs = durationMs,
-                album = album,
-                sources = sources,
-                order = plan.order,
-                prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
-                onSourceStarted = { source -> providerStarted(generation, source) },
-                onSourceResult = { source, result ->
-                    providerFinished(generation, source, result)
-                },
-                onSourceError = { source ->
-                    providerErrored(generation, source)
-                },
-                onSourceCancelled = { source -> providerCancelled(generation, source) },
-            )
+            val found = try {
+                LyricsRepository.lyrics(
+                    videoId = videoId,
+                    title = title,
+                    artist = artist,
+                    durationMs = durationMs,
+                    album = album,
+                    sources = sources,
+                    order = plan.order,
+                    prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
+                    onSourceStarted = { source -> providerStarted(generation, source) },
+                    onSourceResult = { source, result ->
+                        providerFinished(generation, source, result)
+                    },
+                    onSourceError = { source ->
+                        providerErrored(generation, source)
+                    },
+                    onSourceCancelled = { source -> providerCancelled(generation, source) },
+                )
+            } catch (c: CancellationException) {
+                throw c
+            } catch (_: Throwable) {
+                null
+            }
             if (generation != lyricsGeneration) return@launch
             val rememberedResult = plan.rememberedForSong?.let(lyricsProviderResults::get)
             val picked = selectedLyricsSource?.let(lyricsProviderResults::get)
@@ -525,22 +531,28 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     ) {
         if (manualLyricsJobs[source]?.isActive == true) return
         manualLyricsJobs[source] = viewModelScope.launch {
-            LyricsRepository.lyrics(
-                videoId = request.videoId,
-                title = request.title,
-                artist = request.artist,
-                durationMs = request.durationMs,
-                album = request.album,
-                sources = setOf(source),
-                order = listOf(source),
-                prioritizeSyllableSync = false,
-                onSourceStarted = { provider -> providerStarted(generation, provider) },
-                onSourceResult = { provider, result ->
-                    providerFinished(generation, provider, result, persistOnSelect = true, videoId = request.videoId)
-                },
-                onSourceError = { provider -> providerErrored(generation, provider) },
-                onSourceCancelled = { provider -> providerCancelled(generation, provider) },
-            )
+            try {
+                LyricsRepository.lyrics(
+                    videoId = request.videoId,
+                    title = request.title,
+                    artist = request.artist,
+                    durationMs = request.durationMs,
+                    album = request.album,
+                    sources = setOf(source),
+                    order = listOf(source),
+                    prioritizeSyllableSync = false,
+                    onSourceStarted = { provider -> providerStarted(generation, provider) },
+                    onSourceResult = { provider, result ->
+                        providerFinished(generation, provider, result, persistOnSelect = true, videoId = request.videoId)
+                    },
+                    onSourceError = { provider -> providerErrored(generation, provider) },
+                    onSourceCancelled = { provider -> providerCancelled(generation, provider) },
+                )
+            } catch (c: CancellationException) {
+                throw c
+            } catch (_: Throwable) {
+                providerErrored(generation, source)
+            }
         }
     }
 

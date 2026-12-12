@@ -7,10 +7,9 @@ import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
-import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.supervisorScope
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Collections
-import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicInteger
 
 /**
@@ -106,8 +105,11 @@ object LyricsRepository {
         val waiters = AtomicInteger(0)
     }
 
+    private val DEFAULT_DOCUMENT_GETTER: (String) -> String? = ::lyricsGetOrThrow
     private val fetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val inFlightFetches = ConcurrentHashMap<ResultCacheKey, InFlightFetch>()
+    private val inFlightLock = Any()
+    private val inFlightFetches = HashMap<ResultCacheKey, InFlightFetch>()
+    private val sharedDocuments = SharedDocuments(fetchScope, DEFAULT_DOCUMENT_GETTER)
 
     private const val RESULT_CACHE_SIZE = 64
     private val resultCache: MutableMap<ResultCacheKey, FetchOutcome> = Collections.synchronizedMap(
@@ -118,8 +120,11 @@ object LyricsRepository {
 
     fun clearCache() {
         resultCache.clear()
-        inFlightFetches.values.forEach { it.deferred.cancel() }
-        inFlightFetches.clear()
+        val toCancel = synchronized(inFlightLock) {
+            inFlightFetches.values.map { it.deferred }.also { inFlightFetches.clear() }
+        }
+        toCancel.forEach { it.cancel() }
+        sharedDocuments.cancelAll()
         isrcs.clear()
     }
 
@@ -144,52 +149,90 @@ object LyricsRepository {
         onSourceError: ((LyricsSource) -> Unit)? = null,
         /** Lets callers turn a cancelled race loser back into "not fetched". */
         onSourceCancelled: ((LyricsSource) -> Unit)? = null,
-    ): Result? = coroutineScope {
+    ): Result? = lyricsWithDocumentGetter(
+        videoId = videoId,
+        title = title,
+        artist = artist,
+        durationMs = durationMs,
+        album = album,
+        sources = sources,
+        order = order,
+        prioritizeSyllableSync = prioritizeSyllableSync,
+        isrc = isrc,
+        onSourceStarted = onSourceStarted,
+        onSourceResult = onSourceResult,
+        onSourceError = onSourceError,
+        onSourceCancelled = onSourceCancelled,
+        documentGetter = DEFAULT_DOCUMENT_GETTER,
+    )
+
+    internal suspend fun lyricsWithDocumentGetter(
+        videoId: String,
+        title: String,
+        artist: String,
+        durationMs: Long,
+        album: String? = null,
+        sources: Set<LyricsSource> = LyricsSource.entries.toSet(),
+        order: List<LyricsSource> = LyricsSource.entries,
+        prioritizeSyllableSync: Boolean = false,
+        isrc: String? = null,
+        onSourceStarted: ((LyricsSource) -> Unit)? = null,
+        onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
+        onSourceError: ((LyricsSource) -> Unit)? = null,
+        onSourceCancelled: ((LyricsSource) -> Unit)? = null,
+        useCache: Boolean = true,
+        documentGetter: (String) -> String? = DEFAULT_DOCUMENT_GETTER,
+    ): Result? {
         val sequence = (order + LyricsSource.offered)
             .distinct()
             .filter { it in sources && !it.hidden }
-        if (sequence.isEmpty()) return@coroutineScope null
+        if (sequence.isEmpty()) return null
 
         val searchTitle = title.forLyricsSearch()
         val searchArtist = artist.artistForLyricsSearch()
 
         val known = isrc?.takeIf { it.isNotBlank() } ?: isrcs[videoId]
-        val hit = if (known == null) {
-            identify(videoId, searchTitle, searchArtist, durationMs, album, sequence)
-        } else {
-            null
-        }
-        val recording = known ?: hit?.isrc?.takeIf { it.isNotBlank() }
-        val documents = SharedDocuments(this)
-
-        lyricsWithOutcomes(
-            sequence = sequence,
-            videoId = videoId,
-            searchTitle = searchTitle,
-            searchArtist = searchArtist,
-            durationMs = durationMs,
-            prioritizeSyllableSync = prioritizeSyllableSync,
-            onSourceStarted = onSourceStarted,
-            onSourceResult = onSourceResult,
-            onSourceError = onSourceError,
-            onSourceCancelled = onSourceCancelled,
-            useCache = true,
-            fetchSource = { source ->
-                val found = fetch(
-                    source,
-                    videoId,
-                    searchTitle,
-                    searchArtist,
-                    durationMs,
-                    album,
-                    recording,
-                    hit,
-                    documents::get,
+        val ownsDocuments = documentGetter !== DEFAULT_DOCUMENT_GETTER
+        val documents = if (ownsDocuments) SharedDocuments(fetchScope, documentGetter) else sharedDocuments
+        return try {
+            val hit = if (known == null) {
+                identify(videoId, searchTitle, searchArtist, durationMs, album, sequence, documents)
+            } else {
+                null
+            }
+            val recording = known ?: hit?.isrc?.takeIf { it.isNotBlank() }
+            supervisorScope {
+                lyricsWithOutcomes(
+                    sequence = sequence,
+                    videoId = videoId,
+                    searchTitle = searchTitle,
+                    searchArtist = searchArtist,
+                    durationMs = durationMs,
+                    prioritizeSyllableSync = prioritizeSyllableSync,
+                    onSourceStarted = onSourceStarted,
+                    onSourceResult = onSourceResult,
+                    onSourceError = onSourceError,
+                    onSourceCancelled = onSourceCancelled,
+                    useCache = useCache,
+                    fetchSource = { source ->
+                        val found = fetch(
+                            source,
+                            videoId,
+                            searchTitle,
+                            searchArtist,
+                            durationMs,
+                            album,
+                            recording,
+                            hit,
+                            documents::get,
+                            documentGetter,
+                        )
+                        if (found != null) FetchOutcome.Hit(found) else FetchOutcome.Miss
+                    },
                 )
-                if (found != null) FetchOutcome.Hit(found) else FetchOutcome.Miss
-            },
-        ).also {
-            documents.cancel()
+            }
+        } finally {
+            if (ownsDocuments && !useCache) documents.cancelAll()
         }
     }
 
@@ -206,7 +249,7 @@ object LyricsRepository {
         onSourceCancelled: ((LyricsSource) -> Unit)? = null,
         useCache: Boolean = true,
         fetchSource: suspend (LyricsSource) -> FetchOutcome,
-    ): Result? = coroutineScope {
+    ): Result? = supervisorScope {
         val racing: List<Pair<LyricsSource, Deferred<Result?>>> = sequence.map { source ->
             val startMode = if (source == LyricsSource.GENIUS) CoroutineStart.LAZY else CoroutineStart.DEFAULT
             source to async(Dispatchers.IO, start = startMode) {
@@ -274,8 +317,9 @@ object LyricsRepository {
         key: ResultCacheKey,
         block: suspend () -> FetchOutcome,
     ): FetchOutcome {
-        val entry = inFlightFetches.computeIfAbsent(key) {
-            val created = InFlightFetch(
+        val entry = synchronized(inFlightLock) {
+            val existing = inFlightFetches[key]?.takeUnless { it.deferred.isCancelled }
+            val active = existing ?: InFlightFetch(
                 fetchScope.async(start = CoroutineStart.LAZY) {
                     try {
                         block()
@@ -285,19 +329,31 @@ object LyricsRepository {
                         FetchOutcome.Error(e)
                     }
                 },
-            )
-            created.deferred.invokeOnCompletion { inFlightFetches.remove(key, created) }
-            created
+            ).also { created ->
+                inFlightFetches[key] = created
+                created.deferred.invokeOnCompletion {
+                    synchronized(inFlightLock) {
+                        if (inFlightFetches[key] === created) inFlightFetches.remove(key)
+                    }
+                }
+            }
+            active.waiters.incrementAndGet()
+            active
         }
-        entry.waiters.incrementAndGet()
         return try {
             entry.deferred.start()
             entry.deferred.await()
         } finally {
-            if (entry.waiters.decrementAndGet() <= 0) {
-                entry.deferred.cancel()
-                inFlightFetches.remove(key, entry)
+            val shouldCancel = synchronized(inFlightLock) {
+                val remaining = entry.waiters.decrementAndGet()
+                if (remaining <= 0) {
+                    if (inFlightFetches[key] === entry) inFlightFetches.remove(key)
+                    true
+                } else {
+                    false
+                }
             }
+            if (shouldCancel) entry.deferred.cancel()
         }
     }
 
@@ -343,6 +399,7 @@ object LyricsRepository {
         hit: BiniLyrics.Hit?,
         /** Fetches a document once per lookup, however many sources want it. */
         get: suspend (String) -> String?,
+        directGet: (String) -> String? = DEFAULT_DOCUMENT_GETTER,
     ): List<LyricLine>? {
         val found = when (source) {
             LyricsSource.LRC_RED -> LrcRed.lyrics(title, artist, durationMs, isrc, get)
@@ -355,11 +412,11 @@ object LyricsRepository {
                     ?.also { remember(videoId, it.isrc) }
                     ?.lines
             LyricsSource.UNISON -> Unison.lyrics(title, artist, durationMs, album, get)
-            LyricsSource.SIMP_MUSIC -> SimpMusicLyrics.lyrics(videoId, durationMs, ::lyricsGetOrThrow)
+            LyricsSource.SIMP_MUSIC -> SimpMusicLyrics.lyrics(videoId, durationMs, directGet)
             LyricsSource.YOUTUBE_TRANSCRIPT -> YouTubeTranscriptLyrics.lyricsOrThrow(videoId)
             LyricsSource.YOUTUBE_MUSIC -> YouTubeMusicLyrics.lyricsOrThrow(videoId)
             LyricsSource.LRCLIB -> LrcLib.lyricsOrThrow(title, artist, durationMs)
-            LyricsSource.KUGOU -> KuGou.lyrics(title, artist, durationMs, album, ::lyricsGetOrThrow)
+            LyricsSource.KUGOU -> KuGou.lyrics(title, artist, durationMs, album, directGet)
             LyricsSource.MEGALOBIZ -> Megalobiz.lyrics(title, artist)
             LyricsSource.GENIUS -> Genius.lyricsOrThrow(title, artist)
         }
@@ -402,10 +459,17 @@ object LyricsRepository {
         durationMs: Long,
         album: String?,
         sequence: List<LyricsSource>,
+        documents: SharedDocuments,
     ): BiniLyrics.Hit? {
         if (LyricsSource.BINI_LYRICS !in sequence) return null
         val hit = withTimeoutOrNull(IDENTIFY_TIMEOUT_MS) {
-            runCatching { BiniLyrics.identify(title, artist, durationMs, album) }.getOrNull()
+            try {
+                BiniLyrics.identify(title, artist, durationMs, album) { documents.get(it) }
+            } catch (c: CancellationException) {
+                throw c
+            } catch (_: Throwable) {
+                null
+            }
         }
         if (hit == null) return null
         remember(videoId, hit.isrc)
@@ -444,12 +508,71 @@ object LyricsRepository {
      * source's, so the source that started it losing the race doesn't take
      * the other one's copy down with it; [cancel] ends whatever is left.
      */
-    private class SharedDocuments(private val scope: CoroutineScope) {
-        private val inFlight = ConcurrentHashMap<String, Deferred<String?>>()
+    private class InFlightDocument(val deferred: Deferred<kotlin.Result<String?>>) {
+        val waiters = AtomicInteger(0)
+    }
 
-        suspend fun get(url: String): String? =
-            inFlight.computeIfAbsent(url) { scope.async(Dispatchers.IO) { lyricsGetOrThrow(url) } }.await()
+    /**
+     * Supervisor-backed, ref-counted document fetcher shared across concurrent lookups
+     * and multiple providers asking for the same URL. HTTP/network failures return
+     * [kotlin.Result.failure] inside the child [Deferred] so one failed mirror never
+     * cancels sibling requests or the calling scope, and cancelling one waiter never
+     * aborts an in-flight download still needed by another caller.
+     */
+    private class SharedDocuments(
+        private val scope: CoroutineScope,
+        private val getter: (String) -> String? = DEFAULT_DOCUMENT_GETTER,
+    ) {
+        private val lock = Any()
+        private val inFlight = HashMap<String, InFlightDocument>()
 
-        fun cancel() = inFlight.values.forEach { it.cancel() }
+        suspend fun get(url: String): String? {
+            val entry = synchronized(lock) {
+                val existing = inFlight[url]?.takeUnless { it.deferred.isCancelled }
+                val active = existing ?: InFlightDocument(
+                    scope.async(Dispatchers.IO, start = CoroutineStart.LAZY) {
+                        try {
+                            kotlin.Result.success(getter(url))
+                        } catch (c: CancellationException) {
+                            throw c
+                        } catch (t: Throwable) {
+                            kotlin.Result.failure(t)
+                        }
+                    },
+                ).also { created ->
+                    inFlight[url] = created
+                    created.deferred.invokeOnCompletion {
+                        synchronized(lock) {
+                            if (inFlight[url] === created) inFlight.remove(url)
+                        }
+                    }
+                }
+                active.waiters.incrementAndGet()
+                active
+            }
+            val outcome = try {
+                entry.deferred.start()
+                entry.deferred.await()
+            } finally {
+                val shouldCancel = synchronized(lock) {
+                    val remaining = entry.waiters.decrementAndGet()
+                    if (remaining <= 0) {
+                        if (inFlight[url] === entry) inFlight.remove(url)
+                        true
+                    } else {
+                        false
+                    }
+                }
+                if (shouldCancel) entry.deferred.cancel()
+            }
+            return outcome.getOrThrow()
+        }
+
+        fun cancelAll() {
+            val toCancel = synchronized(lock) {
+                inFlight.values.map { it.deferred }.also { inFlight.clear() }
+            }
+            toCancel.forEach { it.cancel() }
+        }
     }
 }

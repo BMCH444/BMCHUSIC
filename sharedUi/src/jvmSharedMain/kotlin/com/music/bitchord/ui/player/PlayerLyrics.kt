@@ -137,6 +137,7 @@ import com.music.bitchord.data.lyrics.LyricAlignment
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.lyrics.translationLanguageName
+import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.Haptics
 import com.music.bitchord.ui.haptics.rememberHaptics
@@ -197,8 +198,13 @@ private fun voiceStyle(
     text: String,
     alignEnd: Boolean,
     laneLocked: Boolean,
+    centered: Boolean = false,
 ): TextStyle = base.copy(
-    textAlign = if (alignsRight(text, alignEnd, laneLocked)) TextAlign.Right else TextAlign.Left,
+    textAlign = when {
+        centered -> TextAlign.Center
+        alignsRight(text, alignEnd, laneLocked) -> TextAlign.Right
+        else -> TextAlign.Left
+    },
     textDirection = if (isRtl(text)) androidx.compose.ui.text.style.TextDirection.Rtl else androidx.compose.ui.text.style.TextDirection.Ltr,
 )
 
@@ -840,6 +846,7 @@ private fun SweptLyricLine(
     rise: Boolean = true,
     alignEnd: Boolean = false,
     laneLocked: Boolean = false,
+    centered: Boolean = false,
     translationProgress: State<Float>? = null,
     /** What the words are set in — see [PanelVoice] for which lines differ. */
     color: Color = Color.White,
@@ -947,7 +954,11 @@ private fun SweptLyricLine(
     val right = alignsRight(line.text, alignEnd, laneLocked)
     Box(
         modifier.lyricParticles(layout, translationProgress, glowRoom),
-        contentAlignment = if (right) AbsoluteAlignment.TopRight else AbsoluteAlignment.TopLeft,
+        contentAlignment = when {
+            centered -> Alignment.TopCenter
+            right -> AbsoluteAlignment.TopRight
+            else -> AbsoluteAlignment.TopLeft
+        },
     ) {
         Text(
             text = line.text,
@@ -1983,6 +1994,10 @@ internal fun LyricsPanel(
     val reduceDynamicBlur by PlayerSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val lyricsBlur by PlayerSettings.lyricsBlur.collectAsStateWithLifecycle()
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val lyricsFontSize by PlayerSettings.lyricsFontSize.collectAsStateWithLifecycle()
+    val lyricsTextAlignment by PlayerSettings.lyricsTextAlignment.collectAsStateWithLifecycle()
+    val fontScale = lyricsFontSize.scale
+    val centerAlign = lyricsTextAlignment == LyricsTextAlignment.CENTER
 
     val glowing = !reduceAnimation && !reduceDynamicBlur && lyricsBlur &&
         renderEffectBlurSupported
@@ -2193,6 +2208,7 @@ internal fun LyricsPanel(
             if (!isSynced && isGeniusSectionHeader(line.text)) {
                 val sectionTitle = line.text.removePrefix("[").removeSuffix("]").trim()
                 Column(
+                    horizontalAlignment = if (centerAlign) Alignment.CenterHorizontally else Alignment.Start,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(top = if (index == 0) 6.dp else 24.dp, bottom = 8.dp)
@@ -2290,8 +2306,9 @@ internal fun LyricsPanel(
                 )
                 val instrumental = stringResource(Res.string.instrumental)
                 Box(
-                    contentAlignment = Alignment.CenterStart,
+                    contentAlignment = if (centerAlign) Alignment.Center else Alignment.CenterStart,
                     modifier = Modifier
+                        .fillMaxWidth()
                         .height((GAP_ROW_HEIGHT + GAP_ROW_SPACING) * swell)
                         .clipToBounds(),
                 ) {
@@ -2314,7 +2331,7 @@ internal fun LyricsPanel(
                             val grow = GAP_REST_SCALE + (1f - GAP_REST_SCALE) * swell
                             scaleX = grow
                             scaleY = grow
-                            transformOrigin = TransformOrigin(0f, 0.5f)
+                            transformOrigin = TransformOrigin(if (centerAlign) 0.5f else 0f, 0.5f)
                             alpha = lineAlpha * swell
                         }
                         .drawBehind {
@@ -2847,7 +2864,11 @@ private fun Modifier.revealBelow(progress: State<Float>): Modifier = this
  * Nothing is drawn at all once it is closed: the layer is at zero alpha, and
  * the sweep inside it is never asked for a frame.
  */
-private fun Modifier.revealBacking(progress: State<Float>, alignEnd: Boolean): Modifier = this
+private fun Modifier.revealBacking(
+    progress: State<Float>,
+    alignEnd: Boolean,
+    centered: Boolean = false,
+): Modifier = this
     .layout { measurable, constraints ->
         val placeable = measurable.measure(constraints)
         val open = progress.value
@@ -2859,7 +2880,14 @@ private fun Modifier.revealBacking(progress: State<Float>, alignEnd: Boolean): M
                 val grow = BACKING_REST_SCALE + (1f - BACKING_REST_SCALE) * open
                 scaleX = grow
                 scaleY = grow
-                transformOrigin = TransformOrigin(if (alignEnd) 1f else 0f, 0f)
+                transformOrigin = TransformOrigin(
+                    when {
+                        centered -> 0.5f
+                        alignEnd -> 1f
+                        else -> 0f
+                    },
+                    0f,
+                )
             }
         }
     }

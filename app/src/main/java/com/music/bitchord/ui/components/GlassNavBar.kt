@@ -46,7 +46,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -118,6 +124,7 @@ fun GlassNavBar(
     /** Called when the user taps the currently active tab (scroll-to-top). */
     onActiveTabTap: () -> Unit = {},
     autoMixArtwork: (@Composable (String?, Modifier) -> Unit)? = null,
+    progress: () -> Float = { 0f },
 ) {
     // Held for the same reason [tabs] is. The glass factory below closes over
     // this shape, and a fresh RoundedCornerShape each pass means a fresh factory
@@ -135,6 +142,7 @@ fun GlassNavBar(
     // Held through a state that is always current instead, which also keeps the
     // handler out of the key.
     val currentOnTabSelected by rememberUpdatedState(onTabSelected)
+    val currentProgress by rememberUpdatedState(progress)
 
     // Search is the odd one out when collapsed: a circle of its own at the end
     // of the row. It is the last tab in BitChord's order, which is where the
@@ -174,6 +182,7 @@ fun GlassNavBar(
                     pull = pull,
                     modifier = accessoryModifier.then(glassSurface()),
                     autoMixArtwork = autoMixArtwork,
+                    progress = { currentProgress() },
                 )
             }
         },
@@ -196,6 +205,7 @@ fun GlassNavBar(
                     pull = pull,
                     modifier = accessoryModifier.fillMaxWidth().then(glassSurface()),
                     autoMixArtwork = autoMixArtwork,
+                    progress = { currentProgress() },
                 )
             }
         },
@@ -355,6 +365,7 @@ private fun GlassNowPlaying(
     val glyphSlot = if (isInline) 32.dp else 40.dp
     val glyphSize = if (isInline) 24.dp else EXPANDED_GLYPH_SIZE
 
+    val pillClipPath = remember { Path() }
     Box(
         // Inline, the accessory is stretched to the row's height by the tab bar
         // (`fillMaxHeight` on a row measured at IntrinsicSize.Max), and this row
@@ -394,12 +405,10 @@ private fun GlassNowPlaying(
                 if (fraction > 0f) {
                     val h = 2.dp.toPx()
                     val y = size.height - h
-                    val r = CornerRadius(size.height / 2f)
-                    clipPath(
-                        Path().apply {
-                            addRoundRect(RoundRect(0f, 0f, size.width, size.height, r))
-                        },
-                    ) {
+                    val radius = size.height / 2f
+                    pillClipPath.reset()
+                    pillClipPath.addRoundRect(RoundRect(0f, 0f, size.width, size.height, radius, radius))
+                    clipPath(pillClipPath) {
                         drawRect(
                             color = progressTrack,
                             topLeft = Offset(0f, y),

@@ -33,11 +33,8 @@ object AbLoop {
     fun setPointB(trackId: String, positionMs: Long) {
         val safePos = positionMs.coerceAtLeast(0L)
         val current = _state.value
-        val rawA = if (current.trackId == trackId && current.startMs != null) {
-            current.startMs
-        } else {
-            (safePos - DEFAULT_LOOKBACK_MS).coerceAtLeast(0L)
-        }
+        val rawA: Long = current.takeIf { it.trackId == trackId }?.startMs
+            ?: (safePos - DEFAULT_LOOKBACK_MS).coerceAtLeast(0L)
         val (a, b) = if (safePos < rawA) safePos to rawA else rawA to safePos
         val finalB = maxOf(b, a + MIN_SPAN_MS)
         _state.value = AbLoopUi(

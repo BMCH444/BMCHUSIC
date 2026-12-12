@@ -54,6 +54,7 @@ object BiniLyrics {
         durationMs: Long,
         album: String? = null,
         isrc: String? = null,
+        get: suspend (String) -> String? = { lyricsGet(it) },
     ): Hit? = withContext(Dispatchers.IO) {
         val url = BASE.toHttpUrl().newBuilder()
             .apply {
@@ -73,7 +74,7 @@ object BiniLyrics {
 
         // A miss is a 404 here rather than an empty result set, which
         // [lyricsGet] already turns into a null.
-        val body = lyricsGet(url.toString()) ?: return@withContext null
+        val body = get(url.toString()) ?: return@withContext null
         val response = runCatching { lyricsJson.decodeFromString<Response>(body) }.getOrNull()
             ?: return@withContext null
         val results = response.results.orEmpty()
@@ -114,7 +115,7 @@ object BiniLyrics {
         album: String? = null,
         isrc: String? = null,
         get: suspend (String) -> String? = { lyricsGet(it) },
-    ): Match? = identify(title, artist, durationMs, album, isrc)?.let { lyricsFor(it, get) }
+    ): Match? = identify(title, artist, durationMs, album, isrc, get)?.let { lyricsFor(it, get) }
 
     @Serializable
     data class Response(

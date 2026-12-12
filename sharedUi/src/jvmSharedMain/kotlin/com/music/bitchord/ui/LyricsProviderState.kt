@@ -6,4 +6,5 @@ enum class LyricsProviderState {
     FETCHING,
     FOUND,
     NOT_FOUND,
+    ERROR,
 }

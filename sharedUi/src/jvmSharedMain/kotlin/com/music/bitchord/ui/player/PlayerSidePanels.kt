@@ -43,6 +43,8 @@ fun LyricsSidePanel(
     lyricsSource: LyricsSource?,
     lyricsProviderStates: Map<LyricsSource, LyricsProviderState>,
     onSelectLyricsProvider: (LyricsSource) -> Unit,
+    rememberedLyricsSource: LyricsSource? = null,
+    onClearRememberedLyricsProvider: (() -> Unit)? = null,
     lyricsUnavailable: Boolean,
     onSeek: (Long) -> Unit,
     modifier: Modifier = Modifier,
@@ -130,6 +132,8 @@ fun LyricsSidePanel(
                 states = lyricsProviderStates,
                 onSelect = onSelectLyricsProvider,
                 onDismiss = { showLyricsProviders = false },
+                rememberedSource = rememberedLyricsSource,
+                onClearRemembered = onClearRememberedLyricsProvider,
             )
         }
     }

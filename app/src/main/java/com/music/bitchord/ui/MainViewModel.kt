@@ -368,6 +368,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     private var currentLyricsRequest: LyricsRequest? = null
     private var lyricsGeneration = 0L
     private var selectedLyricsSource: LyricsSource? = null
+    private var userSelectedLyricsSource: LyricsSource? = null
 
     /**
      * What the loaded lyrics are for. Both the track *and* the settings that
@@ -396,28 +397,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         localUri: String? = null,
     ) {
         val syncedEnabled = AppSettings.syncedLyrics.value
-        val sources = if (syncedEnabled) {
-            AppSettings.lyricsSources.value
-        } else {
-            emptySet()
-        }
+        val plan = AppSettings.effectiveLyricsPlan(videoId)
+        val sources = if (syncedEnabled) plan.sources else emptySet()
         val key = lyricsLookupKey(
-            videoId, sources, AppSettings.lyricsSourceOrder.value, AppSettings.prioritizeSyllableSync.value,
+            videoId = videoId,
+            sources = sources,
+            order = plan.order,
+            prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value,
+            preferredProvider = AppSettings.preferredLyricsProvider.value,
+            rememberedSongProvider = plan.rememberedForSong,
         )
         if (lyricsFor == key) return
-        // The duration lands a beat after the track, and a database match needs
-        // it. Turned away here rather than inside the job below: claiming the
-        // lookup first and giving it up asynchronously means the very re-trigger
-        // that carries the duration can arrive while the claim still stands, be
-        // dropped as a duplicate, and leave the track marked as being looked up
-        // by nobody — which is what left a paused track loading for ever, since
-        // pausing is when the duration is most likely to arrive a frame late.
         if (localUri == null && durationMs <= 0L) return
         lyricsFor = key
         lyricsGeneration += 1
         val generation = lyricsGeneration
         currentLyricsRequest = LyricsRequest(videoId, title, artist, durationMs, album)
-        selectedLyricsSource = null
+        selectedLyricsSource = plan.rememberedForSong
+        userSelectedLyricsSource = null
         manualLyricsJobs.values.forEach(Job::cancel)
         manualLyricsJobs.clear()
         lyricsProviderResults.clear()
@@ -427,14 +424,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         _lyricsSource.value = null
         lyricsJob?.cancel()
         if (!syncedEnabled || (sources.isEmpty() && localUri == null)) {
-            // Switched off, or every source unticked without a local file.
             _lyricsChecked.value = true
             return
         }
         _lyricsChecked.value = false
         lyricsJob = viewModelScope.launch {
             var embeddedPlain: List<LyricLine>? = null
-            if (localUri != null) {
+            if (localUri != null && plan.rememberedForSong == null) {
                 EmbeddedLyrics.forUri(getApplication(), localUri)?.let { embedded ->
                     if (generation != lyricsGeneration) return@launch
                     _lyrics.value = embedded
@@ -449,24 +445,32 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 return@launch
             }
             if (durationMs <= 0L) {
-                // Duration arrives a beat after the track does; wait for it.
                 lyricsFor = null
                 return@launch
             }
             val found = LyricsRepository.lyrics(
-                videoId, title, artist, durationMs, album, sources,
-                AppSettings.lyricsSourceOrder.value, AppSettings.prioritizeSyllableSync.value,
+                videoId = videoId,
+                title = title,
+                artist = artist,
+                durationMs = durationMs,
+                album = album,
+                sources = sources,
+                order = plan.order,
+                prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
                 onSourceStarted = { source -> providerStarted(generation, source) },
                 onSourceResult = { source, result ->
                     providerFinished(generation, source, result)
                 },
+                onSourceError = { source ->
+                    providerErrored(generation, source)
+                },
                 onSourceCancelled = { source -> providerCancelled(generation, source) },
             )
             if (generation != lyricsGeneration) return@launch
+            val rememberedResult = plan.rememberedForSong?.let(lyricsProviderResults::get)
             val picked = selectedLyricsSource?.let(lyricsProviderResults::get)
-            // The file's own words beat a stranger's untimed copy; only timing,
-            // or a provider the listener picked by hand, displaces them.
             val selected = picked
+                ?: rememberedResult
                 ?: found?.takeIf { embeddedPlain == null || EmbeddedLyrics.isSynced(it.lines) }
             if (selected == null && embeddedPlain != null) {
                 _lyrics.value = embeddedPlain
@@ -481,24 +485,36 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /**
      * Selects a provider from the player drawer. Completed hits are applied
-     * from memory; misses are inert; only an untouched provider goes online.
+     * immediately and remembered for this track; errored or untouched rows
+     * go online when tapped; confirmed clean misses remain inert.
      */
     fun selectLyricsProvider(source: LyricsSource) {
         val request = currentLyricsRequest ?: return
         when (_lyricsProviderStates.value[source]) {
             LyricsProviderState.FOUND -> {
                 selectedLyricsSource = source
-                lyricsProviderResults[source]?.let(::showLyricsResult)
+                userSelectedLyricsSource = source
+                lyricsProviderResults[source]?.let { showLyricsResult(request.videoId, it, rememberForSong = true) }
             }
             LyricsProviderState.FETCHING -> {
-                // Apply it as soon as the already-running automatic attempt completes.
                 selectedLyricsSource = source
+                userSelectedLyricsSource = source
             }
-            LyricsProviderState.NOT_FETCHED, null -> {
+            LyricsProviderState.NOT_FETCHED, LyricsProviderState.ERROR, null -> {
                 selectedLyricsSource = source
+                userSelectedLyricsSource = source
                 fetchLyricsProvider(request, lyricsGeneration, source)
             }
             LyricsProviderState.NOT_FOUND -> Unit
+        }
+    }
+
+    fun clearSongLyricsProvider(videoId: String) {
+        if (videoId.isBlank()) return
+        AppSettings.setSongLyricsProvider(videoId, null)
+        currentLyricsRequest?.takeIf { it.videoId == videoId }?.let { req ->
+            lyricsFor = null
+            loadLyrics(req.videoId, req.title, req.artist, req.durationMs, req.album)
         }
     }
 
@@ -520,8 +536,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 prioritizeSyllableSync = false,
                 onSourceStarted = { provider -> providerStarted(generation, provider) },
                 onSourceResult = { provider, result ->
-                    providerFinished(generation, provider, result)
+                    providerFinished(generation, provider, result, persistOnSelect = true, videoId = request.videoId)
                 },
+                onSourceError = { provider -> providerErrored(generation, provider) },
                 onSourceCancelled = { provider -> providerCancelled(generation, provider) },
             )
         }
@@ -536,6 +553,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         generation: Long,
         source: LyricsSource,
         result: LyricsRepository.Result?,
+        persistOnSelect: Boolean = false,
+        videoId: String? = null,
     ) {
         if (generation != lyricsGeneration) return
         if (result == null) {
@@ -544,7 +563,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
         lyricsProviderResults[source] = result
         _lyricsProviderStates.update { it + (source to LyricsProviderState.FOUND) }
-        if (selectedLyricsSource == source) showLyricsResult(result)
+        if (selectedLyricsSource == source) {
+            val remember = persistOnSelect || userSelectedLyricsSource == source
+            showLyricsResult(videoId ?: currentLyricsRequest?.videoId, result, rememberForSong = remember)
+        }
+    }
+
+    private fun providerErrored(generation: Long, source: LyricsSource) {
+        if (generation != lyricsGeneration) return
+        _lyricsProviderStates.update { it + (source to LyricsProviderState.ERROR) }
     }
 
     private fun providerCancelled(generation: Long, source: LyricsSource) {
@@ -556,18 +583,22 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 states
             }
         }
-        // A tap may have selected a provider while the priority race was still
-        // using it. If that race then cancels the loser, honour the tap with a
-        // dedicated request instead of leaving the row stuck at "Fetching".
         if (selectedLyricsSource == source) {
             currentLyricsRequest?.let { fetchLyricsProvider(it, generation, source) }
         }
     }
 
-    private fun showLyricsResult(result: LyricsRepository.Result) {
+    private fun showLyricsResult(
+        videoId: String?,
+        result: LyricsRepository.Result,
+        rememberForSong: Boolean = false,
+    ) {
         _lyrics.value = result.lines
         _lyricsSource.value = result.source
         _lyricsChecked.value = true
+        if (rememberForSong && !videoId.isNullOrBlank()) {
+            AppSettings.setSongLyricsProvider(videoId, result.source)
+        }
     }
 
     private val _account = MutableStateFlow<Account?>(null)
@@ -3943,4 +3974,13 @@ internal fun lyricsLookupKey(
     sources: Set<LyricsSource>,
     order: List<LyricsSource>,
     prioritizeSyllableSync: Boolean,
-): List<Any> = listOf(videoId, sources, order, prioritizeSyllableSync)
+    preferredProvider: LyricsSource? = null,
+    rememberedSongProvider: LyricsSource? = null,
+): List<Any> = listOf(
+    videoId,
+    sources,
+    order,
+    prioritizeSyllableSync,
+    preferredProvider ?: "auto",
+    rememberedSongProvider ?: "none",
+)

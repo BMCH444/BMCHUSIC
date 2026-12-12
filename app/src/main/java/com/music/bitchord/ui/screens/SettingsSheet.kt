@@ -277,6 +277,9 @@ fun SettingsScreen(
     val syncedLyrics by AppSettings.syncedLyrics.collectAsStateWithLifecycle()
     val hideLyricsPreview by AppSettings.hideLyricsPreview.collectAsStateWithLifecycle()
     val lyricsSources by AppSettings.lyricsSources.collectAsStateWithLifecycle()
+    val lyricsSourceOrder by AppSettings.lyricsSourceOrder.collectAsStateWithLifecycle()
+    val preferredLyricsProvider by AppSettings.preferredLyricsProvider.collectAsStateWithLifecycle()
+    val songLyricsProviders by AppSettings.songLyricsProviders.collectAsStateWithLifecycle()
     val translationLanguage by AppSettings.translationLanguage.collectAsStateWithLifecycle()
     val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
     val accentTheme by AppSettings.accentTheme.collectAsStateWithLifecycle()
@@ -1354,11 +1357,9 @@ fun SettingsScreen(
                     }
                 }
             }
-            // This row replaced the old "Synced lyrics" switch, which is still
-            // the setting that turns the lookup itself off. Someone who switched
-            // that off before the change would be left without lyrics and no
-            // row to bring them back, so the line counts as hidden while
-            // either is set, and showing it turns lyrics back on too.
+        }
+
+        if (shows(SettingsCategory.LYRICS)) SearchableSettingsGroup(search, header = stringResource(R.string.lyrics)) {
             val lyricsHidden = hideLyricsPreview || !syncedLyrics
             val setLyricsHidden: (Boolean) -> Unit = { hide ->
                 AppSettings.setHideLyricsPreview(hide)
@@ -1379,9 +1380,6 @@ fun SettingsScreen(
                     onClick = { setLyricsHidden(!lyricsHidden) },
                 )
             }
-            // Nothing to choose between while the feature is off, and the
-            // sources are third-party services being reached on the user's
-            // connection — which is the part worth being able to narrow.
             if (syncedLyrics) {
                 val lyricsBlurTitle = stringResource(R.string.blur_unfocused_lyrics)
                 row(lyricsBlurTitle, "lyrics", "blur") {
@@ -1413,36 +1411,54 @@ fun SettingsScreen(
                         onClick = { AppSettings.setAnimatedLyricsBackdrop(!animatedLyricsBackdrop) },
                     )
                 }
-                val lyricsSourcesTitle = stringResource(R.string.lyrics_sources)
-                row(lyricsSourcesTitle, "lyrics", "lrclib") {
-                    SettingsRow(
-                        icon = SfIcons.Language,
-                        title = lyricsSourcesTitle,
-                        subtitle = lyricsSources
-                            .sortedBy { it.ordinal }
-                            .joinToString(", ") { it.label }
-                            .ifEmpty { stringResource(R.string.no_lyrics_sources_enabled) },
-                        trailing = { Chevron() },
-                        onClick = onLyricsSources,
-                    )
+            }
+            val lyricsProvidersTitle = stringResource(R.string.lyrics_providers)
+            val orderedEnabled = lyricsSourceOrder.filter { it in lyricsSources && !it.hidden }
+            val providersSummary = buildString {
+                val preferred = preferredLyricsProvider?.takeIf { it in lyricsSources && !it.hidden }
+                if (preferred != null) {
+                    append("★ ")
+                    append(preferred.label)
+                    val rest = orderedEnabled.filterNot { it == preferred }
+                    if (rest.isNotEmpty()) {
+                        append(" · ")
+                        append(rest.joinToString(", ") { it.label })
+                    }
+                } else {
+                    append(orderedEnabled.joinToString(", ") { it.label })
                 }
-                val translationLanguageTitle = stringResource(R.string.translation_language)
-                row(translationLanguageTitle, "lyrics", "translate") {
-                    SettingsRow(
-                        icon = SfIcons.Translate,
-                        title = translationLanguageTitle,
-                        subtitle = if (translationLanguage.isBlank()) {
-                            stringResource(R.string.translation_language_subtitle)
-                        } else {
-                            translationLanguageName(
-                                translationLanguage,
-                                AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault(),
-                            )
-                        },
-                        trailing = { Chevron() },
-                        onClick = onTranslationLanguage,
-                    )
-                }
+            }.ifEmpty { stringResource(R.string.no_lyrics_sources_enabled) }
+            val providerSearchKeywords = arrayOf(
+                "lyrics", "providers", "sources", "lrc.red", "binilyrics",
+                "betterlyrics", "portato", "lyricsplus", "unison", "lrclib",
+                "kugou", "genius", "youtube", "remembered",
+                "${songLyricsProviders.size}",
+            )
+            row(lyricsProvidersTitle, *providerSearchKeywords) {
+                SettingsRow(
+                    icon = SfIcons.Notes,
+                    title = lyricsProvidersTitle,
+                    subtitle = providersSummary,
+                    trailing = { Chevron() },
+                    onClick = onLyricsSources,
+                )
+            }
+            val translationLanguageTitle = stringResource(R.string.translation_language)
+            row(translationLanguageTitle, "lyrics", "translate") {
+                SettingsRow(
+                    icon = SfIcons.Translate,
+                    title = translationLanguageTitle,
+                    subtitle = if (translationLanguage.isBlank()) {
+                        stringResource(R.string.translation_language_subtitle)
+                    } else {
+                        translationLanguageName(
+                            translationLanguage,
+                            AppCompatDelegate.getApplicationLocales().get(0) ?: Locale.getDefault(),
+                        )
+                    },
+                    trailing = { Chevron() },
+                    onClick = onTranslationLanguage,
+                )
             }
         }
 
@@ -3060,6 +3076,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
     PLAYBACK(R.string.playback),
     CONTENT_PREFERENCES(R.string.content_preferences),
     APPEARANCE(R.string.appearance),
+    LYRICS(R.string.lyrics),
     PERFORMANCE(R.string.performance),
     LOCAL_MUSIC(R.string.local_music),
     STORAGE(R.string.storage),
@@ -3074,6 +3091,7 @@ enum class SettingsCategory(@param:StringRes val title: Int) {
             PLAYBACK -> SfIcons.PlayCircle
             CONTENT_PREFERENCES -> SfIcons.Video
             APPEARANCE -> SfIcons.Appearance
+            LYRICS -> SfIcons.Notes
             PERFORMANCE -> SfIcons.Performance
             LOCAL_MUSIC -> SfIcons.LibraryMusic
             STORAGE -> SfIcons.Storage

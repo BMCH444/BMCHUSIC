@@ -26,10 +26,14 @@ object SimpMusicLyrics {
     /** Duration slack when the database holds several cuts of one video. */
     private const val DURATION_TOLERANCE_SECONDS = 10
 
-    suspend fun lyrics(videoId: String, durationMs: Long): List<LyricLine>? =
+    suspend fun lyrics(
+        videoId: String,
+        durationMs: Long,
+        get: (String) -> String? = ::lyricsGet,
+    ): List<LyricLine>? =
         withContext(Dispatchers.IO) {
             if (videoId.isBlank()) return@withContext null
-            val body = lyricsGet(BASE + videoId) ?: return@withContext null
+            val body = get(BASE + videoId) ?: return@withContext null
             val response = runCatching { lyricsJson.decodeFromString<Response>(body) }.getOrNull()
             if (response == null || !response.success) return@withContext null
 

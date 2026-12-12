@@ -703,6 +703,12 @@ object AppSettings {
      */
     val lyricsSourceOrder = MutableStateFlow<List<LyricsSource>>(LyricsSource.offered)
 
+    /** Global preferred provider pinned to the front of lookups, or null for automatic order. */
+    val preferredLyricsProvider = MutableStateFlow<LyricsSource?>(null)
+
+    /** Per-song manually chosen lyrics providers (`videoId -> LyricsSource`), persisted in prefs. */
+    val songLyricsProviders = MutableStateFlow<Map<String, LyricsSource>>(emptyMap())
+
     /**
      * Off, the highest-priority source to answer at all is taken as the
      * lyrics, word-synced or not. On, a merely line-synced answer is held as
@@ -1188,6 +1194,8 @@ object AppSettings {
         syncedLyrics.value = prefs.getBoolean(KEY_SYNCED_LYRICS, true)
         lyricsSources.value = readLyricsSources()
         lyricsSourceOrder.value = readLyricsSourceOrder()
+        preferredLyricsProvider.value = readPreferredLyricsProvider()
+        songLyricsProviders.value = readSongLyricsProviders()
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
         audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         showCacheFolder.value = prefs.getBoolean(KEY_SHOW_CACHE_FOLDER, false)
@@ -1823,14 +1831,83 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, value).apply()
     }
 
+    fun setPreferredLyricsProvider(value: LyricsSource?) {
+        val chosen = value?.takeUnless { it.hidden }
+        preferredLyricsProvider.value = chosen
+        prefs.edit().apply {
+            if (chosen == null) remove(KEY_PREFERRED_LYRICS_PROVIDER)
+            else putString(KEY_PREFERRED_LYRICS_PROVIDER, chosen.name)
+        }.apply()
+        if (chosen != null) {
+            if (chosen !in lyricsSources.value) {
+                setLyricsSources(lyricsSources.value + chosen)
+            }
+            val currentOrder = lyricsSourceOrder.value
+            if (currentOrder.firstOrNull() != chosen) {
+                setLyricsSourceOrder(listOf(chosen) + currentOrder.filterNot { it == chosen })
+            }
+        }
+    }
+
+    private fun readPreferredLyricsProvider(): LyricsSource? {
+        val raw = prefs.getString(KEY_PREFERRED_LYRICS_PROVIDER, null) ?: return null
+        return LyricsSource.offered.firstOrNull { it.name == raw }
+    }
+
+    fun setSongLyricsProvider(videoId: String, source: LyricsSource?) {
+        if (videoId.isBlank()) return
+        val next = LinkedHashMap(songLyricsProviders.value)
+        if (source == null || source.hidden) {
+            next.remove(videoId)
+        } else {
+            // Re-insert so LinkedHashMap keeps most recently picked tracks on eviction.
+            next.remove(videoId)
+            next[videoId] = source
+            while (next.size > MAX_SONG_LYRICS_PROVIDERS) {
+                val eldestKey = next.entries.firstOrNull()?.key ?: break
+                next.remove(eldestKey)
+            }
+        }
+        songLyricsProviders.value = next
+        val serialized = next.entries.joinToString("\n") { (id, src) -> "$id=${src.name}" }
+        prefs.edit().putString(KEY_SONG_LYRICS_PROVIDERS, serialized).apply()
+    }
+
+    fun clearSongLyricsProviders() {
+        songLyricsProviders.value = emptyMap()
+        prefs.edit().remove(KEY_SONG_LYRICS_PROVIDERS).apply()
+    }
+
+    private fun readSongLyricsProviders(): Map<String, LyricsSource> {
+        val raw = prefs.getString(KEY_SONG_LYRICS_PROVIDERS, null).orEmpty()
+        if (raw.isBlank()) return emptyMap()
+        val parsed = LinkedHashMap<String, LyricsSource>()
+        raw.lineSequence().forEach { line ->
+            val sep = line.indexOf('=')
+            if (sep <= 0) return@forEach
+            val id = line.substring(0, sep)
+            val name = line.substring(sep + 1)
+            val src = LyricsSource.offered.firstOrNull { it.name == name } ?: return@forEach
+            parsed[id] = src
+        }
+        return parsed
+    }
+
+    fun effectiveLyricsPlan(videoId: String?): LyricsLookupPlan = buildEffectiveLyricsPlan(
+        enabledSources = lyricsSources.value,
+        savedOrder = lyricsSourceOrder.value,
+        preferredProvider = preferredLyricsProvider.value,
+        rememberedSongProvider = videoId?.let { songLyricsProviders.value[it] },
+    )
+
     /**
-     * Puts the source list, its order and [prioritizeSyllableSync] back the
-     * way a fresh install finds them. [syncedLyrics] itself is left alone —
-     * this is "start over on *which* lyrics", not "turn lyrics off".
+     * Puts the source list, its order, [preferredLyricsProvider], and
+     * [prioritizeSyllableSync] back the way a fresh install finds them.
      */
     fun resetLyricsSourceSettings() {
         setLyricsSources(LyricsSource.offered.toSet())
         setLyricsSourceOrder(LyricsSource.offered)
+        setPreferredLyricsProvider(null)
         setPrioritizeSyllableSync(false)
     }
 
@@ -2526,6 +2603,9 @@ object AppSettings {
     private const val KEY_LYRICS_SOURCES = "lyrics_sources"
     private const val KEY_LYRICS_SOURCES_SEEN = "lyrics_sources_seen"
     private const val KEY_LYRICS_SOURCE_ORDER = "lyrics_source_order"
+    private const val KEY_PREFERRED_LYRICS_PROVIDER = "preferred_lyrics_provider"
+    private const val KEY_SONG_LYRICS_PROVIDERS = "song_lyrics_providers"
+    private const val MAX_SONG_LYRICS_PROVIDERS = 500
     private const val KEY_PRIORITIZE_SYLLABLE_SYNC = "prioritize_syllable_sync"
     private const val KEY_REPLAY_GENRES = "replay_genres"
     private const val KEY_FILTER_NON_MUSIC_AUDIO = "filter_non_music_audio"
@@ -2578,6 +2658,57 @@ object AppSettings {
     private const val KEY_DISCORD_BUTTON_2_VISIBLE = "discord_button_2_visible"
     private const val KEY_DISCORD_INFO_DISMISSED = "discord_info_dismissed"
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
+}
+
+/**
+ * Resolved lyrics source plan for a single track lookup: which sources may
+ * query the network and in what priority order.
+ */
+data class LyricsLookupPlan(
+    val sources: Set<LyricsSource>,
+    val order: List<LyricsSource>,
+    val rememberedForSong: LyricsSource?,
+)
+
+/**
+ * Computes the effective lookup [LyricsLookupPlan] by normalizing [savedOrder],
+ * keeping hidden sources out, elevating an enabled [preferredProvider], and
+ * placing a track-specific [rememberedSongProvider] first with automatic fallback
+ * to the remaining enabled providers.
+ */
+internal fun buildEffectiveLyricsPlan(
+    enabledSources: Set<LyricsSource>,
+    savedOrder: List<LyricsSource>,
+    preferredProvider: LyricsSource?,
+    rememberedSongProvider: LyricsSource?,
+): LyricsLookupPlan {
+    val preferred = preferredProvider?.takeUnless { it.hidden }
+    val remembered = rememberedSongProvider?.takeUnless { it.hidden }
+    val baseOrder = LyricsSource.ordered(savedOrder)
+    val orderWithPreferred = if (preferred != null) {
+        listOf(preferred) + baseOrder.filterNot { it == preferred }
+    } else {
+        baseOrder
+    }
+    val finalOrder = if (remembered != null) {
+        listOf(remembered) + orderWithPreferred.filterNot { it == remembered }
+    } else {
+        orderWithPreferred
+    }
+    val effectiveSources = if (enabledSources.isEmpty()) {
+        emptySet()
+    } else {
+        buildSet {
+            enabledSources.filterNotTo(this) { it.hidden }
+            preferred?.let(::add)
+            remembered?.let(::add)
+        }
+    }
+    return LyricsLookupPlan(
+        sources = effectiveSources,
+        order = finalOrder,
+        rememberedForSong = remembered,
+    )
 }
 
 

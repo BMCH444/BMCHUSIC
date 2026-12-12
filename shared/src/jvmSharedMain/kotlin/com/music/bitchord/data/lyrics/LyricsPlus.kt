@@ -47,29 +47,44 @@ object LyricsPlus {
         durationMs: Long,
         album: String? = null,
         isrc: String? = null,
+        get: suspend (String) -> String? = { lyricsGet(it) },
     ): List<LyricLine>? = coroutineScope {
         val hosts = lastGood.get()
             ?.let { listOf(it) + MIRRORS.filterNot { mirror -> mirror == it } }
             ?: MIRRORS
 
         val pending = hosts.map { host ->
-            host to async(Dispatchers.IO) { fetch(host, title, artist, durationMs, album, isrc) }
+            host to async(Dispatchers.IO) {
+                runCatching { fetch(host, title, artist, durationMs, album, isrc, get) }
+            }
         }.toMutableList()
 
         // Take the first mirror to answer with something usable rather than
         // the first to answer at all — a mirror that 404s this track shouldn't
         // beat one that has it.
+        var lastError: Throwable? = null
+        var anyCleanMiss = false
         try {
             while (pending.isNotEmpty()) {
-                val (host, lines) = select {
+                val (host, outcome) = select {
                     pending.forEach { (host, job) -> job.onAwait { host to it } }
                 }
                 pending.removeAll { it.first == host }
-                if (!lines.isNullOrEmpty()) {
-                    lastGood.set(host)
-                    return@coroutineScope lines
-                }
+                outcome.fold(
+                    onSuccess = { lines ->
+                        if (!lines.isNullOrEmpty()) {
+                            lastGood.set(host)
+                            return@coroutineScope lines
+                        }
+                        anyCleanMiss = true
+                    },
+                    onFailure = { error ->
+                        if (error is kotlinx.coroutines.CancellationException) throw error
+                        lastError = error
+                    },
+                )
             }
+            if (!anyCleanMiss && lastError != null) throw lastError!!
             null
         } finally {
             pending.forEach { it.second.cancel() }
@@ -83,6 +98,7 @@ object LyricsPlus {
         durationMs: Long,
         album: String?,
         isrc: String?,
+        get: suspend (String) -> String?,
     ): List<LyricLine>? = withContext(Dispatchers.IO) {
         val url = "$host/v2/lyrics/get".toHttpUrl().newBuilder()
             .addQueryParameter("title", title)
@@ -98,7 +114,7 @@ object LyricsPlus {
             }
             .build()
 
-        val body = lyricsGet(url.toString()) ?: return@withContext null
+        val body = get(url.toString()) ?: return@withContext null
         val response = runCatching { lyricsJson.decodeFromString<Response>(body) }.getOrNull()
             ?: return@withContext null
         parse(response).takeIf { it.isNotEmpty() }

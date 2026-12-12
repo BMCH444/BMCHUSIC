@@ -1517,4 +1517,22 @@
     <string name="accent_amber">كهرماني</string>
     <string name="animated_lyrics_backdrop">خلفية كلمات متحركة</string>
     <string name="animated_lyrics_backdrop_subtitle">تحريك ألوان الغلاف ببطء خلف شاشة الكلمات الكاملة</string>
+    <string name="lyrics">كلمات الأغاني</string>
+    <string name="lyrics_providers">مزودو كلمات الأغاني</string>
+    <string name="preferred_lyrics_provider">المزود المفضّل</string>
+    <string name="preferred_lyrics_provider_auto">تلقائي (حسب الأولوية)</string>
+    <string name="preferred_lyrics_provider_subtitle">تثبيت مزود واحد في مقدمة كل عملية بحث</string>
+    <string name="lyrics_word_synced_badge">مزامنة بالكلمة</string>
+    <string name="lyrics_line_synced_badge">مزامنة بالسطر</string>
+    <string name="lyrics_plain_badge">نص عادي</string>
+    <string name="lyrics_provider_status_found">متاح</string>
+    <string name="lyrics_provider_status_fetching">جارٍ الفحص…</string>
+    <string name="lyrics_provider_status_not_found">غير متوفر</string>
+    <string name="lyrics_provider_status_error">خطأ</string>
+    <string name="lyrics_move_up">تحريك للأعلى</string>
+    <string name="lyrics_move_down">تحريك للأسفل</string>
+    <string name="lyrics_providers_order_footer">تُجرَّب المزودات المفعَّلة حسب ترتيب الأولوية. إذا لم يعثر المزود الأعلى على كلمات أو فشل الطلب، ينتقل BMCHUSIC تلقائيًا إلى المزود التالي المفعَّل.</string>
+    <string name="lyrics_providers_remembered_songs">اختيارات الأغاني المحفوظة</string>
+    <string name="lyrics_providers_clear_remembered">مسح</string>
+    <string name="reset_to_default_priorities">إعادة الترتيب الافتراضي</string>
 </resources>

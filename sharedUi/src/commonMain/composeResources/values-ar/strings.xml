@@ -91,6 +91,9 @@
     <string name="lyrics_provider_found">تم العثور على الكلمات · انقر للاستخدام</string>
     <string name="lyrics_provider_not_fetched">انقر للجلب</string>
     <string name="lyrics_provider_not_found">لم يتم العثور على الكلمات</string>
+    <string name="lyrics_provider_error">فشل التحميل · انقر لإعادة المحاولة</string>
+    <string name="lyrics_provider_remembered_badge">محفوظ</string>
+    <string name="lyrics_provider_use_automatic">استخدام الترتيب التلقائي لهذه الأغنية</string>
     <string name="lyrics_romanization_unavailable">النطق بالحروف اللاتينية غير متوفر لهذه الكلمات</string>
     <string name="lyrics_romanized">النطق بالحروف اللاتينية</string>
     <string name="lyrics_saved_with_download">تم حفظ الكلمات مع هذا التنزيل</string>

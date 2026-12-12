@@ -50,6 +50,9 @@ sealed interface AppRoute {
     /** One category of Settings, opened from its row on the main Settings page. */
     data class SettingsSection(val category: SettingsCategory) : AppRoute
 
+    /** Dedicated Lyrics Providers configuration and priority management page. */
+    data object LyricsProviders : AppRoute
+
     /** A Settings choice with more options than its row can show, as a page. */
     data class SettingsChoice(val choice: SettingsChoiceKind) : AppRoute
 

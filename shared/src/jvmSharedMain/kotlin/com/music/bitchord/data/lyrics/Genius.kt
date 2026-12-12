@@ -63,11 +63,14 @@ object Genius {
 
     suspend fun lyrics(title: String, artist: String): List<LyricLine>? = withContext(Dispatchers.IO) {
         runCatching {
-            scrapeLyrics(title, artist)
+            scrapeLyrics(title, artist, throwOnError = false)
         }.getOrNull()
     }
 
-    private fun scrapeLyrics(title: String, artist: String): List<LyricLine>? {
+    internal suspend fun lyricsOrThrow(title: String, artist: String): List<LyricLine>? =
+        withContext(Dispatchers.IO) { scrapeLyrics(title, artist, throwOnError = true) }
+
+    private fun scrapeLyrics(title: String, artist: String, throwOnError: Boolean = false): List<LyricLine>? {
         val cleanTitle = cleanQuery(title)
         val cleanArtist = cleanQuery(artist)
 
@@ -124,10 +127,10 @@ object Genius {
         val distinctAttempts = searchAttempts.distinctBy { it.query }
 
         val songUrl = distinctAttempts.asSequence()
-            .mapNotNull { attempt -> searchSongUrl(attempt.query, attempt.title, attempt.artist) }
+            .mapNotNull { attempt -> searchSongUrl(attempt.query, attempt.title, attempt.artist, throwOnError) }
             .firstOrNull() ?: return null
 
-        val html = fetchHtml(songUrl)
+        val html = fetchHtml(songUrl, throwOnError)
         if (html.isNullOrBlank()) return null
 
         val lines = parseHtml(html)
@@ -139,12 +142,17 @@ object Genius {
      * Searches Genius for the track and returns the song's page URL.
      */
     internal fun searchSongUrl(cleanTitle: String, cleanArtist: String): String? {
-        return searchSongUrl("$cleanArtist $cleanTitle".trim(), cleanTitle, cleanArtist)
+        return searchSongUrl("$cleanArtist $cleanTitle".trim(), cleanTitle, cleanArtist, throwOnError = false)
     }
 
-    private fun searchSongUrl(query: String, targetTitle: String, targetArtist: String): String? {
+    private fun searchSongUrl(
+        query: String,
+        targetTitle: String,
+        targetArtist: String,
+        throwOnError: Boolean = false,
+    ): String? {
         val url = "https://genius.com/api/search/multi?q=${URLEncoder.encode(query, "UTF-8")}"
-        val responseBody = httpGet(url) ?: return null
+        val responseBody = httpGet(url, throwOnError) ?: return null
 
         return runCatching {
             val root = json.parseToJsonElement(responseBody).jsonObject
@@ -324,7 +332,7 @@ object Genius {
         val artist: String,
     )
 
-    private fun httpGet(url: String): String? = runCatching {
+    private fun httpGet(url: String, throwOnError: Boolean = false): String? = try {
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", USER_AGENT)
@@ -332,11 +340,21 @@ object Genius {
             .header("Accept-Language", "en-US,en;q=0.9")
             .build()
         httpClient.newCall(request).execute().use { response ->
-            if (response.isSuccessful) response.body?.string() else null
+            when {
+                response.isSuccessful -> response.body?.string()
+                !throwOnError || response.code == 404 || response.code == 410 -> null
+                else -> throw LyricsFetchException(statusCode = response.code)
+            }
         }
-    }.getOrNull()
+    } catch (e: LyricsFetchException) {
+        if (throwOnError) throw e else null
+    } catch (e: java.io.IOException) {
+        if (throwOnError) throw LyricsFetchException(cause = e) else null
+    } catch (_: Exception) {
+        null
+    }
 
-    private fun fetchHtml(url: String): String? = httpGet(url)
+    private fun fetchHtml(url: String, throwOnError: Boolean = false): String? = httpGet(url, throwOnError)
 
     private val TITLE_SEPARATOR by lazy { Regex("""\s*[-–—:]\s*""") }
     private val DECORATIVE_CHARS by lazy { Regex("""[♪♫★☆【】《》「」~_]""") }

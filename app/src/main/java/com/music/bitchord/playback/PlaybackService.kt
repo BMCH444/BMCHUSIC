@@ -2269,6 +2269,7 @@ class PlaybackService : MediaLibraryService() {
         if (!AppSettings.syncedLyrics.value) return null
         val song = item.toSong()
         return kotlinx.coroutines.withTimeoutOrNull(LOOP_MIX_LYRICS_TIMEOUT_MS) {
+            val plan = AppSettings.effectiveLyricsPlan(song.videoId)
             // Only timed lines say when a loop is sung; the file's plain words can't.
             song.localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
                 ?.takeIf(EmbeddedLyrics::isSynced)
@@ -2278,8 +2279,8 @@ class PlaybackService : MediaLibraryService() {
                     artist = song.artist,
                     durationMs = durationMs,
                     album = song.albumName,
-                    sources = AppSettings.lyricsSources.value,
-                    order = AppSettings.lyricsSourceOrder.value,
+                    sources = plan.sources,
+                    order = plan.order,
                 )?.lines
         }
     }
@@ -8157,6 +8158,8 @@ class PlaybackService : MediaLibraryService() {
                 AppSettings.lyricsSources,
                 AppSettings.lyricsSourceOrder,
                 AppSettings.prioritizeSyllableSync,
+                AppSettings.preferredLyricsProvider,
+                AppSettings.songLyricsProviders,
             ).collect {
                 loadLyricsForCurrentTrack()
             }
@@ -8791,9 +8794,12 @@ class PlaybackService : MediaLibraryService() {
         serviceLyricsJob?.cancel()
         serviceLyricsJob = scope.launch(Dispatchers.IO) {
             val localUri = currentSong.localUri
-            val embedded = localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
-            // The file's plain words don't end the lookup: a source may have
-            // them synced, which is all a lock-screen line can follow.
+            val plan = AppSettings.effectiveLyricsPlan(currentSong.videoId)
+            val embedded = if (plan.rememberedForSong == null) {
+                localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
+            } else {
+                null
+            }
             var lines: List<LyricLine>? = embedded?.takeIf(EmbeddedLyrics::isSynced)
             if (lines == null) {
                 val found = LyricsRepository.lyrics(
@@ -8802,9 +8808,9 @@ class PlaybackService : MediaLibraryService() {
                     artist = currentSong.artist,
                     durationMs = trackDurationMs,
                     album = currentSong.albumName,
-                    sources = AppSettings.lyricsSources.value,
-                    order = AppSettings.lyricsSourceOrder.value,
-                    prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value,
+                    sources = plan.sources,
+                    order = plan.order,
+                    prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
                 )
                 lines = found?.lines?.takeIf(EmbeddedLyrics::isSynced) ?: embedded ?: found?.lines
             }
@@ -10971,8 +10977,14 @@ internal fun lyricsSettingChanges(
     sources: Flow<Set<LyricsSource>>,
     order: Flow<List<LyricsSource>>,
     prioritizeSyllableSync: Flow<Boolean>,
-): Flow<List<Any>> = combine(synced, sources, order, prioritizeSyllableSync) { s, src, o, p ->
-    listOf(s, src, o, p)
+    preferredProvider: Flow<LyricsSource?> = kotlinx.coroutines.flow.flowOf(null),
+    songProviders: Flow<Map<String, LyricsSource>> = kotlinx.coroutines.flow.flowOf(emptyMap()),
+): Flow<List<Any>> = combine(
+    combine(synced, sources, order, prioritizeSyllableSync) { s, src, o, p -> listOf(s, src, o, p) },
+    preferredProvider,
+    songProviders,
+) { base, pref, perSong ->
+    base + listOf(pref ?: "auto", perSong)
 }.distinctUntilChanged()
 
 /** The session wrapper when present, because it routes pause to the active speaker. */

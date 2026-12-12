@@ -28,16 +28,17 @@ object KuGou {
         artist: String,
         durationMs: Long,
         album: String? = null,
+        get: (String) -> String? = ::lyricsGet,
     ): List<LyricLine>? = withContext(Dispatchers.IO) {
         val keyword = keyword(title, artist, album)
         val seconds = (durationMs / 1000).toInt()
 
-        val candidate = searchSongs(keyword, seconds)?.firstNotNullOfOrNull { hash ->
-            searchLyrics(hash = hash)?.firstOrNull()
-        } ?: searchLyrics(keyword = keyword, seconds = seconds)?.firstOrNull()
+        val candidate = searchSongs(keyword, seconds, get)?.firstNotNullOfOrNull { hash ->
+            searchLyrics(hash = hash, get = get)?.firstOrNull()
+        } ?: searchLyrics(keyword = keyword, seconds = seconds, get = get)?.firstOrNull()
             ?: return@withContext null
 
-        val lrc = download(candidate.id, candidate.accesskey) ?: return@withContext null
+        val lrc = download(candidate.id, candidate.accesskey, get) ?: return@withContext null
         LrcLib.parseLrc(lrc).takeIf { it.isNotEmpty() }
     }
 
@@ -47,7 +48,7 @@ object KuGou {
      * first result for a common title is as likely to be a cover or a remix
      * as the right recording — and ordered closest match first.
      */
-    private fun searchSongs(keyword: Keyword, seconds: Int): List<String>? {
+    private fun searchSongs(keyword: Keyword, seconds: Int, get: (String) -> String?): List<String>? {
         val url = "https://mobileservice.kugou.com/api/v3/search/song".toHttpUrl().newBuilder()
             .addQueryParameter("version", "9108")
             .addQueryParameter("plat", "0")
@@ -55,7 +56,7 @@ object KuGou {
             .addQueryParameter("showtype", "0")
             .addQueryParameter("keyword", keyword.query)
             .build()
-        val body = lyricsGet(url.toString()) ?: return null
+        val body = get(url.toString()) ?: return null
         val response = runCatching { lyricsJson.decodeFromString<SearchSongResponse>(body) }.getOrNull()
         return response?.data?.info.orEmpty()
             .filter { seconds <= 0 || abs(it.duration - seconds) <= DURATION_TOLERANCE_SECONDS }
@@ -63,7 +64,12 @@ object KuGou {
             .map { it.hash }
     }
 
-    private fun searchLyrics(hash: String? = null, keyword: Keyword? = null, seconds: Int = -1): List<Candidate>? {
+    private fun searchLyrics(
+        hash: String? = null,
+        keyword: Keyword? = null,
+        seconds: Int = -1,
+        get: (String) -> String? = ::lyricsGet,
+    ): List<Candidate>? {
         val builder = "https://lyrics.kugou.com/search".toHttpUrl().newBuilder()
             .addQueryParameter("ver", "1")
             .addQueryParameter("man", "yes")
@@ -76,12 +82,12 @@ object KuGou {
             }
             else -> return null
         }
-        val body = lyricsGet(builder.build().toString()) ?: return null
+        val body = get(builder.build().toString()) ?: return null
         val response = runCatching { lyricsJson.decodeFromString<SearchLyricsResponse>(body) }.getOrNull()
         return response?.candidates
     }
 
-    private fun download(id: String, accessKey: String): String? {
+    private fun download(id: String, accessKey: String, get: (String) -> String?): String? {
         val url = "https://lyrics.kugou.com/download".toHttpUrl().newBuilder()
             .addQueryParameter("fmt", "lrc")
             .addQueryParameter("charset", "utf8")
@@ -90,7 +96,7 @@ object KuGou {
             .addQueryParameter("id", id)
             .addQueryParameter("accesskey", accessKey)
             .build()
-        val body = lyricsGet(url.toString()) ?: return null
+        val body = get(url.toString()) ?: return null
         val response = runCatching { lyricsJson.decodeFromString<DownloadResponse>(body) }.getOrNull()
             ?: return null
         val decoded = runCatching {

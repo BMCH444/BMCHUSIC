@@ -34,6 +34,7 @@ object Unison {
         artist: String,
         durationMs: Long,
         album: String? = null,
+        get: suspend (String) -> String? = { lyricsGet(it) },
     ): List<LyricLine>? = withContext(Dispatchers.IO) {
         val url = BASE.toHttpUrl().newBuilder()
             .addQueryParameter("song", title)
@@ -45,7 +46,7 @@ object Unison {
             }
             .build()
 
-        val body = lyricsGet(url.toString()) ?: return@withContext null
+        val body = get(url.toString()) ?: return@withContext null
         val response = runCatching { lyricsJson.decodeFromString<Response>(body) }.getOrNull()
             ?: return@withContext null
         if (response.success != true) return@withContext null

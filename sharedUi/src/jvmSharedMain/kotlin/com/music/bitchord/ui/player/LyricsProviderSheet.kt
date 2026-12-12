@@ -16,6 +16,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -59,6 +60,8 @@ internal fun LyricsProviderSheet(
     onSelect: (LyricsSource) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    rememberedSource: LyricsSource? = null,
+    onClearRemembered: (() -> Unit)? = null,
 ) {
     val savedOrder by PlayerSettings.lyricsSourceOrder.collectAsStateWithLifecycle()
     val sources = remember(savedOrder) { LyricsSource.ordered(savedOrder) }
@@ -82,12 +85,33 @@ internal fun LyricsProviderSheet(
                     source = source,
                     state = states[source] ?: LyricsProviderState.NOT_FETCHED,
                     current = source == currentSource,
+                    isRemembered = source == rememberedSource,
                     onClick = {
                         val wasFound = states[source] == LyricsProviderState.FOUND
                         requestedSource = source
                         onSelect(source)
                         if (wasFound) onDismiss()
                     },
+                )
+            }
+            if (rememberedSource != null && onClearRemembered != null) {
+                val haptics = rememberHaptics()
+                Text(
+                    text = stringResource(Res.string.lyrics_provider_use_automatic),
+                    style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Medium),
+                    color = Color.White.copy(alpha = 0.78f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(ROW_SHAPE)
+                        .background(Color.White.copy(alpha = 0.06f))
+                        .clickable {
+                            haptics.play(Haptic.Tap)
+                            onClearRemembered()
+                            onDismiss()
+                        }
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
                 )
             }
         }
@@ -99,19 +123,23 @@ private fun LyricsProviderRow(
     source: LyricsSource,
     state: LyricsProviderState,
     current: Boolean,
+    isRemembered: Boolean,
     onClick: () -> Unit,
 ) {
     val haptics = rememberHaptics()
     // A running automatic request can still be selected: it is marked as the
     // requested source and applied when that same in-flight call completes.
+    // Errored rows stay enabled so the user can retry them immediately.
     val enabled = !current && state != LyricsProviderState.NOT_FOUND
     val status = when {
         current -> stringResource(Res.string.lyrics_provider_current)
         state == LyricsProviderState.FOUND -> stringResource(Res.string.lyrics_provider_found)
         state == LyricsProviderState.NOT_FOUND -> stringResource(Res.string.lyrics_provider_not_found)
+        state == LyricsProviderState.ERROR -> stringResource(Res.string.lyrics_provider_error)
         state == LyricsProviderState.FETCHING -> stringResource(Res.string.lyrics_provider_fetching)
         else -> stringResource(Res.string.lyrics_provider_not_fetched)
     }
+    val errorTint = Color(0xFFFF7B7B)
 
     Row(
         modifier = Modifier
@@ -154,6 +182,12 @@ private fun LyricsProviderRow(
                     tint = Color.White.copy(alpha = 0.4f),
                     modifier = Modifier.size(20.dp),
                 )
+                state == LyricsProviderState.ERROR -> Icon(
+                    imageVector = Icons.Rounded.Refresh,
+                    contentDescription = null,
+                    tint = errorTint,
+                    modifier = Modifier.size(20.dp),
+                )
                 else -> Icon(
                     imageVector = Icons.Rounded.Search,
                     contentDescription = null,
@@ -164,19 +198,41 @@ private fun LyricsProviderRow(
         }
         Spacer(Modifier.width(13.dp))
         Column(Modifier.weight(1f)) {
-            Text(
-                text = source.label,
-                style = MaterialTheme.typography.bodyLarge.copy(
-                    fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
-                ),
-                color = Color.White.copy(alpha = if (current) 1f else 0.85f),
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                Text(
+                    text = source.label,
+                    style = MaterialTheme.typography.bodyLarge.copy(
+                        fontWeight = if (current) FontWeight.SemiBold else FontWeight.Normal,
+                    ),
+                    color = Color.White.copy(alpha = if (current) 1f else 0.85f),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f, fill = false),
+                )
+                if (isRemembered) {
+                    Text(
+                        text = stringResource(Res.string.lyrics_provider_remembered_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.White.copy(alpha = 0.85f),
+                        maxLines = 1,
+                        modifier = Modifier
+                            .clip(CircleShape)
+                            .background(Color.White.copy(alpha = 0.14f))
+                            .padding(horizontal = 7.dp, vertical = 2.dp),
+                    )
+                }
+            }
             Text(
                 text = status,
                 style = MaterialTheme.typography.labelMedium,
-                color = Color.White.copy(alpha = if (current) 0.7f else 0.5f),
+                color = if (state == LyricsProviderState.ERROR && !current) {
+                    errorTint
+                } else {
+                    Color.White.copy(alpha = if (current) 0.7f else 0.5f)
+                },
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

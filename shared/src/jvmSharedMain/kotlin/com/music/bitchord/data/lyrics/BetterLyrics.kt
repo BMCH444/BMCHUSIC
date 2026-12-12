@@ -26,7 +26,8 @@ object BetterLyrics {
         artist: String,
         durationMs: Long,
         album: String? = null,
-    ): List<LyricLine>? = fetch(BASE, title, artist, durationMs, album)
+        get: suspend (String) -> String? = { lyricsGet(it) },
+    ): List<LyricLine>? = fetch(BASE, title, artist, durationMs, album, get)
 
     /** QQ Music's karaoke timings through BetterLyrics' Portato endpoint. */
     suspend fun portato(
@@ -34,7 +35,8 @@ object BetterLyrics {
         artist: String,
         durationMs: Long,
         album: String? = null,
-    ): List<LyricLine>? = fetch(PORTATO, title, artist, durationMs, album)
+        get: suspend (String) -> String? = { lyricsGet(it) },
+    ): List<LyricLine>? = fetch(PORTATO, title, artist, durationMs, album, get)
 
     private suspend fun fetch(
         endpoint: String,
@@ -42,6 +44,7 @@ object BetterLyrics {
         artist: String,
         durationMs: Long,
         album: String?,
+        get: suspend (String) -> String?,
     ): List<LyricLine>? = withContext(Dispatchers.IO) {
         val url = endpoint.toHttpUrl().newBuilder()
             .addQueryParameter("s", title)
@@ -53,7 +56,7 @@ object BetterLyrics {
             }
             .build()
 
-        val body = lyricsGet(url.toString()) ?: return@withContext null
+        val body = get(url.toString()) ?: return@withContext null
         ProviderLyrics.parse(body)
     }
 }

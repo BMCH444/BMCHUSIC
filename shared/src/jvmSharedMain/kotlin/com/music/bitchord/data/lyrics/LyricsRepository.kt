@@ -2,13 +2,16 @@ package com.music.bitchord.data.lyrics
 
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * Where the player gets its lyrics.
@@ -84,6 +87,42 @@ object LyricsRepository {
      * fallback, and the search keeps going through the rest of [order] for a
      * word-synced one, taking the top-priority source that has one.
      */
+    /** Outcome of asking one provider for one track, before caching/ranking. */
+    internal sealed interface FetchOutcome {
+        data class Hit(val lines: List<LyricLine>) : FetchOutcome
+        data object Miss : FetchOutcome
+        data class Error(val cause: Throwable) : FetchOutcome
+    }
+
+    private data class ResultCacheKey(
+        val videoId: String,
+        val searchTitle: String,
+        val searchArtist: String,
+        val durationBucket: Long,
+        val source: LyricsSource,
+    )
+
+    private class InFlightFetch(val deferred: Deferred<FetchOutcome>) {
+        val waiters = AtomicInteger(0)
+    }
+
+    private val fetchScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val inFlightFetches = ConcurrentHashMap<ResultCacheKey, InFlightFetch>()
+
+    private const val RESULT_CACHE_SIZE = 64
+    private val resultCache: MutableMap<ResultCacheKey, FetchOutcome> = Collections.synchronizedMap(
+        object : LinkedHashMap<ResultCacheKey, FetchOutcome>(RESULT_CACHE_SIZE, 0.75f, true) {
+            override fun removeEldestEntry(eldest: Map.Entry<ResultCacheKey, FetchOutcome>) = size > RESULT_CACHE_SIZE
+        },
+    )
+
+    internal fun clearCache() {
+        resultCache.clear()
+        inFlightFetches.values.forEach { it.deferred.cancel() }
+        inFlightFetches.clear()
+        isrcs.clear()
+    }
+
     suspend fun lyrics(
         videoId: String,
         title: String,
@@ -101,22 +140,19 @@ object LyricsRepository {
          * a cancelled race loser is deliberately not reported as one.
          */
         onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
+        /** Called when a provider fails due to network/timeout/HTTP error rather than a clean miss. */
+        onSourceError: ((LyricsSource) -> Unit)? = null,
         /** Lets callers turn a cancelled race loser back into "not fetched". */
         onSourceCancelled: ((LyricsSource) -> Unit)? = null,
     ): Result? = coroutineScope {
         val sequence = (order + LyricsSource.offered)
             .distinct()
             .filter { it in sources && !it.hidden }
+        if (sequence.isEmpty()) return@coroutineScope null
 
-        // Every source but [SimpMusicLyrics] is asked for a name, and
-        // YouTube's is not the name anyone catalogued. Cleaned once, here,
-        // rather than by whichever source thought to do it for itself.
         val searchTitle = title.forLyricsSearch()
         val searchArtist = artist.artistForLyricsSearch()
 
-        // Settled before anyone is asked for words, so every source that can
-        // name the recording does. What the caller knows beats what we worked
-        // out last time, and both beat asking again.
         val known = isrc?.takeIf { it.isNotBlank() } ?: isrcs[videoId]
         val hit = if (known == null) {
             identify(videoId, searchTitle, searchArtist, durationMs, album, sequence)
@@ -126,31 +162,102 @@ object LyricsRepository {
         val recording = known ?: hit?.isrc?.takeIf { it.isNotBlank() }
         val documents = SharedDocuments(this)
 
-        // Genius is a plain text web scraper. To preserve bandwidth and avoid rate-limiting,
-        // it starts lazily and is only contacted if all higher-priority synced sources miss.
+        lyricsWithOutcomes(
+            sequence = sequence,
+            videoId = videoId,
+            searchTitle = searchTitle,
+            searchArtist = searchArtist,
+            durationMs = durationMs,
+            prioritizeSyllableSync = prioritizeSyllableSync,
+            onSourceStarted = onSourceStarted,
+            onSourceResult = onSourceResult,
+            onSourceError = onSourceError,
+            onSourceCancelled = onSourceCancelled,
+            useCache = true,
+            fetchSource = { source ->
+                val found = fetch(
+                    source,
+                    videoId,
+                    searchTitle,
+                    searchArtist,
+                    durationMs,
+                    album,
+                    recording,
+                    hit,
+                    documents::get,
+                )
+                if (found != null) FetchOutcome.Hit(found) else FetchOutcome.Miss
+            },
+        ).also {
+            documents.cancel()
+        }
+    }
+
+    internal suspend fun lyricsWithOutcomes(
+        sequence: List<LyricsSource>,
+        videoId: String,
+        searchTitle: String,
+        searchArtist: String,
+        durationMs: Long,
+        prioritizeSyllableSync: Boolean,
+        onSourceStarted: ((LyricsSource) -> Unit)? = null,
+        onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
+        onSourceError: ((LyricsSource) -> Unit)? = null,
+        onSourceCancelled: ((LyricsSource) -> Unit)? = null,
+        useCache: Boolean = true,
+        fetchSource: suspend (LyricsSource) -> FetchOutcome,
+    ): Result? = coroutineScope {
         val racing: List<Pair<LyricsSource, Deferred<Result?>>> = sequence.map { source ->
-            val startMode = if (source == LyricsSource.GENIUS) kotlinx.coroutines.CoroutineStart.LAZY else kotlinx.coroutines.CoroutineStart.DEFAULT
+            val startMode = if (source == LyricsSource.GENIUS) CoroutineStart.LAZY else CoroutineStart.DEFAULT
             source to async(Dispatchers.IO, start = startMode) {
                 onSourceStarted?.invoke(source)
+                val cacheKey = ResultCacheKey(videoId, searchTitle, searchArtist, durationMs / 2000L, source)
+                if (useCache) {
+                    resultCache[cacheKey]?.let { cached ->
+                        return@async when (cached) {
+                            is FetchOutcome.Hit -> result(source, cached.lines).also { onSourceResult?.invoke(source, it) }
+                            FetchOutcome.Miss -> {
+                                onSourceResult?.invoke(source, null)
+                                null
+                            }
+                            is FetchOutcome.Error -> null
+                        }
+                    }
+                }
                 try {
-                    val found = fetch(
-                        source,
-                        videoId,
-                        searchTitle,
-                        searchArtist,
-                        durationMs,
-                        album,
-                        recording,
-                        hit,
-                        documents::get,
-                    )?.let { result(source, it) }
-                    onSourceResult?.invoke(source, found)
-                    found
+                    val outcome = if (useCache) {
+                        awaitDeduped(cacheKey) { fetchSource(source) }
+                    } else {
+                        fetchSource(source)
+                    }
+                    when (outcome) {
+                        is FetchOutcome.Hit -> {
+                            val built = result(source, outcome.lines)
+                            if (useCache) resultCache[cacheKey] = outcome
+                            onSourceResult?.invoke(source, built)
+                            built
+                        }
+                        FetchOutcome.Miss -> {
+                            if (useCache) resultCache[cacheKey] = FetchOutcome.Miss
+                            onSourceResult?.invoke(source, null)
+                            null
+                        }
+                        is FetchOutcome.Error -> {
+                            onSourceError?.invoke(source)
+                            null
+                        }
+                    }
                 } catch (cancelled: CancellationException) {
                     onSourceCancelled?.invoke(source)
                     throw cancelled
+                } catch (_: LyricsFetchException) {
+                    onSourceError?.invoke(source)
+                    null
+                } catch (_: java.io.IOException) {
+                    onSourceError?.invoke(source)
+                    null
                 } catch (_: Exception) {
-                    onSourceResult?.invoke(source, null)
+                    onSourceError?.invoke(source)
                     null
                 }
             }
@@ -159,10 +266,38 @@ object LyricsRepository {
         try {
             pick(racing.map { (source, job) -> source to suspend { job.await() } }, prioritizeSyllableSync)
         } finally {
-            // Whoever lost the race is no longer worth waiting on, and
-            // coroutineScope will not return while they are still running.
             racing.forEach { it.second.cancel() }
-            documents.cancel()
+        }
+    }
+
+    private suspend fun awaitDeduped(
+        key: ResultCacheKey,
+        block: suspend () -> FetchOutcome,
+    ): FetchOutcome {
+        val entry = inFlightFetches.computeIfAbsent(key) {
+            val created = InFlightFetch(
+                fetchScope.async(start = CoroutineStart.LAZY) {
+                    try {
+                        block()
+                    } catch (c: CancellationException) {
+                        throw c
+                    } catch (e: Throwable) {
+                        FetchOutcome.Error(e)
+                    }
+                },
+            )
+            created.deferred.invokeOnCompletion { inFlightFetches.remove(key, created) }
+            created
+        }
+        entry.waiters.incrementAndGet()
+        return try {
+            entry.deferred.start()
+            entry.deferred.await()
+        } finally {
+            if (entry.waiters.decrementAndGet() <= 0) {
+                entry.deferred.cancel()
+                inFlightFetches.remove(key, entry)
+            }
         }
     }
 
@@ -211,22 +346,22 @@ object LyricsRepository {
     ): List<LyricLine>? {
         val found = when (source) {
             LyricsSource.LRC_RED -> LrcRed.lyrics(title, artist, durationMs, isrc, get)
-            LyricsSource.BETTER_LYRICS -> BetterLyrics.lyrics(title, artist, durationMs, album)
-            LyricsSource.BETTER_LYRICS_PORTATO -> BetterLyrics.portato(title, artist, durationMs, album)
-            LyricsSource.LYRICS_PLUS -> LyricsPlus.lyrics(title, artist, durationMs, album, isrc)
+            LyricsSource.BETTER_LYRICS -> BetterLyrics.lyrics(title, artist, durationMs, album, get)
+            LyricsSource.BETTER_LYRICS_PORTATO -> BetterLyrics.portato(title, artist, durationMs, album, get)
+            LyricsSource.LYRICS_PLUS -> LyricsPlus.lyrics(title, artist, durationMs, album, isrc, get)
             LyricsSource.BINI_LYRICS ->
                 (hit?.let { BiniLyrics.lyricsFor(it, get) }
                     ?: BiniLyrics.lyrics(title, artist, durationMs, album, isrc, get))
                     ?.also { remember(videoId, it.isrc) }
                     ?.lines
-            LyricsSource.UNISON -> Unison.lyrics(title, artist, durationMs, album)
-            LyricsSource.SIMP_MUSIC -> SimpMusicLyrics.lyrics(videoId, durationMs)
-            LyricsSource.YOUTUBE_TRANSCRIPT -> YouTubeTranscriptLyrics.lyrics(videoId)
-            LyricsSource.YOUTUBE_MUSIC -> YouTubeMusicLyrics.lyrics(videoId)
-            LyricsSource.LRCLIB -> LrcLib.lyrics(title, artist, durationMs)
-            LyricsSource.KUGOU -> KuGou.lyrics(title, artist, durationMs, album)
+            LyricsSource.UNISON -> Unison.lyrics(title, artist, durationMs, album, get)
+            LyricsSource.SIMP_MUSIC -> SimpMusicLyrics.lyrics(videoId, durationMs, ::lyricsGetOrThrow)
+            LyricsSource.YOUTUBE_TRANSCRIPT -> YouTubeTranscriptLyrics.lyricsOrThrow(videoId)
+            LyricsSource.YOUTUBE_MUSIC -> YouTubeMusicLyrics.lyricsOrThrow(videoId)
+            LyricsSource.LRCLIB -> LrcLib.lyricsOrThrow(title, artist, durationMs)
+            LyricsSource.KUGOU -> KuGou.lyrics(title, artist, durationMs, album, ::lyricsGetOrThrow)
             LyricsSource.MEGALOBIZ -> Megalobiz.lyrics(title, artist)
-            LyricsSource.GENIUS -> Genius.lyrics(title, artist)
+            LyricsSource.GENIUS -> Genius.lyricsOrThrow(title, artist)
         }
         // An instrumental's "pure music, please enjoy" is no lyrics, whoever relays it.
         return found?.takeUnless(KuGou::isInstrumentalNotice)
@@ -313,7 +448,7 @@ object LyricsRepository {
         private val inFlight = ConcurrentHashMap<String, Deferred<String?>>()
 
         suspend fun get(url: String): String? =
-            inFlight.computeIfAbsent(url) { scope.async(Dispatchers.IO) { lyricsGet(url) } }.await()
+            inFlight.computeIfAbsent(url) { scope.async(Dispatchers.IO) { lyricsGetOrThrow(url) } }.await()
 
         fun cancel() = inFlight.values.forEach { it.cancel() }
     }

@@ -1511,4 +1511,22 @@
     <string name="accent_amber">Amber</string>
     <string name="animated_lyrics_backdrop">Animated lyrics backdrop</string>
     <string name="animated_lyrics_backdrop_subtitle">Slowly drift the cover\'s colours behind full-screen lyrics</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="lyrics_providers">Lyrics Providers</string>
+    <string name="preferred_lyrics_provider">Preferred provider</string>
+    <string name="preferred_lyrics_provider_auto">Automatic (priority order)</string>
+    <string name="preferred_lyrics_provider_subtitle">Pin one provider to the front of every lookup</string>
+    <string name="lyrics_word_synced_badge">Word sync</string>
+    <string name="lyrics_line_synced_badge">Line sync</string>
+    <string name="lyrics_plain_badge">Plain text</string>
+    <string name="lyrics_provider_status_found">Available</string>
+    <string name="lyrics_provider_status_fetching">Checking…</string>
+    <string name="lyrics_provider_status_not_found">Not found</string>
+    <string name="lyrics_provider_status_error">Error</string>
+    <string name="lyrics_move_up">Move up</string>
+    <string name="lyrics_move_down">Move down</string>
+    <string name="lyrics_providers_order_footer">Enabled providers are tried in priority order. If the top provider has no lyrics or fails, BMCHUSIC falls back automatically to the next enabled provider.</string>
+    <string name="lyrics_providers_remembered_songs">Per-song remembered choices</string>
+    <string name="lyrics_providers_clear_remembered">Clear</string>
+    <string name="reset_to_default_priorities">Reset to default priorities</string>
 </resources>

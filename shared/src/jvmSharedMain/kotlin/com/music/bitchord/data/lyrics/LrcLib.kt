@@ -11,6 +11,7 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.Request
+import java.io.IOException
 import kotlin.math.abs
 
 /**
@@ -31,14 +32,20 @@ object LrcLib {
 
     /** Synced lyrics for a track, or null when nothing usable is published. */
     suspend fun lyrics(title: String, artist: String, durationMs: Long): List<LyricLine>? =
+        runCatching { lyricsOrThrow(title, artist, durationMs) }.getOrNull()
+
+    internal suspend fun lyricsOrThrow(title: String, artist: String, durationMs: Long): List<LyricLine>? =
         withContext(Dispatchers.IO) {
             val cleanTitle = title.clean()
             val cleanArtist = artist.clean()
             val seconds = (durationMs / 1000).toInt()
 
-            val exact = runCatching { exactMatch(cleanTitle, cleanArtist, seconds) }.getOrNull()
-            val synced = exact ?: runCatching { bestSearchHit(cleanTitle, cleanArtist, seconds) }
-                .getOrNull()
+            val exact = runCatching { exactMatch(cleanTitle, cleanArtist, seconds) }.onFailure {
+                if (it is LyricsFetchException) throw it
+            }.getOrNull()
+            val synced = exact ?: runCatching { bestSearchHit(cleanTitle, cleanArtist, seconds) }.onFailure {
+                if (it is LyricsFetchException) throw it
+            }.getOrNull()
             synced?.let(::parseLrc)?.takeIf { it.isNotEmpty() }
         }
 
@@ -48,7 +55,7 @@ object LrcLib {
             .addQueryParameter("artist_name", artist)
             .addQueryParameter("duration", seconds.toString())
             .build()
-        val body = get(url.toString()) ?: return null
+        val body = getOrThrow(url.toString()) ?: return null
         return (json.parseToJsonElement(body) as? JsonObject)
             ?.get("syncedLyrics")?.jsonPrimitive?.contentOrNull
     }
@@ -62,7 +69,7 @@ object LrcLib {
             .addQueryParameter("track_name", title)
             .addQueryParameter("artist_name", artist)
             .build()
-        val body = get(url.toString()) ?: return null
+        val body = getOrThrow(url.toString()) ?: return null
         val hits = json.parseToJsonElement(body) as? JsonArray ?: return null
         return hits.mapNotNull { it as? JsonObject }
             .filter { it["syncedLyrics"]?.jsonPrimitive?.contentOrNull?.isNotBlank() == true }
@@ -73,11 +80,20 @@ object LrcLib {
             ?.get("syncedLyrics")?.jsonPrimitive?.contentOrNull
     }
 
-    private fun get(url: String): String? {
+    private fun getOrThrow(url: String): String? {
         val request = Request.Builder().url(url).header("User-Agent", AGENT).build()
-        Http.client.newCall(request).execute().use { response ->
-            if (!response.isSuccessful) return null
-            return response.body?.string()
+        try {
+            lyricsHttpClient.newCall(request).execute().use { response ->
+                return when {
+                    response.isSuccessful -> response.body?.string()
+                    response.code == 404 || response.code == 204 || response.code == 410 -> null
+                    else -> throw LyricsFetchException(statusCode = response.code)
+                }
+            }
+        } catch (e: LyricsFetchException) {
+            throw e
+        } catch (e: IOException) {
+            throw LyricsFetchException(cause = e)
         }
     }
 

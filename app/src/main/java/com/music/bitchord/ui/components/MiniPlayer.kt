@@ -39,6 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -76,6 +79,7 @@ import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlin.math.abs
+import kotlin.math.sign
 import kotlin.math.sqrt
 
 /**
@@ -231,9 +235,12 @@ internal fun Modifier.miniPlayerGestures(
     // Read at draw only, in the layer below: a pull moves the bar without
     // recomposing it.
     val lift = remember { mutableFloatStateOf(0f) }
+    val horizontalDrag = remember { mutableFloatStateOf(0f) }
     val settle = remember { arrayOfNulls<Job>(1) }
+    val settleX = remember { arrayOfNulls<Job>(1) }
     return pointerInput(Unit) {
         val trackThreshold = TRACK_SWIPE_THRESHOLD.toPx()
+        val maxHorizontalNudge = trackThreshold * 0.42f
         val liftEase = PULL_LIFT_EASE.toPx()
         val maxVelocity = viewConfiguration.maximumFlingVelocity
         awaitEachGesture {
@@ -261,11 +268,26 @@ internal fun Modifier.miniPlayerGestures(
             val slopped = start ?: return@awaitEachGesture
 
             if (!vertical) {
+                settleX[0]?.cancel()
                 var dragged = slopped.position.x - down.position.x
                 // Read before consuming: a consumed change reports no movement.
                 val finished = drag(pointer) { change ->
                     dragged += change.positionChange().x
+                    horizontalDrag.floatValue = (
+                        sign(dragged) * pullLift(abs(dragged), trackThreshold) * 0.65f
+                        ).coerceIn(-maxHorizontalNudge, maxHorizontalNudge)
                     change.consume()
+                }
+                val fromX = horizontalDrag.floatValue
+                settleX[0] = scope.launch {
+                    animate(
+                        initialValue = fromX,
+                        targetValue = 0f,
+                        animationSpec = spring(
+                            dampingRatio = 0.72f,
+                            stiffness = Spring.StiffnessMediumLow,
+                        ),
+                    ) { value, _ -> horizontalDrag.floatValue = value }
                 }
                 if (!finished) return@awaitEachGesture
                 val crossed = dragged <= -trackThreshold || dragged >= trackThreshold
@@ -313,7 +335,10 @@ internal fun Modifier.miniPlayerGestures(
                 ) { value, _ -> lift.floatValue = value }
             }
         }
-    }.graphicsLayer { translationY = -lift.floatValue }
+    }.graphicsLayer {
+        translationY = -lift.floatValue
+        translationX = horizontalDrag.floatValue
+    }
 }
 
 /**
@@ -367,6 +392,7 @@ fun MiniPlayer(
     animationsActive: Boolean = true,
     modifier: Modifier = Modifier,
     autoMixArtwork: (@Composable (String?, Modifier) -> Unit)? = null,
+    progress: () -> Float = { 0f },
 ) {
     val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
     val haptics = rememberHaptics()
@@ -382,6 +408,8 @@ fun MiniPlayer(
     // a pill instead of a rounded rectangle. Same idiom as [FloatingBottomBar]
     // directly below it, so the two shapes are the same family.
     val shape = RoundedCornerShape(percent = 50)
+    val progressTrack = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f)
+    val progressAccent = MaterialTheme.colorScheme.primary.copy(alpha = 0.85f)
     Box(
         modifier = modifier
             .padding(horizontal = BAR_GUTTER)
@@ -410,6 +438,24 @@ fun MiniPlayer(
                     )
                 },
             )
+            .drawWithContent {
+                drawContent()
+                val fraction = progress().coerceIn(0f, 1f)
+                if (fraction > 0f) {
+                    val h = 2.dp.toPx()
+                    val y = size.height - h
+                    drawRect(
+                        color = progressTrack,
+                        topLeft = Offset(0f, y),
+                        size = Size(size.width, h),
+                    )
+                    drawRect(
+                        color = progressAccent,
+                        topLeft = Offset(0f, y),
+                        size = Size(size.width * fraction, h),
+                    )
+                }
+            }
             .border(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.10f), shape)
             // Deliberately silent: the whole bar is the target, so it catches
             // stray taps meant for the page behind it, and the sheet rising is

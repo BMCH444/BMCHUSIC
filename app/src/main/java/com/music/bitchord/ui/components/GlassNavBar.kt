@@ -318,8 +318,16 @@ private fun GlassNowPlaying(
     pull: MiniPlayerPull?,
     modifier: Modifier = Modifier,
     autoMixArtwork: (@Composable (String?, Modifier) -> Unit)?,
+    progress: () -> Float = { 0f },
 ) {
     val haptics = rememberHaptics()
+    val accent = LocalAccentTheme.current
+    val progressTrack = contentColor.copy(alpha = 0.12f)
+    val progressBar = if (accent == AccentTheme.DEFAULT) {
+        contentColor.copy(alpha = 0.72f)
+    } else {
+        MaterialTheme.colorScheme.primary.copy(alpha = 0.88f)
+    }
     val pressSource = remember { MutableInteractionSource() }
     val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
     val nextMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
@@ -380,6 +388,31 @@ private fun GlassNowPlaying(
                 scaleY = pressScale
             }
             .then(modifier)
+            .drawWithContent {
+                drawContent()
+                val fraction = progress().coerceIn(0f, 1f)
+                if (fraction > 0f) {
+                    val h = 2.dp.toPx()
+                    val y = size.height - h
+                    val r = CornerRadius(size.height / 2f)
+                    clipPath(
+                        Path().apply {
+                            addRoundRect(RoundRect(0f, 0f, size.width, size.height, r))
+                        },
+                    ) {
+                        drawRect(
+                            color = progressTrack,
+                            topLeft = Offset(0f, y),
+                            size = Size(size.width, h),
+                        )
+                        drawRect(
+                            color = progressBar,
+                            topLeft = Offset(0f, y),
+                            size = Size(size.width * fraction, h),
+                        )
+                    }
+                }
+            }
             .clickable(
                 interactionSource = pressSource,
                 indication = null,

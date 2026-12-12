@@ -34,6 +34,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -223,45 +224,49 @@ fun LyricsProvidersScreen(
                                 LyricsRepository.clearCache()
                             },
                             dragHandle = {
-                                Icon(
-                                    imageVector = SfIcons.DragHandle,
-                                    contentDescription = stringResource(R.string.drag_to_reorder),
-                                    tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
+                                val latestOrder by rememberUpdatedState(liveOrder)
+                                val latestOrderedSources by rememberUpdatedState(orderedSources)
+                                Box(
                                     modifier = Modifier
-                                        .size(20.dp)
-                                        .pointerInput(Unit) {
+                                        .size(40.dp)
+                                        .pointerInput(source) {
                                             detectDragGestures(
                                                 onDragStart = {
+                                                    val current = latestOrder
                                                     dragged = source
                                                     totalDrag = 0f
                                                     slotShift = 0f
-                                                    startIndex = liveOrder.indexOf(source).coerceAtLeast(0)
+                                                    startIndex = current.indexOf(source).coerceAtLeast(0)
                                                     lockedHeights = heights.toMap()
                                                 },
                                                 onDrag = { change, delta ->
                                                     change.consume()
                                                     val height = { src: LyricsSource -> lockedHeights[src] ?: 0f }
-                                                    var at = liveOrder.indexOf(source)
+                                                    val current = latestOrder
+                                                    var at = current.indexOf(source)
                                                     if (at < 0 || lockedHeights.isEmpty()) return@detectDragGestures
-                                                    val others = liveOrder.filterNot { it == source }
+                                                    val others = current.filterNot { it == source }
                                                     totalDrag = (totalDrag + delta.y).coerceIn(
                                                         -others.take(startIndex).sumOf { height(it).toDouble() }.toFloat(),
                                                         others.drop(startIndex).sumOf { height(it).toDouble() }.toFloat(),
                                                     )
+                                                    var working = current
                                                     while (true) {
                                                         val offset = totalDrag - slotShift
-                                                        val below = liveOrder.getOrNull(at + 1)?.let(height)
-                                                        val above = liveOrder.getOrNull(at - 1)?.let(height)
+                                                        val below = working.getOrNull(at + 1)?.let(height)
+                                                        val above = working.getOrNull(at - 1)?.let(height)
                                                         if (below != null && below > 0f && offset > below * SWAP_THRESHOLD) {
-                                                            liveOrder = liveOrder.toMutableList().apply {
+                                                            working = working.toMutableList().apply {
                                                                 add(at + 1, removeAt(at))
                                                             }
+                                                            liveOrder = working
                                                             slotShift += below
                                                             at++
                                                         } else if (above != null && above > 0f && offset < -above * SWAP_THRESHOLD) {
-                                                            liveOrder = liveOrder.toMutableList().apply {
+                                                            working = working.toMutableList().apply {
                                                                 add(at - 1, removeAt(at))
                                                             }
+                                                            liveOrder = working
                                                             slotShift -= above
                                                             at--
                                                         } else {
@@ -273,17 +278,25 @@ fun LyricsProvidersScreen(
                                                     dragged = null
                                                     totalDrag = 0f
                                                     slotShift = 0f
-                                                    commitOrder(liveOrder)
+                                                    commitOrder(latestOrder)
                                                 },
                                                 onDragCancel = {
                                                     dragged = null
                                                     totalDrag = 0f
                                                     slotShift = 0f
-                                                    liveOrder = orderedSources
+                                                    liveOrder = latestOrderedSources
                                                 },
                                             )
                                         },
-                                )
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    Icon(
+                                        imageVector = SfIcons.DragHandle,
+                                        contentDescription = stringResource(R.string.drag_to_reorder),
+                                        tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.42f),
+                                        modifier = Modifier.size(20.dp),
+                                    )
+                                }
                             },
                         )
                         if (index < liveOrder.lastIndex) RowDivider()
@@ -296,7 +309,7 @@ fun LyricsProvidersScreen(
             SettingsRow(
                 icon = SfIcons.History,
                 title = stringResource(R.string.lyrics_providers_remembered_songs),
-                subtitle = songProviders.size.toString(),
+                subtitle = stringResource(R.string.lyrics_providers_remembered_count, songProviders.size),
                 trailing = {
                     val hasSaved = songProviders.isNotEmpty()
                     Text(
@@ -461,6 +474,7 @@ private fun ProviderPriorityRow(
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
+                        softWrap = false,
                     )
                 }
                 statusLabel?.let { (text, tint) ->

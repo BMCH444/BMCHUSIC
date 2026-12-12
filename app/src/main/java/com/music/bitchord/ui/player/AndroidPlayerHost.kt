@@ -22,7 +22,11 @@ import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsTranslation
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
+import com.music.bitchord.data.settings.AudioEffectPreset
 import com.music.bitchord.data.settings.LastPlayerScreen
+import com.music.bitchord.data.settings.LyricsFontSize
+import com.music.bitchord.data.settings.LyricsTextAlignment
+import com.music.bitchord.playback.AbLoop
 import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.AudioRouting
 import com.music.bitchord.playback.AutoMixVisualFeed
@@ -97,9 +101,19 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val preferUsbDac get() = AppSettings.preferUsbDac
         override val disableSpotifyCanvas get() = AppSettings.disableSpotifyCanvas
         override val prioritizeSpotifyCanvas get() = AppSettings.effectivePrioritizeSpotifyCanvas
-        override val reduceAnimation get() = AppSettings.reduceAnimation
-        override val reduceDynamicBlur get() = AppSettings.reduceDynamicBlur
-        override val disableBlendEffects get() = AppSettings.disableBlendEffects
+        override val reduceAnimation get() = AppSettings.effectiveReduceAnimation
+        override val reduceDynamicBlur get() = AppSettings.effectiveReduceDynamicBlur
+        override val disableBlendEffects get() = AppSettings.effectiveDisableBlendEffects
+        override val animatedLyricsBackdrop get() = AppSettings.effectiveAnimatedLyricsBackdrop
+        override val ecoMode get() = AppSettings.effectiveEcoMode
+        override val showDirectQueueControls get() = AppSettings.showDirectQueueControls
+        override val lyricsFontSize get() = AppSettings.lyricsFontSize
+        override val lyricsTextAlignment get() = AppSettings.lyricsTextAlignment
+        override val songLyricsOffsets get() = AppSettings.songLyricsOffsets
+        override val playbackSpeed get() = AppSettings.playbackSpeed
+        override val playbackPitch get() = AppSettings.playbackPitch
+        override val reverbAmount get() = AppSettings.reverbAmount
+        override val audioEffectPreset get() = AppSettings.audioEffectPreset
         override val showNerdStats get() = AppSettings.showNerdStats
         override val showBestPart get() = AppSettings.showBestPart
         override val showListenTogetherButton get() = AppSettings.showListenTogetherButton
@@ -119,6 +133,15 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
         override fun setLastPlayerScreen(value: LastPlayerScreen) = AppSettings.setLastPlayerScreen(value)
         override fun setLyricsOffsetMs(value: Int) = AppSettings.setLyricsOffsetMs(value)
+        override fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?) =
+            AppSettings.setSongLyricsOffsetMs(songId, offsetMs)
+        override fun setLyricsFontSize(value: LyricsFontSize) = AppSettings.setLyricsFontSize(value)
+        override fun setLyricsTextAlignment(value: LyricsTextAlignment) =
+            AppSettings.setLyricsTextAlignment(value)
+        override fun setPlaybackSpeed(value: Float) = AppSettings.setPlaybackSpeed(value)
+        override fun setPlaybackPitch(value: Float) = AppSettings.setPlaybackPitch(value)
+        override fun setReverbAmount(value: Float) = AppSettings.setReverbAmount(value)
+        override fun applyAudioEffectPreset(preset: AudioEffectPreset) = AppSettings.applyAudioEffectPreset(preset)
         override fun setMixViewOpen(open: Boolean) {
             AppSettings.mixViewOpen.value = open
         }
@@ -275,6 +298,35 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         request: LyricsVideoExportRequest,
         onDismiss: () -> Unit,
     ) = BmchLyricsVideoSheet(hazeState = hazeState, request = request, onDismiss = onDismiss)
+
+    override val audioEffectsAvailable: Boolean get() = true
+
+    @Composable
+    override fun AudioEffectsSheet(
+        hazeState: HazeState,
+        songTitle: String,
+        songArtist: String,
+        positionMs: Long,
+        durationMs: Long,
+        trackId: String?,
+        onDismiss: () -> Unit,
+    ) = com.music.bitchord.ui.player.AudioEffectsSheet(
+        hazeState = hazeState,
+        songTitle = songTitle,
+        songArtist = songArtist,
+        positionMs = positionMs,
+        durationMs = durationMs,
+        trackId = trackId,
+        onDismiss = onDismiss,
+    )
+
+    override val abLoopState get() = AbLoop.state
+
+    override fun setAbLoopPointA(trackId: String, positionMs: Long) = AbLoop.setPointA(trackId, positionMs)
+
+    override fun setAbLoopPointB(trackId: String, positionMs: Long) = AbLoop.setPointB(trackId, positionMs)
+
+    override fun clearAbLoop() = AbLoop.clear()
 }
 
 /**

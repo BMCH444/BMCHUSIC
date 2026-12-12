@@ -2,10 +2,13 @@ package com.music.bitchord.ui.player
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.withFrameNanos
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.playback.AutoMixVisualPhase
 import com.music.bitchord.playback.AutoMixVisualState
+import com.music.bitchord.ui.rememberIsForeground
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -50,7 +53,10 @@ internal object AutoMixRevealClock {
 @Composable
 internal fun AutoMixRevealClockEffect() {
     val feed = PlayerPlatform.host.autoMixVisualState ?: return
-    LaunchedEffect(feed) {
+    val foreground = rememberIsForeground()
+    val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    LaunchedEffect(feed, foreground, reduceMotion) {
+        if (!foreground || reduceMotion) return@LaunchedEffect
         feed.map { AutoMixRevealClock.revealing(it) }.distinctUntilChanged().collectLatest { running ->
             if (running) AutoMixRevealClock.tick()
         }

@@ -36,6 +36,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -44,7 +45,9 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.MixBlend
+import com.music.bitchord.ui.rememberIsForeground
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.PI
@@ -93,6 +96,8 @@ fun ThinSlider(
      * unplayed bar so the mix is visible before it arrives.
      */
     transitionWindow: ClosedFloatingPointRange<Float>? = null,
+    abLoopRange: ClosedFloatingPointRange<Float>? = null,
+    abLoopColor: Color = Color(0xFFFFD54F),
     idleHeight: Dp = 7.dp,
     activeHeight: Dp = 12.dp,
     activeColor: Color = Color.White.copy(alpha = 0.92f),
@@ -237,6 +242,20 @@ fun ThinSlider(
                     )
                 }
             }
+            abLoopRange?.let { loop ->
+                val startF = loop.start.coerceIn(0f, 1f)
+                val endF = loop.endInclusive.coerceIn(0f, 1f)
+                if (endF > startF) {
+                    val fromX = size.width * startF
+                    val toX = size.width * endF
+                    drawRoundRect(
+                        color = abLoopColor.copy(alpha = 0.34f),
+                        topLeft = Offset(fromX, 0f),
+                        size = Size((toX - fromX).coerceAtLeast(2.dp.toPx()), size.height),
+                        cornerRadius = radius,
+                    )
+                }
+            }
             // While a blend runs the whole bar is the fill, outgoing song and
             // incoming alike, and it is the fill's opacity that carries the mix:
             // brightest on each beat, easing down between them over the unplayed
@@ -261,6 +280,25 @@ fun ThinSlider(
                     ),
                     cornerRadius = radius,
                 )
+            }
+            abLoopRange?.let { loop ->
+                val startF = loop.start.coerceIn(0f, 1f)
+                val endF = loop.endInclusive.coerceIn(0f, 1f)
+                if (endF > startF) {
+                    val tickW = 2.dp.toPx()
+                    val startX = (size.width * startF).coerceIn(0f, (size.width - tickW).coerceAtLeast(0f))
+                    val endX = (size.width * endF - tickW).coerceIn(0f, (size.width - tickW).coerceAtLeast(0f))
+                    drawRect(
+                        color = abLoopColor,
+                        topLeft = Offset(startX, 0f),
+                        size = Size(tickW, size.height),
+                    )
+                    drawRect(
+                        color = abLoopColor,
+                        topLeft = Offset(endX, 0f),
+                        size = Size(tickW, size.height),
+                    )
+                }
             }
         }
         // Composed only while switching or mixing. The infinite animation therefore costs no
@@ -462,6 +500,21 @@ private const val LOADING_MIN_MS = 600L
  */
 @Composable
 private fun MixSheen(height: Dp, color: Color) {
+    val foreground = rememberIsForeground()
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    if (!foreground || reduceAnimation) {
+        Canvas(
+            Modifier
+                .fillMaxWidth()
+                .height(height),
+        ) {
+            drawRoundRect(
+                color = color.copy(alpha = 0.35f),
+                cornerRadius = CornerRadius(size.height / 2f),
+            )
+        }
+        return
+    }
     val transition = rememberInfiniteTransition(label = "mixSheen")
     val phase by transition.animateFloat(
         initialValue = -SHEEN_BAND_FRACTION,

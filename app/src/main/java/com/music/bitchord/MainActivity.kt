@@ -186,6 +186,7 @@ import com.music.bitchord.ui.screens.DiscordDialogHost
 import com.music.bitchord.ui.screens.DiscordScreen
 import com.music.bitchord.ui.screens.EqualizerScreen
 import com.music.bitchord.ui.screens.LyricsProvidersScreen
+import com.music.bitchord.ui.screens.CrashReportsScreen
 import com.music.bitchord.ui.screens.HistoryScreen
 import com.music.bitchord.ui.screens.LibraryReplayEntry
 import com.music.bitchord.ui.screens.libraryDeviceItems
@@ -724,6 +725,9 @@ private fun BitChordApp(
     var songActions by remember { mutableStateOf<Song?>(null) }
     var showLyricsOffset by remember { mutableStateOf(false) }
     var lyricsVideoExportTrigger by remember { mutableIntStateOf(0) }
+    var audioEffectsTrigger by remember { mutableIntStateOf(0) }
+    var pocketLockTrigger by remember { mutableIntStateOf(0) }
+    var showSettingsAudioEffects by remember { mutableStateOf(false) }
     /**
      * Whether the track menu that is up was opened from the player.
      *
@@ -2742,6 +2746,8 @@ private fun BitChordApp(
             lyricsOffsetOpen = showLyricsOffset,
             onDismissLyricsOffset = { showLyricsOffset = false },
             lyricsVideoExportTrigger = lyricsVideoExportTrigger,
+            audioEffectsTrigger = audioEffectsTrigger,
+            pocketLockTrigger = pocketLockTrigger,
             onListenTogether = {
                 // The player is a sheet over the page, so it has to come down
                 // for the page to be read at all.
@@ -3093,6 +3099,10 @@ private fun BitChordApp(
                                 providerStates = lyricsProviderStates,
                                 contentPadding = listPadding,
                             )
+                        } else if (pageRoute == AppRoute.CrashReports) {
+                            CrashReportsScreen(
+                                contentPadding = listPadding,
+                            )
                         } else if (pageRoute is AppRoute.SettingsChoice) {
                             SettingsChoicePage(
                                 choice = pageRoute.choice,
@@ -3107,6 +3117,8 @@ private fun BitChordApp(
                                 section = (pageRoute as? AppRoute.SettingsSection)?.category,
                                 onOpenSection = { navigator.push(AppRoute.SettingsSection(it)) },
                                 onOpenChoice = { navigator.push(AppRoute.SettingsChoice(it)) },
+                                onAudioEffects = { showSettingsAudioEffects = true },
+                                onCrashReports = { navigator.push(AppRoute.CrashReports) },
                                 windowWidth = windowWidth,
                                 signedIn = signedIn,
                                 account = account,
@@ -3829,6 +3841,7 @@ private fun BitChordApp(
                         AppRoute.Equalizer -> stringResource(R.string.equalizer)
                         AppRoute.Settings -> stringResource(R.string.settings)
                         AppRoute.LyricsProviders -> stringResource(R.string.lyrics_providers)
+                        AppRoute.CrashReports -> stringResource(R.string.crash_reports)
                         is AppRoute.SettingsSection -> stringResource(route.category.title)
                         is AppRoute.SettingsChoice -> stringResource(route.choice.title)
                         AppRoute.EqualizerPresets -> stringResource(R.string.equalizer_preset)
@@ -4248,6 +4261,10 @@ private fun BitChordApp(
                         modifier = Modifier.fillMaxWidth(),
                         onActiveTabTap = onActiveTabTap,
                         autoMixArtwork = miniArtwork,
+                        progress = {
+                            val d = player.durationMs
+                            if (d > 0L) (player.position.positionMs.toFloat() / d.toFloat()).coerceIn(0f, 1f) else 0f
+                        },
                     )
                 } else Column(
                     modifier = Modifier
@@ -4287,6 +4304,10 @@ private fun BitChordApp(
                             pull = playerSheetMotion.takeIf { !reducePlayerMotion },
                             modifier = Modifier.fillMaxWidth(),
                             autoMixArtwork = miniArtwork,
+                            progress = {
+                                val d = player.durationMs
+                                if (d > 0L) (player.position.positionMs.toFloat() / d.toFloat()).coerceIn(0f, 1f) else 0f
+                            },
                         )
                         Spacer(Modifier.height(8.dp))
                     }
@@ -4608,6 +4629,22 @@ private fun BitChordApp(
                         } else {
                             lyricsVideoExportTrigger++
                         }
+                    }
+                } else {
+                    null
+                },
+                onAudioEffects = if (fromPlayer && !fromQueue) {
+                    {
+                        songActions = null
+                        audioEffectsTrigger++
+                    }
+                } else {
+                    null
+                },
+                onPocketLock = if (fromPlayer && !fromQueue) {
+                    {
+                        songActions = null
+                        pocketLockTrigger++
                     }
                 } else {
                     null
@@ -5623,6 +5660,19 @@ private fun BitChordApp(
             TranslationLanguageDialog(
                 hazeState = hazeState,
                 onDismiss = { showTranslationLanguage = false },
+            )
+        }
+
+        if (showSettingsAudioEffects) {
+            BackHandler { showSettingsAudioEffects = false }
+            com.music.bitchord.ui.player.AudioEffectsSheet(
+                hazeState = hazeState,
+                songTitle = player.song?.title.orEmpty(),
+                songArtist = player.song?.artist.orEmpty(),
+                positionMs = player.position.positionMs,
+                durationMs = player.durationMs,
+                trackId = player.song?.videoId,
+                onDismiss = { showSettingsAudioEffects = false },
             )
         }
 

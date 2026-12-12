@@ -31,6 +31,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -170,11 +171,14 @@ import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
 import com.music.bitchord.data.settings.AutomixPerformanceMode
 import com.music.bitchord.playback.smart.AutomixModels
+import com.music.bitchord.CrashReporter
 import com.music.bitchord.R
 import com.music.bitchord.data.sources.DeviceCodecs
 import com.music.bitchord.data.settings.AccentTheme
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
+import com.music.bitchord.data.settings.LyricsFontSize
+import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.data.settings.AppFont
 import com.music.bitchord.data.settings.PlayerTheme
@@ -236,6 +240,8 @@ fun SettingsScreen(
     onOpenSection: (SettingsCategory) -> Unit = {},
     /** Opens a choice with more options than its row can show, as a page. */
     onOpenChoice: (SettingsChoiceKind) -> Unit = {},
+    onAudioEffects: () -> Unit = {},
+    onCrashReports: () -> Unit = {},
 ) {
     val context = LocalContext.current
 
@@ -318,6 +324,13 @@ fun SettingsScreen(
     val hideHomeMoods by AppSettings.hideHomeMoods.collectAsStateWithLifecycle()
     val filterNonMusicAudio by AppSettings.filterNonMusicAudio.collectAsStateWithLifecycle()
     val localMusicFolderUri by AppSettings.localMusicFolderUri.collectAsStateWithLifecycle()
+    val ecoMode by AppSettings.ecoMode.collectAsStateWithLifecycle()
+    val ecoFollowSystemBatterySaver by AppSettings.ecoFollowSystemBatterySaver.collectAsStateWithLifecycle()
+    val effectiveEcoMode by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
+    val showDirectQueueControls by AppSettings.showDirectQueueControls.collectAsStateWithLifecycle()
+    val lyricsFontSize by AppSettings.lyricsFontSize.collectAsStateWithLifecycle()
+    val lyricsTextAlignment by AppSettings.lyricsTextAlignment.collectAsStateWithLifecycle()
+    val crashReports by CrashReporter.reports.collectAsStateWithLifecycle()
     val highPerformanceMode by AppSettings.highPerformanceMode.collectAsStateWithLifecycle()
     val performanceRefreshRate by AppSettings.performanceRefreshRate.collectAsStateWithLifecycle()
     val currentDisplay = LocalView.current.display
@@ -1032,6 +1045,30 @@ fun SettingsScreen(
                     )
                 }
             }
+            val audioEffectsTitle = stringResource(R.string.audio_effects)
+            row(audioEffectsTitle, "speed", "pitch", "reverb", "slowed", "nightcore", "loop", "a-b") {
+                SettingsRow(
+                    icon = SfIcons.Sliders,
+                    title = audioEffectsTitle,
+                    subtitle = stringResource(R.string.audio_effects_subtitle),
+                    onClick = onAudioEffects,
+                )
+            }
+            val directQueueControlsTitle = stringResource(R.string.show_direct_queue_controls)
+            row(directQueueControlsTitle, "shuffle", "repeat", "controls", "player", "buttons") {
+                SettingsRow(
+                    icon = SfIcons.Shuffle,
+                    title = directQueueControlsTitle,
+                    subtitle = stringResource(R.string.show_direct_queue_controls_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = showDirectQueueControls,
+                            onCheckedChange = AppSettings::setShowDirectQueueControls,
+                        )
+                    },
+                    onClick = { AppSettings.setShowDirectQueueControls(!showDirectQueueControls) },
+                )
+            }
         }
 
         if (shows(SettingsCategory.CONTENT_PREFERENCES)) SearchableSettingsGroup(search, header = stringResource(R.string.content_preferences)) {
@@ -1460,9 +1497,59 @@ fun SettingsScreen(
                     onClick = onTranslationLanguage,
                 )
             }
+            val lyricsFontSizeTitle = stringResource(R.string.lyrics_font_size)
+            row(lyricsFontSizeTitle, "lyrics", "font", "size", "text", "scale") {
+                SettingsRow(icon = SfIcons.Font, title = lyricsFontSizeTitle)
+                SegmentedControl(
+                    options = listOf(
+                        stringResource(R.string.lyrics_font_small),
+                        stringResource(R.string.lyrics_font_default),
+                        stringResource(R.string.lyrics_font_large),
+                        stringResource(R.string.lyrics_font_extra_large),
+                    ),
+                    selectedIndex = LyricsFontSize.entries.indexOf(lyricsFontSize),
+                    onSelect = { AppSettings.setLyricsFontSize(LyricsFontSize.entries[it]) },
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
+            val lyricsAlignmentTitle = stringResource(R.string.lyrics_alignment)
+            row(lyricsAlignmentTitle, "lyrics", "align", "center", "auto", "rtl") {
+                SettingsRow(icon = SfIcons.Notes, title = lyricsAlignmentTitle)
+                SegmentedControl(
+                    options = listOf(
+                        stringResource(R.string.lyrics_alignment_auto),
+                        stringResource(R.string.lyrics_alignment_center),
+                    ),
+                    selectedIndex = LyricsTextAlignment.entries.indexOf(lyricsTextAlignment),
+                    onSelect = { AppSettings.setLyricsTextAlignment(LyricsTextAlignment.entries[it]) },
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
         }
 
         if (shows(SettingsCategory.PERFORMANCE)) SearchableSettingsGroup(search, header = stringResource(R.string.performance)) {
+            val ecoModeTitle = stringResource(R.string.eco_mode)
+            row(ecoModeTitle, "eco", "battery", "saver", "power", "cool", "blur") {
+                SettingsRow(
+                    icon = SfIcons.Performance,
+                    title = ecoModeTitle,
+                    badge = if (effectiveEcoMode) stringResource(R.string.eco_mode_active_badge) else null,
+                    subtitle = stringResource(R.string.eco_mode_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = ecoMode,
+                            onCheckedChange = AppSettings::setEcoMode,
+                        )
+                    },
+                    onClick = { AppSettings.setEcoMode(!ecoMode) },
+                )
+                SettingsSubRow(
+                    title = stringResource(R.string.eco_auto_follow_system),
+                    checked = ecoFollowSystemBatterySaver,
+                    onCheckedChange = AppSettings::setEcoFollowSystemBatterySaver,
+                    subtitle = stringResource(R.string.eco_auto_follow_system_subtitle),
+                )
+            }
             val highPerformanceModeTitle = stringResource(R.string.high_performance_mode)
             row(highPerformanceModeTitle, "frame rate", "refresh rate", "hz", "battery", "smooth") {
                 SettingsRow(
@@ -1853,6 +1940,17 @@ fun SettingsScreen(
                         )
                     },
                     onClick = { AppSettings.setShowNerdStats(!nerdStats) },
+                )
+            }
+            val crashReportsTitle = stringResource(R.string.crash_reports)
+            row(crashReportsTitle, "crash", "bug", "log", "error", "report") {
+                SettingsRow(
+                    icon = SfIcons.Bug,
+                    title = crashReportsTitle,
+                    subtitle = stringResource(R.string.crash_reports_subtitle),
+                    badge = crashReports.size.takeIf { it > 0 }?.toString(),
+                    trailing = { Chevron() },
+                    onClick = onCrashReports,
                 )
             }
         }
@@ -2824,6 +2922,7 @@ internal fun SettingsRow(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.weight(1f, fill = false),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -2852,7 +2951,9 @@ internal fun SettingsRow(
                     text = value,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.widthIn(max = 140.dp),
                     maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Spacer(Modifier.width(4.dp))
             }
@@ -2907,6 +3008,7 @@ internal fun SettingsSubRow(
                     text = title,
                     style = MaterialTheme.typography.bodyLarge,
                     color = MaterialTheme.colorScheme.onBackground,
+                    modifier = Modifier.weight(1f, fill = false),
                     maxLines = titleMaxLines,
                     overflow = TextOverflow.Ellipsis,
                 )

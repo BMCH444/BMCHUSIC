@@ -131,6 +131,7 @@ import com.music.bitchord.ui.graphics.fadingEdges
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.BitChordIcons
+import com.music.bitchord.ui.rememberIsForeground
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.NerdStats
 import com.music.bitchord.data.listentogether.PartyMember
@@ -230,11 +231,33 @@ internal fun PlayerScrubber(
     transitionWindow: ClosedFloatingPointRange<Float>?,
     onScrub: (Float) -> Unit,
     onScrubFinished: () -> Unit,
+    trackId: String? = null,
+    onAbLoopClick: (() -> Unit)? = null,
     centerLabel: @Composable BoxScope.() -> Unit = {},
 ) {
     val shown = shown()
     val showTotalDuration by PlayerSettings.showTotalDuration.collectAsStateWithLifecycle()
     val totalDuration = durationMs.takeIf { it > 0L }
+    val abLoop by PlayerPlatform.host.abLoopState.collectAsStateWithLifecycle()
+    val abLoopRange = remember(abLoop, trackId, durationMs) {
+        val startMs = abLoop.startMs
+        val endMs = abLoop.endMs
+        if (
+            abLoop.enabled &&
+            trackId != null &&
+            abLoop.trackId == trackId &&
+            durationMs > 0L &&
+            startMs != null &&
+            endMs != null &&
+            endMs > startMs
+        ) {
+            val s = (startMs.toFloat() / durationMs).coerceIn(0f, 1f)
+            val e = (endMs.toFloat() / durationMs).coerceIn(0f, 1f)
+            if (e > s) s..e else null
+        } else {
+            null
+        }
+    }
     // Held as a State and read only inside the bar's draw: the blend republishes
     // every fade tick, and collecting it by value here would recompose the
     // scrubber and its labels thirty times a second for a change only the
@@ -256,6 +279,7 @@ internal fun PlayerScrubber(
                 mixing = mixing,
                 mixPulse = mixPulse,
                 transitionWindow = transitionWindow,
+                abLoopRange = abLoopRange,
                 vibrant = ink != null,
                 activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),
                 inactiveColor = ink?.inactive ?: Color.White.copy(alpha = 0.26f),
@@ -302,7 +326,33 @@ internal fun PlayerScrubber(
                         .matchParentSize()
                         .graphicsLayer { alpha = 1f - mixPulse.cover },
                 ) {
-                    centerLabel()
+                    Row(
+                        modifier = Modifier.align(Alignment.Center),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                        Box(contentAlignment = Alignment.Center) {
+                            centerLabel()
+                        }
+                        if (abLoopRange != null) {
+                            Text(
+                                text = stringResource(Res.string.ab_loop_badge),
+                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
+                                color = Color(0xFFFFD54F),
+                                modifier = Modifier
+                                    .clip(CircleShape)
+                                    .background(Color(0xFFFFD54F).copy(alpha = 0.16f))
+                                    .then(
+                                        if (onAbLoopClick != null) {
+                                            Modifier.clickable(onClick = onAbLoopClick)
+                                        } else {
+                                            Modifier
+                                        },
+                                    )
+                                    .padding(horizontal = 7.dp, vertical = 1.dp),
+                            )
+                        }
+                    }
                 }
                 val mixingShown by remember { derivedStateOf { mixPulse.cover > 0f } }
                 if (mixingShown) {
@@ -654,10 +704,19 @@ internal fun TransportRow(
     onNext: () -> Unit,
     compact: Boolean = false,
     animationsActive: Boolean = true,
+    showDirectQueueControls: Boolean = false,
+    shuffleEnabled: Boolean = false,
+    repeatMode: Int = RepeatModes.OFF,
+    onToggleShuffle: (() -> Unit)? = null,
+    onCycleRepeat: (() -> Unit)? = null,
+    queueControlsEnabled: Boolean = true,
 ) {
     val playSize = if (compact) 58.dp else 74.dp
     val playTouch = if (compact) 76.dp else 92.dp
     val skipSize = if (compact) 44.dp else PLAYER_SKIP_ICON_SIZE
+    val toggleShuffle = onToggleShuffle
+    val cycleRepeat = onCycleRepeat
+    val showSideQueueControls = showDirectQueueControls && toggleShuffle != null && cycleRepeat != null
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
     val previousMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
     val nextMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
@@ -675,9 +734,26 @@ internal fun TransportRow(
             modifier = Modifier.fillMaxWidth(),
             // SpaceAround, not SpaceEvenly: the outer margins take half a gap, so
             // the three buttons spread a little further apart from each other.
-            horizontalArrangement = Arrangement.SpaceAround,
+            horizontalArrangement = if (showSideQueueControls) {
+                Arrangement.SpaceBetween
+            } else {
+                Arrangement.SpaceAround
+            },
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            if (showSideQueueControls) {
+                DirectQueueModeButton(
+                    icon = BitChordIcons.Shuffle,
+                    label = null,
+                    contentDescription = stringResource(
+                        if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off,
+                    ),
+                    highlighted = shuffleEnabled,
+                    enabled = queueControlsEnabled,
+                    haptic = if (shuffleEnabled) Haptic.ToggleOff else Haptic.ToggleOn,
+                    onClick = toggleShuffle,
+                )
+            }
             TransportGlyph(
                 icon = Res.drawable.ic_player_previous,
                 contentDescription = stringResource(Res.string.widget_previous),
@@ -721,6 +797,76 @@ internal fun TransportRow(
                 enabled = nextEnabled,
                 haptic = Haptic.SkipNext,
                 skipMotion = nextMotion,
+            )
+            if (showSideQueueControls) {
+                DirectQueueModeButton(
+                    icon = if (repeatMode == RepeatModes.ONE) null else BitChordIcons.Repeat,
+                    label = if (repeatMode == RepeatModes.ONE) "1" else null,
+                    contentDescription = when (repeatMode) {
+                        RepeatModes.ONE -> stringResource(Res.string.repeat_one)
+                        RepeatModes.ALL -> stringResource(Res.string.repeat_all)
+                        else -> stringResource(Res.string.repeat_off)
+                    },
+                    highlighted = repeatMode != RepeatModes.OFF,
+                    enabled = queueControlsEnabled,
+                    haptic = when (repeatMode) {
+                        RepeatModes.OFF -> Haptic.ToggleOn
+                        RepeatModes.ONE -> Haptic.ToggleOff
+                        else -> Haptic.Select
+                    },
+                    onClick = cycleRepeat,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DirectQueueModeButton(
+    icon: ImageVector?,
+    label: String?,
+    contentDescription: String,
+    highlighted: Boolean,
+    enabled: Boolean,
+    haptic: Haptic,
+    onClick: () -> Unit,
+) {
+    val haptics = rememberHaptics()
+    val tint = if (highlighted) {
+        Color.White
+    } else {
+        Color.White.copy(alpha = 0.62f)
+    }.copy(alpha = if (enabled) 1f else 0.3f)
+    Box(
+        modifier = Modifier
+            .size(38.dp)
+            .clip(CircleShape)
+            .then(
+                if (highlighted) {
+                    Modifier.background(Color.White.copy(alpha = 0.16f))
+                } else {
+                    Modifier
+                },
+            )
+            .clickable(enabled = enabled) {
+                haptics.play(haptic)
+                onClick()
+            }
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (icon != null) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = tint,
+                modifier = Modifier.size(20.dp),
+            )
+        } else if (label != null) {
+            Text(
+                text = label,
+                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
+                color = tint,
             )
         }
     }
@@ -2314,6 +2460,21 @@ private fun ShimmerText(
     ),
     baseAlpha: Float = 0.55f,
 ) {
+    val foreground = rememberIsForeground()
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val tint = Color.White.copy(alpha = if (LocalPlayerChrome.current) CHROME_FULL_ALPHA else 1f)
+    val baseColor = chromeWhite(baseAlpha)
+    if (!foreground || reduceAnimation) {
+        Text(
+            text = text,
+            style = style,
+            color = baseColor,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = modifier,
+        )
+        return
+    }
     val transition = rememberInfiniteTransition(label = "lossless-shimmer")
     val progress = transition.animateFloat(
         initialValue = 0f,
@@ -2324,8 +2485,6 @@ private fun ShimmerText(
         ),
         label = "lossless-shimmer-progress",
     )
-    val tint = Color.White.copy(alpha = if (LocalPlayerChrome.current) CHROME_FULL_ALPHA else 1f)
-    val baseColor = chromeWhite(baseAlpha)
     // The glyphs are laid out and drawn once, in the plain tint, and the moving
     // band is painted over them in the draw phase with SrcIn — which keeps the
     // glyphs' coverage and takes the gradient's colour, the same pixels a

@@ -161,6 +161,10 @@ fun SongActionsMenu(
     onLyricsOffset: (() -> Unit)? = null,
     /** Opens the 9:16 BMCH Lyrics Video export studio from the main player's menu. */
     onExportLyricsVideo: (() -> Unit)? = null,
+    /** Opens Sound Effects (speed, pitch, reverb, A–B loop) from the main player's menu. */
+    onAudioEffects: (() -> Unit)? = null,
+    /** Locks screen touches to avoid accidental taps in pocket. */
+    onPocketLock: (() -> Unit)? = null,
     /**
      * Opens the Automix mix popup on the next transition. Null hides the row —
      * the player passes one only while Automix is on.
@@ -356,7 +360,10 @@ fun SongActionsMenu(
 
         // The player's own: about the track playing right now rather than
         // about the song as a thing in a library.
-        if (showSleepTimer || onLyricsOffset != null || onExportLyricsVideo != null || onAutomixOverview != null || onCopyLog != null) {
+        if (
+            showSleepTimer || onLyricsOffset != null || onExportLyricsVideo != null ||
+            onAudioEffects != null || onPocketLock != null || onAutomixOverview != null || onCopyLog != null
+        ) {
             if (startsGroup()) IosMenuSeparator()
             if (showSleepTimer) {
                 ActionRow(
@@ -365,6 +372,22 @@ fun SongActionsMenu(
                     value = sleepTimerStatus(),
                     accent = palette.accent,
                 ) { pickingSleepTimer = true }
+            }
+            onAudioEffects?.let {
+                ActionRow(
+                    icon = SfIcons.Sliders,
+                    label = stringResource(R.string.audio_effects),
+                    accent = palette.accent,
+                    onClick = it,
+                )
+            }
+            onPocketLock?.let {
+                ActionRow(
+                    icon = SfIcons.Lock,
+                    label = stringResource(R.string.pocket_lock),
+                    accent = palette.accent,
+                    onClick = it,
+                )
             }
             // The same popup "Mixing" opens mid-blend, on the transition
             // still to come.

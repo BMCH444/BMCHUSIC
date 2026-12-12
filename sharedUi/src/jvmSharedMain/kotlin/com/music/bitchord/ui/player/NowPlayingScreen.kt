@@ -41,6 +41,7 @@ import androidx.compose.foundation.gestures.awaitVerticalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.verticalDrag
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -67,6 +68,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.IosShare
+import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -985,6 +987,10 @@ fun NowPlayingScreen(
     onDismissLyricsOffset: () -> Unit,
     /** Incremented by the host action menu to open the 9:16 BMCH Lyrics Video sheet. */
     lyricsVideoExportTrigger: Int = 0,
+    /** Incremented by the host menu to open the Sound Effects / A–B loop sheet. */
+    audioEffectsTrigger: Int = 0,
+    /** Incremented by the host menu to enable accidental-touch pocket lock. */
+    pocketLockTrigger: Int = 0,
     /** The width of the window the player is in — see [fullBleedArtworkAvailable]. */
     windowWidth: Dp,
     /**
@@ -1055,12 +1061,15 @@ fun NowPlayingScreen(
 
     val syncedLyricsEnabled by PlayerSettings.syncedLyrics.collectAsStateWithLifecycle()
     val hideLyricsPreview by PlayerSettings.hideLyricsPreview.collectAsStateWithLifecycle()
+    val showDirectQueueControls by PlayerSettings.showDirectQueueControls.collectAsStateWithLifecycle()
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
+    val songLyricsOffsets by PlayerSettings.songLyricsOffsets.collectAsStateWithLifecycle()
+    val effectiveLyricsOffsetMs = songLyricsOffsets[song.videoId] ?: lyricsOffsetMs
     // A lambda, not a value: read by the lyric strip and panel in scopes of
     // their own, so a tick recomposes them and not the player around them.
-    val lyricsPlayhead = rememberLyricPlayhead(position)
+    val lyricsPlayhead = rememberLyricPlayhead(position, songId = song.videoId)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->
-        onSeek(adjustedLyricsSeekTarget(lineTimeMs, lyricsOffsetMs))
+        onSeek(adjustedLyricsSeekTarget(lineTimeMs, effectiveLyricsOffsetMs))
     }
     val hideVolumeBar by PlayerSettings.hideVolumeBar.collectAsStateWithLifecycle()
     val disableBlendEffects by PlayerSettings.disableBlendEffects.collectAsStateWithLifecycle()
@@ -1273,6 +1282,8 @@ fun NowPlayingScreen(
     // through [PlayerHost.LyricsShareSheet].
     var lyricsShare by remember { mutableStateOf<LyricsShareRequest?>(null) }
     var lyricsVideoExport by remember { mutableStateOf<LyricsVideoExportRequest?>(null) }
+    var showAudioEffects by remember { mutableStateOf(false) }
+    var pocketLocked by remember { mutableStateOf(false) }
     LaunchedEffect(song.videoId) { lyricsVideoExport = null }
     val openLyricsVideoExport: () -> Unit = {
         val currentLines = lyrics.orEmpty()
@@ -1284,12 +1295,30 @@ fun NowPlayingScreen(
                 lines = currentLines,
                 translatedLines = lyricsTranslation.subLines?.takeIf { it.isNotEmpty() },
                 initialPositionMs = position.positionMs.coerceAtLeast(0L),
-                lyricsOffsetMs = lyricsOffsetMs,
+                lyricsOffsetMs = effectiveLyricsOffsetMs,
             )
         }
     }
+    var lastVideoTrigger by rememberSaveable { mutableIntStateOf(lyricsVideoExportTrigger) }
     LaunchedEffect(lyricsVideoExportTrigger) {
-        if (lyricsVideoExportTrigger > 0) openLyricsVideoExport()
+        if (lyricsVideoExportTrigger > lastVideoTrigger) {
+            lastVideoTrigger = lyricsVideoExportTrigger
+            openLyricsVideoExport()
+        }
+    }
+    var lastAudioEffectsTrigger by rememberSaveable { mutableIntStateOf(audioEffectsTrigger) }
+    LaunchedEffect(audioEffectsTrigger) {
+        if (audioEffectsTrigger > lastAudioEffectsTrigger) {
+            lastAudioEffectsTrigger = audioEffectsTrigger
+            if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
+        }
+    }
+    var lastPocketLockTrigger by rememberSaveable { mutableIntStateOf(pocketLockTrigger) }
+    LaunchedEffect(pocketLockTrigger) {
+        if (pocketLockTrigger > lastPocketLockTrigger) {
+            lastPocketLockTrigger = pocketLockTrigger
+            pocketLocked = true
+        }
     }
     // The backdrop the lyrics and queue sit on, kept as it draws, so a shared
     // card carries the player's own background rather than a redrawing of it.
@@ -1307,8 +1336,8 @@ fun NowPlayingScreen(
     val overlayOpen = remember {
         derivedStateOf {
             currentMenuOpen() || showAudioPipeline || showCast || showAudioOutput ||
-                showLyricsProviders || showListenTogetherMembers || lyricsShare != null ||
-                lyricsVideoExport != null || currentLyricsOffsetOpen
+                showAudioEffects || showLyricsProviders || showListenTogetherMembers ||
+                lyricsShare != null || lyricsVideoExport != null || currentLyricsOffsetOpen
         }
     }
     val lyricsShareEnabled = lyricsShareAvailable
@@ -1401,10 +1430,14 @@ fun NowPlayingScreen(
 
     PlayerBackHandler(enabled = lyricsVideoExport != null) { lyricsVideoExport = null }
 
+    PlayerBackHandler(enabled = showAudioEffects) { showAudioEffects = false }
+
     // Backing out of a pick drops the pick, not the panel: somebody who changed
     // their mind lands on the same verses they started from rather than having
     // to open the whole panel again.
     PlayerBackHandler(enabled = lyricPicker.picking) { lyricPicker.cancel() }
+
+    PlayerBackHandler(enabled = pocketLocked) { pocketLocked = false }
 
     // 0 = full sleeve, 1 = queue. Everything that moves reads off this.
     //
@@ -1964,6 +1997,7 @@ fun NowPlayingScreen(
             LyricsOffsetSheet(
                 hazeState = playerHaze,
                 onDismiss = onDismissLyricsOffset,
+                songId = song.videoId,
             )
         }
         lyricsShare?.let { request ->
@@ -1980,7 +2014,87 @@ fun NowPlayingScreen(
                 onDismiss = { lyricsVideoExport = null },
             )
         }
+        if (showAudioEffects && PlayerPlatform.host.audioEffectsAvailable) {
+            PlayerPlatform.host.AudioEffectsSheet(
+                hazeState = playerHaze,
+                songTitle = song.title,
+                songArtist = song.artist,
+                positionMs = position.positionMs,
+                durationMs = durationMs,
+                trackId = song.videoId,
+                onDismiss = { showAudioEffects = false },
+            )
+        }
         MixViewOverlay(hazeState = playerHaze)
+        if (pocketLocked) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.72f))
+                    .pointerInput(Unit) {
+                        var lastTapTime = 0L
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            down.consume()
+                            val downPos = down.position
+                            var movedFar = false
+                            var upTime = 0L
+                            while (true) {
+                                val event = awaitPointerEvent()
+                                val change = event.changes.firstOrNull { it.id == down.id }
+                                event.changes.forEach { it.consume() }
+                                if (change == null) break
+                                if ((change.position - downPos).getDistance() > viewConfiguration.touchSlop) {
+                                    movedFar = true
+                                }
+                                if (!change.pressed) {
+                                    upTime = change.uptimeMillis
+                                    break
+                                }
+                            }
+                            if (!movedFar && upTime > 0L) {
+                                val delta = upTime - lastTapTime
+                                if (lastTapTime != 0L && delta in viewConfiguration.doubleTapMinTimeMillis..viewConfiguration.doubleTapTimeoutMillis) {
+                                    lastTapTime = 0L
+                                    haptics.play(Haptic.ToggleOff)
+                                    pocketLocked = false
+                                } else {
+                                    lastTapTime = upTime
+                                }
+                            } else {
+                                lastTapTime = 0L
+                            }
+                        }
+                    },
+                contentAlignment = Alignment.Center,
+            ) {
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.padding(horizontal = 32.dp),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Lock,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(36.dp),
+                    )
+                    Spacer(Modifier.height(14.dp))
+                    Text(
+                        text = stringResource(Res.string.pocket_lock_enabled),
+                        style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
+                        color = Color.White,
+                        textAlign = TextAlign.Center,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = stringResource(Res.string.pocket_lock_unlock_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.75f),
+                        textAlign = TextAlign.Center,
+                    )
+                }
+            }
+        }
     }
 
     // A landscape window — a tablet, or a phone on its side — takes an entirely
@@ -2499,6 +2613,10 @@ fun NowPlayingScreen(
                                         ?.let { it.start..it.end },
                                     onScrub = onScrub,
                                     onScrubFinished = onScrubFinished,
+                                    trackId = song.videoId,
+                                    onAbLoopClick = {
+                                        if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
+                                    },
                                 ) {
                                     PlaybackQualityLabel(
                                         song = song,
@@ -2521,6 +2639,12 @@ fun NowPlayingScreen(
                                     onNext = onNext,
                                     compact = compact,
                                     animationsActive = !panelOpen,
+                                    showDirectQueueControls = showDirectQueueControls,
+                                    shuffleEnabled = shuffleEnabled,
+                                    repeatMode = repeatMode,
+                                    onToggleShuffle = onToggleShuffle,
+                                    onCycleRepeat = onCycleRepeat,
+                                    queueControlsEnabled = !controlsLocked,
                                 )
                             },
                             volume = if (hideVolumeBar) {
@@ -4035,6 +4159,7 @@ fun NowPlayingScreen(
                                 .onGloballyPositioned { dismissBandBottom = it.boundsInRoot().bottom },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
+                            val rtlLayout = LocalLayoutDirection.current == LayoutDirection.Rtl
                             Column(
                                 Modifier
                                     .weight(1f)
@@ -4045,7 +4170,7 @@ fun NowPlayingScreen(
                                         val scale = 1f - 0.2f * p()
                                         scaleX = scale
                                         scaleY = scale
-                                        transformOrigin = TransformOrigin(0f, 0.5f)
+                                        transformOrigin = TransformOrigin(if (rtlLayout) 1f else 0f, 0.5f)
                                     },
                             ) {
 
@@ -4250,10 +4375,13 @@ fun NowPlayingScreen(
                                 label = "translateFade",
                             )
                             if (translateFade > 0.01f && !lyricPicker.picking) {
-                                Box(
+                                Row(
                                     modifier = Modifier
-                                        .align(Alignment.BottomStart)
+                                        .fillMaxWidth()
+                                        .align(Alignment.BottomCenter)
                                         .graphicsLayer { alpha = translateFade },
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {
                                     RomanizationToggleButton(
                                         state = lyricsTranslation.romanizationState,
@@ -4261,27 +4389,20 @@ fun NowPlayingScreen(
                                         enabled = translateShown && !lyrics.isNullOrEmpty(),
                                         onClick = lyricsTranslation.toggleRomanization,
                                     )
-                                }
-                                if (PlayerPlatform.host.lyricsVideoExportAvailable && !lyrics.isNullOrEmpty()) {
                                     Box(
-                                        modifier = Modifier
-                                            .align(Alignment.BottomCenter)
-                                            .graphicsLayer { alpha = translateFade },
+                                        modifier = Modifier.weight(1f),
+                                        contentAlignment = Alignment.Center,
                                     ) {
-                                        VideoExportToggleButton(
-                                            enabled = translateShown,
-                                            onClick = {
-                                                haptics.play(Haptic.Select)
-                                                openLyricsVideoExport()
-                                            },
-                                        )
+                                        if (PlayerPlatform.host.lyricsVideoExportAvailable && !lyrics.isNullOrEmpty()) {
+                                            VideoExportToggleButton(
+                                                enabled = translateShown,
+                                                onClick = {
+                                                    haptics.play(Haptic.Select)
+                                                    openLyricsVideoExport()
+                                                },
+                                            )
+                                        }
                                     }
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .align(Alignment.BottomEnd)
-                                        .graphicsLayer { alpha = translateFade },
-                                ) {
                                     TranslationToggleButton(
                                         state = lyricsTranslation.translationState,
                                         showingTranslation = lyricsTranslation.showingTranslation,
@@ -4506,6 +4627,10 @@ fun NowPlayingScreen(
                             ?.let { it.start..it.end },
                         onScrub = onScrub,
                         onScrubFinished = onScrubFinished,
+                        trackId = song.videoId,
+                        onAbLoopClick = {
+                            if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
+                        },
                     ) {
                         PlaybackQualityLabel(
                             song = song,
@@ -4530,6 +4655,12 @@ fun NowPlayingScreen(
                                 (!lyricsOpen || lyricsControlsOpen) &&
                                 (!queueOpen || queueControlsOpen) &&
                                 (!spotifyCanvasPresentation || spotifyCanvasControlsOpen || mixing),
+                            showDirectQueueControls = showDirectQueueControls,
+                            shuffleEnabled = shuffleEnabled,
+                            repeatMode = repeatMode,
+                            onToggleShuffle = onToggleShuffle,
+                            onCycleRepeat = onCycleRepeat,
+                            queueControlsEnabled = !controlsLocked,
                         )
                     }
                     if (!hideVolumeBar) {

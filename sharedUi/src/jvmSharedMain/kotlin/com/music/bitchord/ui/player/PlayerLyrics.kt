@@ -719,9 +719,18 @@ internal class LyricPlayhead(
 }
 
 @Composable
-internal fun rememberLyricPlayhead(position: PlaybackPosition): LyricPlayhead {
-    val offset = PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
-    return remember(position, offset) { LyricPlayhead(position, offset) }
+internal fun rememberLyricPlayhead(
+    position: PlaybackPosition,
+    songId: String? = null,
+): LyricPlayhead {
+    val globalOffset = PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
+    val songOffsets = PlayerSettings.songLyricsOffsets.collectAsStateWithLifecycle()
+    val effectiveOffset = remember(songId) {
+        derivedStateOf {
+            if (songId != null) songOffsets.value[songId] ?: globalOffset.value else globalOffset.value
+        }
+    }
+    return remember(position, effectiveOffset) { LyricPlayhead(position, effectiveOffset) }
 }
 
 private fun nanosToMs(nanos: Long): Double = nanos / 1_000_000.0
@@ -2335,19 +2344,28 @@ internal fun LyricsPanel(
                 }
             } else {
                 val alignEnd = duet && line.alignment == LyricAlignment.End
+                val rowAlignsRight = alignsRight(line.text, alignEnd, duet)
                 val style = if (isSynced) {
                     MaterialTheme.typography.headlineLarge.copy(
-                        fontSize = 34.sp,
-                        lineHeight = 41.sp,
+                        fontSize = (34f * fontScale).sp,
+                        lineHeight = (41f * fontScale).sp,
                         fontWeight = FontWeight.ExtraBold,
-                        textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
+                        textAlign = when {
+                            centerAlign -> TextAlign.Center
+                            alignEnd -> TextAlign.End
+                            else -> TextAlign.Start
+                        },
                     )
                 } else {
                     MaterialTheme.typography.headlineMedium.copy(
-                        fontSize = 30.sp,
-                        lineHeight = 38.sp,
+                        fontSize = (30f * fontScale).sp,
+                        lineHeight = (38f * fontScale).sp,
                         fontWeight = FontWeight.ExtraBold,
-                        textAlign = if (alignEnd) TextAlign.End else TextAlign.Start,
+                        textAlign = when {
+                            centerAlign -> TextAlign.Center
+                            alignEnd -> TextAlign.End
+                            else -> TextAlign.Start
+                        },
                     )
                 }
                 // The stack sits fractionally back and the playing line comes
@@ -2355,8 +2373,8 @@ internal fun LyricsPanel(
                 // past the others — a smaller move, and one that doesn't push
                 // the type around the line it hands over to.
                 //
-                // Anchored to the left edge, so the words don't slide sideways
-                // under the highlight; scaling about the centre would fight the
+                // Anchored to the left edge (or right edge in RTL, or center in centered mode),
+                // so the words don't slide sideways under the highlight; scaling about the centre would fight the
                 // sweep. A row under a finger dips, the way a button does.
                 // Behind the panel's focus, so the words close up to full
                 // brightness as it leaves rather than when the last syllable
@@ -2404,7 +2422,14 @@ internal fun LyricsPanel(
                     .graphicsLayer {
                         scaleX = scale
                         scaleY = scale
-                        transformOrigin = TransformOrigin(if (alignEnd) 1f else 0f, 0.5f)
+                        transformOrigin = TransformOrigin(
+                            pivotFractionX = when {
+                                centerAlign -> 0.5f
+                                rowAlignsRight -> 1f
+                                else -> 0f
+                            },
+                            pivotFractionY = 0.5f,
+                        )
                         alpha = lineAlpha
                         // Held back against the list's own movement: the list
                         // has already taken this row part of the way, so giving
@@ -2484,8 +2509,8 @@ internal fun LyricsPanel(
                 // seeks to the same place.
                 val sub = subReveal.lines?.getOrNull(index)
                 val subStyle = style.copy(
-                    fontSize = SUB_LYRIC_FONT_SIZE,
-                    lineHeight = SUB_LYRIC_LINE_HEIGHT,
+                    fontSize = (SUB_LYRIC_FONT_SIZE.value * fontScale).sp,
+                    lineHeight = (SUB_LYRIC_LINE_HEIGHT.value * fontScale).sp,
                     fontWeight = FontWeight.Bold,
                 )
                 // The answering voice is only on screen while it is being sung,
@@ -2536,7 +2561,7 @@ internal fun LyricsPanel(
                     PanelVoice(
                         line = line,
                         clock = clock,
-                        style = voiceStyle(style, line.text, alignEnd, duet),
+                        style = voiceStyle(style, line.text, alignEnd, duet, centered = centerAlign),
                         isActive = isActive,
                         sung = sung,
                         synced = isSynced,
@@ -2546,15 +2571,17 @@ internal fun LyricsPanel(
                         room = GLOW_ROOM,
                         alignEnd = alignEnd,
                         laneLocked = duet,
+                        centered = centerAlign,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     // A line the service handed back unchanged ("falling
                     // down" in a Korean song) gets no second copy of itself.
                     sub?.takeIf { it.text.differsFrom(line.text) }?.let { subLine ->
+                        val subAlpha = if (isActive) 0.90f else SUB_LYRIC_ALPHA
                         PanelVoice(
                             line = subLine,
                             clock = clock,
-                            style = voiceStyle(subStyle, subLine.text, alignEnd, laneLocked = true),
+                            style = voiceStyle(subStyle, subLine.text, alignEnd, laneLocked = !centerAlign, centered = centerAlign),
                             isActive = isActive,
                             sung = sung,
                             synced = isSynced,
@@ -2562,7 +2589,8 @@ internal fun LyricsPanel(
                             glowAlpha = 0f,
                             room = 0.dp,
                             alignEnd = alignEnd,
-                            laneLocked = true,
+                            laneLocked = !centerAlign,
+                            centered = centerAlign,
                             rise = false,
                             // Only the rows actually in front of the reader get the
                             // particle pass. Sixty rows' worth of glyph boxes is a
@@ -2577,22 +2605,22 @@ internal fun LyricsPanel(
                                 // pair reads as one line in two scripts.
                                 .padding(start = GLOW_ROOM, end = GLOW_ROOM, bottom = GLOW_ROOM)
                                 .offset(y = -SUB_LYRIC_TUCK)
-                                .graphicsLayer { alpha = SUB_LYRIC_ALPHA },
+                                .graphicsLayer { alpha = subAlpha },
                         )
                     }
                     line.background?.let { backing ->
                         Column(
                             Modifier
                                 .fillMaxWidth()
-                                .then(backingOpen?.let { Modifier.revealBacking(it, alignEnd) } ?: Modifier),
+                                .then(backingOpen?.let { Modifier.revealBacking(it, alignEnd, centerAlign) } ?: Modifier),
                         ) {
                             PanelVoice(
                                 line = backing.withoutBracketPunctuation(),
                                 clock = clock,
                                 style = voiceStyle(style.copy(
-                                    fontSize = BACKING_FONT_SIZE,
-                                    lineHeight = BACKING_LINE_HEIGHT,
-                                ), backing.text, alignEnd, duet),
+                                    fontSize = (BACKING_FONT_SIZE.value * fontScale).sp,
+                                    lineHeight = (BACKING_LINE_HEIGHT.value * fontScale).sp,
+                                ), backing.text, alignEnd, duet, centered = centerAlign),
                                 isActive = isActive,
                                 sung = sung,
                                 synced = isSynced,
@@ -2605,6 +2633,7 @@ internal fun LyricsPanel(
                                 room = 0.dp,
                                 alignEnd = alignEnd,
                                 laneLocked = duet,
+                                centered = centerAlign,
                                 rise = false,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -2621,9 +2650,9 @@ internal fun LyricsPanel(
                                         line = subBacking.withoutBracketPunctuation(),
                                         clock = clock,
                                         style = voiceStyle(subStyle.copy(
-                                            fontSize = SUB_BACKING_FONT_SIZE,
-                                            lineHeight = SUB_BACKING_LINE_HEIGHT,
-                                        ), subBacking.text, alignEnd, duet),
+                                            fontSize = (SUB_BACKING_FONT_SIZE.value * fontScale).sp,
+                                            lineHeight = (SUB_BACKING_LINE_HEIGHT.value * fontScale).sp,
+                                        ), subBacking.text, alignEnd, duet, centered = centerAlign),
                                         isActive = isActive,
                                         sung = sung,
                                         synced = isSynced,
@@ -2632,6 +2661,7 @@ internal fun LyricsPanel(
                                         room = 0.dp,
                                         alignEnd = alignEnd,
                                         laneLocked = duet,
+                                        centered = centerAlign,
                                         rise = false,
                                         modifier = Modifier
                                             .fillMaxWidth()
@@ -2677,6 +2707,7 @@ private fun PanelVoice(
     alignEnd: Boolean,
     /** When true, alignment is driven by lane (duet) not text direction. */
     laneLocked: Boolean = false,
+    centered: Boolean = false,
     translationProgress: State<Float>? = null,
     /**
      * Whether words lift off the line as they are sung. Only the lead does:
@@ -2692,16 +2723,10 @@ private fun PanelVoice(
         val vazirmatn = Font(Res.font.vazirmatn_regular)
         remember(style, vazirmatn) { style.copy(fontFamily = FontFamily(vazirmatn)) }
     } else style
-    if (line.isWordSynced && !browsing) {
+    if (line.isWordSynced) {
         // Every word-synced line goes through the sweep, not just the playing
         // one — a line that has already been sung is fully revealed and one
         // still to come is not, which falls out of the same arithmetic.
-        //
-        // Running it only on the active line meant swapping this composable
-        // for a plain Text the instant a line handed over, and the two
-        // disagreed about the brightness of the words: the tail of the line
-        // popped up to meet the rest of it in a single frame. Animating the
-        // tail instead lets a finished line close up as it dims away.
         val tail by animateFloatAsState(
             targetValue = if (sung) 1f else UNSUNG_ALPHA,
             label = "lyricTail",
@@ -2718,30 +2743,7 @@ private fun PanelVoice(
             rise = rise,
             alignEnd = alignEnd,
             laneLocked = laneLocked,
-            translationProgress = translationProgress,
-            color = Color.White,
-        )
-    } else if (line.isWordSynced) {
-        // Browsing: keep the sweep so sung lines stay fully lit and unsung
-        // ones stay dim. The active line keeps its glow and feather while
-        // browsing or picking; only the unfocused-row blur is removed there.
-        // Non-active lines get the same dim tail as when not browsing.
-        val tail by animateFloatAsState(
-            targetValue = if (sung) 1f else UNSUNG_ALPHA,
-            label = "lyricTail",
-        )
-        SweptLyricLine(
-            line = line,
-            clock = clock,
-            style = lyricStyle,
-            dimAlpha = tail,
-            modifier = modifier,
-            glowAlpha = glowAlpha,
-            glowRoom = room,
-            feather = isActive,
-            rise = rise,
-            alignEnd = alignEnd,
-            laneLocked = laneLocked,
+            centered = centered,
             translationProgress = translationProgress,
             color = Color.White,
         )

@@ -48,7 +48,7 @@ class YouTubeThumbnailFallback : Interceptor {
         return chain.withRequest(request.newBuilder().data(finalFallback).build()).proceed()
     }
 
-    private companion object {
+    internal companion object {
         val missing: MutableSet<String> = ConcurrentHashMap.newKeySet()
         private val THUMB_RENDITION_REGEX = Regex("/(maxresdefault|hq720|sddefault|hqdefault)\\.([a-zA-Z0-9]+)")
         private val RENDITIONS = listOf("maxresdefault", "hq720", "sddefault", "hqdefault")

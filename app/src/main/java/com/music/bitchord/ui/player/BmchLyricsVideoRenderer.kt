@@ -6,7 +6,6 @@ import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
-import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
@@ -113,7 +112,7 @@ internal class BmchLyricsVideoRenderer private constructor(
 
     private val titlePaint = fonts.bodyFor(spec.song.title, 42f * scale, Color.WHITE, bold = true)
     private val artistPaint = fonts.bodyFor(spec.song.artist, 32f * scale, Color.argb(176, 255, 255, 255), bold = false)
-    private val watermarkPaint = fonts.body("BMCHUSIC", 22f * scale, Color.argb(166, 255, 255, 255), bold = true).apply {
+    private val watermarkPaint = fonts.body(22f * scale, Color.argb(166, 255, 255, 255), bold = true).apply {
         letterSpacing = 0.06f
     }
 
@@ -143,7 +142,6 @@ internal class BmchLyricsVideoRenderer private constructor(
     private val glow = Paint(Paint.ANTI_ALIAS_FLAG)
     private val fade = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
     private val dotPaint = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val blurPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val blurFilters = arrayOf(
         BlurMaskFilter((1.2f * scale).coerceAtLeast(0.5f), BlurMaskFilter.Blur.NORMAL),
         BlurMaskFilter((2.1f * scale).coerceAtLeast(0.8f), BlurMaskFilter.Blur.NORMAL),

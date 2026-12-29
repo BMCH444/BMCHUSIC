@@ -442,29 +442,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -676,23 +653,6 @@
     <string name="crash_reports_count">%1$d รายการ</string>
     <string name="eco_mode">โหมด Eco และประหยัดแบตเตอรี่</string>
     <string name="eco_mode_subtitle">ลดความเบลอสูง แอนิเมชันขณะพัก และการโหลดล่วงหน้าเพื่อประหยัดแบตเตอรี่</string>
-    <string name="audio_effects">เอฟเฟกต์เสียง</string>
-    <string name="audio_effects_reset">รีเซ็ต</string>
-    <string name="audio_effect_preset">พรีเซ็ตด่วน</string>
-    <string name="preset_normal">ปกติ</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">คอนเสิร์ตฮอลล์</string>
-    <string name="playback_speed_label">ความเร็ว</string>
-    <string name="playback_pitch_label">ระดับเสียง</string>
-    <string name="reverb_amount_label">เสียงก้อง</string>
-    <string name="ab_loop_title">วนซ้ำช่วง A–B</string>
-    <string name="ab_loop_set_a">ตั้งจุด A</string>
-    <string name="ab_loop_set_b">ตั้งจุด B</string>
-    <string name="ab_loop_clear">ล้าง A–B</string>
-    <string name="ab_loop_inactive">กำหนดจุด A และ B ระหว่างเล่นเพื่อเล่นซ้ำช่วงนั้น</string>
-    <string name="ab_loop_need_b">เริ่ม A ที่ %1$s — แตะ ตั้งจุด B เพื่อเริ่มวนซ้ำ</string>
-    <string name="ab_loop_active_range">วนซ้ำ %1$s – %2$s</string>
     <string name="pocket_lock">ล็อกกันสัมผัส</string>
     <string name="pocket_lock_subtitle">ปิดการสัมผัสหน้าจอขณะฟังเพลง</string>
     <string name="lyrics_video_background">รูปแบบพื้นหลัง</string>

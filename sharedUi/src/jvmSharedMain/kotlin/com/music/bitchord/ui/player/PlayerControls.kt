@@ -225,32 +225,11 @@ internal fun PlayerScrubber(
     onScrub: (Float) -> Unit,
     onScrubFinished: () -> Unit,
     trackId: String? = null,
-    onAbLoopClick: (() -> Unit)? = null,
     centerLabel: @Composable BoxScope.() -> Unit = {},
 ) {
     val shown = shown()
     val showTotalDuration by PlayerSettings.showTotalDuration.collectAsStateWithLifecycle()
     val totalDuration = durationMs.takeIf { it > 0L }
-    val abLoop by PlayerPlatform.host.abLoopState.collectAsStateWithLifecycle()
-    val abLoopRange = remember(abLoop, trackId, durationMs) {
-        val startMs = abLoop.startMs
-        val endMs = abLoop.endMs
-        if (
-            abLoop.enabled &&
-            trackId != null &&
-            abLoop.trackId == trackId &&
-            durationMs > 0L &&
-            startMs != null &&
-            endMs != null &&
-            endMs > startMs
-        ) {
-            val s = (startMs.toFloat() / durationMs).coerceIn(0f, 1f)
-            val e = (endMs.toFloat() / durationMs).coerceIn(0f, 1f)
-            if (e > s) s..e else null
-        } else {
-            null
-        }
-    }
     // Held as a State and read only inside the bar's draw: the blend republishes
     // every fade tick, and collecting it by value here would recompose the
     // scrubber and its labels thirty times a second for a change only the
@@ -272,7 +251,6 @@ internal fun PlayerScrubber(
                 mixing = mixing,
                 mixPulse = mixPulse,
                 transitionWindow = transitionWindow,
-                abLoopRange = abLoopRange,
                 vibrant = ink != null,
                 activeColor = ink?.active ?: Color.White.copy(alpha = 0.92f),
                 inactiveColor = ink?.inactive ?: Color.White.copy(alpha = 0.26f),
@@ -326,24 +304,6 @@ internal fun PlayerScrubber(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             centerLabel()
-                        }
-                        if (abLoopRange != null) {
-                            Text(
-                                text = stringResource(Res.string.ab_loop_badge),
-                                style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.SemiBold),
-                                color = Color(0xFFFFD54F),
-                                modifier = Modifier
-                                    .clip(CircleShape)
-                                    .background(Color(0xFFFFD54F).copy(alpha = 0.16f))
-                                    .then(
-                                        if (onAbLoopClick != null) {
-                                            Modifier.clickable(onClick = onAbLoopClick)
-                                        } else {
-                                            Modifier
-                                        },
-                                    )
-                                    .padding(horizontal = 7.dp, vertical = 1.dp),
-                            )
                         }
                     }
                 }

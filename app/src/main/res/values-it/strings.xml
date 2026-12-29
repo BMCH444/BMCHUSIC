@@ -550,29 +550,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -678,23 +655,6 @@
     <string name="crash_reports_count">%1$d report</string>
     <string name="eco_mode">Modalità Eco e risparmio energetico</string>
     <string name="eco_mode_subtitle">Riduce sfocatura intensa, animazioni inattive e precaricamento per risparmiare batteria</string>
-    <string name="audio_effects">Effetti sonori</string>
-    <string name="audio_effects_reset">Ripristina</string>
-    <string name="audio_effect_preset">Preset rapido</string>
-    <string name="preset_normal">Normale</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Sala concerti</string>
-    <string name="playback_speed_label">Velocità</string>
-    <string name="playback_pitch_label">Tonalità</string>
-    <string name="reverb_amount_label">Riverbero</string>
-    <string name="ab_loop_title">Loop sezione A–B</string>
-    <string name="ab_loop_set_a">Imposta A</string>
-    <string name="ab_loop_set_b">Imposta B</string>
-    <string name="ab_loop_clear">Cancella A–B</string>
-    <string name="ab_loop_inactive">Segna i punti A e B durante l’ascolto per ripetere quel tratto.</string>
-    <string name="ab_loop_need_b">Inizio A a %1$s — tocca Imposta B per avviare il loop.</string>
-    <string name="ab_loop_active_range">Loop %1$s – %2$s</string>
     <string name="pocket_lock">Blocco tasca</string>
     <string name="pocket_lock_subtitle">Disattiva i tocchi sullo schermo durante l’ascolto</string>
     <string name="lyrics_video_background">Stile sfondo</string>

@@ -567,29 +567,6 @@
 
     <string name="no_languages_match">Eşleşen dil yok</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Paylaşılan bağlantı</string>
 
     <string name="song_will_play_next">Şarkı sonra çalacak</string>
@@ -695,23 +672,6 @@
     <string name="crash_reports_count">%1$d rapor</string>
     <string name="eco_mode">Eko ve pil tasarrufu</string>
     <string name="eco_mode_subtitle">Pil tasarrufu sağlamak için yoğun bulanıklığı, boşta animasyonları ve ön yüklemeyi azaltır</string>
-    <string name="audio_effects">Ses Efektleri</string>
-    <string name="audio_effects_reset">Sıfırla</string>
-    <string name="audio_effect_preset">Hızlı ön ayar</string>
-    <string name="preset_normal">Normal</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Konser Salonu</string>
-    <string name="playback_speed_label">Hız</string>
-    <string name="playback_pitch_label">Perde</string>
-    <string name="reverb_amount_label">Yankı</string>
-    <string name="ab_loop_title">A–B bölüm döngüsü</string>
-    <string name="ab_loop_set_a">A Ayarla</string>
-    <string name="ab_loop_set_b">B Ayarla</string>
-    <string name="ab_loop_clear">A–B Temizle</string>
-    <string name="ab_loop_inactive">Bu bölümü tekrarlamak için çalarken A ve B noktalarını işaretleyin.</string>
-    <string name="ab_loop_need_b">Başlangıç A: %1$s — döngü için B Ayarla’ya dokunun.</string>
-    <string name="ab_loop_active_range">Döngü %1$s – %2$s</string>
     <string name="pocket_lock">Cep kilidi</string>
     <string name="pocket_lock_subtitle">Dinlerken ekran dokunuşlarını devre dışı bırak</string>
     <string name="lyrics_video_background">Arka plan stili</string>

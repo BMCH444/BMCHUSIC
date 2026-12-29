@@ -68,14 +68,11 @@ object AudioOutputStatus {
          *
          * False only on the sink's legacy path, which a stream that was never
          * decoded to linear PCM takes — a passthrough or offload bitstream.
-         * There is nothing to filter there, so the equaliser and spatial audio
-         * are genuinely inert, and the equaliser screen says so.
+         * There is nothing to filter there.
          *
          * Notably *not* tied to the output encoding. The DSP chain runs inside
          * `PrecisionAudioSink`, upstream of Media3's own processor list, so a
-         * float AudioTrack makes no difference to it — an older readout keyed
-         * off exactly that and spent months telling people their equaliser was
-         * off while it was working.
+         * float AudioTrack makes no difference to it.
          */
         val dspAvailable: Boolean = true,
         val directSupport: DirectAudioProbe.DirectSupport? = null,

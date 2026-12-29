@@ -598,29 +598,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -722,23 +699,6 @@
     <string name="crash_reports_count">%1$d דוחות</string>
     <string name="eco_mode">מצב חיסכון ואקו</string>
     <string name="eco_mode_subtitle">הפחת טשטוש כבד, הנפשות רקע וטעינה מוקדמת כדי לחסוך בסוללה</string>
-    <string name="audio_effects">אפקטי סאונד</string>
-    <string name="audio_effects_reset">איפוס</string>
-    <string name="audio_effect_preset">פריסט מהיר</string>
-    <string name="preset_normal">רגיל</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">אולם קונצרטים</string>
-    <string name="playback_speed_label">מהירות</string>
-    <string name="playback_pitch_label">גובה צליל</string>
-    <string name="reverb_amount_label">הדהוד</string>
-    <string name="ab_loop_title">לולאת קטע A–B</string>
-    <string name="ab_loop_set_a">קבע A</string>
-    <string name="ab_loop_set_b">קבע B</string>
-    <string name="ab_loop_clear">נקה A–B</string>
-    <string name="ab_loop_inactive">סמן את נקודות A ו-B בזמן הניגון כדי לחזור על הקטע.</string>
-    <string name="ab_loop_need_b">התחלה A ב-%1$s — הקש קבע B להפעלת הלולאה.</string>
-    <string name="ab_loop_active_range">חזרה על %1$s – %2$s</string>
     <string name="pocket_lock">נעילת כיס</string>
     <string name="pocket_lock_subtitle">בטל נגיעות מסך בזמן ההאזנה</string>
     <string name="lyrics_video_background">סגנון רקע</string>

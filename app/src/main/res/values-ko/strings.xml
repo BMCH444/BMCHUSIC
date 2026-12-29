@@ -485,12 +485,7 @@
 
     <string name="pipeline_loudness">체감 음량</string>
 
-
-
-
     <string name="loudness_measuring">측정 중…</string>
-
-
 
     <string name="lyrics_debug_logs">가사 디버그 로그</string>
 
@@ -659,23 +654,6 @@
     <string name="crash_reports_count">보고서 %1$d개</string>
     <string name="eco_mode">에코 및 배터리 절약 모드</string>
     <string name="eco_mode_subtitle">배터리를 절약하고 발열을 줄이기 위해 강한 블러, 유휴 애니메이션, 사전 로드를 줄입니다</string>
-    <string name="audio_effects">사운드 효과</string>
-    <string name="audio_effects_reset">초기화</string>
-    <string name="audio_effect_preset">빠른 프리셋</string>
-    <string name="preset_normal">기본</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">콘서트홀</string>
-    <string name="playback_speed_label">속도</string>
-    <string name="playback_pitch_label">음높이</string>
-    <string name="reverb_amount_label">리버브</string>
-    <string name="ab_loop_title">A–B 구간 반복</string>
-    <string name="ab_loop_set_a">A 설정</string>
-    <string name="ab_loop_set_b">B 설정</string>
-    <string name="ab_loop_clear">A–B 지우기</string>
-    <string name="ab_loop_inactive">재생 중에 A와 B 지점을 지정해 해당 구간을 반복합니다.</string>
-    <string name="ab_loop_need_b">시작 A: %1$s — 반복하려면 B 설정을 누르세요.</string>
-    <string name="ab_loop_active_range">구간 반복 %1$s – %2$s</string>
     <string name="pocket_lock">포켓 잠금</string>
     <string name="pocket_lock_subtitle">감상 중 화면 터치 오작동 방지</string>
     <string name="lyrics_video_background">배경 스타일</string>

@@ -13,8 +13,6 @@ import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.playback.AutoMixVisualFeed
-import com.music.bitchord.playback.EqLayout
-import com.music.bitchord.playback.EqualizerPreset
 import com.music.bitchord.ui.player.AutoMixArtworkPreferences
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -100,21 +98,6 @@ enum class DownloadQuality(
 
 enum class ThemeMode {
     SYSTEM, LIGHT, DARK
-}
-
-/**
- * Which of the equaliser's two tabs is driving the sound.
- *
- * One at a time rather than both at once: they are two ways of describing the
- * same curve, and summing them would mean a tone pad sitting at dead centre
- * still quietly altering whatever the sliders said.
- */
-enum class EqualizerMode {
-    /** The tone pad: tilt, contour, and how wide each is. */
-    DYNAMIC,
-
-    /** Seven sliders and a preset list. */
-    MANUAL,
 }
 
 /** Stable persisted ordering for each on-device music library. */
@@ -312,56 +295,6 @@ object AppSettings {
      */
     val youtubePremiumAudio = MutableStateFlow(false)
 
-    /**
-     * Widens stereo output via [com.music.bitchord.playback.SpatialAudioProcessor],
-     * a stereo widening + cross-feed effect running inside ExoPlayer's own
-     * pipeline. Not true object-based spatial audio — YouTube only ever hands
-     * us a stereo stream, so there's no Atmos-style source to render.
-     */
-    val spatialAudio = MutableStateFlow(false)
-
-    /**
-     * The app's own equaliser, master switch.
-     *
-     * Separate from the system equaliser row beside it, which is still there and
-     * still opens the device's panel. The two stack rather than compete — this
-     * one runs inside ExoPlayer before the sink, that one hangs off the audio
-     * session after it — so someone who prefers their OEM's can leave this off
-     * and lose nothing.
-     */
-    val equalizerEnabled = MutableStateFlow(false)
-
-    /** Which tab is driving it. */
-    val equalizerMode = MutableStateFlow(EqualizerMode.DYNAMIC)
-
-    /** Tone pad, horizontal: warm at -5, bright at +5. */
-    val equalizerToneX = MutableStateFlow(0)
-
-    /** Tone pad, vertical: scooped at -5, mid-forward at +5. */
-    val equalizerToneY = MutableStateFlow(0)
-
-    /** Tone pad bandwidth: Broad when false, Focused when true. */
-    val equalizerFocused = MutableStateFlow(false)
-
-    /** Left/right trim, -1 hard left to +1 hard right. Applies to both tabs. */
-    val equalizerBalance = MutableStateFlow(0f)
-
-    /** The manual tab's seven gains, in decibels, low to high. */
-    val equalizerBands = MutableStateFlow(EqualizerPreset.FLAT.bands)
-
-    /**
-     * Which preset the bands currently are, or [EqualizerPreset.CUSTOM].
-     *
-     * Derived from [equalizerBands] rather than independent of it — see
-     * [setEqualizerBands] — so a slider dragged back to where a preset left it
-     * makes the row say that preset's name again instead of "Custom" forever.
-     */
-    val equalizerPreset = MutableStateFlow(EqualizerPreset.FLAT)
-
-    val playbackSpeed = MutableStateFlow(1.0f)
-    val playbackPitch = MutableStateFlow(1.0f)
-    val reverbAmount = MutableStateFlow(0.0f)
-    val audioEffectPreset = MutableStateFlow<AudioEffectPreset?>(AudioEffectPreset.NORMAL)
     val themeMode = MutableStateFlow(ThemeMode.SYSTEM)
 
     /** Keep playing similar music once the queue runs out. */
@@ -582,8 +515,6 @@ object AppSettings {
     /** How many playlists [pinnedPlaylists] can hold at once. */
     const val MAX_PINNED_PLAYLISTS = 5
 
-    /** Published by PlaybackService so the UI can open the system equalizer. */
-    val audioSessionId = MutableStateFlow(0)
 
     /**
      * True only while a Automix transition that is actually *mixing* is
@@ -749,21 +680,6 @@ object AppSettings {
         )
         loudnessNormalization.value = prefs.getBoolean(KEY_LOUDNESS_NORMALIZATION, true)
         youtubePremiumAudio.value = prefs.getBoolean(KEY_YOUTUBE_PREMIUM_AUDIO, false)
-        spatialAudio.value = prefs.getBoolean(KEY_SPATIAL_AUDIO, false)
-        equalizerEnabled.value = prefs.getBoolean(KEY_EQ_ENABLED, false)
-        equalizerMode.value = runCatching {
-            EqualizerMode.valueOf(prefs.getString(KEY_EQ_MODE, null) ?: EqualizerMode.DYNAMIC.name)
-        }.getOrDefault(EqualizerMode.DYNAMIC)
-        equalizerToneX.value = prefs.getInt(KEY_EQ_TONE_X, 0).coerceIn(-EqLayout.TONE_STEPS, EqLayout.TONE_STEPS)
-        equalizerToneY.value = prefs.getInt(KEY_EQ_TONE_Y, 0).coerceIn(-EqLayout.TONE_STEPS, EqLayout.TONE_STEPS)
-        equalizerFocused.value = prefs.getBoolean(KEY_EQ_FOCUSED, false)
-        equalizerBalance.value = prefs.getFloat(KEY_EQ_BALANCE, 0f).coerceIn(-1f, 1f)
-        equalizerBands.value = readEqualizerBands()
-        equalizerPreset.value = EqualizerPreset.matching(equalizerBands.value)
-        playbackSpeed.value = prefs.getFloat(KEY_SPEED, 1.0f).coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        playbackPitch.value = prefs.getFloat(KEY_PITCH, 1.0f).coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        reverbAmount.value = prefs.getFloat(KEY_REVERB_AMOUNT, 0.0f).coerceIn(0.0f, 1.0f)
-        updateAudioEffectPresetState()
         themeMode.value = themeModeOf(prefs.getString(KEY_THEME, null))
         autoplay.value = prefs.getBoolean(KEY_AUTOPLAY, true)
         shuffleEnabled.value = prefs.getBoolean(KEY_SHUFFLE_ENABLED, false)
@@ -975,126 +891,6 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_YOUTUBE_PREMIUM_AUDIO, value).apply()
         // Remembered URLs were picked under the old route; the next play asks again.
         StreamResolver.forgetResolved()
-    }
-
-    fun setSpatialAudio(value: Boolean) {
-        spatialAudio.value = value
-        prefs.edit().putBoolean(KEY_SPATIAL_AUDIO, value).apply()
-    }
-
-    fun setEqualizerEnabled(value: Boolean) {
-        equalizerEnabled.value = value
-        prefs.edit().putBoolean(KEY_EQ_ENABLED, value).apply()
-    }
-
-    fun setEqualizerMode(value: EqualizerMode) {
-        equalizerMode.value = value
-        prefs.edit().putString(KEY_EQ_MODE, value.name).apply()
-    }
-
-    fun setEqualizerTone(x: Int, y: Int) {
-        val steps = EqLayout.TONE_STEPS
-        val clampedX = x.coerceIn(-steps, steps)
-        val clampedY = y.coerceIn(-steps, steps)
-        equalizerToneX.value = clampedX
-        equalizerToneY.value = clampedY
-        prefs.edit().putInt(KEY_EQ_TONE_X, clampedX).putInt(KEY_EQ_TONE_Y, clampedY).apply()
-    }
-
-    fun setEqualizerFocused(value: Boolean) {
-        equalizerFocused.value = value
-        prefs.edit().putBoolean(KEY_EQ_FOCUSED, value).apply()
-    }
-
-    fun setEqualizerBalance(value: Float) {
-        val clamped = value.coerceIn(-1f, 1f)
-        equalizerBalance.value = clamped
-        prefs.edit().putFloat(KEY_EQ_BALANCE, clamped).apply()
-    }
-
-    /**
-     * Writes the manual tab's seven gains, and renames the preset row to suit.
-     *
-     * Stored as text rather than seven keys of their own so that a backup
-     * carries them: [exportPrefs] copies the preference file as it stands, and
-     * one string is one thing to keep in step rather than seven.
-     */
-    fun setEqualizerBands(values: List<Float>) {
-        val clamped = List(EqLayout.MANUAL_COUNT) {
-            values.getOrElse(it) { 0f }.coerceIn(-EqLayout.MANUAL_RANGE_DB, EqLayout.MANUAL_RANGE_DB)
-        }
-        equalizerBands.value = clamped
-        equalizerPreset.value = EqualizerPreset.matching(clamped)
-        prefs.edit().putString(KEY_EQ_BANDS, clamped.joinToString(",")).apply()
-    }
-
-    /** Applies a preset's curve. [EqualizerPreset.CUSTOM] carries none, so it does nothing. */
-    fun setEqualizerPreset(preset: EqualizerPreset) {
-        if (preset == EqualizerPreset.CUSTOM) return
-        setEqualizerBands(preset.bands)
-    }
-
-    private fun readEqualizerBands(): List<Float> {
-        val stored = prefs.getString(KEY_EQ_BANDS, null)
-            ?.split(",")
-            ?.mapNotNull { it.trim().toFloatOrNull() }
-            .orEmpty()
-        // Padded rather than rejected: a backup written by a build with a
-        // different number of bands should restore the ones it does have.
-        return List(EqLayout.MANUAL_COUNT) {
-            stored.getOrElse(it) { 0f }.coerceIn(-EqLayout.MANUAL_RANGE_DB, EqLayout.MANUAL_RANGE_DB)
-        }
-    }
-
-    fun setPlaybackSpeed(value: Float) {
-        val clamped = value.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        playbackSpeed.value = clamped
-        updateAudioEffectPresetState()
-        prefs.edit().putFloat(KEY_SPEED, clamped).apply()
-    }
-
-    fun setPlaybackPitch(value: Float) {
-        val clamped = value.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        playbackPitch.value = clamped
-        updateAudioEffectPresetState()
-        prefs.edit().putFloat(KEY_PITCH, clamped).apply()
-    }
-
-    fun setReverbAmount(value: Float) {
-        val clamped = value.coerceIn(0.0f, 1.0f)
-        reverbAmount.value = clamped
-        updateAudioEffectPresetState()
-        prefs.edit().putFloat(KEY_REVERB_AMOUNT, clamped).apply()
-    }
-
-    fun applyAudioEffectPreset(preset: AudioEffectPreset) {
-        val speed = preset.speed.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        val pitch = preset.pitch.coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
-        val reverb = preset.reverb.coerceIn(0.0f, 1.0f)
-        playbackSpeed.value = speed
-        playbackPitch.value = pitch
-        reverbAmount.value = reverb
-        audioEffectPreset.value = preset
-        prefs.edit()
-            .putFloat(KEY_SPEED, speed)
-            .putFloat(KEY_PITCH, pitch)
-            .putFloat(KEY_REVERB_AMOUNT, reverb)
-            .apply()
-    }
-
-    internal fun matchingAudioEffectPreset(speed: Float, pitch: Float, reverb: Float): AudioEffectPreset? =
-        AudioEffectPreset.entries.firstOrNull { preset ->
-            kotlin.math.abs(speed - preset.speed) < 0.015f &&
-                kotlin.math.abs(pitch - preset.pitch) < 0.015f &&
-                kotlin.math.abs(reverb - preset.reverb) < 0.015f
-        }
-
-    private fun updateAudioEffectPresetState() {
-        audioEffectPreset.value = matchingAudioEffectPreset(
-            speed = playbackSpeed.value,
-            pitch = playbackPitch.value,
-            reverb = reverbAmount.value,
-        )
     }
 
     /** An earlier version's pure-black theme reads as the dark one. */
@@ -1437,19 +1233,6 @@ object AppSettings {
     private const val KEY_AUTOMIX_MINI_ART_TRANSITION = "automix_mini_art_transition"
     private const val KEY_LOUDNESS_NORMALIZATION = "loudness_normalization"
     private const val KEY_YOUTUBE_PREMIUM_AUDIO = "youtube_premium_audio"
-    private const val KEY_SPATIAL_AUDIO = "spatial_audio"
-    private const val KEY_EQ_ENABLED = "equalizer_enabled"
-    private const val KEY_EQ_MODE = "equalizer_mode"
-    private const val KEY_EQ_TONE_X = "equalizer_tone_x"
-    private const val KEY_EQ_TONE_Y = "equalizer_tone_y"
-    private const val KEY_EQ_FOCUSED = "equalizer_focused"
-    private const val KEY_EQ_BALANCE = "equalizer_balance"
-    private const val KEY_EQ_BANDS = "equalizer_bands"
-    private const val KEY_SPEED = "playback_speed"
-    private const val KEY_PITCH = "playback_pitch"
-    private const val KEY_REVERB_AMOUNT = "reverb_amount"
-    private const val MIN_EFFECT_RATE = 0.5f
-    private const val MAX_EFFECT_RATE = 2.0f
     private const val KEY_THEME = "theme_mode"
     private const val KEY_AUTOPLAY = "autoplay"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"

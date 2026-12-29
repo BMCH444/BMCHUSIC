@@ -554,7 +554,6 @@ private fun BitChordApp(
     var songActions by remember { mutableStateOf<Song?>(null) }
     var showLyricsOffset by remember { mutableStateOf(false) }
     var lyricsVideoExportTrigger by remember { mutableIntStateOf(0) }
-    var audioEffectsTrigger by remember { mutableIntStateOf(0) }
     var pocketLockTrigger by remember { mutableIntStateOf(0) }
     /**
      * Whether the track menu that is up was opened from the player.
@@ -2168,7 +2167,6 @@ private fun BitChordApp(
             lyricsOffsetOpen = showLyricsOffset,
             onDismissLyricsOffset = { showLyricsOffset = false },
             lyricsVideoExportTrigger = lyricsVideoExportTrigger,
-            audioEffectsTrigger = audioEffectsTrigger,
             pocketLockTrigger = pocketLockTrigger,
             onClearQueue = {
                 // Keep what's playing and context/autoplay; drop user-queued tracks.
@@ -3728,14 +3726,6 @@ private fun BitChordApp(
                         } else {
                             lyricsVideoExportTrigger++
                         }
-                    }
-                } else {
-                    null
-                },
-                onAudioEffects = if (fromPlayer && !fromQueue) {
-                    {
-                        songActions = null
-                        audioEffectsTrigger++
                     }
                 } else {
                     null

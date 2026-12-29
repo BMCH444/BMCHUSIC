@@ -6,7 +6,6 @@ import com.music.bitchord.playback.audio.FallbackReason
 import com.music.bitchord.playback.audio.OutputNegotiator
 import com.music.bitchord.playback.audio.PcmBoundary
 import com.music.bitchord.playback.audio.SourceDescriptor
-import com.music.bitchord.playback.audio.dspNeedsLimiter
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
@@ -92,13 +91,5 @@ class AudioPrecisionTest {
         )
         assertEquals(com.music.bitchord.playback.audio.TransportType.AUDIO_TRACK_DIRECT, result.output.transport)
         assertEquals(FallbackReason.USER_PREFERENCE, result.output.fallbackReason)
-    }
-
-    @Test
-    fun `the limiter engages for spatial and echo processing`() {
-        assertTrue(dspNeedsLimiter(false, spatialEnabled = true, false, false))
-        assertTrue(dspNeedsLimiter(false, false, false, echoEngaged = true))
-        assertTrue(dspNeedsLimiter(false, false, transitionFiltering = true, false))
-        assertEquals(false, dspNeedsLimiter(false, false, false, false))
     }
 }

@@ -614,29 +614,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -748,23 +725,6 @@
     <string name="crash_reports_count">Отчётов: %1$d</string>
     <string name="eco_mode">Эко и энергосбережение</string>
     <string name="eco_mode_subtitle">Уменьшает тяжёлое размытие, фоновую предзагрузку и анимации для экономии заряда</string>
-    <string name="audio_effects">Звуковые эффекты</string>
-    <string name="audio_effects_reset">Сброс</string>
-    <string name="audio_effect_preset">Быстрый пресет</string>
-    <string name="preset_normal">Обычный</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Концертный зал</string>
-    <string name="playback_speed_label">Скорость</string>
-    <string name="playback_pitch_label">Тон</string>
-    <string name="reverb_amount_label">Реверберация</string>
-    <string name="ab_loop_title">Повтор фрагмента A–B</string>
-    <string name="ab_loop_set_a">Точка A</string>
-    <string name="ab_loop_set_b">Точка B</string>
-    <string name="ab_loop_clear">Сбросить A–B</string>
-    <string name="ab_loop_inactive">Отметьте точки A и B во время воспроизведения для повтора фрагмента.</string>
-    <string name="ab_loop_need_b">Начало A: %1$s — нажмите «Точка B» для запуска цикла.</string>
-    <string name="ab_loop_active_range">Повтор %1$s – %2$s</string>
     <string name="pocket_lock">Карманная блокировка</string>
     <string name="pocket_lock_subtitle">Отключить касания экрана во время прослушивания</string>
     <string name="lyrics_video_background">Стиль фона</string>

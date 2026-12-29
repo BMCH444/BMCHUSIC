@@ -593,29 +593,6 @@
 
     <string name="no_languages_match">Aucune langue ne correspond</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Lien partagé</string>
 
     <string name="song_will_play_next">La chanson sera lue ensuite</string>
@@ -721,23 +698,6 @@
     <string name="crash_reports_count">%1$d rapports</string>
     <string name="eco_mode">Mode Éco et économie d’énergie</string>
     <string name="eco_mode_subtitle">Réduire le flou lourd, les animations inactives et le préchargement pour préserver la batterie</string>
-    <string name="audio_effects">Effets sonores</string>
-    <string name="audio_effects_reset">Réinitialiser</string>
-    <string name="audio_effect_preset">Préréglage rapide</string>
-    <string name="preset_normal">Normal</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Salle de concert</string>
-    <string name="playback_speed_label">Vitesse</string>
-    <string name="playback_pitch_label">Hauteur</string>
-    <string name="reverb_amount_label">Réverbération</string>
-    <string name="ab_loop_title">Boucle de section A–B</string>
-    <string name="ab_loop_set_a">Définir A</string>
-    <string name="ab_loop_set_b">Définir B</string>
-    <string name="ab_loop_clear">Effacer A–B</string>
-    <string name="ab_loop_inactive">Marquez les points A et B pendant la lecture pour répéter ce passage.</string>
-    <string name="ab_loop_need_b">Début A à %1$s — touchez Définir B pour lancer la boucle.</string>
-    <string name="ab_loop_active_range">Boucle %1$s – %2$s</string>
     <string name="pocket_lock">Verrouillage poche</string>
     <string name="pocket_lock_subtitle">Désactiver les appuis à l’écran pendant l’écoute</string>
     <string name="lyrics_video_background">Style d’arrière-plan</string>

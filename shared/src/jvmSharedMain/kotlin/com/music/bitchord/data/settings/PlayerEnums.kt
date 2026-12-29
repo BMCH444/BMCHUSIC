@@ -60,14 +60,3 @@ enum class LyricsTextAlignment {
     CENTER,
 }
 
-/** Quick sound effect presets (speed, pitch, stereo reverb mix). */
-enum class AudioEffectPreset(
-    val speed: Float,
-    val pitch: Float,
-    val reverb: Float,
-) {
-    NORMAL(1.0f, 1.0f, 0.0f),
-    SLOWED_REVERB(0.82f, 0.90f, 0.45f),
-    NIGHTCORE(1.22f, 1.18f, 0.12f),
-    CONCERT_HALL(1.0f, 1.0f, 0.65f),
-}

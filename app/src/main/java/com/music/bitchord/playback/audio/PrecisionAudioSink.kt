@@ -21,7 +21,7 @@ import java.nio.ByteOrder
  *
  * Architecture:
  * - In Precision Mode (for all supported linear PCM sources):
- *   decoder PCM -> PcmBoundary.decode -> AudioBlock (Float32) -> DspChain (Spatial -> EQ -> Transition)
+ *   decoder PCM -> PcmBoundary.decode -> AudioBlock (Float32) -> DspChain (Transition -> Loudness)
  *   -> PcmBoundary.encode -> delegate [DefaultAudioSink].
  *   Internal DSP precision and AudioTrack output precision are independent:
  *   - Float-capable route ([enableFloatOutput] is true and the delegate opens float natively):
@@ -836,10 +836,8 @@ class PrecisionAudioSink(
         if (mapToPcmEncoding(format.pcmEncoding) == null) return false
         // Any channel layout the decoder produces, not just mono and stereo. A
         // Dolby (E-AC-3 JOC) stream decodes to 5.1, and capping this at two
-        // channels was what silently dropped the whole DSP chain — equaliser
-        // included — for every immersive track. Each stage handles an arbitrary
-        // channel count already; the ones that are inherently stereo, like
-        // spatial widening, bow out on their own.
+        // channels was what silently dropped the whole DSP chain for every
+        // immersive track. Each stage handles an arbitrary channel count.
         if (format.channelCount !in 1..MAX_CHANNELS) return false
         if (format.sampleRate <= 0) return false
         return true

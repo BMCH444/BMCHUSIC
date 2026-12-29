@@ -619,29 +619,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -749,23 +726,6 @@
     <string name="crash_reports_count">%1$d raportów</string>
     <string name="eco_mode">Tryb Eco i oszczędzania baterii</string>
     <string name="eco_mode_subtitle">Zmniejsz mocne rozmycie, animacje spoczynku i wstępne buforowanie, aby oszczędzać baterię</string>
-    <string name="audio_effects">Efekty dźwiękowe</string>
-    <string name="audio_effects_reset">Resetuj</string>
-    <string name="audio_effect_preset">Szybkie ustawienie</string>
-    <string name="preset_normal">Normalny</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Sala koncertowa</string>
-    <string name="playback_speed_label">Prędkość</string>
-    <string name="playback_pitch_label">Tonacja</string>
-    <string name="reverb_amount_label">Pogłos</string>
-    <string name="ab_loop_title">Pętla fragmentu A–B</string>
-    <string name="ab_loop_set_a">Ustaw A</string>
-    <string name="ab_loop_set_b">Ustaw B</string>
-    <string name="ab_loop_clear">Wyczyść A–B</string>
-    <string name="ab_loop_inactive">Oznacz punkty A i B podczas odtwarzania, aby zapętlić ten fragment.</string>
-    <string name="ab_loop_need_b">Początek A w %1$s — stuknij Ustaw B, aby włączyć pętlę.</string>
-    <string name="ab_loop_active_range">Pętla %1$s – %2$s</string>
     <string name="pocket_lock">Blokada kieszeniowa</string>
     <string name="pocket_lock_subtitle">Zablokuj dotyk ekranu podczas słuchania</string>
     <string name="lyrics_video_background">Styl tła</string>

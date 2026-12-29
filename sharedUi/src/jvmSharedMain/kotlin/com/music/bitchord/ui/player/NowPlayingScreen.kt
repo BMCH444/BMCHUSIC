@@ -961,7 +961,6 @@ fun NowPlayingScreen(
     /** Incremented by the host action menu to open the 9:16 BMCH Lyrics Video sheet. */
     lyricsVideoExportTrigger: Int = 0,
     /** Incremented by the host menu to open the Sound Effects / A–B loop sheet. */
-    audioEffectsTrigger: Int = 0,
     /** Incremented by the host menu to enable accidental-touch pocket lock. */
     pocketLockTrigger: Int = 0,
     /** The width of the window the player is in — see [fullBleedArtworkAvailable]. */
@@ -1243,7 +1242,6 @@ fun NowPlayingScreen(
     // through [PlayerHost.LyricsShareSheet].
     var lyricsShare by remember { mutableStateOf<LyricsShareRequest?>(null) }
     var lyricsVideoExport by remember { mutableStateOf<LyricsVideoExportRequest?>(null) }
-    var showAudioEffects by remember { mutableStateOf(false) }
     var pocketLocked by remember { mutableStateOf(false) }
     LaunchedEffect(song.videoId) { lyricsVideoExport = null }
     val openLyricsVideoExport: () -> Unit = {
@@ -1265,13 +1263,6 @@ fun NowPlayingScreen(
         if (lyricsVideoExportTrigger > lastVideoTrigger) {
             lastVideoTrigger = lyricsVideoExportTrigger
             openLyricsVideoExport()
-        }
-    }
-    var lastAudioEffectsTrigger by rememberSaveable { mutableIntStateOf(audioEffectsTrigger) }
-    LaunchedEffect(audioEffectsTrigger) {
-        if (audioEffectsTrigger > lastAudioEffectsTrigger) {
-            lastAudioEffectsTrigger = audioEffectsTrigger
-            if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
         }
     }
     var lastPocketLockTrigger by rememberSaveable { mutableIntStateOf(pocketLockTrigger) }
@@ -1297,7 +1288,7 @@ fun NowPlayingScreen(
     val overlayOpen = remember {
         derivedStateOf {
             currentMenuOpen() || showAudioOutput ||
-                showAudioEffects || showLyricsProviders ||
+                showLyricsProviders ||
                 lyricsShare != null || lyricsVideoExport != null || currentLyricsOffsetOpen
         }
     }
@@ -1387,7 +1378,6 @@ fun NowPlayingScreen(
 
     PlayerBackHandler(enabled = lyricsVideoExport != null) { lyricsVideoExport = null }
 
-    PlayerBackHandler(enabled = showAudioEffects) { showAudioEffects = false }
 
     // Backing out of a pick drops the pick, not the panel: somebody who changed
     // their mind lands on the same verses they started from rather than having
@@ -1933,17 +1923,6 @@ fun NowPlayingScreen(
                 hazeState = playerHaze,
                 request = request,
                 onDismiss = { lyricsVideoExport = null },
-            )
-        }
-        if (showAudioEffects && PlayerPlatform.host.audioEffectsAvailable) {
-            PlayerPlatform.host.AudioEffectsSheet(
-                hazeState = playerHaze,
-                songTitle = song.title,
-                songArtist = song.artist,
-                positionMs = position.positionMs,
-                durationMs = durationMs,
-                trackId = song.videoId,
-                onDismiss = { showAudioEffects = false },
             )
         }
         MixViewOverlay(hazeState = playerHaze)
@@ -2535,9 +2514,6 @@ fun NowPlayingScreen(
                                     onScrub = onScrub,
                                     onScrubFinished = onScrubFinished,
                                     trackId = song.videoId,
-                                    onAbLoopClick = {
-                                        if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
-                                    },
                                 ) {
                                     PlaybackQualityLabel(
                                         song = song,
@@ -4543,9 +4519,6 @@ fun NowPlayingScreen(
                         onScrub = onScrub,
                         onScrubFinished = onScrubFinished,
                         trackId = song.videoId,
-                        onAbLoopClick = {
-                            if (PlayerPlatform.host.audioEffectsAvailable) showAudioEffects = true
-                        },
                     ) {
                         PlaybackQualityLabel(
                             song = song,

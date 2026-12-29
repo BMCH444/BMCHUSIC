@@ -517,12 +517,7 @@
 
     <string name="pipeline_loudness">Loudness</string>
 
-
-
-
     <string name="loudness_measuring">Measuring…</string>
-
-
 
     <string name="lyrics_debug_logs">Lyrics debug logs</string>
 
@@ -681,23 +676,6 @@
     <string name="crash_reports_count">%1$d reports</string>
     <string name="eco_mode">Eco &amp; battery saver</string>
     <string name="eco_mode_subtitle">Reduce heavy blur, idle animations and background prefetching to save battery and keep phones cool</string>
-    <string name="audio_effects">Sound Effects</string>
-    <string name="audio_effects_reset">Reset</string>
-    <string name="audio_effect_preset">Quick preset</string>
-    <string name="preset_normal">Normal</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Concert Hall</string>
-    <string name="playback_speed_label">Speed</string>
-    <string name="playback_pitch_label">Pitch</string>
-    <string name="reverb_amount_label">Reverb</string>
-    <string name="ab_loop_title">A–B section loop</string>
-    <string name="ab_loop_set_a">Set A</string>
-    <string name="ab_loop_set_b">Set B</string>
-    <string name="ab_loop_clear">Clear A–B</string>
-    <string name="ab_loop_inactive">Mark points A and B while playing to repeat that section.</string>
-    <string name="ab_loop_need_b">Start A at %1$s — tap Set B to start looping.</string>
-    <string name="ab_loop_active_range">Looping %1$s – %2$s</string>
     <string name="pocket_lock">Pocket lock</string>
     <string name="pocket_lock_subtitle">Disable screen touches while listening</string>
     <string name="lyrics_video_background">Background style</string>

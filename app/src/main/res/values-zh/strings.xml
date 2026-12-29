@@ -577,29 +577,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -702,23 +679,6 @@
     <string name="crash_reports_count">%1$d 份报告</string>
     <string name="eco_mode">节能与省电模式</string>
     <string name="eco_mode_subtitle">减少高开销模糊、待机动画与后台预加载，以省电并控制发热</string>
-    <string name="audio_effects">音效与速度</string>
-    <string name="audio_effects_reset">重置</string>
-    <string name="audio_effect_preset">快速预设</string>
-    <string name="preset_normal">标准</string>
-    <string name="preset_slowed_reverb">慢速 + 混响</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">音乐厅</string>
-    <string name="playback_speed_label">速度</string>
-    <string name="playback_pitch_label">音调</string>
-    <string name="reverb_amount_label">混响</string>
-    <string name="ab_loop_title">A–B 段落循环</string>
-    <string name="ab_loop_set_a">设为 A 点</string>
-    <string name="ab_loop_set_b">设为 B 点</string>
-    <string name="ab_loop_clear">清除 A–B</string>
-    <string name="ab_loop_inactive">在播放时标记 A 与 B 点以循环播放该片段。</string>
-    <string name="ab_loop_need_b">起点 A 为 %1$s — 点击设为 B 点开始循环。</string>
-    <string name="ab_loop_active_range">正在循环 %1$s – %2$s</string>
     <string name="pocket_lock">防误触锁屏</string>
     <string name="pocket_lock_subtitle">聆听时屏蔽屏幕误触点击</string>
     <string name="lyrics_video_background">背景样式</string>

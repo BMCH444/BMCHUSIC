@@ -36,14 +36,9 @@ import kotlin.math.exp
  * ## The limiter
  *
  * Only engages when a positive normalization gain could push a track past
- * full scale, or while [holdLimiter] says an earlier stage — the equaliser,
- * whose make-up only takes back half of a boost — could have. Instant attack,
+ * full scale, or while [holdLimiter] says an earlier stage could have. Instant attack,
  * a smooth release, no lookahead — a peak catcher for the odd over, not a
  * mastering limiter, and never asked to do more than that.
- *
- * It is here rather than in the equaliser because this is the last stage:
- * an EQ boost that normalization then turns down was never an over, and
- * limiting it on the way through would have squashed it for nothing.
  *
  * ## Blend trim
  *
@@ -78,7 +73,7 @@ class LoudnessProcessor {
     /**
      * Keeps the limiter running even with no gain of this stage's own to
      * apply. Set by [com.music.bitchord.playback.audio.DspChain] before every
-     * block, on the audio thread, from whether the equaliser is shaping it.
+     * block, on the audio thread, from whether a transition is shaping it.
      */
     var holdLimiter = false
 

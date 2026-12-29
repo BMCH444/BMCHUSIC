@@ -75,7 +75,6 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.guava.future
 import com.music.bitchord.playback.audio.DspChain
-import com.music.bitchord.playback.audio.ReverbAudioProcessor
 import com.music.bitchord.playback.audio.PrecisionAudioSink
 import com.music.bitchord.playback.audio.DirectAudioProbe
 import com.music.bitchord.playback.audio.OutputNegotiator
@@ -120,7 +119,6 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.permits
-import com.music.bitchord.data.settings.EqualizerMode
 import com.music.bitchord.data.sources.SourceKind
 import com.music.bitchord.data.sources.SourceResolver
 import com.music.bitchord.data.sources.SourceStream
@@ -629,14 +627,8 @@ class PlaybackService : MediaLibraryService() {
      * [spareFilter] are the *roles*, and they trade places at every handoff
      * along with the players. Everything downstream talks in roles.
      */
-    private val spatialAudioProcessorA = SpatialAudioProcessor()
-    private val spatialAudioProcessorB = SpatialAudioProcessor()
-    private val equalizerProcessorA = EqualizerProcessor()
-    private val equalizerProcessorB = EqualizerProcessor()
     private val transitionFilterA = TransitionFilterProcessor()
     private val transitionFilterB = TransitionFilterProcessor()
-    private val reverbProcessorA = ReverbAudioProcessor()
-    private val reverbProcessorB = ReverbAudioProcessor()
 
     private val playbackActiveFlow = MutableStateFlow(false)
 
@@ -655,14 +647,6 @@ class PlaybackService : MediaLibraryService() {
 
     /** The platform audio session currently advertised to system audio tools. */
     private var advertisedAudioEffectSessionId: Int = C.AUDIO_SESSION_ID_UNSET
-
-    /**
-     * Whether the format currently arriving at the active player's decoder
-     * is Dolby Atmos (E-AC-3 JOC). Widening a JOC stream would fight the
-     * object-based mix Dolby already spatializes, so the effect is forced
-     * off for as long as this is true — see [applySpatialAudioEnabled].
-     */
-    private var activeTrackIsDolbyAtmos = false
 
     private var activeFilter: TransitionFilterProcessor = transitionFilterA
     private var spareFilter: TransitionFilterProcessor = transitionFilterB
@@ -1136,8 +1120,6 @@ class PlaybackService : MediaLibraryService() {
                 "$audioFormatFor <- ${format.sampleMimeType} $khz $kbps $depth $channels",
                 about = audioFormatFor,
             )
-            activeTrackIsDolbyAtmos = NerdStats.isDolbyAtmosMime(format.sampleMimeType)
-            applySpatialAudioEnabled()
             publishNerdStats()
             currentAudioInputFormat = format
             applyOutputRoute()
@@ -1691,9 +1673,6 @@ class PlaybackService : MediaLibraryService() {
 
         configuredFloatOutput = shouldEnableFloatOutput()
         val exoPlayer = buildPlayer(
-            spatialAudioProcessorA,
-            equalizerProcessorA,
-            reverbProcessorA,
             transitionFilterA,
             loudnessA,
             ownsSession = true,
@@ -1702,9 +1681,6 @@ class PlaybackService : MediaLibraryService() {
         val shouldPrebuildSpare = AppSettings.crossfadeSeconds.value > 0 || AppSettings.smartFadeEnabled.value
         val sparePlayer = if (shouldPrebuildSpare) {
             buildPlayer(
-                spatialAudioProcessorB,
-                equalizerProcessorB,
-                reverbProcessorB,
                 transitionFilterB,
                 loudnessB,
                 ownsSession = false,
@@ -1718,13 +1694,10 @@ class PlaybackService : MediaLibraryService() {
         audioManager?.registerAudioDeviceCallback(outputDeviceCallback, null)
         applyOutputRoute()
 
-        AppSettings.audioSessionId.value = exoPlayer.audioSessionId
         applySettings(exoPlayer)
         sparePlayer?.let(::applySettings)
-        applyReverb()
         observeSettings()
         watchSleepTimer()
-        watchAbLoop()
         val restored = restoreBoundedQueueOrLast(exoPlayer)
         if (restored) {
             publishWidgetState()
@@ -1853,9 +1826,6 @@ class PlaybackService : MediaLibraryService() {
         val activePlayer = requireNotNull(player)
         val useA = activeFilter !== transitionFilterA
         val created = buildPlayer(
-            spatial = if (useA) spatialAudioProcessorA else spatialAudioProcessorB,
-            equalizer = if (useA) equalizerProcessorA else equalizerProcessorB,
-            reverb = if (useA) reverbProcessorA else reverbProcessorB,
             filter = if (useA) transitionFilterA else transitionFilterB,
             loudness = if (useA) loudnessA else loudnessB,
             ownsSession = false,
@@ -1863,9 +1833,6 @@ class PlaybackService : MediaLibraryService() {
         spare = created
         created.audioSessionId = activePlayer.audioSessionId
         applySettings(created)
-        applyEqualizer()
-        applyReverb()
-        applySpatialAudioEnabled()
         created.setPreferredAudioDevice(preferredAudioDevice())
         return created
     }
@@ -2277,11 +2244,8 @@ class PlaybackService : MediaLibraryService() {
             standbyPlayer.skipSilenceEnabled = activePlayer.skipSilenceEnabled
             standbyPlayer.repeatMode = activePlayer.repeatMode
             standbyPlayer.shuffleModeEnabled = false
-            // The listener's speed and pitch, not the active player's beatmatch stretch.
-            standbyPlayer.playbackParameters = PlaybackParameters(
-                AppSettings.playbackSpeed.value,
-                AppSettings.playbackPitch.value,
-            )
+            // Normal speed, not the active player's beatmatch stretch.
+            standbyPlayer.playbackParameters = PlaybackParameters.DEFAULT
             standbyPlayer.volume = 0f
             standbyPlayer.setMediaItems(newItems, currentIndex, alignedStartPos)
             spareLoudness().track(mediaId, nextMediaIdOf(standbyPlayer))
@@ -3725,14 +3689,11 @@ class PlaybackService : MediaLibraryService() {
      * re-resolving a stream URL for audio that is already local.
      */
     private fun buildPlayer(
-        spatial: SpatialAudioProcessor,
-        equalizer: EqualizerProcessor,
-        reverb: ReverbAudioProcessor,
         filter: TransitionFilterProcessor,
         loudness: LoudnessProcessor,
         ownsSession: Boolean,
     ): ExoPlayer = ExoPlayer.Builder(this)
-        .setRenderersFactory(silenceSkippingRenderers(spatial, equalizer, reverb, filter, loudness))
+        .setRenderersFactory(silenceSkippingRenderers(filter, loudness))
         .setMediaSourceFactory(requireNotNull(mediaSourceFactory))
         .setLoadControl(farBufferingLoadControl())
         .setAudioAttributes(AUDIO_ATTRIBUTES, /* handleAudioFocus = */ ownsSession)
@@ -3915,7 +3876,6 @@ class PlaybackService : MediaLibraryService() {
         alreadyAudible: Boolean = false,
     ) {
         val exoPlayer = player ?: return
-        AbLoop.onTrackChanged(mediaItem?.mediaId)
         syncBoundedContextCursor(exoPlayer, mediaItem)
         if (boundedContextWindow != null) {
             saveBoundedContextSnapshot(exoPlayer)
@@ -3933,16 +3893,6 @@ class PlaybackService : MediaLibraryService() {
         mediaItem?.mediaId?.let { id ->
             resolveLocalBitrate(id, mediaItem)
         }
-
-        // A crossfade handoff never fires [formatListener] for the entering
-        // track — [CrossfadeController] starts its decoder during ARMING,
-        // while the listener is still on the outgoing player, and it isn't
-        // reattached until this handoff, by which point the format has
-        // already been reported once and won't be again. The claim from
-        // source resolution stands in until the decoder itself confirms or
-        // corrects it — see [formatListener]'s onAudioInputFormatChanged.
-        activeTrackIsDolbyAtmos = NerdStats.declaredFormat(mediaItem?.mediaId)?.isDolbyAtmos == true
-        applySpatialAudioEnabled()
 
         // A genuinely different track, so the gain is re-read for it. A
         // quality upgrade never reaches here — it returns early in
@@ -6997,32 +6947,6 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private fun watchAbLoop() {
-        scope.launch {
-            AbLoop.state.collectLatest { loop ->
-                if (!loop.enabled || loop.trackId == null || loop.startMs == null || loop.endMs == null) {
-                    return@collectLatest
-                }
-                while (isActive) {
-                    val exo = player
-                    if (exo != null && exo.isPlaying) {
-                        val wrapTo = AbLoop.shouldWrapPosition(
-                            trackId = exo.currentMediaItem?.mediaId,
-                            positionMs = exo.currentPosition,
-                            loop = loop,
-                        )
-                        if (wrapTo != null) {
-                            exo.seekTo(wrapTo)
-                        }
-                        delay(AB_LOOP_STEP_MS)
-                    } else {
-                        playbackActiveFlow.first { it }
-                    }
-                }
-            }
-        }
-    }
-
     /**
      * Buffers as far ahead as a whole track rather than a rolling window.
      *
@@ -7088,9 +7012,6 @@ class PlaybackService : MediaLibraryService() {
      * `skipSilenceEnabled` keeps driving it as before.
      */
     private fun silenceSkippingRenderers(
-        spatial: SpatialAudioProcessor,
-        equalizer: EqualizerProcessor,
-        reverb: ReverbAudioProcessor,
         transition: TransitionFilterProcessor,
         loudness: LoudnessProcessor,
     ) = object : FfmpegFallbackRenderersFactory(this) {
@@ -7144,9 +7065,7 @@ class PlaybackService : MediaLibraryService() {
                 // AudioTrack's own playback params work on either branch.
                 //
                 // Silence skipping is in that same dropped chain and has no
-                // such escape hatch; the equaliser screen says so, and the
-                // equaliser itself is unaffected because it runs upstream in
-                // [PrecisionAudioSink], not here.
+                // such escape hatch.
                 .setEnableAudioTrackPlaybackParams(
                     enableAudioTrackPlaybackParams || enableFloatOutput,
                 )
@@ -7165,15 +7084,7 @@ class PlaybackService : MediaLibraryService() {
                 )
                 .build()
 
-            // Transition filtering last of the three: widening is a
-            // property of the track, and a bass swap that ran before it
-            // would have its own low end fed back in by the crossfeed —
-            // or, once the equaliser is in the chain, by whatever the
-            // listener's low band was set to. The equaliser sits between
-            // them for the same reason: it belongs to the listener and
-            // the whole session, while the transition filter belongs to
-            // one handoff and has to have the last word on it.
-            val dspChain = DspChain(spatial, equalizer, transition, loudness, reverb)
+            val dspChain = DspChain(transition, loudness)
             val precision = PrecisionAudioSink(
                 delegate = defaultSink,
                 dspChain = dspChain,
@@ -7196,10 +7107,6 @@ class PlaybackService : MediaLibraryService() {
      * cannot be left on stale settings.
      */
     private fun applySettings(player: ExoPlayer) {
-        player.playbackParameters = PlaybackParameters(
-            AppSettings.playbackSpeed.value,
-            AppSettings.playbackPitch.value,
-        )
         // Restore persisted shuffle and repeat states on startup. Assign both
         // values: Android can destroy and recreate the service while retaining
         // this process, so QueueShuffle's process-wide object may still hold
@@ -7422,9 +7329,6 @@ class PlaybackService : MediaLibraryService() {
         activeFilter = transitionFilterA
         spareFilter = transitionFilterB
         val newActive = buildPlayer(
-            spatialAudioProcessorA,
-            equalizerProcessorA,
-            reverbProcessorA,
             transitionFilterA,
             loudnessA,
             ownsSession = true,
@@ -7434,9 +7338,6 @@ class PlaybackService : MediaLibraryService() {
             AppSettings.smartFadeEnabled.value
         val newSpare = if (shouldRebuildSpare) {
             buildPlayer(
-                spatialAudioProcessorB,
-                equalizerProcessorB,
-                reverbProcessorB,
                 transitionFilterB,
                 loudnessB,
                 ownsSession = false,
@@ -7446,13 +7347,9 @@ class PlaybackService : MediaLibraryService() {
         }
         player = newActive
         spare = newSpare
-        AppSettings.audioSessionId.value = newActive.audioSessionId
         applySettings(newActive)
         newSpare?.let(::applySettings)
         newActive.repeatMode = repeatMode
-        applyEqualizer()
-        applyReverb()
-        applySpatialAudioEnabled()
         playbackActiveFlow.value = playWhenReady
         if (items.isNotEmpty()) {
             newActive.setMediaItems(items, index.coerceIn(items.indices), position)
@@ -7559,26 +7456,6 @@ class PlaybackService : MediaLibraryService() {
             AppSettings.outputPcmMode.drop(1).collect { requestOutputReconfiguration() }
         }
         scope.launch {
-            // Not applied to a player mid-transition: [CrossfadeController]
-            // stacks a beatmatch stretch on top of this setting, and writing the
-            // raw value over it would drop the incoming track back to its own
-            // tempo halfway through a blend.
-            combine(AppSettings.playbackSpeed, AppSettings.playbackPitch) { speed, pitch ->
-                speed to pitch
-            }
-                .distinctUntilChanged()
-                .collect { (speed, pitch) ->
-                    if (crossfade?.isTransitioning() == true) return@collect
-                    crossfade?.applyPlaybackSpeed(speed, pitch)
-                        ?: eachPlayer { it.playbackParameters = PlaybackParameters(speed, pitch) }
-                }
-        }
-        scope.launch {
-            AppSettings.reverbAmount.collect { amount ->
-                applyReverb(amount)
-            }
-        }
-        scope.launch {
             AppSettings.effectiveEcoMode
                 .drop(1)
                 .collect { eco ->
@@ -7599,9 +7476,6 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         scope.launch {
-            AppSettings.spatialAudio.collect { applySpatialAudioEnabled() }
-        }
-        scope.launch {
             AppSettings.loudnessNormalization.collect {
                 setupLoudness(player?.currentMediaItem?.mediaId)
             }
@@ -7617,70 +7491,6 @@ class PlaybackService : MediaLibraryService() {
                 .drop(1)
                 .collect { setupLoudness(player?.currentMediaItem?.mediaId) }
         }
-        scope.launch {
-            // Explicit <Any, _>: these flows have mixed element types, and
-            // letting the reified vararg combine() infer T lands on an
-            // intersection type. Nothing is read out of the array — the
-            // equaliser reads the settings it wants directly — because seven
-            // sources of one curve is seven chances to destructure them in the
-            // wrong order.
-            combine<Any, Unit>(
-                AppSettings.equalizerEnabled,
-                AppSettings.equalizerMode,
-                AppSettings.equalizerToneX,
-                AppSettings.equalizerToneY,
-                AppSettings.equalizerFocused,
-                AppSettings.equalizerBalance,
-                AppSettings.equalizerBands,
-            ) { }.collect { applyEqualizer() }
-        }
-    }
-
-    /**
-     * Renders the equaliser settings into a curve and hands it to both
-     * processors.
-     *
-     * Both, and not just the audible one, for the reason [applySettings] gives:
-     * the idle player is the one the next transition starts a song on, and a
-     * blend whose two halves were equalised differently would sweep the curve in
-     * over the crossfade.
-     *
-     * The curve is built here rather than in the processor because working out
-     * the make-up attenuation walks the whole response ([EqCurve]), and the
-     * audio thread is the one place that must not do that.
-     */
-    private fun applyEqualizer() {
-        val enabled = AppSettings.equalizerEnabled.value
-        val curve = when (AppSettings.equalizerMode.value) {
-            EqualizerMode.DYNAMIC -> toneCurve(
-                x = AppSettings.equalizerToneX.value,
-                y = AppSettings.equalizerToneY.value,
-                focused = AppSettings.equalizerFocused.value,
-            )
-            EqualizerMode.MANUAL -> manualCurve(AppSettings.equalizerBands.value)
-        }
-        val balance = AppSettings.equalizerBalance.value
-        equalizerProcessorA.setTuning(enabled, curve, balance)
-        equalizerProcessorB.setTuning(enabled, curve, balance)
-    }
-
-    /**
-     * The effective spatial-audio state: the user's toggle, unless the
-     * active player's decoder is currently on a Dolby Atmos (E-AC-3 JOC)
-     * stream, in which case it's forced off. [activeTrackIsDolbyAtmos] only
-     * ever describes the active player — see [formatListener] — so both
-     * processors are kept in lockstep rather than tracking a role swap.
-     */
-    private fun applySpatialAudioEnabled() {
-        val enabled = AppSettings.spatialAudio.value && !activeTrackIsDolbyAtmos
-        spatialAudioProcessorA.enabled = enabled
-        spatialAudioProcessorB.enabled = enabled
-    }
-
-    private fun applyReverb(amount: Float = AppSettings.reverbAmount.value) {
-        val clamped = amount.coerceIn(0f, 1f)
-        reverbProcessorA.amount = clamped
-        reverbProcessorB.amount = clamped
     }
 
     /**

@@ -359,8 +359,7 @@ class CrossfadeController(
 
     /**
      * The tempo-stretch ratio applied to the incoming track for the
-     * transition, stacked on top of whatever [AppSettings.playbackSpeed] the
-     * listener already has set — 1.0 is a no-op. This is what actually
+     * transition — 1.0 is a no-op. This is what actually
      * beatmatches a BEATMATCHED-tier plan: without it, the two tracks blend
      * at their own unrelated tempi and the result is a crossfade with
      * smarter timing, not a beatmatch.
@@ -645,7 +644,7 @@ class CrossfadeController(
 
     private fun applySpeedPreservingPitch(targetPlayer: ExoPlayer, speed: Float) {
         val safeSpeed = speed.coerceIn(0.25f, 4.0f)
-        val safePitch = AppSettings.playbackPitch.value.coerceIn(0.5f, 2.0f)
+        val safePitch = 1f
         targetPlayer.playbackParameters = PlaybackParameters(safeSpeed, safePitch)
     }
 
@@ -660,16 +659,6 @@ class CrossfadeController(
      * this to clear rather than proceed anyway.
      */
     fun isTransitioning(): Boolean = phase != Phase.IDLE
-
-    /** Applies the listener's speed and pitch to active and any existing standby player. */
-    fun applyPlaybackSpeed(speed: Float, pitch: Float = AppSettings.playbackPitch.value) {
-        if (isTransitioning()) return
-        val safeSpeed = speed.coerceIn(0.25f, 4.0f)
-        val safePitch = pitch.coerceIn(0.5f, 2.0f)
-        for (target in listOfNotNull(active(), standbyIfCreated()).distinct()) {
-            target.playbackParameters = PlaybackParameters(safeSpeed, safePitch)
-        }
-    }
 
     /**
      * How long since the last transition finished, or null while none has.
@@ -1558,7 +1547,7 @@ class CrossfadeController(
         // Stacks on top of the listener's speed control rather than replacing
         // it, so a beatmatched transition and "play everything at 1.25x" don't
         // fight each other. Undone in [finish].
-        applySpeedPreservingPitch(into, (AppSettings.playbackSpeed.value * incomingPlaybackRate).toFloat())
+        applySpeedPreservingPitch(into, (incomingPlaybackRate).toFloat())
         into.volume = 0f
         // Before `prepare`, so the standby's per-player audio state is right
         // for the incoming track from its very first decoded frame rather than
@@ -1767,7 +1756,7 @@ class CrossfadeController(
         // on the incoming tempo.
         if (rampSteps > 0 && rampStep < rampSteps) {
             rampStep = rampSteps
-            applySpeedPreservingPitch(out, (AppSettings.playbackSpeed.value * outgoingPlaybackRate).toFloat())
+            applySpeedPreservingPitch(out, (outgoingPlaybackRate).toFloat())
         }
         outgoingAnalysis = out.currentMediaItem?.let(analysisFor) ?: TrackAnalysis()
         incomingAnalysis = into.currentMediaItem?.let(analysisFor) ?: TrackAnalysis()
@@ -2562,8 +2551,6 @@ class CrossfadeController(
     /** Why [current] -> [next] can't be a loop mix right now, or null when it can. */
     private fun loopRefusalFor(player: ExoPlayer, current: MediaItem, next: MediaItem, state: SmartAnalysis): String? = when {
         !LoopMixRenderer.available -> "no renderer"
-        AppSettings.playbackSpeed.value != 1f -> "playback speed is not 1x"
-        AppSettings.playbackPitch.value != 1f -> "playback pitch is not 1x"
         player.skipSilenceEnabled -> "skip silence is on"
         SleepTimer.afterTrack.value -> "sleep timer"
         state.current != TrackAnalysisState.ANALYSED || state.next != TrackAnalysisState.ANALYSED -> "waiting on analysis"
@@ -2737,7 +2724,7 @@ class CrossfadeController(
         into.skipSilenceEnabled = false
         into.repeatMode = out.repeatMode
         into.shuffleModeEnabled = false
-        applySpeedPreservingPitch(into, AppSettings.playbackSpeed.value)
+        applySpeedPreservingPitch(into, 1f)
         // Silent through its own sink until the handover, so the player's
         // volume stays where the listener's ear expects it.
         into.volume = 1f
@@ -3203,7 +3190,7 @@ class CrossfadeController(
         // the session: a hold left on it would pause every track at its end.
         player.pauseAtEndOfMediaItems = false
         player.volume = 1f
-        applySpeedPreservingPitch(player, AppSettings.playbackSpeed.value)
+        applySpeedPreservingPitch(player, 1f)
     }
 
     // ---- Numbers ------------------------------------------------------------
@@ -3760,7 +3747,7 @@ class CrossfadeController(
         nudgeUntil = now + (abs(median) / (base * abs(factor - 1f)) * 1000).roundToLong().coerceIn(1L, MAX_NUDGE_MS)
     }
 
-    private fun incomingBaseSpeed(): Float = (AppSettings.playbackSpeed.value * incomingPlaybackRate).toFloat()
+    private fun incomingBaseSpeed(): Float = (incomingPlaybackRate).toFloat()
 
     /**
      * How far the incoming beat sits ahead (positive) or behind the outgoing
@@ -3846,7 +3833,7 @@ class CrossfadeController(
     private fun beginEase(player: ExoPlayer, rate: Double, analysis: TrackAnalysis) {
         val stretch = rate - 1.0
         if (abs(stretch) < EASE_DONE) {
-            applySpeedPreservingPitch(player, AppSettings.playbackSpeed.value)
+            applySpeedPreservingPitch(player, 1f)
             return
         }
         val beat = when {
@@ -3862,7 +3849,7 @@ class CrossfadeController(
         easeNextAtMs = player.currentPosition + easeStepMs
         easing = player
         // Drops any phase-lock nudge still in flight back onto the plain stretch.
-        applySpeedPreservingPitch(player, (AppSettings.playbackSpeed.value * rate).toFloat())
+        applySpeedPreservingPitch(player, (rate).toFloat())
     }
 
     /**
@@ -3889,7 +3876,7 @@ class CrossfadeController(
             endEase(clickless = false)
             return
         }
-        applySpeedPreservingPitch(player, (AppSettings.playbackSpeed.value * easeRate).toFloat())
+        applySpeedPreservingPitch(player, (easeRate).toFloat())
         easeNextAtMs += easeStepMs
     }
 
@@ -3905,7 +3892,7 @@ class CrossfadeController(
         if (due <= rampStep) return
         rampStep = due
         val rate = 1.0 + (outgoingPlaybackRate - 1.0) * due / rampSteps
-        applySpeedPreservingPitch(out, (AppSettings.playbackSpeed.value * rate).toFloat())
+        applySpeedPreservingPitch(out, (rate).toFloat())
     }
 
     /** Beats a tempo change of [rate] takes at [TEMPO_STEP_PER_BEAT]; 0 for none. */
@@ -3919,12 +3906,12 @@ class CrossfadeController(
         val player = easing ?: return
         easing = null
         if (clickless) {
-            setPlaybackSpeedClickless(player, AppSettings.playbackSpeed.value)
+            setPlaybackSpeedClickless(player, 1f)
         } else {
             softSpeedJob?.cancel()
             softSpeedJob = null
             player.volume = 1f
-            applySpeedPreservingPitch(player, AppSettings.playbackSpeed.value)
+            applySpeedPreservingPitch(player, 1f)
         }
     }
 
@@ -3936,7 +3923,7 @@ class CrossfadeController(
      * competes with it. The incoming deck is configured while silent instead.
      */
     private fun setPlaybackSpeedClickless(player: ExoPlayer, target: Float) {
-        val targetPitch = AppSettings.playbackPitch.value.coerceIn(0.5f, 2.0f)
+        val targetPitch = 1f
         if (abs(player.playbackParameters.speed - target) < SPEED_CHANGE_EPSILON &&
             abs(player.playbackParameters.pitch - targetPitch) < SPEED_CHANGE_EPSILON
         ) return

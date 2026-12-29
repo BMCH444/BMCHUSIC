@@ -594,29 +594,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -722,23 +699,6 @@
     <string name="crash_reports_count">%1$d relatórios</string>
     <string name="eco_mode">Modo Eco e poupança de bateria</string>
     <string name="eco_mode_subtitle">Reduz desfoque intenso, animações ociosas e pré-carregamento para poupar bateria</string>
-    <string name="audio_effects">Efeitos sonoros</string>
-    <string name="audio_effects_reset">Repor</string>
-    <string name="audio_effect_preset">Predefinição rápida</string>
-    <string name="preset_normal">Normal</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Sala de concertos</string>
-    <string name="playback_speed_label">Velocidade</string>
-    <string name="playback_pitch_label">Tom</string>
-    <string name="reverb_amount_label">Reverberação</string>
-    <string name="ab_loop_title">Repetição de secção A–B</string>
-    <string name="ab_loop_set_a">Definir A</string>
-    <string name="ab_loop_set_b">Definir B</string>
-    <string name="ab_loop_clear">Limpar A–B</string>
-    <string name="ab_loop_inactive">Marque os pontos A e B durante a reprodução para repetir esse trecho.</string>
-    <string name="ab_loop_need_b">Início A em %1$s — toque em Definir B para iniciar a repetição.</string>
-    <string name="ab_loop_active_range">A repetir %1$s – %2$s</string>
     <string name="pocket_lock">Bloqueio de bolso</string>
     <string name="pocket_lock_subtitle">Desativar toques no ecrã enquanto ouve</string>
     <string name="lyrics_video_background">Estilo de fundo</string>

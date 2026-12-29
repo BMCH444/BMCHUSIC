@@ -499,33 +499,7 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="pipeline_loudness">Loudness</string>
-
-
-
-
-
-
-
-
 
     <string name="shared_link">Shared link</string>
 
@@ -630,23 +604,6 @@
     <string name="crash_reports_count">%1$d báo cáo</string>
     <string name="eco_mode">Chế độ Eco &amp; tiết kiệm pin</string>
     <string name="eco_mode_subtitle">Giảm làm mờ nặng, hoạt ảnh chờ và tải trước nền để tiết kiệm pin</string>
-    <string name="audio_effects">Hiệu ứng âm thanh</string>
-    <string name="audio_effects_reset">Đặt lại</string>
-    <string name="audio_effect_preset">Mẫu nhanh</string>
-    <string name="preset_normal">Bình thường</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">Phòng hòa nhạc</string>
-    <string name="playback_speed_label">Tốc độ</string>
-    <string name="playback_pitch_label">Cao độ</string>
-    <string name="reverb_amount_label">Tiếng vang</string>
-    <string name="ab_loop_title">Lặp đoạn A–B</string>
-    <string name="ab_loop_set_a">Đặt A</string>
-    <string name="ab_loop_set_b">Đặt B</string>
-    <string name="ab_loop_clear">Xóa A–B</string>
-    <string name="ab_loop_inactive">Đánh dấu điểm A và B khi phát để lặp lại đoạn đó.</string>
-    <string name="ab_loop_need_b">Bắt đầu A tại %1$s — chạm Đặt B để bắt đầu lặp.</string>
-    <string name="ab_loop_active_range">Đang lặp %1$s – %2$s</string>
     <string name="pocket_lock">Khóa bỏ túi</string>
     <string name="pocket_lock_subtitle">Vô hiệu hóa chạm màn hình khi đang nghe</string>
     <string name="lyrics_video_background">Kiểu nền</string>

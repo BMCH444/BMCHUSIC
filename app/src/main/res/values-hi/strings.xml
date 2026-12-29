@@ -593,29 +593,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -721,23 +698,6 @@
     <string name="crash_reports_count">%1$d रिपोर्ट</string>
     <string name="eco_mode">इको और बैटरी सेवर</string>
     <string name="eco_mode_subtitle">बैटरी बचाने के लिए भारी ब्लर, निष्क्रिय एनीमेशन और बैकग्राउंड प्रीफ़ेच कम करें</string>
-    <string name="audio_effects">साउंड इफ़ेक्ट्स</string>
-    <string name="audio_effects_reset">रीसेट</string>
-    <string name="audio_effect_preset">त्वरित प्रीसेट</string>
-    <string name="preset_normal">सामान्य</string>
-    <string name="preset_slowed_reverb">Slowed + Reverb</string>
-    <string name="preset_nightcore">Nightcore</string>
-    <string name="preset_concert_hall">कन्सर्ट हॉल</string>
-    <string name="playback_speed_label">गति</string>
-    <string name="playback_pitch_label">पिच</string>
-    <string name="reverb_amount_label">रीवरब</string>
-    <string name="ab_loop_title">A–B सेक्शन लूप</string>
-    <string name="ab_loop_set_a">A सेट करें</string>
-    <string name="ab_loop_set_b">B सेट करें</string>
-    <string name="ab_loop_clear">A–B साफ़ करें</string>
-    <string name="ab_loop_inactive">उस हिस्से को दोहराने के लिए प्ले करते समय बिंदु A और B चिह्नित करें।</string>
-    <string name="ab_loop_need_b">शुरुआत A %1$s पर — लूप शुरू करने के लिए B सेट करें पर टैप करें।</string>
-    <string name="ab_loop_active_range">लूप %1$s – %2$s</string>
     <string name="pocket_lock">पॉकेट लॉक</string>
     <string name="pocket_lock_subtitle">सुनते समय स्क्रीन टच अक्षम करें</string>
     <string name="lyrics_video_background">पृष्ठभूमि शैली</string>

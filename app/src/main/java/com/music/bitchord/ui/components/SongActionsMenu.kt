@@ -151,8 +151,6 @@ fun SongActionsMenu(
     onLyricsOffset: (() -> Unit)? = null,
     /** Opens the 9:16 BMCH Lyrics Video export studio from the main player's menu. */
     onExportLyricsVideo: (() -> Unit)? = null,
-    /** Opens Sound Effects (speed, pitch, reverb, A–B loop) from the main player's menu. */
-    onAudioEffects: (() -> Unit)? = null,
     /** Locks screen touches to avoid accidental taps in pocket. */
     onPocketLock: (() -> Unit)? = null,
     /**
@@ -343,7 +341,7 @@ fun SongActionsMenu(
         // about the song as a thing in a library.
         if (
             showSleepTimer || onLyricsOffset != null || onExportLyricsVideo != null ||
-            onAudioEffects != null || onPocketLock != null || onAutomixOverview != null || onCopyLog != null
+            onPocketLock != null || onAutomixOverview != null || onCopyLog != null
         ) {
             if (startsGroup()) IosMenuSeparator()
             if (showSleepTimer) {
@@ -353,14 +351,6 @@ fun SongActionsMenu(
                     value = sleepTimerStatus(),
                     accent = palette.accent,
                 ) { pickingSleepTimer = true }
-            }
-            onAudioEffects?.let {
-                ActionRow(
-                    icon = SfIcons.Sliders,
-                    label = stringResource(R.string.audio_effects),
-                    accent = palette.accent,
-                    onClick = it,
-                )
             }
             onPocketLock?.let {
                 ActionRow(

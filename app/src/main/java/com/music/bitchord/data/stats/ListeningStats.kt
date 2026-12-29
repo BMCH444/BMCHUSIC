@@ -6,9 +6,6 @@ import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -111,8 +108,6 @@ object ListeningStats {
 
     fun init(context: Context) {
         directory = File(context.filesDir, DIRECTORY)
-        // Other devices' months, added in by [summary]; see PeerListening.
-        PeerListening.init(context)
         // Opening a month means reading and parsing it, and the first thing to
         // ask for one is the playback sampler — on the main thread, a few
         // seconds into the first track. Done here instead, it has happened long
@@ -336,25 +331,19 @@ object ListeningStats {
         }?.let { return@withContext it.summary }
 
         val merged = MergedBucket()
-        // This device's month first, then every other device's copy of it —
-        // see [PeerListening]. Each is a separate sum of separate plays, so
-        // adding them is the whole of the merge. Own first so that where two
-        // entries fold into one row (a local file, say), the id that survives
-        // is one this phone can open.
-        fun monthBuckets(month: YearMonth): List<StoredBucket> =
-            listOfNotNull(read(month.toString())) + PeerListening.buckets(month.toString())
+        fun monthBuckets(month: YearMonth): List<StoredBucket> = listOfNotNull(read(month.toString()))
         when {
             period.needsDayFilter() -> {
                 // Week may span two months: read both, filter by day.
                 val range = period.range(today)!!
-                allMonths().filter { month ->
+                months().filter { month ->
                     val start = month.atDay(1)
                     val end = month.atEndOfMonth()
                     !(end < range.first || start > range.second)
                 }.forEach { month -> monthBuckets(month).forEach { bucket -> merged.add(bucket, range) } }
             }
             else -> {
-                allMonths().filter { period.covers(it, today) }
+                months().filter { period.covers(it, today) }
                     .forEach { month -> monthBuckets(month).forEach(merged::add) }
             }
         }
@@ -379,7 +368,7 @@ object ListeningStats {
     suspend fun year(year: Int): ReplayYearData = withContext(Dispatchers.IO) {
         flushAndAwait()
         val today = LocalDate.now()
-        val months = allMonths().filter { it.year == year }
+        val months = months().filter { it.year == year }
         val merged = MergedBucket()
         val dayMs = HashMap<String, Long>()
         val monthTops = ArrayList<ReplayMonthTop>()
@@ -415,9 +404,7 @@ object ListeningStats {
         ReplayYearData(year, summary, dayMs, monthTops, busiestDaySong)
     }
 
-    /** This device's copy of [month], then every other device's. See [summary]. */
-    private fun bucketsOf(month: YearMonth): List<StoredBucket> =
-        listOfNotNull(read(month.toString())) + PeerListening.buckets(month.toString())
+    private fun bucketsOf(month: YearMonth): List<StoredBucket> = listOfNotNull(read(month.toString()))
 
     /** Every month with a file, oldest first. */
     fun months(): List<YearMonth> {
@@ -428,28 +415,6 @@ object ListeningStats {
                 ?.let { runCatching { YearMonth.parse(it) }.getOrNull() }
         }.sorted()
     }
-
-    /**
-     * Every month with listening on this device or any other synced to it,
-     * oldest first: what the Replay reads, where [months] is what this device
-     * owns and uploads.
-     */
-    fun allMonths(): List<YearMonth> = (months() + PeerListening.months()).distinct().sorted()
-
-    /**
-     * Another device's months have been downloaded or dropped: the summary
-     * held is no longer the answer. See [PeerListening].
-     */
-    fun peersChanged() {
-        version++
-        cached = null
-        _peerRevision.value++
-    }
-
-    private val _peerRevision = MutableStateFlow(0)
-
-    /** Bumped by [peersChanged], for a page that should redraw when it does. */
-    val peerRevision: StateFlow<Int> = _peerRevision.asStateFlow()
 
     private fun read(key: String): StoredBucket? {
         val file = File(directory, "$key.json")

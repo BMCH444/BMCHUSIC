@@ -268,7 +268,6 @@
     <string name="couldnt_open_link">Не удалось открыть эту ссылку</string>
     <string name="create_playlist">Создать плейлист</string>
     <string name="delete">Удалить</string>
-    <string name="disconnect">Отключить</string>
     <string name="dislike">Не нравится</string>
     <string name="done">Готово</string>
     <string name="download">Загрузить</string>
@@ -684,7 +683,6 @@
 
     <string name="miscellaneous_footer">При включении закрытие приложения из недавних также останавливает воспроизведение музыки.</string>
 
-
     <plurals name="track_count_plural">
         <item quantity="one">%1$d трек</item>
         <item quantity="few">%1$d трека</item>
@@ -704,7 +702,6 @@
 
     <string name="addon_url_description">Вставьте URL плагина — корень или manifest.json. BMCHUSIC считает доступные треки.</string>
 
-
     <string name="automix_mode_balanced">Сбалансированный</string>
 
     <string name="automix_mode_balanced_subtitle">2 потока · рекомендуемый баланс скорости и батареи</string>
@@ -716,7 +713,6 @@
     <string name="automix_mode_performance">Производительный</string>
 
     <string name="automix_mode_performance_subtitle">4 потока · самый быстрый анализ · выше нагрев и расход</string>
-
 
     <string name="automix_performance">Производительность Automix</string>
 
@@ -798,7 +794,6 @@
 
     <string name="personal">Личный</string>
 
-
     <string name="playlist_action">Плейлист</string>
 
     <string name="prefer_usb_dac">Предпочитать USB ЦАП</string>
@@ -823,8 +818,6 @@
     <string name="radio_started">Радио %1$s запущено</string>
 
     <string name="revert_to_original">Вернуть оригинал</string>
-
-
 
     <string name="select_all">Выбрать все</string>
 
@@ -939,12 +932,7 @@
 
     <string name="use_this_profile">Использовать этот профиль</string>
 
-
     <string name="lyrics_offset">Lyrics offset</string>
-
-
-
-
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -983,7 +971,6 @@
     <string name="settings_search_hint">Search settings</string>
 
     <string name="settings_search_empty">No settings match “%1$s”</string>
-
 
     <string name="content_preferences">Content Preferences</string>
     <string name="hide_recents">Hide Recents</string>
@@ -1089,8 +1076,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
@@ -1147,8 +1132,6 @@
 
     <string name="pipeline_device_name">Device Name</string>
 
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -1169,16 +1152,6 @@
         <item quantity="other">Добавлено в %1$d плейлиста</item>
     </plurals>
     <string name="party_queue_full">Очередь заполнена (максимум %d песен на вечеринке)</string>
-
-
-
-
-
-
-
-
-
-
 
     <string name="source_needs_lossless_output">Нужен выход без потерь · используйте устройство с поддержкой звука без потерь</string>
     <string name="source_needs_lossless_bt_codec">Нужен выход без потерь · Bluetooth работает на %1$s; используйте устройство с поддержкой звука без потерь</string>
@@ -1319,70 +1292,6 @@
     <string name="queue_selected_count">Выбрано: %1$d</string>
     <string name="queue_playlist_added">Добавлено %1$d из %2$d треков</string>
     <string name="queue_playlist_partial">%1$s (несовместимых: %2$d, уже есть: %3$d, ошибок: %4$d)</string>
-    <!-- Google Drive backup (DriveBackupScreen) -->
-    <string name="drive_backup_title">Резервная копия в Google Диске</string>
-    <string name="drive_backup_unavailable">Для резервного копирования в Google Диск нужны сервисы Google Play, которых нет на этом устройстве.</string>
-    <string name="drive_backup_never">Никогда</string>
-    <string name="drive_restore_failed">Не удалось восстановить: %1$s</string>
-    <string name="drive_account_header">Аккаунт Google</string>
-    <string name="drive_connect_failed">Не удалось подключиться: %1$s</string>
-    <string name="drive_connect">Подключить Google Диск</string>
-    <string name="drive_connect_subtitle">Выберите аккаунт на этом телефоне для резервного копирования</string>
-    <string name="drive_sign_in_again_subtitle">Доступ к Google Диску отозван. Войдите снова, чтобы продолжить резервное копирование.</string>
-    <string name="drive_sign_in_again">Войти</string>
-    <string name="drive_restore_header">Восстановление</string>
-    <string name="drive_backup_footer">Копии хранятся в скрытой папке приложения в вашем Google Диске и занимают место в хранилище. Пароли и данные входа никогда не включаются. Чтобы удалить копию, откройте Диск → Настройки → Управление приложениями.</string>
-    <string name="drive_restore_connect_first">Сначала подключите аккаунт Google</string>
-    <string name="drive_restore_action">Восстановить</string>
-    <string name="drive_disconnect_confirm_title">Отключить Google Диск?</string>
-    <string name="drive_backup_restoring">Восстановление…</string>
-    <string name="drive_frequency_daily">Ежедневно</string>
-    <string name="drive_frequency_weekly">Еженедельно</string>
-    <string name="drive_frequency_monthly">Ежемесячно</string>
-    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
-    <string name="drive_auto_sync_header">Автосинхронизация</string>
-    <string name="drive_auto_sync_footer">Этот телефон в фоне загружает свою историю прослушивания и скачивает историю других ваших устройств, когда заряд батареи не низкий. Ручная синхронизация учитывается в расписании.</string>
-    <string name="drive_choose_device">Выберите устройство для этого телефона</string>
-    <string name="drive_choose_device_subtitle">Создайте копию как новое устройство или восстановите как устройство из Диска</string>
-    <string name="drive_device_not_set">Выбрать устройство</string>
-    <string name="drive_device_synced">Синхронизировано %1$s</string>
-    <string name="drive_devices_checking">Поиск устройств…</string>
-    <string name="drive_devices_failed">Не удалось загрузить устройства: %1$s</string>
-    <string name="drive_devices_footer">Прослушивания со всех устройств суммируются в Replay. Нажмите на устройство, чтобы удалить его резервную копию.</string>
-    <string name="drive_devices_header">Устройства</string>
-    <string name="drive_devices_none">В этом аккаунте пока нет устройств</string>
-    <string name="drive_devices_none_other">В этом аккаунте пока нет других устройств</string>
-    <string name="drive_devices_title">Копировать или восстановить как</string>
-    <string name="drive_forked_notice">Другой телефон был восстановлен как это устройство, поэтому этот телефон теперь синхронизируется как %1$s.</string>
-    <string name="drive_new_device">Копировать как новое устройство</string>
-    <string name="drive_new_device_footer">Прослушивания на этом телефоне остаются отдельным устройством. Прослушивания других ваших устройств добавляются к ним в Replay.</string>
-    <string name="drive_remove_confirm_title">Удалить резервную копию %1$s?</string>
-    <string name="drive_remove_confirm_body">Его копия будет удалена из Google Диска, а его прослушивания исчезнут из Replay на всех ваших устройствах. Это нельзя отменить.</string>
-    <string name="drive_delete_mine_body">Резервная копия этого телефона будет удалена из Google Диска, а автосинхронизация отключена. Replay на этом телефоне сохранит всё, а «Синхронизировать» создаст новую копию.</string>
-    <string name="drive_rename">Переименовать</string>
-    <string name="drive_rename_title">Переименовать этот телефон</string>
-    <string name="drive_rename_message">Другие ваши устройства будут показывать этот телефон под этим именем.</string>
-    <string name="drive_restore_as_done">Теперь синхронизируется как %1$s · %2$s</string>
-    <string name="drive_restore_as_footer">Этот телефон станет выбранным устройством: его история прослушивания и настройки заменят данные этого телефона.</string>
-    <string name="drive_restore_as_header">Восстановить как</string>
-    <string name="drive_restore_as_subtitle">Выберите устройство на Диске, чтобы продолжить как оно</string>
-    <string name="drive_restore_as_title">Восстановить как другое устройство</string>
-    <string name="drive_sync_done">Только что синхронизировано</string>
-    <string name="drive_sync_downloading">Загрузка с %1$s · %2$d из %3$d</string>
-    <string name="drive_sync_failed">Ошибка синхронизации: %1$s</string>
-    <string name="drive_sync_last">Последняя синхронизация</string>
-    <string name="drive_sync_now">Синхронизировать</string>
-    <string name="drive_sync_preparing">Подготовка синхронизации…</string>
-    <string name="drive_sync_uploading">Загрузка месяца %1$d из %2$d</string>
-    <string name="drive_this_phone">Этот телефон</string>
-    <string name="drive_this_phone_header">Этот телефон</string>
-    <string name="drive_this_phone_subtitle">Устройство, как которое этот телефон создаёт копию</string>
-    <string name="drive_restore_confirm_title">Восстановить как %1$s?</string>
-    <string name="drive_restore_confirm_body">Этот телефон станет %1$s. Его история прослушивания и настройки заменят данные этого телефона, и теперь он будет синхронизироваться как %1$s. Данные входа не включены.</string>
-    <string name="drive_disconnect_confirm_body">Синхронизация остановится. Всё на Диске сохранится, а прослушивания других устройств исчезнут из Replay на этом телефоне до повторного подключения.</string>
-    <string name="drive_backup_row_subtitle">Копирование и синхронизация Replay между устройствами</string>
-    <string name="drive_over_cellular">Синхронизировать по мобильной сети</string>
-    <string name="drive_over_cellular_subtitle">Если выключено, автосинхронизация ждёт Wi-Fi</string>
     <string name="automix_art_transition">Переход обложек</string>
     <string name="automix_art_transition_subtitle">Плавно смешивает обложки между треками во время AutoMix.</string>
     <string name="automix_mini_art_transition">Переход обложек в мини-плеере</string>

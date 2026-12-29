@@ -256,7 +256,6 @@
     <string name="couldnt_open_link">Nie udało się otworzyć tego linku</string>
     <string name="create_playlist">Utwórz playlistę</string>
     <string name="delete">Usuń</string>
-    <string name="disconnect">Odłącz</string>
     <string name="dislike">Nie lubię</string>
     <string name="done">Gotowe</string>
     <string name="download">Pobierz</string>
@@ -691,7 +690,6 @@
 
     <string name="miscellaneous_footer">Po włączeniu, zamknięcie aplikacji z listy ostatnio używanych aplikacji zatrzyma odtwarzanie muzyki.</string>
 
-
     <plurals name="track_count_plural">
         <item quantity="one">%1$d utwór</item>
         <item quantity="few">%1$d utwory</item>
@@ -711,7 +709,6 @@
 
     <string name="addon_url_description">Wklej adres URL wtyczki — katalog główny lub manifest.json.</string>
 
-
     <string name="automix_mode_balanced">Zrównoważony</string>
 
     <string name="automix_mode_balanced_subtitle">2 wątki · zalecana równowaga szybkości i baterii</string>
@@ -723,7 +720,6 @@
     <string name="automix_mode_performance">Wydajność</string>
 
     <string name="automix_mode_performance_subtitle">4 wątki · najszybsza analiza · większe zużycie baterii</string>
-
 
     <string name="automix_performance">Wydajność Automix</string>
 
@@ -805,7 +801,6 @@
 
     <string name="personal">Osobisty</string>
 
-
     <string name="playlist_action">Playlista</string>
 
     <string name="prefer_usb_dac">Preferuj USB DAC</string>
@@ -830,8 +825,6 @@
     <string name="radio_started">Uruchomiono radio %1$s</string>
 
     <string name="revert_to_original">Przywróć oryginał</string>
-
-
 
     <string name="select_all">Zaznacz wszystko</string>
 
@@ -946,12 +939,7 @@
 
     <string name="use_this_profile">Użyj tego profilu</string>
 
-
     <string name="lyrics_offset">Lyrics offset</string>
-
-
-
-
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -990,8 +978,6 @@
     <string name="settings_search_hint">Search settings</string>
 
     <string name="settings_search_empty">No settings match “%1$s”</string>
-
-
 
     <string name="content_preferences">Content Preferences</string>
     <string name="hide_recents">Hide Recents</string>
@@ -1098,8 +1084,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
@@ -1156,8 +1140,6 @@
 
     <string name="pipeline_device_name">Device Name</string>
 
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -1174,16 +1156,6 @@
         <item quantity="other">Dodano do %1$d playlist</item>
     </plurals>
     <string name="party_queue_full">Kolejka jest pełna (maksymalnie %d utworów na imprezie)</string>
-
-
-
-
-
-
-
-
-
-
 
     <string name="source_needs_lossless_output">Wymaga wyjścia bezstratnego · użyj urządzenia obsługującego dźwięk bezstratny</string>
     <string name="source_needs_lossless_bt_codec">Wymaga wyjścia bezstratnego · Bluetooth używa %1$s; użyj urządzenia obsługującego dźwięk bezstratny</string>
@@ -1324,70 +1296,6 @@
     <string name="queue_selected_count">Wybrano: %1$d</string>
     <string name="queue_playlist_added">Dodano %1$d z %2$d utworów</string>
     <string name="queue_playlist_partial">%1$s (niezgodne: %2$d, już dodane: %3$d, błędy: %4$d)</string>
-    <!-- Google Drive backup (DriveBackupScreen) -->
-    <string name="drive_backup_title">Kopia zapasowa na Dysku Google</string>
-    <string name="drive_backup_unavailable">Kopia na Dysku Google wymaga Usług Google Play, których nie ma na tym urządzeniu.</string>
-    <string name="drive_backup_never">Nigdy</string>
-    <string name="drive_restore_failed">Przywracanie nie powiodło się: %1$s</string>
-    <string name="drive_account_header">Konto Google</string>
-    <string name="drive_connect_failed">Nie można połączyć: %1$s</string>
-    <string name="drive_connect">Połącz Dysk Google</string>
-    <string name="drive_connect_subtitle">Wybierz konto na tym telefonie do kopii zapasowej</string>
-    <string name="drive_sign_in_again_subtitle">Dostęp do Dysku Google został cofnięty. Zaloguj się ponownie, aby dalej tworzyć kopie.</string>
-    <string name="drive_sign_in_again">Zaloguj się</string>
-    <string name="drive_restore_header">Przywracanie</string>
-    <string name="drive_backup_footer">Kopie są przechowywane w ukrytym folderze aplikacji na Twoim Dysku Google i wliczają się do miejsca na Dysku. Hasła i logowania nigdy nie są dołączane. Aby ją usunąć, otwórz Dysk → Ustawienia → Zarządzaj aplikacjami.</string>
-    <string name="drive_restore_connect_first">Najpierw połącz konto Google</string>
-    <string name="drive_restore_action">Przywróć</string>
-    <string name="drive_disconnect_confirm_title">Odłączyć Dysk Google?</string>
-    <string name="drive_backup_restoring">Przywracanie…</string>
-    <string name="drive_frequency_daily">Codziennie</string>
-    <string name="drive_frequency_weekly">Co tydzień</string>
-    <string name="drive_frequency_monthly">Co miesiąc</string>
-    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
-    <string name="drive_auto_sync_header">Automatyczna synchronizacja</string>
-    <string name="drive_auto_sync_footer">Ten telefon wysyła swoją historię słuchania i pobiera historię innych Twoich urządzeń w tle, gdy bateria nie jest słaba. Ręczna synchronizacja liczy się do harmonogramu.</string>
-    <string name="drive_choose_device">Wybierz urządzenie dla tego telefonu</string>
-    <string name="drive_choose_device_subtitle">Utwórz kopię jako nowe urządzenie lub przywróć jako urządzenie z Dysku</string>
-    <string name="drive_device_not_set">Wybierz urządzenie</string>
-    <string name="drive_device_synced">Zsynchronizowano: %1$s</string>
-    <string name="drive_devices_checking">Szukanie urządzeń…</string>
-    <string name="drive_devices_failed">Nie można wczytać urządzeń: %1$s</string>
-    <string name="drive_devices_footer">Słuchanie ze wszystkich urządzeń sumuje się w Replay. Dotknij urządzenia, aby usunąć jego kopię zapasową.</string>
-    <string name="drive_devices_header">Urządzenia</string>
-    <string name="drive_devices_none">Na tym koncie nie ma jeszcze urządzeń</string>
-    <string name="drive_devices_none_other">Na tym koncie nie ma jeszcze innych urządzeń</string>
-    <string name="drive_devices_title">Kopia lub przywracanie jako</string>
-    <string name="drive_forked_notice">Inny telefon został przywrócony jako to urządzenie, więc ten telefon synchronizuje się teraz jako %1$s.</string>
-    <string name="drive_new_device">Kopia jako nowe urządzenie</string>
-    <string name="drive_new_device_footer">Słuchanie na tym telefonie pozostaje osobnym urządzeniem. Słuchanie z innych urządzeń dodaje się do niego w Replay.</string>
-    <string name="drive_remove_confirm_title">Usunąć kopię zapasową %1$s?</string>
-    <string name="drive_remove_confirm_body">Kopia zostanie usunięta z Dysku Google, a jej słuchanie zniknie z Replay na wszystkich Twoich urządzeniach. Tego nie można cofnąć.</string>
-    <string name="drive_delete_mine_body">Kopia zapasowa tego telefonu zostanie usunięta z Dysku Google, a automatyczna synchronizacja wyłączona. Replay na tym telefonie zachowa wszystko, a Synchronizuj teraz rozpocznie nową kopię.</string>
-    <string name="drive_rename">Zmień nazwę</string>
-    <string name="drive_rename_title">Zmień nazwę tego telefonu</string>
-    <string name="drive_rename_message">Inne Twoje urządzenia będą pokazywać ten telefon pod tą nazwą.</string>
-    <string name="drive_restore_as_done">Synchronizuje się teraz jako %1$s · %2$s</string>
-    <string name="drive_restore_as_footer">Ten telefon staje się wybranym urządzeniem: jego historia słuchania i ustawienia zastępują te z tego telefonu.</string>
-    <string name="drive_restore_as_header">Przywróć jako</string>
-    <string name="drive_restore_as_subtitle">Wybierz urządzenie z Dysku, którym chcesz kontynuować</string>
-    <string name="drive_restore_as_title">Przywróć jako inne urządzenie</string>
-    <string name="drive_sync_done">Zsynchronizowano przed chwilą</string>
-    <string name="drive_sync_downloading">Pobieranie z %1$s · %2$d z %3$d</string>
-    <string name="drive_sync_failed">Synchronizacja nie powiodła się: %1$s</string>
-    <string name="drive_sync_last">Ostatnia synchronizacja</string>
-    <string name="drive_sync_now">Synchronizuj teraz</string>
-    <string name="drive_sync_preparing">Przygotowywanie synchronizacji…</string>
-    <string name="drive_sync_uploading">Wysyłanie miesiąca %1$d z %2$d</string>
-    <string name="drive_this_phone">Ten telefon</string>
-    <string name="drive_this_phone_header">Ten telefon</string>
-    <string name="drive_this_phone_subtitle">Urządzenie, jako które ten telefon tworzy kopię</string>
-    <string name="drive_restore_confirm_title">Przywrócić jako %1$s?</string>
-    <string name="drive_restore_confirm_body">Ten telefon stanie się %1$s. Jego historia słuchania i ustawienia zastąpią te z tego telefonu, który od teraz będzie synchronizował się jako %1$s. Logowania nie są dołączone.</string>
-    <string name="drive_disconnect_confirm_body">Synchronizacja zostanie zatrzymana. Wszystko na Dysku zostaje, a słuchanie z innych urządzeń zniknie z Replay na tym telefonie do ponownego połączenia.</string>
-    <string name="drive_backup_row_subtitle">Kopia i synchronizacja Replay na wszystkich urządzeniach</string>
-    <string name="drive_over_cellular">Synchronizuj przez dane komórkowe</string>
-    <string name="drive_over_cellular_subtitle">Gdy wyłączone, automatyczne synchronizacje czekają na Wi-Fi</string>
     <string name="automix_art_transition">Przejście okładek</string>
     <string name="automix_art_transition_subtitle">Płynnie przenika okładki między utworami podczas AutoMix.</string>
     <string name="automix_mini_art_transition">Przejście okładek w miniodtwarzaczu</string>

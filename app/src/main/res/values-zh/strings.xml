@@ -256,7 +256,6 @@
     <string name="couldnt_open_link">无法打开该链接</string>
     <string name="create_playlist">创建播放列表</string>
     <string name="delete">删除</string>
-    <string name="disconnect">断开连接</string>
     <string name="dislike">不喜欢</string>
     <string name="done">完成</string>
     <string name="download">下载</string>
@@ -641,7 +640,6 @@
 
     <string name="miscellaneous_footer">启用后，从最近任务界面关闭应用也会停止音乐播放。</string>
 
-
     <plurals name="track_count_plural">
         <item quantity="other">%1$d 首曲目</item>
     </plurals>
@@ -658,7 +656,6 @@
 
     <string name="addon_url_description">粘贴插件网址 — 根目录或 manifest.json 均可。BMCHUSIC 会读取其搜索和流式播放内容，并通过标准 HTTP 请求曲目。</string>
 
-
     <string name="automix_mode_balanced">均衡</string>
 
     <string name="automix_mode_balanced_subtitle">2 个线程 · 推荐的平衡方案</string>
@@ -670,7 +667,6 @@
     <string name="automix_mode_performance">高性能</string>
 
     <string name="automix_mode_performance_subtitle">4 个线程 · 分析最快 · 发热和耗电较高</string>
-
 
     <string name="automix_performance">Automix 性能</string>
 
@@ -752,7 +748,6 @@
 
     <string name="personal">个人</string>
 
-
     <string name="playlist_action">播放列表</string>
 
     <string name="prefer_usb_dac">首选 USB DAC</string>
@@ -777,8 +772,6 @@
     <string name="radio_started">已开启 %1$s 电台</string>
 
     <string name="revert_to_original">还原为原始版本</string>
-
-
 
     <string name="select_all">全选</string>
 
@@ -893,12 +886,7 @@
 
     <string name="use_this_profile">使用此资料</string>
 
-
     <string name="lyrics_offset">Lyrics offset</string>
-
-
-
-
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -937,7 +925,6 @@
     <string name="settings_search_hint">Search settings</string>
 
     <string name="settings_search_empty">No settings match “%1$s”</string>
-
 
     <string name="content_preferences">Content Preferences</string>
     <string name="hide_recents">Hide Recents</string>
@@ -1043,8 +1030,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-
-
     <string name="audio_pipeline">Audio Pipeline</string>
     <string name="cast_dialog_title">Cast</string>
     <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
@@ -1101,8 +1086,6 @@
 
     <string name="pipeline_device_name">Device Name</string>
 
-
-
     <string name="shared_link">Shared link</string>
 
     <string name="song_will_play_next">Song will play next</string>
@@ -1117,16 +1100,6 @@
         <item quantity="other">已添加到 %1$d 个播放列表</item>
     </plurals>
     <string name="party_queue_full">队列已满（派对最多 %d 首歌曲）</string>
-
-
-
-
-
-
-
-
-
-
 
     <string name="source_needs_lossless_output">需要无损输出 · 请使用支持无损的设备</string>
     <string name="source_needs_lossless_bt_codec">需要无损输出 · 蓝牙当前为 %1$s；请使用支持无损的设备</string>
@@ -1264,70 +1237,6 @@
     <string name="queue_selected_count">已选择 %1$d 项</string>
     <string name="queue_playlist_added">已添加 %1$d/%2$d 首歌曲</string>
     <string name="queue_playlist_partial">%1$s（%2$d 首不兼容，%3$d 首已存在，%4$d 首失败）</string>
-    <!-- Google Drive backup (DriveBackupScreen) -->
-    <string name="drive_backup_title">Google 云端硬盘备份</string>
-    <string name="drive_backup_unavailable">Google 云端硬盘备份需要 Google Play 服务，但此设备没有。</string>
-    <string name="drive_backup_never">从未</string>
-    <string name="drive_restore_failed">恢复失败：%1$s</string>
-    <string name="drive_account_header">Google 账号</string>
-    <string name="drive_connect_failed">无法连接：%1$s</string>
-    <string name="drive_connect">连接 Google 云端硬盘</string>
-    <string name="drive_connect_subtitle">选择此手机上的一个账号用于备份</string>
-    <string name="drive_sign_in_again_subtitle">Google 云端硬盘的访问权限已被移除。请重新登录以继续备份。</string>
-    <string name="drive_sign_in_again">登录</string>
-    <string name="drive_restore_header">恢复</string>
-    <string name="drive_backup_footer">备份保存在你 Google 云端硬盘中的隐藏应用文件夹里，并占用云端硬盘存储空间。绝不包含密码和登录信息。如需删除，请打开云端硬盘 → 设置 → 管理应用。</string>
-    <string name="drive_restore_connect_first">请先连接 Google 账号</string>
-    <string name="drive_restore_action">恢复</string>
-    <string name="drive_disconnect_confirm_title">要断开 Google 云端硬盘吗？</string>
-    <string name="drive_backup_restoring">正在恢复…</string>
-    <string name="drive_frequency_daily">每天</string>
-    <string name="drive_frequency_weekly">每周</string>
-    <string name="drive_frequency_monthly">每月</string>
-    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
-    <string name="drive_auto_sync_header">自动同步</string>
-    <string name="drive_auto_sync_footer">在电量不低时，此手机会在后台上传自己的收听记录，并下载你其他设备的记录。手动同步也会计入计划。</string>
-    <string name="drive_choose_device">选择此手机的设备</string>
-    <string name="drive_choose_device_subtitle">作为新设备备份，或恢复为云端硬盘中已有的设备</string>
-    <string name="drive_device_not_set">选择设备</string>
-    <string name="drive_device_synced">同步于 %1$s</string>
-    <string name="drive_devices_checking">正在查找设备…</string>
-    <string name="drive_devices_failed">无法加载设备：%1$s</string>
-    <string name="drive_devices_footer">所有设备的收听记录会在 Replay 中合计。点按设备可删除其备份。</string>
-    <string name="drive_devices_header">设备</string>
-    <string name="drive_devices_none">此账号中还没有设备</string>
-    <string name="drive_devices_none_other">此账号中还没有其他设备</string>
-    <string name="drive_devices_title">备份或恢复为</string>
-    <string name="drive_forked_notice">另一部手机已恢复为此设备，因此此手机现在以 %1$s 的身份同步。</string>
-    <string name="drive_new_device">作为新设备备份</string>
-    <string name="drive_new_device_footer">此手机的收听记录将作为独立设备保存，你其他设备的收听记录会在 Replay 中一并合计。</string>
-    <string name="drive_remove_confirm_title">要删除 %1$s 的备份吗？</string>
-    <string name="drive_remove_confirm_body">它的备份将从 Google 云端硬盘中删除，其收听记录也会从你所有设备的 Replay 中移除。此操作无法撤消。</string>
-    <string name="drive_delete_mine_body">这部手机的备份将从 Google 云端硬盘中删除，并关闭自动同步。这部手机上的 Replay 会保留所有记录，点按“立即同步”即可创建新的备份。</string>
-    <string name="drive_rename">重命名</string>
-    <string name="drive_rename_title">重命名此手机</string>
-    <string name="drive_rename_message">你的其他设备将以此名称显示此手机。</string>
-    <string name="drive_restore_as_done">现以 %1$s 的身份同步 · %2$s</string>
-    <string name="drive_restore_as_footer">此手机将成为你选择的设备：该设备的收听记录和设置会替换此手机上的。</string>
-    <string name="drive_restore_as_header">恢复为</string>
-    <string name="drive_restore_as_subtitle">选择云端硬盘中的一个设备以继续使用</string>
-    <string name="drive_restore_as_title">恢复为其他设备</string>
-    <string name="drive_sync_done">刚刚已同步</string>
-    <string name="drive_sync_downloading">正在从 %1$s 下载 · 第 %2$d 个，共 %3$d 个</string>
-    <string name="drive_sync_failed">同步失败：%1$s</string>
-    <string name="drive_sync_last">上次同步</string>
-    <string name="drive_sync_now">立即同步</string>
-    <string name="drive_sync_preparing">正在准备同步…</string>
-    <string name="drive_sync_uploading">正在上传第 %1$d 个月，共 %2$d 个月</string>
-    <string name="drive_this_phone">此手机</string>
-    <string name="drive_this_phone_header">此手机</string>
-    <string name="drive_this_phone_subtitle">此手机备份所用的设备</string>
-    <string name="drive_restore_confirm_title">要恢复为 %1$s 吗？</string>
-    <string name="drive_restore_confirm_body">此手机将成为 %1$s。该设备的收听记录和设置会替换此手机上的，此后此手机将以 %1$s 的身份同步。不包含登录信息。</string>
-    <string name="drive_disconnect_confirm_body">同步将停止。云端硬盘中的内容会保留，在重新连接之前，此手机的 Replay 将不再包含你其他设备的收听记录。</string>
-    <string name="drive_backup_row_subtitle">在你的所有设备间备份并同步 Replay</string>
-    <string name="drive_over_cellular">使用移动数据同步</string>
-    <string name="drive_over_cellular_subtitle">关闭时，自动同步会等待 Wi-Fi</string>
     <string name="automix_art_transition">封面过渡</string>
     <string name="automix_art_transition_subtitle">AutoMix 期间在曲目之间平滑过渡封面。</string>
     <string name="automix_mini_art_transition">迷你播放器封面过渡</string>

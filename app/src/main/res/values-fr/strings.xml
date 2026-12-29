@@ -260,7 +260,6 @@
     <string name="couldnt_open_link">Impossible d\'ouvrir ce lien</string>
     <string name="create_playlist">Créer une playlist</string>
     <string name="delete">Supprimer</string>
-    <string name="disconnect">Déconnecter</string>
     <string name="dislike">Je n\'aime pas</string>
     <string name="done">Terminé</string>
     <string name="download">Télécharger</string>
@@ -660,7 +659,6 @@
 
     <string name="miscellaneous_footer">Une fois activé, fermer l\'application depuis les applications récentes arrête aussi la musique.</string>
 
-
     <plurals name="track_count_plural">
         <item quantity="one">%1$d piste</item>
         <item quantity="other">%1$d pistes</item>
@@ -678,7 +676,6 @@
 
     <string name="addon_url_description">Collez l\'URL de l\'extension — racine ou manifest.json. BMCHUSIC lira ce qu\'il peut rechercher et diffuser.</string>
 
-
     <string name="automix_mode_balanced">Équilibré</string>
 
     <string name="automix_mode_balanced_subtitle">2 threads · équilibre recommandé entre vitesse, chauffe et batterie</string>
@@ -690,7 +687,6 @@
     <string name="automix_mode_performance">Performance</string>
 
     <string name="automix_mode_performance_subtitle">4 threads · analyse la plus rapide · chauffe et batterie accrues</string>
-
 
     <string name="automix_performance">Performance d\'Automix</string>
 
@@ -772,7 +768,6 @@
 
     <string name="personal">Personnel</string>
 
-
     <string name="playlist_action">Playlist</string>
 
     <string name="prefer_usb_dac">Préférer le DAC USB</string>
@@ -797,8 +792,6 @@
     <string name="radio_started">Radio %1$s démarrée</string>
 
     <string name="revert_to_original">Rétablir l\'original</string>
-
-
 
     <string name="select_all">Tout sélectionner</string>
 
@@ -913,12 +906,7 @@
 
     <string name="use_this_profile">Utiliser ce profil</string>
 
-
     <string name="lyrics_offset">Décalage des paroles</string>
-
-
-
-
 
     <string name="auto_quick_picks">Sélection rapide</string>
 
@@ -957,7 +945,6 @@
     <string name="settings_search_hint">Rechercher dans les paramètres</string>
 
     <string name="settings_search_empty">Aucun paramètre ne correspond à « %1$s »</string>
-
 
     <string name="content_preferences">Content Preferences</string>
     <string name="hide_recents">Hide Recents</string>
@@ -1063,8 +1050,6 @@
 
     <string name="no_languages_match">Aucune langue ne correspond</string>
 
-
-
     <string name="audio_pipeline">Pipeline audio</string>
     <string name="cast_dialog_title">Caster</string>
     <string name="cast_dialog_subtitle">Lire sur un Chromecast ou une enceinte Google Cast</string>
@@ -1121,8 +1106,6 @@
 
     <string name="pipeline_device_name">Nom de l\'appareil</string>
 
-
-
     <string name="shared_link">Lien partagé</string>
 
     <string name="song_will_play_next">La chanson sera lue ensuite</string>
@@ -1139,16 +1122,6 @@
         <item quantity="other">Ajouté à %1$d playlists</item>
     </plurals>
     <string name="party_queue_full">La file est pleine (%d titres maximum dans la session)</string>
-
-
-
-
-
-
-
-
-
-
 
     <string name="source_needs_lossless_output">Nécessite une sortie sans perte · utilisez un appareil compatible sans perte</string>
     <string name="source_needs_lossless_bt_codec">Nécessite une sortie sans perte · le Bluetooth utilise %1$s ; utilisez un appareil compatible sans perte</string>
@@ -1287,70 +1260,6 @@
     <string name="queue_selected_count">Sélection : %1$d</string>
     <string name="queue_playlist_added">%1$d titres sur %2$d ajoutés</string>
     <string name="queue_playlist_partial">%1$s (%2$d incompatibles, %3$d déjà présents, %4$d en échec)</string>
-    <!-- Google Drive backup (DriveBackupScreen) -->
-    <string name="drive_backup_title">Sauvegarde Google Drive</string>
-    <string name="drive_backup_unavailable">La sauvegarde Google Drive nécessite les services Google Play, absents de cet appareil.</string>
-    <string name="drive_backup_never">Jamais</string>
-    <string name="drive_restore_failed">Échec de la restauration : %1$s</string>
-    <string name="drive_account_header">Compte Google</string>
-    <string name="drive_connect_failed">Connexion impossible : %1$s</string>
-    <string name="drive_connect">Connecter Google Drive</string>
-    <string name="drive_connect_subtitle">Choisissez un compte de ce téléphone pour la sauvegarde</string>
-    <string name="drive_sign_in_again_subtitle">L\'accès à Google Drive a été retiré. Reconnectez-vous pour continuer à sauvegarder.</string>
-    <string name="drive_sign_in_again">Se connecter</string>
-    <string name="drive_restore_header">Restaurer</string>
-    <string name="drive_backup_footer">Les sauvegardes sont conservées dans un dossier d\'application masqué de votre Google Drive et comptent dans votre stockage. Les mots de passe et connexions ne sont jamais inclus. Pour la supprimer, ouvrez Drive → Paramètres → Gérer les applications.</string>
-    <string name="drive_restore_connect_first">Connectez d\'abord un compte Google</string>
-    <string name="drive_restore_action">Restaurer</string>
-    <string name="drive_disconnect_confirm_title">Déconnecter Google Drive ?</string>
-    <string name="drive_backup_restoring">Restauration…</string>
-    <string name="drive_frequency_daily">Quotidienne</string>
-    <string name="drive_frequency_weekly">Hebdomadaire</string>
-    <string name="drive_frequency_monthly">Mensuelle</string>
-    <!-- Google Drive sync across devices (DriveBackupScreen, DriveDevicesScreen) -->
-    <string name="drive_auto_sync_header">Synchronisation automatique</string>
-    <string name="drive_auto_sync_footer">Ce téléphone envoie son historique d\'écoute et récupère celui de vos autres appareils en arrière-plan quand la batterie n\'est pas faible. Une synchronisation manuelle compte dans le planning.</string>
-    <string name="drive_choose_device">Choisir l\'appareil de ce téléphone</string>
-    <string name="drive_choose_device_subtitle">Sauvegarder comme nouvel appareil, ou restaurer comme un appareil déjà dans Drive</string>
-    <string name="drive_device_not_set">Choisir l\'appareil</string>
-    <string name="drive_device_synced">Synchronisé le %1$s</string>
-    <string name="drive_devices_checking">Recherche d\'appareils…</string>
-    <string name="drive_devices_failed">Impossible de charger les appareils : %1$s</string>
-    <string name="drive_devices_footer">L\'écoute de tous vos appareils s\'additionne dans Replay. Touchez un appareil pour supprimer sa sauvegarde.</string>
-    <string name="drive_devices_header">Appareils</string>
-    <string name="drive_devices_none">Aucun appareil sur ce compte pour l\'instant</string>
-    <string name="drive_devices_none_other">Aucun autre appareil sur ce compte pour l\'instant</string>
-    <string name="drive_devices_title">Sauvegarder ou restaurer en tant que</string>
-    <string name="drive_forked_notice">Un autre téléphone a été restauré comme cet appareil, ce téléphone se synchronise donc désormais en tant que %1$s.</string>
-    <string name="drive_new_device">Sauvegarder comme nouvel appareil</string>
-    <string name="drive_new_device_footer">L\'écoute de ce téléphone reste un appareil à part. Celle de vos autres appareils s\'y ajoute dans Replay.</string>
-    <string name="drive_remove_confirm_title">Supprimer la sauvegarde de %1$s ?</string>
-    <string name="drive_remove_confirm_body">Sa sauvegarde est supprimée de Google Drive et son écoute disparaît de Replay sur tous vos appareils. Action irréversible.</string>
-    <string name="drive_delete_mine_body">La sauvegarde de ce téléphone est supprimée de Google Drive et la synchronisation automatique est désactivée. Replay sur ce téléphone conserve tout, et Synchroniser maintenant lance une nouvelle sauvegarde.</string>
-    <string name="drive_rename">Renommer</string>
-    <string name="drive_rename_title">Renommer ce téléphone</string>
-    <string name="drive_rename_message">Vos autres appareils afficheront ce téléphone sous ce nom.</string>
-    <string name="drive_restore_as_done">Synchronisé en tant que %1$s · %2$s</string>
-    <string name="drive_restore_as_footer">Ce téléphone devient l\'appareil choisi : son historique d\'écoute et ses réglages remplacent ceux de ce téléphone.</string>
-    <string name="drive_restore_as_header">Restaurer en tant que</string>
-    <string name="drive_restore_as_subtitle">Choisissez un appareil de votre Drive à reprendre</string>
-    <string name="drive_restore_as_title">Restaurer comme un autre appareil</string>
-    <string name="drive_sync_done">Synchronisé à l\'instant</string>
-    <string name="drive_sync_downloading">Téléchargement depuis %1$s · %2$d sur %3$d</string>
-    <string name="drive_sync_failed">Échec de la synchronisation : %1$s</string>
-    <string name="drive_sync_last">Dernière synchronisation</string>
-    <string name="drive_sync_now">Synchroniser maintenant</string>
-    <string name="drive_sync_preparing">Préparation de la synchronisation…</string>
-    <string name="drive_sync_uploading">Envoi du mois %1$d sur %2$d</string>
-    <string name="drive_this_phone">Ce téléphone</string>
-    <string name="drive_this_phone_header">Ce téléphone</string>
-    <string name="drive_this_phone_subtitle">L\'appareil sous lequel ce téléphone sauvegarde</string>
-    <string name="drive_restore_confirm_title">Restaurer en tant que %1$s ?</string>
-    <string name="drive_restore_confirm_body">Ce téléphone devient %1$s. Son historique d\'écoute et ses réglages remplacent ceux de ce téléphone, qui se synchronisera désormais en tant que %1$s. Les connexions ne sont pas incluses.</string>
-    <string name="drive_disconnect_confirm_body">La synchronisation s\'arrête. Tout ce qui est dans votre Drive est conservé, et l\'écoute de vos autres appareils est retirée de Replay sur ce téléphone jusqu\'à la reconnexion.</string>
-    <string name="drive_backup_row_subtitle">Sauvegarder et synchroniser Replay entre vos appareils</string>
-    <string name="drive_over_cellular">Synchroniser via les données mobiles</string>
-    <string name="drive_over_cellular_subtitle">Désactivé, les synchronisations automatiques attendent le Wi-Fi</string>
     <string name="automix_art_transition">Transition de pochette</string>
     <string name="automix_art_transition_subtitle">Fond en douceur les pochettes entre les titres pendant AutoMix.</string>
     <string name="automix_mini_art_transition">Transition de pochette du mini-lecteur</string>

@@ -3,6 +3,7 @@ package com.music.bitchord.auth
 import android.content.Context
 import android.content.SharedPreferences
 import android.webkit.CookieManager
+import androidx.work.WorkManager
 import java.io.File
 
 /**
@@ -18,8 +19,10 @@ object RetiredServices {
     private const val KEY_VERSION = "retired_services_version"
 
     private val PREFIXES = listOf("discord_", "lastfm_", "listenbrainz_", "scrobble_", "spotify_", "signature_api_", "webdav_", "smb_")
-    private val PREF_FILES = listOf("bitchord_scrobble_outbox")
+    private val PREF_FILES = listOf("bitchord_scrobble_outbox", "bitchord_drive_backup")
     private val CACHE_FOLDERS = listOf("canvas", "remote_art")
+    private val DATA_FOLDERS = listOf("listening-peers", "listening-synced")
+    private val BACKGROUND_WORK = listOf("drive_sync", "drive_sync_catch_up")
     private val WEB_ORIGINS = listOf(
         "https://discord.com",
         "https://discordapp.com",
@@ -45,6 +48,12 @@ object RetiredServices {
         }
         PREF_FILES.forEach(context::deleteSharedPreferences)
         CACHE_FOLDERS.forEach { File(context.cacheDir, it).deleteRecursively() }
+        DATA_FOLDERS.forEach { File(context.filesDir, it).deleteRecursively() }
+        // A job queued by an earlier version names a class that is gone.
+        runCatching {
+            val work = WorkManager.getInstance(context)
+            BACKGROUND_WORK.forEach(work::cancelUniqueWork)
+        }
         // Loading a WebView is slow and some devices have none, so only a phone
         // that used one of these services pays for clearing its cookies.
         if (used) runCatching {

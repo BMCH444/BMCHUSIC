@@ -710,8 +710,6 @@ object AppSettings {
      */
     val showCacheFolder = MutableStateFlow(false)
 
-    // ── Replay ──────────────────────────────────────────────────────────────
-
     // ── Library ─────────────────────────────────────────────────────────────
 
     /** Hides short clips, recorder output and non-music formats from Local Music. */

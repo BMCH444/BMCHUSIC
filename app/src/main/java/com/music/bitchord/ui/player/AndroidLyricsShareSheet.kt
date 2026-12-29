@@ -48,10 +48,10 @@ import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
-import com.music.bitchord.ui.replay.ShareAction
-import com.music.bitchord.ui.replay.cacheForSharing
-import com.music.bitchord.ui.replay.saveToGallery
-import com.music.bitchord.ui.replay.sendIntent
+import com.music.bitchord.ui.share.ShareAction
+import com.music.bitchord.ui.share.cacheForSharing
+import com.music.bitchord.ui.share.saveToGallery
+import com.music.bitchord.ui.share.sendIntent
 import dev.chrisbanes.haze.HazeState
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.mutableLongStateOf
@@ -337,11 +337,8 @@ internal fun AndroidLyricsShareSheet(
 }
 
 /**
- * Two names, deliberately not the Replay's.
- *
- * The cache name so a replay share and a lyrics share cannot overwrite each
- * other while the receiving app is still reading the first, and the gallery
- * prefix so a saved card in the pictures folder says which feature produced it.
+ * The card's name in the share cache, and the prefix that says in the pictures
+ * folder which feature produced it.
  */
 private const val LYRICS_FILE_NAME = "lyrics.png"
 

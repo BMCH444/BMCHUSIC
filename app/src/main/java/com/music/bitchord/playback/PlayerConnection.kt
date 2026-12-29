@@ -841,9 +841,7 @@ fun Song.toMediaItem(): MediaItem {
             // one across the session on its own, and because the lock screen and
             // Android Auto both draw it — a track queued from an album page had
             // the name in hand all along and was arriving at those surfaces
-            // without it. It is also what the Replay's album chart is counted
-            // on: read back off the player, a track with no album here is a
-            // track that cannot be filed under one.
+            // without it.
             .setAlbumTitle(albumName)
             // Sized here rather than left as stored: this is what the lock
             // screen, the notification and Android Auto draw, all of them

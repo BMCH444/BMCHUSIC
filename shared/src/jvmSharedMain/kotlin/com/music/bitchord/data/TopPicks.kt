@@ -59,13 +59,12 @@ object TopPicks {
 
     /**
      * What this app knows about the listener's taste without asking YouTube:
-     * its own Replay chart. Second to the account's history when signed in,
+     * its own listening log. Second to the account's history when signed in,
      * and all there is when signed out.
      */
     data class LocalTaste(
         val artists: List<ArtistRef> = emptyList(),
         val songs: List<Song> = emptyList(),
-        val genres: List<String> = emptyList(),
     )
 
     suspend fun build(
@@ -100,7 +99,7 @@ object TopPicks {
         val lead = latestRelease(artists)
         val rest = buildList {
             personalStation(mixes, history, local)?.let(::add)
-            add(moodPick(now, local))
+            add(moodPick(now))
             artists.getOrNull(0)?.let { andSimilar(it, photos) }?.let(::add)
             artists.getOrNull(1)?.let { featured(it, photos) }?.let(::add)
             mixes[Mix.NEW_RELEASE]?.let { mix ->
@@ -294,11 +293,11 @@ object TopPicks {
         return TopPick(kind = TopPickKind.PERSONAL_STATION, watch = watch)
     }
 
-    private fun moodPick(now: LocalDateTime, local: LocalTaste): TopPick =
+    private fun moodPick(now: LocalDateTime): TopPick =
         TopPick(
             kind = TopPickKind.MOOD,
             mood = moodFor(now),
-            hints = (local.genres.map { it.lowercase(Locale.ROOT) } + regionHints()).distinct(),
+            hints = regionHints().distinct(),
         )
 
     private fun andSimilar(artist: ArtistCard, photos: Map<String, String>): TopPick? {

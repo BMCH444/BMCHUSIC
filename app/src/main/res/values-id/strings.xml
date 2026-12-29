@@ -130,17 +130,12 @@
     <string name="spatial_audio">Audio spasial</string>
     <string name="spatial_audio_subtitle">Melebarkan trek stereo untuk pengalaman yang lebih imersif</string>
     <string name="spatial_audio_atmos_subtitle">Dijeda untuk lagu ini — Dolby Atmos sudah spasial</string>
-    <string name="replay">Replay</string>
-    <string name="replay_subtitle">Lagu, artis, album, dan genre teratas Anda</string>
     <string name="export_data">Ekspor data</string>
     <string name="export_data_subtitle">Pengaturan dan riwayat mendengarkan, sebagai satu file JSON</string>
     <string name="import_data">Impor data</string>
     <string name="import_data_subtitle">Mengganti pengaturan dan riwayat di perangkat ini</string>
     <string name="import_backup_title">Impor cadangan?</string>
     <string name="choose_file">Pilih file</string>
-    <string name="top_artists">Artis teratas</string>
-    <string name="top_albums">Album teratas</string>
-    <string name="top_genres">Genre teratas</string>
     <string name="cancel_all">Batalkan semua</string>
     <string name="language">Bahasa</string>
     <string name="app_language">Bahasa aplikasi</string>
@@ -387,15 +382,8 @@
     <plurals name="minute_count">
         <item quantity="other">%1$d menit</item>
     </plurals>
-    <string name="biggest_day_note">Hari terbesar Anda adalah %1$s dengan %2$s waktu mendengarkan.</string>
-    <string name="close_replay">Tutup Replay</string>
     <string name="couldnt_draw_picture">Tidak dapat membuat gambar</string>
-    <string name="default_replay_holder">Pendengar BMCHUSIC</string>
-    <string name="different_albums">Album yang berbeda</string>
-    <string name="hour_am">%1$d AM</string>
-    <string name="hour_pm">%1$d PM</string>
     <string name="hours_minutes_short">%1$dj %2$dm</string>
-    <string name="listen_most_around">Anda paling banyak mendengarkan sekitar %1$s.</string>
     <string name="lyrics_share_title">Bagikan lirik</string>
     <string name="lyrics_share_description">Baris yang kamu pilih, ditata pada kartu bersama sampul.</string>
     <string name="lyrics_share_story">Ubah jadi story</string>
@@ -404,71 +392,13 @@
     <string name="lyrics_share_image">Gambar</string>
     <string name="lyrics_share_saving">Menyimpan…</string>
     <string name="lyrics_share_show_logo">Tampilkan logo BMCHUSIC</string>
-    <string name="listening_shape">Pola mendengarkan Anda</string>
-    <string name="member_since">Anggota sejak</string>
-    <string name="member_since_value">Anggota sejak %1$s</string>
-    <string name="midday">tengah hari</string>
-    <string name="midnight">tengah malam</string>
-    <string name="minutes">Menit</string>
-    <string name="minutes_grouped_short">%1$s mnt</string>
-    <string name="minutes_listened">Menit yang didengarkan</string>
     <string name="minutes_short">%1$d mnt</string>
-    <string name="not_enough_listening">Belum cukup riwayat mendengarkan</string>
-    <string name="not_enough_this_month">Putar beberapa lagu lagi bulan ini untuk membuka Replay Anda.</string>
     <string name="pinned">Disematkan</string>
-    <string name="replay_across"> di seluruh </string>
-    <string name="replay_album_end"> menyita perhatian Anda.</string>
-    <string name="replay_album_focus">Satu album</string>
-    <string name="replay_album_start">Kali ini, </string>
-    <string name="replay_artist_end"> terus Anda dengarkan.</string>
-    <string name="replay_artist_focus">Satu artis</string>
-    <string name="replay_artist_start">Sepanjang bulan ini, </string>
-    <string name="replay_empty_description">Dengarkan sedikit lebih banyak dan BMCHUSIC akan mengubah riwayat Anda menjadi Replay.</string>
-    <string name="replay_genre_end"> membentuk selera musik Anda.</string>
-    <string name="replay_genre_focus">Genre Anda</string>
-    <string name="replay_genre_start">Bersama-sama, </string>
-    <string name="replay_habits_middle"> dari </string>
-    <string name="replay_habits_start">Anda menjelajahi </string>
-    <string name="replay_hours_across">%1$s jam</string>
-    <string name="replay_intro_end"> Anda sudah siap.</string>
-    <string name="replay_intro_start">Replay </string>
-    <string name="replay_minutes_end"> bersama musik.</string>
-    <string name="replay_minutes_start">Anda menghabiskan </string>
     <string name="replay_minutes_value">%1$s</string>
-    <plurals name="replay_minutes_unit">
-        <item quantity="other">%1$s menit</item>
-    </plurals>
     <string name="replay_mostly_around">, biasanya sekitar %1$s.</string>
-    <string name="replay_private_counting">Dibuat secara pribadi dari riwayat mendengarkan Anda di perangkat ini</string>
-    <string name="replay_share_card_description">Kartu yang rapi dengan sorotan utama riwayat mendengarkan Anda.</string>
-    <string name="replay_share_summary_description">Gambaran lengkap dengan lagu, artis, album, genre, dan kebiasaan mendengarkan.</string>
-    <string name="replay_songs_end"> mengisi bulan Anda.</string>
-    <string name="replay_songs_start">Secara keseluruhan, </string>
-    <string name="replay_summary_start">Riwayat mendengarkan Anda memiliki </string>
-    <string name="saved">Disimpan</string>
     <string name="saved_bang">Tersimpan!</string>
-    <string name="share_my_replay">Bagikan Replay saya</string>
     <string name="share_your_lyrics">Kirim kartu lirikmu</string>
-    <string name="share_your_replay">Bagikan Replay Anda</string>
-    <string name="tap_share_for_picture">Ketuk Bagikan untuk membuat gambar</string>
-    <string name="top_album">Album teratas</string>
-    <string name="top_artist">Artis teratas</string>
-    <string name="top_genre">Genre teratas</string>
-    <string name="top_song">Lagu teratas</string>
-    <string name="when_you_listen_the_most">Saat Anda paling banyak mendengarkan</string>
-    <string name="your_biggest_day">Hari terbesar Anda: %1$s</string>
-    <string name="your_listening_experience">Pengalaman mendengarkan Anda</string>
     <string name="your_lyrics_card">Kartu lirikmu</string>
-    <string name="your_replay">Replay Anda</string>
-    <plurals name="replay_artist_count">
-        <item quantity="other">%1$s artis</item>
-    </plurals>
-    <plurals name="replay_play_count">
-        <item quantity="other">%1$s putaran</item>
-    </plurals>
-    <plurals name="replay_song_count">
-        <item quantity="other">%1$s lagu</item>
-    </plurals>
     <string name="all_audio_folders">Semua folder audio</string>
     <string name="local_music_folder">Folder musik lokal</string>
     <string name="sort_music">Urutkan musik</string>
@@ -528,11 +458,6 @@
         <item quantity="other">%1$d bulan mendengarkan</item>
     </plurals>
     <string name="no_local_albums">Belum ada yang termasuk album atau playlist di sini. Unduh album atau playlist lengkap dan akan muncul di sini.</string>
-    <string name="play_your_replay">Putar Replay Anda</string>
-    <string name="counted_on_device_with_bitchord">Dihitung di perangkat ini dengan BMCHUSIC</string>
-    <string name="this_month">Bulan ini</string>
-    <string name="this_year">Tahun ini</string>
-    <string name="all_time">Sepanjang waktu</string>
 
     <!-- Listen together -->
     <string name="listen_together">Dengar bersama</string>
@@ -1135,15 +1060,6 @@
     <string name="app_icon_default">Default</string>
     <string name="show_queue_history">Tampilkan riwayat antrean</string>
     <string name="show_queue_history_subtitle">Menampilkan hingga 25 lagu yang sudah diputar di atas “Sedang diputar” di antrean</string>
-    <string name="not_enough_this_week">Putar beberapa lagu lagi minggu ini untuk membuka Replay Anda.</string>
-    <string name="replay_artist_start_week">Sepanjang minggu ini, </string>
-    <string name="replay_songs_end_week"> mengisi minggu Anda.</string>
-    <string name="replay_summary_end_week">minggu</string>
-    <string name="replay_this_week">Minggu ini</string>
-    <string name="replay_period_weekly">Mingguan</string>
-    <string name="replay_period_monthly">Bulanan</string>
-    <string name="replay_period_yearly">Tahunan</string>
-    <string name="replay_period_lifetime">Sepanjang masa</string>
     <string name="onboarding_title">Jutaan lagu, streaming di BMCHUSIC</string>
     <string name="onboarding_name_prompt">Anda ingin dipanggil apa?</string>
     <string name="onboarding_name_hint">Nama Anda</string>
@@ -1243,60 +1159,6 @@
     <string name="automix_mini_art_transition_subtitle">Menampilkan transisi sampul di pemutar mini selama AutoMix.</string>
     <string name="show_best_part">Tombol Bagian Terbaik</string>
     <string name="show_best_part_subtitle">Tombol pada sampul yang melompat ke bagian lagu yang paling sering diputar ulang</string>
-    <string name="replay_year_open">Buka Replay %1$s kamu</string>
-    <string name="replay_year_building">Menyusun tahunmu…</string>
-    <string name="replay_year_opener_start">Tahun</string>
-    <string name="replay_year_opener_end">kamu di BMCHUSIC</string>
-    <string name="replay_year_opener_detail">Mari lihat kembali apa yang kamu putar.</string>
-    <string name="replay_year_minutes_start">Tahun ini kamu mendengarkan selama</string>
-    <plurals name="replay_year_minutes_word">
-        <item quantity="other">menit</item>
-    </plurals>
-    <string name="replay_year_minutes_days_start">Itu sama dengan</string>
-    <string name="replay_year_minutes_days_value">%1$s hari</string>
-    <string name="replay_year_minutes_hours_value">%1$s jam</string>
-    <string name="replay_year_minutes_days_end">musik.</string>
-    <string name="replay_year_busiest_start">Hari tersibukmu adalah</string>
-    <string name="replay_year_busiest_minutes">%1$s menit musik dalam sehari</string>
-    <string name="replay_year_busiest_song">Kebanyakan %1$s</string>
-    <string name="replay_year_clock_start">Kamu paling bersemangat sekitar</string>
-    <string name="replay_year_night_owl">Burung Hantu</string>
-    <string name="replay_year_night_owl_detail">Sebagian besar pendengaranmu terjadi setelah pukul 22.00.</string>
-    <string name="replay_year_early_bird">Si Bangun Pagi</string>
-    <string name="replay_year_early_bird_detail">Harimu dimulai dengan musik sebelum pukul 10.00.</string>
-    <string name="replay_year_golden_hour">Jam Emas</string>
-    <string name="replay_year_golden_hour_detail">Musik keluar saat malam tiba.</string>
-    <string name="replay_year_daytime">Pengembara Siang</string>
-    <string name="replay_year_daytime_detail">Kamu membiarkan musik terus menyala sepanjang hari.</string>
-    <string name="replay_year_all_day">Sepanjang Waktu</string>
-    <string name="replay_year_all_day_detail">Pagi, siang, atau malam, selalu ada yang diputar.</string>
-    <string name="replay_year_genres_start">Suaramu tahun ini</string>
-    <string name="replay_year_artist_start">Artis teratasmu tahun ini adalah…</string>
-    <string name="replay_year_minutes_together">%1$s menit bersama</string>
-    <string name="replay_year_top_artists">Artis teratasmu</string>
-    <string name="replay_year_song_start">Dan lagu tahun inimu…</string>
-    <plurals name="replay_year_played_times">
-        <item quantity="other">Diputar %1$s kali</item>
-    </plurals>
-    <string name="replay_year_top_songs">Lagu teratasmu lainnya</string>
-    <string name="replay_year_albums">Album yang kamu tinggali</string>
-    <string name="replay_year_months">Tahunmu, bulan demi bulan</string>
-    <string name="replay_year_discovery_start">Tahun ini kamu menjelajahi</string>
-    <plurals name="replay_year_songs_word">
-        <item quantity="other">lagu</item>
-    </plurals>
-    <plurals name="replay_year_artists_word">
-        <item quantity="other">artis</item>
-    </plurals>
-    <plurals name="replay_year_albums_word">
-        <item quantity="other">album</item>
-    </plurals>
-    <string name="replay_year_summary_title">%1$s kamu</string>
-    <string name="replay_year_summary_artists">Artis teratas</string>
-    <string name="replay_year_summary_songs">Lagu teratas</string>
-    <string name="replay_year_summary_minutes">Menit didengarkan</string>
-    <string name="replay_year_mute">Bisukan cerita</string>
-    <string name="replay_year_unmute">Bunyikan cerita</string>
 
     <string name="theme_amoled">AMOLED</string>
     <string name="accent_color">Warna aksen</string>

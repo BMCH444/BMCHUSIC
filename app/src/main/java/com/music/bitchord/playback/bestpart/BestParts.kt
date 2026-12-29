@@ -1,4 +1,4 @@
-package com.music.bitchord.ui.replay.year
+package com.music.bitchord.playback.bestpart
 
 import android.content.Context
 import android.util.Log
@@ -21,7 +21,7 @@ import java.io.File
 import java.util.concurrent.ConcurrentHashMap
 
 /**
- * Songs' best parts ([BestPart]) for the Replay year story: the heat curves
+ * Songs' best parts ([BestPart]): the heat curves
  * fetched and kept on disk, and the starts worked out from them.
  *
  * ## What is kept, and for how long
@@ -62,8 +62,8 @@ object BestParts {
     suspend fun startFor(context: Context, song: Song): BestPartStart {
         starts[song.videoId]?.let { return it }
         ensureLoaded(context)
-        // The Replay's songs come off the listening files, which keep no
-        // length, and a lyrics lookup can't match without one. The curve covers
+        // A song can arrive here with no length, and a lyrics lookup
+        // can't match without one. The curve covers
         // the whole video, so its length stands in: which is why the words are
         // asked for after the curve rather than alongside it.
         val heat = heatmapFor(song)

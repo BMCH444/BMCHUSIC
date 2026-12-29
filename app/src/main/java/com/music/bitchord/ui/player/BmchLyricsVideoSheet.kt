@@ -83,7 +83,7 @@ import com.music.bitchord.ui.components.IosSwitch
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.rememberIsForeground
-import com.music.bitchord.ui.replay.ShareAction
+import com.music.bitchord.ui.share.ShareAction
 import com.music.bitchord.ui.screens.SegmentedControl
 import dev.chrisbanes.haze.HazeState
 import java.io.File

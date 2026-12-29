@@ -2,6 +2,7 @@ package com.music.bitchord.data.stats
 
 import android.content.Context
 import android.util.Log
+import com.music.bitchord.data.model.ArtistRef
 import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -14,7 +15,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.time.Instant
-import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneId
 import java.util.Locale
@@ -22,36 +22,13 @@ import java.util.Locale
 /**
  * What this device has listened to, kept on this device.
  *
- * ## Aggregates, not an event log
+ * Totals rather than a row per play: a track's counter goes up while it plays,
+ * so the log stays small however long it runs. One JSON file per calendar
+ * month, in the device's own time zone; only the month being written to is
+ * held in memory.
  *
- * The obvious shape for listening history is a row per play, summed up when
- * something asks. It is also the shape that grows without bound on a phone
- * nobody is going to garbage-collect: a year of ordinary listening is tens of
- * thousands of rows, and every one of them is carried around so that a page
- * almost nobody opens can add them up once.
- *
- * So the addition happens on the way in. A track's total is a counter that goes
- * up while it plays, and reading the Replay is a merge of a handful of already
- * finished sums rather than a pass over history. The cost of that is what any
- * aggregate costs: the raw plays are gone, so a question nobody thought of in
- * advance cannot be answered later. Every question Replay asks is here.
- *
- * ## One file per month
- *
- * Buckets are calendar months in the device's own time zone, one JSON file
- * each. That is what makes "this year" and "all time" the same operation on
- * different numbers of files, and it means the only bucket held in memory is
- * the one being written to — the rest are read, merged and released.
- *
- * A month is also the granularity below which nothing on the Replay page asks a
- * question. Days are still counted, as a total per day inside the bucket, which
- * is enough for "your biggest day" without a file per day to get there.
- *
- * ## Nothing leaves the device
- *
- * There is no upload, no account and no id. [Backup] can write the whole thing
- * out as JSON because the user asked it to, and that is the only way any of this
- * goes anywhere.
+ * The home feed's Top Picks read it (see [thisMonth]) and [Backup] writes it
+ * out when asked. Nothing else leaves the device.
  */
 object ListeningStats {
 
@@ -87,24 +64,6 @@ object ListeningStats {
      */
     private val writer = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val writeLock = Mutex()
-
-    /**
-     * Bumped by every completed write and every import, so [summary] can tell
-     * whether the answer it already has is still the answer.
-     */
-    @Volatile
-    private var version = 0L
-
-    /** The last summary handed out, and what it was computed from. */
-    private var cached: Cached? = null
-
-    private class Cached(
-        val period: ReplayPeriod,
-        val version: Long,
-        val facts: Int,
-        val day: LocalDate,
-        val summary: ReplaySummary,
-    )
 
     fun init(context: Context) {
         directory = File(context.filesDir, DIRECTORY)
@@ -159,17 +118,6 @@ object ListeningStats {
             if (track.art == null) track.art = song.thumbnailUrl
             if (countsAsPlay) track.plays++
 
-            // Day-level sub-bucket for the track.
-            val trackDay = bucket.trackDays.computeIfAbsent(dayKey) { DayStats() }
-            trackDay.ms += playedMs
-            if (countsAsPlay) trackDay.plays++
-
-            // Also populate per-entity days map so weekRange() can read it.
-            track.days.computeIfAbsent(dayKey) { DayStats() }.also { d ->
-                d.ms += playedMs
-                if (countsAsPlay) d.plays++
-            }
-
             // The lead artist, not the credit as a string. A track billed
             // "Cheema Y & Gur Sidhu" is not a third artist who happens to share
             // both their names, and filing it as one is how a chart lists the
@@ -182,11 +130,6 @@ object ListeningStats {
             // headline act puts a guest verse on a chart of what someone
             // listens to.
             primaryArtist(song.artist)?.let { name ->
-                // Asked here rather than in the recorder, because here is where
-                // the credit has already been reduced to a person: asking about
-                // "Cheema Y & Gur Sidhu" gets a picture of nobody and a genre of
-                // nothing.
-                ArtistFacts.noticed(name)
                 val artist = bucket.artists.getOrPut(name.lowercase(Locale.ROOT)) {
                     NameEntry(name = name, art = song.thumbnailUrl)
                 }
@@ -194,16 +137,6 @@ object ListeningStats {
                 if (countsAsPlay) artist.plays++
                 if (artist.id == null) artist.id = song.artistId
 
-                // Day-level sub-bucket for the artist.
-                val artistDay = bucket.artistDays.computeIfAbsent(dayKey) { DayStats() }
-                artistDay.ms += playedMs
-                if (countsAsPlay) artistDay.plays++
-
-                // Also populate per-entity days map so weekRange() can read it.
-                artist.days.computeIfAbsent(dayKey) { DayStats() }.also { d ->
-                    d.ms += playedMs
-                    if (countsAsPlay) d.plays++
-                }
             }
 
             song.albumName?.trim()?.takeIf { it.isNotEmpty() }?.let { name ->
@@ -217,16 +150,6 @@ object ListeningStats {
                 if (countsAsPlay) album.plays++
                 if (album.id == null) album.id = song.albumId
 
-                // Day-level sub-bucket for the album.
-                val albumDay = bucket.albumDays.computeIfAbsent(dayKey) { DayStats() }
-                albumDay.ms += playedMs
-                if (countsAsPlay) albumDay.plays++
-
-                // Also populate per-entity days map so weekRange() can read it.
-                album.days.computeIfAbsent(dayKey) { DayStats() }.also { d ->
-                    d.ms += playedMs
-                    if (countsAsPlay) d.plays++
-                }
             }
 
             bucket.hours[at.hour] += playedMs
@@ -286,7 +209,6 @@ object ListeningStats {
                 // the only thing standing between that and a .tmp per flush.
                 if (file.delete() && temporary.renameTo(file)) Unit else temporary.delete()
             }
-            version++
         }.onFailure { Log.w(TAG, "Could not write listening bucket $key", it) }
     }
 
@@ -309,102 +231,35 @@ object ListeningStats {
 
     // ── Reading ─────────────────────────────────────────────────────────────
 
-    /**
-     * The Replay for [period], merged off disk.
-     *
-     * Off the main thread and off the open bucket both: the months it needs are
-     * files, and the one being written to is flushed first so that the page
-     * agrees with what has just been playing.
-     */
-    suspend fun summary(period: ReplayPeriod): ReplaySummary = withContext(Dispatchers.IO) {
-        flushAndAwait()
-        val today = LocalDate.now()
-        val facts = ArtistFacts.revision.value
-        // Every input to the merge, so the cache cannot be stale: which months
-        // are on disk and what is in them ([version]), what is known about the
-        // artists in them, which period was asked for, and — because "this
-        // month" and "this year" are relative — what day it is. Opening the
-        // Library tab asks for this, so it is asked often and usually for an
-        // answer that has not changed.
-        cached?.takeIf {
-            it.period == period && it.version == version && it.facts == facts && it.day == today
-        }?.let { return@withContext it.summary }
+    /** What was played most this month: the taste the home feed's Top Picks start from. */
+    data class Taste(val artists: List<ArtistRef>, val songs: List<Song>)
 
-        val merged = MergedBucket()
-        fun monthBuckets(month: YearMonth): List<StoredBucket> = listOfNotNull(read(month.toString()))
-        when {
-            period.needsDayFilter() -> {
-                // Week may span two months: read both, filter by day.
-                val range = period.range(today)!!
-                months().filter { month ->
-                    val start = month.atDay(1)
-                    val end = month.atEndOfMonth()
-                    !(end < range.first || start > range.second)
-                }.forEach { month -> monthBuckets(month).forEach { bucket -> merged.add(bucket, range) } }
-            }
-            else -> {
-                months().filter { period.covers(it, today) }
-                    .forEach { month -> monthBuckets(month).forEach(merged::add) }
-            }
-        }
-        merged.toSummary(period, today).also {
-            cached = Cached(period, version, facts, today, it)
-        }
+    /** This month's most played [artists] and [songs], most played first. */
+    suspend fun thisMonth(artists: Int, songs: Int): Taste = withContext(Dispatchers.IO) {
+        flushAndAwait()
+        tasteOf(if (ready) read(YearMonth.now().toString()) else null, artists, songs)
     }
 
-    /**
-     * One calendar [year] in full, for the Replay year story.
-     *
-     * Apart from [summary] because it needs a year the periods can't name: from
-     * January the 1st to the 15th the story is still about the year that just
-     * ended, and [ReplayPeriod.THIS_YEAR] has already moved on. Not cached:
-     * it is read once each time the story's button appears, a dozen month files
-     * at most, and caching it here would evict the Library's Lifetime summary
-     * from [cached] every time Home was opened.
-     *
-     * Peers are merged in exactly as [summary] does, so the year is every
-     * synced device's year.
-     */
-    suspend fun year(year: Int): ReplayYearData = withContext(Dispatchers.IO) {
-        flushAndAwait()
-        val today = LocalDate.now()
-        val months = months().filter { it.year == year }
-        val merged = MergedBucket()
-        val dayMs = HashMap<String, Long>()
-        val monthTops = ArrayList<ReplayMonthTop>()
-        months.forEach { month ->
-            val buckets = bucketsOf(month)
-            buckets.forEach(merged::add)
-            buckets.forEach { bucket ->
-                bucket.days.forEach { (day, ms) ->
-                    val date = "${bucket.month}-%02d".format(Locale.ROOT, day)
-                    dayMs[date] = (dayMs[date] ?: 0L) + ms
-                }
-            }
-            // A month on its own, for its top song only. Ranked by the same
-            // merge as the year, so a month's chart agrees with the Replay's.
-            val single = MergedBucket().apply { buckets.forEach(::add) }
-            single.toSummary(ReplayPeriod.THIS_YEAR, today).songs.firstOrNull()
-                ?.let { monthTops += ReplayMonthTop(month, it) }
-        }
-        val summary = merged.toSummary(ReplayPeriod.THIS_YEAR, today).copy(label = year.toString())
-        // The song that carried the busiest day: the track whose day entry for
-        // that date is biggest. Months recorded before tracks kept per-day
-        // entries have none, and the story picks another song.
-        val busiestDaySong = summary.busiestDay?.let { date ->
-            val month = runCatching { YearMonth.parse(date.take(7)) }.getOrNull() ?: return@let null
-            val best = bucketsOf(month).flatMap { it.tracks }
-                .groupBy { it.id }
-                .mapValues { (_, entries) -> entries.sumOf { it.days[date]?.ms ?: 0L } }
-                .filterValues { it > 0 }
-                .maxByOrNull { it.value }
-                ?.key ?: return@let null
-            summary.songs.firstOrNull { it.song.videoId == best }?.song
-        }
-        ReplayYearData(year, summary, dayMs, monthTops, busiestDaySong)
-    }
-
-    private fun bucketsOf(month: YearMonth): List<StoredBucket> = listOfNotNull(read(month.toString()))
+    internal fun tasteOf(month: StoredBucket?, artists: Int, songs: Int) = Taste(
+        artists = month?.artists.orEmpty()
+            .sortedByDescending { it.ms }
+            .take(artists)
+            .map { ArtistRef(name = it.name, browseId = it.id) },
+        songs = month?.tracks.orEmpty()
+            .sortedByDescending { it.ms }
+            .take(songs)
+            .map {
+                Song(
+                    videoId = it.id,
+                    title = it.title,
+                    artist = it.artist,
+                    thumbnailUrl = it.art,
+                    artistId = it.artistId,
+                    albumId = it.albumId,
+                    albumName = it.album,
+                )
+            },
+    )
 
     /** Every month with a file, oldest first. */
     fun months(): List<YearMonth> {
@@ -503,8 +358,6 @@ object ListeningStats {
             dirty = false
             directory.listFiles()?.forEach { it.delete() }
             directory.mkdirs()
-            version++
-            cached = null
             buckets.forEach { bucket ->
                 val key = runCatching { YearMonth.parse(bucket.month).toString() }.getOrNull()
                     ?: return@forEach
@@ -533,10 +386,6 @@ object ListeningStats {
         val albums: MutableMap<String, NameEntry>,
         val hours: LongArray,
         val days: MutableMap<Int, Long>,
-        /** Per-day sub-buckets for track/artist/album. Key: "YYYY-MM-DD". */
-        val trackDays: MutableMap<String, DayStats> = mutableMapOf(),
-        val artistDays: MutableMap<String, DayStats> = mutableMapOf(),
-        val albumDays: MutableMap<String, DayStats> = mutableMapOf(),
     ) {
         fun snapshot() = StoredBucket(
             month = key,
@@ -545,9 +394,6 @@ object ListeningStats {
             albums = albums.map { (key, entry) -> entry.copy(key = key) },
             hours = hours.toList(),
             days = days.toMap(),
-            trackDays = trackDays.mapValues { it.value },
-            artistDays = artistDays.mapValues { it.value },
-            albumDays = albumDays.mapValues { it.value },
         )
 
         companion object {
@@ -563,218 +409,6 @@ object ListeningStats {
                 albums = stored.albums.mergedBy(LinkedHashMap()) { albumKey(it.id, it.name, it.sub.orEmpty()) },
                 hours = LongArray(24) { stored.hours.getOrElse(it) { 0L } },
                 days = stored.days.toMutableMap(),
-                trackDays = stored.trackDays?.toMutableMap() ?: mutableMapOf(),
-                artistDays = stored.artistDays?.toMutableMap() ?: mutableMapOf(),
-                albumDays = stored.albumDays?.toMutableMap() ?: mutableMapOf(),
-            )
-        }
-    }
-
-    /** Several months added together, on the way to a [ReplaySummary]. */
-    private class MergedBucket {
-        val tracks = HashMap<String, TrackEntry>()
-        val artists = HashMap<String, NameEntry>()
-        val albums = HashMap<String, NameEntry>()
-        val hours = LongArray(24)
-        val days = HashMap<String, Long>()
-        /** Per-day sub-buckets for tracks. Key: "YYYY-MM-DD". */
-        val trackDays = HashMap<String, DayStats>()
-        /** Per-day sub-buckets for artists. Key: "YYYY-MM-DD". */
-        val artistDays = HashMap<String, DayStats>()
-        /** Per-day sub-buckets for albums. Key: "YYYY-MM-DD". */
-        val albumDays = HashMap<String, DayStats>()
-        var earliest: String? = null
-
-        fun add(bucket: StoredBucket) {
-            bucket.tracks.forEach { entry ->
-                tracks.merge(mergeKey(entry), entry.copy()) { a, b -> a.also { it.absorb(b) } }
-            }
-            bucket.artists.forEach { entry ->
-                val lead = entry.copy(name = primaryArtist(entry.name) ?: entry.name)
-                artists.merge(lead.name.lowercase(Locale.ROOT), lead) { a, b -> a.also { it.absorb(b) } }
-            }
-            bucket.albums.forEach { entry ->
-                val key = albumKey(entry.id, entry.name, entry.sub.orEmpty())
-                albums.merge(key, entry.copy()) { a, b -> a.also { it.absorb(b) } }
-            }
-            repeat(24) { hours[it] += bucket.hours.getOrElse(it) { 0L } }
-            bucket.days.forEach { (day, ms) ->
-                val date = "${bucket.month}-%02d".format(day)
-                days[date] = (days[date] ?: 0L) + ms
-            }
-            if (earliest == null || bucket.month < earliest!!) earliest = bucket.month
-        }
-
-        /** Add all day-level sub-buckets for weekly queries. */
-        fun addDaySubs(bucket: StoredBucket) {
-            bucket.trackDays?.forEach { (dateStr, stats) ->
-                trackDays.merge(dateStr, stats) { a, b -> DayStats(a.ms + b.ms, a.plays + b.plays) }
-            }
-            bucket.artistDays?.forEach { (dateStr, stats) ->
-                artistDays.merge(dateStr, stats) { a, b -> DayStats(a.ms + b.ms, a.plays + b.plays) }
-            }
-            bucket.albumDays?.forEach { (dateStr, stats) ->
-                albumDays.merge(dateStr, stats) { a, b -> DayStats(a.ms + b.ms, a.plays + b.plays) }
-            }
-        }
-
-        /** Add only the days that fall within [range], keyed as "YYYY-MM-DD". */
-        fun add(bucket: StoredBucket, range: Pair<LocalDate, LocalDate>) {
-            // Merge entity-level data (tracks/artists/albums) so weekRange() can read them.
-            bucket.tracks.forEach { entry ->
-                tracks.merge(mergeKey(entry), entry.copy()) { a, b -> a.also { it.absorb(b) } }
-            }
-            bucket.artists.forEach { entry ->
-                val lead = entry.copy(name = primaryArtist(entry.name) ?: entry.name)
-                artists.merge(lead.name.lowercase(Locale.ROOT), lead) { a, b -> a.also { it.absorb(b) } }
-            }
-            bucket.albums.forEach { entry ->
-                val key = albumKey(entry.id, entry.name, entry.sub.orEmpty())
-                albums.merge(key, entry.copy()) { a, b -> a.also { it.absorb(b) } }
-            }
-            // Merge day-level sub-buckets for the flat days map and cross-month totals.
-            addDaySubs(bucket)
-            bucket.days.forEach { (day, ms) ->
-                val candidate = "${bucket.month}-%02d".format(day)
-                val date = runCatching { LocalDate.parse(candidate) }.getOrNull()
-                    ?: return@forEach
-                if (date >= range.first && date <= range.second) {
-                    days[candidate] = (days[candidate] ?: 0L) + ms
-                }
-            }
-        }
-
-        fun toSummary(period: ReplayPeriod, today: LocalDate): ReplaySummary {
-            // For weekly mode, compute per-entity totals from day-level sub-buckets.
-            val weekRange = if (period.needsDayFilter()) period.range(today) else null
-
-            val rankedSongs = if (weekRange != null) {
-                tracks.values
-                    .mapNotNull { entry ->
-                        val (ms, plays) = entry.weekRange(weekRange)
-                        if (ms > 0) entry to (ms to plays) else null
-                    }
-                    .sortedWith(compareByDescending<Pair<TrackEntry, Pair<Long, Int>>> { it.second.first }
-                        .thenByDescending { it.second.second })
-                    .map { (entry, msPlays) ->
-                        val (ms, plays) = msPlays
-                        RankedSong(
-                            song = Song(
-                                videoId = entry.id,
-                                title = entry.title,
-                                artist = entry.artist,
-                                thumbnailUrl = entry.art,
-                                artistId = entry.artistId,
-                                albumId = entry.albumId,
-                                albumName = entry.album,
-                            ),
-                            ms = ms,
-                            plays = plays,
-                        )
-                    }
-            } else {
-                tracks.values
-                    .sortedWith(compareByDescending<TrackEntry> { it.ms }.thenByDescending { it.plays })
-                    .map {
-                        RankedSong(
-                            song = Song(
-                                videoId = it.id,
-                                title = it.title,
-                                artist = it.artist,
-                                thumbnailUrl = it.art,
-                                artistId = it.artistId,
-                                albumId = it.albumId,
-                                albumName = it.album,
-                            ),
-                            ms = it.ms,
-                            plays = it.plays,
-                        )
-                    }
-            }
-
-            // The artist's own picture and page where one has been found, and
-            // the track's sleeve where one hasn't -- see [ArtistFacts]. Resolved
-            // here rather than stored in the bucket because it is a fact about
-            // the artist, not about the evening they were played on: written
-            // into every month it would freeze at whatever was known the first
-            // time they came up, and be missing from every month before that.
-            val rankedArtists = if (weekRange != null) {
-                artists.values
-                    .mapNotNull { entry ->
-                        val (ms, plays) = entry.weekRange(weekRange)
-                        if (ms > 0) entry to (ms to plays) else null
-                    }
-                    .sortedWith(compareByDescending<Pair<NameEntry, Pair<Long, Int>>> { it.second.first }
-                        .thenByDescending { it.second.second })
-                    .map { (entry, msPlays) ->
-                        val (ms, plays) = msPlays
-                        RankedEntry(
-                            title = entry.name,
-                            subtitle = entry.sub,
-                            artworkUrl = ArtistFacts.imageFor(entry.name) ?: entry.art,
-                            browseId = entry.id ?: ArtistFacts.browseIdFor(entry.name),
-                            ms = ms,
-                            plays = plays,
-                        )
-                    }
-            } else {
-                artists.values
-                    .sortedWith(compareByDescending<NameEntry> { it.ms }.thenByDescending { it.plays })
-                    .map {
-                        RankedEntry(
-                            title = it.name,
-                            subtitle = it.sub,
-                            artworkUrl = ArtistFacts.imageFor(it.name) ?: it.art,
-                            browseId = it.id ?: ArtistFacts.browseIdFor(it.name),
-                            ms = it.ms,
-                            plays = it.plays,
-                        )
-                    }
-            }
-
-            val releases = foldAlbumsByTitle(albums.values)
-            val rankedAlbums = if (weekRange != null) {
-                releases
-                    .mapNotNull { entry ->
-                        val (ms, plays) = entry.weekRange(weekRange)
-                        if (ms > 0) entry to (ms to plays) else null
-                    }
-                    .sortedWith(compareByDescending<Pair<NameEntry, Pair<Long, Int>>> { it.second.first }
-                        .thenByDescending { it.second.second })
-                    .map { (entry, msPlays) ->
-                        val (ms, plays) = msPlays
-                        RankedEntry(entry.name, entry.sub, entry.art, entry.id, ms, plays)
-                    }
-            } else {
-                releases
-                    .sortedWith(compareByDescending<NameEntry> { it.ms }.thenByDescending { it.plays })
-                    .map { RankedEntry(it.name, it.sub, it.art, it.id, it.ms, it.plays) }
-            }
-
-            // Anything still missing a picture is asked about now, so opening
-            // the page is a second way for these to fill in — the first being
-            // playing the music, which is no help to someone who has just
-            // installed a build that started collecting them.
-            rankedArtists.take(ARTISTS_TO_RESOLVE)
-                .filter { it.artworkUrl == null || it.browseId == null }
-                .forEach { ArtistFacts.noticed(it.title) }
-
-            val busiest = days.entries.maxByOrNull { it.value }
-            return ReplaySummary(
-                period = period,
-                label = period.label(today),
-                totalMs = rankedSongs.sumOf { it.ms },
-                totalPlays = rankedSongs.sumOf { it.plays },
-                songs = rankedSongs,
-                artists = rankedArtists,
-                albums = rankedAlbums,
-                hourOfDay = hours.toList(),
-                busiestDay = busiest?.key,
-                busiestDayMs = busiest?.value ?: 0L,
-                distinctSongs = rankedSongs.size,
-                distinctArtists = rankedArtists.size,
-                distinctAlbums = rankedAlbums.size,
-                since = earliest,
             )
         }
     }
@@ -800,52 +434,6 @@ object ListeningStats {
     /** @see albumKey(albumId, name, artist) — overload for keyed lookups. */
     private fun albumKey(albumId: String?, name: String, artist: String): String =
         albumId?.let { it } ?: albumKey(name, artist)
-
-    /**
-     * Which row of the song chart [entry] is added into.
-     *
-     * A track's id, except for a file on the device: its id is a `content://`
-     * or `file://` address that only means something on the phone that played
-     * it, so the same song played from two phones' storage would otherwise be
-     * two rows. Those fold by title and artist instead.
-     */
-    internal fun mergeKey(entry: TrackEntry): String =
-        if (entry.id.startsWith("content://") || entry.id.startsWith("file://")) {
-            "local" + ALBUM_KEY_SEPARATOR + albumKey(entry.title, entry.artist)
-        } else {
-            entry.id
-        }
-
-    /**
-     * [albums] with every entry that would be drawn as the same row folded into one.
-     *
-     * Filing by [albumKey] (id first) keeps one release apart from another, but
-     * it also keeps one album apart from *itself*: a month written before the
-     * track carried an album id files it by name, a later month files it by id,
-     * and YouTube hands out more than one id for the same record. Over a year
-     * those land as two entries with the same title and artist, which splits the
-     * album's minutes across two rows and gives the Replay list two items with
-     * the same key, which Compose answers by crashing.
-     *
-     * Entries with an id go first so the one that survives can still open the
-     * album page; among those, the most played one's picture and id win.
-     * Copies are folded, never the entries passed in.
-     */
-    internal fun foldAlbumsByTitle(albums: Collection<NameEntry>): List<NameEntry> {
-        val folded = LinkedHashMap<String, NameEntry>()
-        albums
-            .sortedWith(compareByDescending<NameEntry> { it.id != null }.thenByDescending { it.ms })
-            .forEach { entry ->
-                val key = albumKey(entry.name, entry.sub.orEmpty())
-                val existing = folded[key]
-                if (existing == null) {
-                    folded[key] = entry.copy(days = entry.days.mapValuesTo(mutableMapOf()) { it.value.copy() })
-                } else {
-                    existing.absorb(entry)
-                }
-            }
-        return folded.values.toList()
-    }
 
     /** @see albumKey */
     private val ALBUM_KEY_SEPARATOR = Char(UNIT_SEPARATOR).toString()
@@ -896,9 +484,6 @@ object ListeningStats {
     private const val TAG = "BitChordListening"
     private const val DIRECTORY = "listening"
 
-    /** How far down the artist chart a page opening will send lookups for. */
-    private const val ARTISTS_TO_RESOLVE = 15
-
     /** Three years, which is longer than "all time" means to most people. */
     private const val KEEP_MONTHS = 36
 
@@ -909,13 +494,6 @@ object ListeningStats {
     private const val MAX_TRACKS = 600
     private const val MAX_NAMES = 400
 }
-
-/** Daily-level listening for a single track or artist. */
-@Serializable
-public data class DayStats(
-    var ms: Long = 0L,
-    var plays: Int = 0,
-)
 
 /** One track's totals inside a bucket. */
 @Serializable
@@ -930,8 +508,6 @@ data class TrackEntry(
     var ms: Long = 0L,
     var plays: Int = 0,
     var last: Long = 0L,
-    /** Per-day breakdown for weekly queries. Key: "YYYY-MM-DD". */
-    var days: MutableMap<String, DayStats> = mutableMapOf(),
 ) {
     fun absorb(other: TrackEntry) {
         ms += other.ms
@@ -941,34 +517,6 @@ data class TrackEntry(
         if (albumId == null) albumId = other.albumId
         if (artistId == null) artistId = other.artistId
         if (art == null) art = other.art
-        // Merge per-day sub-buckets.
-        if (other.days.isNotEmpty()) {
-            other.days.forEach { (dateKey, stats) ->
-                days.computeIfAbsent(dateKey) { DayStats() }.also { existing ->
-                    existing.ms += stats.ms
-                    existing.plays += stats.plays
-                }
-            }
-        }
-    }
-
-    /** Sum ms/plays for days that fall within [range]. Falls back to full totals if .days is empty. */
-    fun weekRange(range: Pair<LocalDate, LocalDate>): Pair<Long, Int> {
-        var totalMs = 0L
-        var totalPlays = 0
-        if (days.isNotEmpty()) {
-            for ((dateStr, stats) in days) {
-                val date = runCatching { LocalDate.parse(dateStr) }.getOrNull() ?: continue
-                if (date >= range.first && date <= range.second) {
-                    totalMs += stats.ms
-                    totalPlays += stats.plays
-                }
-            }
-        } else {
-            // Legacy data: .days was never populated — use overall totals.
-            return ms to plays
-        }
-        return totalMs to totalPlays
     }
 }
 
@@ -994,42 +542,12 @@ data class NameEntry(
     var ms: Long = 0L,
     var plays: Int = 0,
     val key: String? = null,
-    /** Per-day breakdown for weekly queries. Key: "YYYY-MM-DD". */
-    var days: MutableMap<String, DayStats> = mutableMapOf(),
 ) {
     fun absorb(other: NameEntry) {
         ms += other.ms
         plays += other.plays
         if (art == null) art = other.art
         if (id == null) id = other.id
-        // Merge per-day sub-buckets.
-        if (other.days.isNotEmpty()) {
-            other.days.forEach { (dateKey, stats) ->
-                days.computeIfAbsent(dateKey) { DayStats() }.also { existing ->
-                    existing.ms += stats.ms
-                    existing.plays += stats.plays
-                }
-            }
-        }
-    }
-
-    /** Sum ms/plays for days that fall within [range]. Falls back to full totals if .days is empty. */
-    fun weekRange(range: Pair<LocalDate, LocalDate>): Pair<Long, Int> {
-        var totalMs = 0L
-        var totalPlays = 0
-        if (days.isNotEmpty()) {
-            for ((dateStr, stats) in days) {
-                val date = runCatching { LocalDate.parse(dateStr) }.getOrNull() ?: continue
-                if (date >= range.first && date <= range.second) {
-                    totalMs += stats.ms
-                    totalPlays += stats.plays
-                }
-            }
-        } else {
-            // Legacy data: .days was never populated — use overall totals.
-            return ms to plays
-        }
-        return totalMs to totalPlays
     }
 }
 
@@ -1045,132 +563,5 @@ data class StoredBucket(
     val hours: List<Long> = List(24) { 0L },
     /** Milliseconds played per day of the month. */
     val days: Map<Int, Long> = emptyMap(),
-    /** Per-day sub-buckets for tracks. Key: "YYYY-MM-DD". */
-    val trackDays: Map<String, DayStats>? = null,
-    /** Per-day sub-buckets for artists. Key: "YYYY-MM-DD". */
-    val artistDays: Map<String, DayStats>? = null,
-    /** Per-day sub-buckets for albums. Key: "YYYY-MM-DD". */
-    val albumDays: Map<String, DayStats>? = null,
 )
 
-/** A row on one of the four charts. */
-data class RankedEntry(
-    val title: String,
-    val subtitle: String?,
-    val artworkUrl: String?,
-    val browseId: String?,
-    val ms: Long,
-    val plays: Int,
-)
-
-/** A calendar year, for the Replay year story. See [ListeningStats.year]. */
-data class ReplayYearData(
-    val year: Int,
-    val summary: ReplaySummary,
-    /** Milliseconds listened per day, keyed `YYYY-MM-DD`. Days with nothing are absent. */
-    val dayMs: Map<String, Long>,
-    /** Each month's top song, oldest month first. Months with nothing are absent. */
-    val monthTops: List<ReplayMonthTop>,
-    /** The song played most on [ReplaySummary.busiestDay], when the months kept per-day counts. */
-    val busiestDaySong: Song?,
-)
-
-/** One month's top song. */
-data class ReplayMonthTop(val month: YearMonth, val song: RankedSong)
-
-/** A song row, which keeps the whole [Song] so tapping it can play it. */
-data class RankedSong(val song: Song, val ms: Long, val plays: Int)
-
-/** How far back a Replay reaches. */
-enum class ReplayPeriod(val chip: String) {
-    THIS_WEEK("This week"),
-    THIS_MONTH("This month"),
-    THIS_YEAR("This year"),
-    ALL_TIME("All time"),
-    ;
-
-    /** The inclusive date range this period covers. Null for ALL_TIME. */
-    fun range(today: LocalDate): Pair<LocalDate, LocalDate>? = when (this) {
-        THIS_WEEK -> {
-            val start = today.with(java.time.DayOfWeek.MONDAY)
-            start to today
-        }
-        THIS_MONTH -> {
-            val ym = YearMonth.from(today)
-            ym.atDay(1) to ym.atEndOfMonth()
-        }
-        THIS_YEAR -> LocalDate.of(today.year, 1, 1) to LocalDate.of(today.year, 12, 31)
-        ALL_TIME -> null
-    }
-
-    fun covers(month: YearMonth, today: LocalDate): Boolean = when (this) {
-        THIS_WEEK -> {
-            val range = month.atDay(1)..month.atEndOfMonth()
-            val weekStart = today.with(java.time.DayOfWeek.MONDAY)
-            val weekEnd = today
-            !(weekEnd < range.start || weekStart > range.endInclusive)
-        }
-        THIS_MONTH -> month == YearMonth.from(today)
-        THIS_YEAR -> month.year == today.year
-        ALL_TIME -> true
-    }
-
-    /** Whether this period needs day-level filtering (week spans potentially multiple months). */
-    fun needsDayFilter(): Boolean = this == THIS_WEEK
-
-    fun label(today: LocalDate): String = when (this) {
-        THIS_WEEK -> "This week"
-        THIS_MONTH -> YearMonth.from(today).month.name.lowercase(Locale.ROOT)
-            .replaceFirstChar { it.uppercase(Locale.ROOT) } + " ${today.year}"
-        THIS_YEAR -> today.year.toString()
-        ALL_TIME -> "All time"
-    }
-}
-
-/**
- * Everything the Replay page and the stories draw, worked out once.
- *
- * Deliberately a plain value with the charts already sorted: the stories flip
- * between eight views of the same numbers, and recomputing a ranking per page
- * would put a sort on the swipe.
- */
-data class ReplaySummary(
-    val period: ReplayPeriod,
-    val label: String,
-    val totalMs: Long,
-    val totalPlays: Int,
-    val songs: List<RankedSong>,
-    val artists: List<RankedEntry>,
-    val albums: List<RankedEntry>,
-    val genres: List<RankedEntry> = emptyList(),
-    val hourOfDay: List<Long>,
-    /** `YYYY-MM-DD` of the day with the most listening, or null. */
-    val busiestDay: String?,
-    val busiestDayMs: Long,
-    val distinctSongs: Int,
-    val distinctArtists: Int,
-    val distinctAlbums: Int,
-    /** The earliest month with anything in it, `YYYY-MM`. */
-    val since: String?,
-) {
-    val minutes: Long get() = totalMs / 60_000
-    val hours: Long get() = totalMs / 3_600_000
-
-    /**
-     * Whether there is anything at all to draw.
-     *
-     * One track is enough. There was a minimum here — five minutes, on the
-     * reasoning that a chart of two songs is not a chart — and it was wrong in
-     * the only way that matters: someone who has just played a couple of songs
-     * and gone looking for the page they heard about is told they have not
-     * listened to anything, which is both untrue and indistinguishable from the
-     * feature being broken. A small Replay is a small Replay, and it grows.
-     */
-    val isEmpty: Boolean get() = songs.isEmpty()
-
-    /** The hour of the day with the most listening, or null if nothing was. */
-    val peakHour: Int? get() = hourOfDay.withIndex()
-        .filter { it.value > 0 }
-        .maxByOrNull { it.value }
-        ?.index
-}

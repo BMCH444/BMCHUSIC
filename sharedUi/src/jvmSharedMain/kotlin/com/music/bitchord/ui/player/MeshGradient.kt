@@ -89,7 +89,7 @@ fun MeshGradientBackground(
      *
      * Off everywhere the mesh fills a screen, for the reason in the class note:
      * a full-screen blur re-drawn at refresh rate is the most expensive thing
-     * this app does, and nobody is looking at it. On the Replay's cards it is
+     * this app does, and nobody is looking at it. On a small card it is
      * the opposite trade — the surface is a few hundred dp of a card the user
      * has deliberately opened and is looking straight at, the motion is what
      * makes the card feel like an object rather than a picture of one, and
@@ -105,8 +105,7 @@ fun MeshGradientBackground(
     /**
      * Off for a surface that should read as a still image: colours snap
      * straight to target instead of crossfading, and the blobs never drift
-     * on a [trackKey] change, only settling once on first composition. The
-     * Replay page and its cards use this — a grid of these redrawing a
+     * on a [trackKey] change, only settling once on first composition. Meant for a grid of cards — a grid of these redrawing a
      * blurred layer every time a card is opened or swiped past was the
      * expensive case the class note above warns about, multiplied by however
      * many cards are on screen.

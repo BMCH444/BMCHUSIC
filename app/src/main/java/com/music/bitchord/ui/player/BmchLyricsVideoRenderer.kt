@@ -31,9 +31,9 @@ import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.graphics.FADE_CURVE_STOPS
 import com.music.bitchord.ui.graphics.smootherStep
-import com.music.bitchord.ui.replay.Fonts
-import com.music.bitchord.ui.replay.ellipsised
-import com.music.bitchord.ui.replay.loadBitmap
+import com.music.bitchord.ui.share.Fonts
+import com.music.bitchord.ui.share.ellipsised
+import com.music.bitchord.ui.share.loadBitmap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.text.Bidi

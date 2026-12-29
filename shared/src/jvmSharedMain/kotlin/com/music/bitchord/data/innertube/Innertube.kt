@@ -655,7 +655,7 @@ object Innertube {
      * client rather than YouTube Music.
      *
      * Only for what YouTube Music's answer leaves out: the "Most replayed"
-     * heat markers the Replay year story uses to start each song on its best
+     * heat markers used to find a song's best
      * part. Same video, same timeline, but only youtube.com's watch page
      * carries the curve.
      *

@@ -430,7 +430,6 @@ enum class PlaybackSourceType {
     HOME,
     SEARCH,
     HISTORY,
-    REPLAY,
     EXPLORE,
     BROWSE,
     SHARED_LINK,

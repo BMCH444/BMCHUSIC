@@ -152,7 +152,6 @@
     <string name="recent_search_edit">„%1$s“ bearbeiten</string>
     <string name="recent_search_remove">„%1$s“ aus letzten Suchanfragen entfernen</string>
     <string name="recent_searches">Letzte Suchanfragen</string>
-    <string name="replay_subtitle">Deine meistgehörten Songs, Künstler, Alben und Genres</string>
     <string name="retry">Erneut versuchen</string>
     <string name="saved_to_youtube_music">In YouTube Music gespeichert</string>
     <string name="search">Suchen</string>
@@ -189,10 +188,6 @@
     <string name="sign_in">Anmelden</string>
     <string name="sign_in_youtube_music">Bei YouTube Music anmelden</string>
     <string name="subscriptions">Abos</string>
-    <string name="your_replay">Dein Replay</string>
-    <string name="your_listening_experience">Dein Hörerlebnis</string>
-    <string name="default_replay_holder">BMCHUSIC-Hörer</string>
-    <string name="member_since">Mitglied seit</string>
     <string name="search_library_empty">Durchsuche die Songs in deinem Ordner für lokale Musik.</string>
     <string name="search_library_hint">Songs, Künstler und Alben</string>
     <string name="search_library_no_results">Nichts in der lokalen Musik passt zu „%1$s“.</string>

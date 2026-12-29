@@ -22,7 +22,7 @@ import java.time.format.DateTimeFormatter
  * The whole of what this app knows about you, as one JSON file you own.
  *
  * Two errands, and they are the same errand: moving to a new phone, and being
- * able to see what is being kept. Everything Replay counts lives only on this
+ * able to see what is being kept. The listening log lives only on this
  * device, which is the point of it — and the flip side of that is that a factory
  * reset takes it with no way back, so there has to be a way out.
  *
@@ -51,9 +51,6 @@ object Backup {
         prettyPrint = true
     }
 
-    /** The same rules without the indentation, for copies no one reads by eye. */
-    private val compactJson = Json(json) { prettyPrint = false }
-
     /** A suggested filename, dated so successive exports don't collide. */
     fun suggestedName(): String =
         "bmchusic-backup-${DateTimeFormatter.ofPattern("yyyy-MM-dd").format(
@@ -71,7 +68,7 @@ object Backup {
     suspend fun exportTo(context: Context, target: Uri): Result<Int> = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.openOutputStream(target, "wt")
-                ?.use { writeTo(it, pretty = true) }
+                ?.use { writeTo(it) }
                 ?: error("Couldn't open that file for writing")
         }
     }
@@ -81,13 +78,10 @@ object Backup {
      * held. [out] is left open: the caller owns it.
      *
      * Streamed rather than built as one String and then copied to bytes, which
-     * held the whole file in memory twice over — fine at a few hundred KB, an
-     * out-of-memory waiting to happen in a background worker once Replay has
-     * years in it. [pretty] is for a file someone may open and read; the Drive
-     * copy is compressed and never read by a person, so it goes without.
+     * held the whole file in memory twice over.
      */
     @OptIn(ExperimentalSerializationApi::class)
-    suspend fun writeTo(out: OutputStream, pretty: Boolean): Int = withContext(Dispatchers.IO) {
+    suspend fun writeTo(out: OutputStream): Int = withContext(Dispatchers.IO) {
         val buckets = ListeningStats.exportAll()
         val file = BackupFile(
             versionName = BuildConfig.VERSION_NAME,
@@ -97,7 +91,7 @@ object Backup {
             }.toMap(),
             listening = buckets,
         )
-        (if (pretty) json else compactJson).encodeToStream(BackupFile.serializer(), file, out)
+        json.encodeToStream(BackupFile.serializer(), file, out)
         out.flush()
         buckets.size
     }

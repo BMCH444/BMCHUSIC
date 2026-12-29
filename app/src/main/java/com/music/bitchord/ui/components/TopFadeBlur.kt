@@ -119,7 +119,7 @@ fun TopFadeBlur(
  * colour and the same reduced-resolution sampling supplied by
  * [optimizedHazeEffect]. [FrostedTopBar] draws the hairline at its lower edge.
  *
- * Replay and artwork detail pages draw neither component and let their own
+ * Artwork detail pages draw neither component and let their own
  * full-bleed background show through unchanged.
  */
 @OptIn(ExperimentalHazeMaterialsApi::class)

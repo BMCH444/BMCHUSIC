@@ -87,11 +87,6 @@ fun LibraryScreen(
      * fit.
      */
     onShowAll: (HomeShelf) -> Unit,
-    /**
-     * The way in to Replay at the head of the page — the row of Replay cards,
-     * their placeholders while the history is read, or nothing at all.
-     */
-    replay: @Composable () -> Unit,
     onSignIn: () -> Unit,
     onRetry: () -> Unit,
     refreshing: Boolean,
@@ -100,8 +95,7 @@ fun LibraryScreen(
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues,
     /**
-     * The device's folders — downloads, local files, the remote libraries this
-     * build supports — drawn as a list under the Replay cards. Built by the
+     * The device's folders — downloads, local files — drawn as a list at the top. Built by the
      * app, since which of those exist is the platform's business.
      */
     links: List<LibraryLink>,
@@ -136,7 +130,6 @@ fun LibraryScreen(
                     )
                 }
             }
-            item(key = "replay") { replay() }
             if (links.isNotEmpty()) {
                 item(key = "links") { LibraryLinkList(links = links, onClick = onShelfItemClick) }
             }

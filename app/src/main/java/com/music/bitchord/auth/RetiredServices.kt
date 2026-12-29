@@ -21,7 +21,7 @@ object RetiredServices {
     private val PREFIXES = listOf("discord_", "lastfm_", "listenbrainz_", "scrobble_", "spotify_", "signature_api_", "webdav_", "smb_")
     private val PREF_FILES = listOf("bitchord_scrobble_outbox", "bitchord_drive_backup")
     private val CACHE_FOLDERS = listOf("canvas", "remote_art")
-    private val DATA_FOLDERS = listOf("listening-peers", "listening-synced")
+    private val DATA_FOLDERS = listOf("listening-peers", "listening-synced", "artist_facts.json")
     private val BACKGROUND_WORK = listOf("drive_sync", "drive_sync_catch_up")
     private val WEB_ORIGINS = listOf(
         "https://discord.com",

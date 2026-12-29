@@ -19,11 +19,11 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.content.res.ResourcesCompat
 import com.music.bitchord.R
-import com.music.bitchord.ui.replay.Fonts
-import com.music.bitchord.ui.replay.drawArtwork
-import com.music.bitchord.ui.replay.drawLogo
-import com.music.bitchord.ui.replay.ellipsised
-import com.music.bitchord.ui.replay.loadBitmap
+import com.music.bitchord.ui.share.Fonts
+import com.music.bitchord.ui.share.drawArtwork
+import com.music.bitchord.ui.share.drawLogo
+import com.music.bitchord.ui.share.ellipsised
+import com.music.bitchord.ui.share.loadBitmap
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -33,7 +33,7 @@ import kotlinx.coroutines.withContext
  *
  * ## Why this is drawn rather than screenshotted
  *
- * The same reason the Replay is. A screenshot of the lyrics panel carries the
+ * A screenshot of the lyrics panel carries the
  * scrubber, the glow falloff, whichever lines happened to be on screen and the
  * status bar of that particular phone, so two people sharing the same verse
  * would send two different-looking pictures. A card laid out here is the verse,
@@ -44,13 +44,10 @@ import kotlinx.coroutines.withContext
  *
  * ## Why it isn't Compose
  *
- * `Bitmap` + `android.graphics.Canvas`, exactly as
- * [com.music.bitchord.ui.replay.ReplayPoster] does it, and for the same
- * reasons written up there: Compose offscreen on minSdk 26 is a cascade of
+ * `Bitmap` + `android.graphics.Canvas`, because Compose offscreen on minSdk 26 is a cascade of
  * hardware bitmaps and layers that fails differently per device, while a
- * software canvas draws identically from API 26 up. The backdrop, the logo, the
- * fonts and the sleeve are shared with the Replay by importing them rather than
- * by copying, so the two cards cannot drift apart.
+ * software canvas draws identically from API 26 up. The logo, the fonts and the
+ * sleeve come from `ui/share`, which the lyrics video draws with too.
  *
  * ## Fitting the type
  *
@@ -146,8 +143,7 @@ private fun layoutCard(
     if (!transparent) drawPlayerBackdrop(canvas, card.backdrop, cardH)
 
     // ── Header ──────────────────────────────────────────────────────────────
-    // The mark alone, at the top right — the same one the Replay carries, so
-    // two of these cards still read as one family. Nothing else goes above
+    // The mark alone, at the top right — nothing else goes above
     // the passage: the picture is the verse, not a caption for it.
     if (showLogo) {
         val brand = type.heading(46f, 0xE6FFFFFF.toInt()).apply {

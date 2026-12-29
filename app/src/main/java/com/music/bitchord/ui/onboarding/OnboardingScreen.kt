@@ -90,7 +90,7 @@ import com.music.bitchord.ui.player.cyclingMeshPalette
  * that is already signed in; asking somebody to connect what is connected
  * reads as the app having forgotten them.
  *
- * Always drawn dark, whatever the theme, for the same reason Replay is: the
+ * Always drawn dark, whatever the theme: the
  * mesh is colour, and white type is what sits on colour.
  */
 @Composable
@@ -302,7 +302,7 @@ private fun ColumnScope.ConnectPage(
     Spacer(Modifier.height(16.dp))
 }
 
-/** Replay's heading, scaled up: the one line each page exists to say. */
+/** The one line each page exists to say. */
 @Composable
 private fun Title(text: String) {
     Text(

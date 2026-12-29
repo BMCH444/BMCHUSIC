@@ -137,8 +137,8 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
     }
 
     override suspend fun bestPartMs(song: Song): Long? =
-        com.music.bitchord.ui.replay.year.BestParts.startFor(app, song)
-            .takeIf { it.source != com.music.bitchord.ui.replay.year.BestPartStart.Source.FALLBACK }
+        com.music.bitchord.playback.bestpart.BestParts.startFor(app, song)
+            .takeIf { it.source != com.music.bitchord.playback.bestpart.BestPartStart.Source.FALLBACK }
             ?.startMs
 
     // Lazy, all three: the player is not the first thing the process does, and

@@ -815,7 +815,7 @@ fun PullToRefresh(
  * mesh, so the one thing Home asks of a signed-out listener looks like an
  * invitation from the app rather than a settings row that wandered in.
  *
- * Drawn white-on-colour in either theme, like Replay and the welcome — the
+ * Drawn white-on-colour in either theme, like the welcome — the
  * mesh is the card, and white type is what sits on colour.
  */
 @Composable

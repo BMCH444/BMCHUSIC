@@ -33,13 +33,12 @@ import kotlin.math.min
  * The cost is that the few seconds before the first tick of each track are not
  * counted. That is a systematic undercount of at most one sample interval per
  * track, and it is the right way to be wrong: every alternative overcounts, and
- * a Replay that flatters is worth less than one that is a little shy.
+ * a log that flatters is worth less than one that is a little shy.
  *
  * ## Minutes and plays are different questions
  *
  * Minutes accumulate continuously. A *play* is counted once, when enough of the
- * track has gone by to call it listened to — the same half-or-four-minutes rule
- * the scrobbler uses, so the two never disagree about what a play is.
+ * track has gone by to call it listened to: half of it, or four minutes.
  */
 object ListeningRecorder {
 

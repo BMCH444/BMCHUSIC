@@ -89,7 +89,7 @@ fun ExploreScreen(
                             style = MaterialTheme.typography.displayLarge,
                             color = MaterialTheme.colorScheme.onBackground,
                             // 14dp under the title, the same gap Library leaves
-                            // above its first card (8dp title + 6dp Replay row).
+                            // above its first card.
                             modifier = Modifier.padding(
                                 start = PAGE_GUTTER,
                                 end = PAGE_GUTTER,

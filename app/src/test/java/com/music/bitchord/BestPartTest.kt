@@ -1,9 +1,9 @@
 package com.music.bitchord
 
 import com.music.bitchord.data.lyrics.LyricLine
-import com.music.bitchord.ui.replay.year.BestPart
-import com.music.bitchord.ui.replay.year.BestPartStart
-import com.music.bitchord.ui.replay.year.Heatmap
+import com.music.bitchord.playback.bestpart.BestPart
+import com.music.bitchord.playback.bestpart.BestPartStart
+import com.music.bitchord.playback.bestpart.Heatmap
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.addJsonObject
 import kotlinx.serialization.json.buildJsonObject
@@ -20,7 +20,7 @@ import org.junit.Test
  * Pins where the Replay year story starts each song: the bump in YouTube's
  * "Most replayed" curve, else the chorus in the lyrics, else a fixed point.
  */
-class ReplayBestPartTest {
+class BestPartTest {
 
     /** A four-minute song in YouTube's hundred equal segments. */
     private val segment = 2_400L

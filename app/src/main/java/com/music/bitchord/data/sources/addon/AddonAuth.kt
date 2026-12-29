@@ -415,6 +415,6 @@ object AddonAuth {
     }
 
     private val client: OkHttpClient by lazy {
-        Http.transportClient.newBuilder().callTimeout(20, TimeUnit.SECONDS).build()
+        Http.client.newBuilder().callTimeout(20, TimeUnit.SECONDS).build()
     }
 }

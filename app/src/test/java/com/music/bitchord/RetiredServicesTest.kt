@@ -17,6 +17,9 @@ class RetiredServicesTest {
             "scrobble_min_duration",
             "setting.spotify_spdc_token",
             "signature_api_url",
+            "webdav_url",
+            "setting.webdav_password",
+            "smb_host",
         )
         assertEquals(stored, RetiredServices.keysToErase(stored))
     }

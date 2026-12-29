@@ -172,8 +172,7 @@ object LocalGroups {
      * The Folders tab: every directory on the device holding any of [songs],
      * the way a file manager would name it, with where it sits under it.
      *
-     * A track with no path — one off a file server, or a scanner row that never
-     * said — has no directory to be in, and is the Songs tab's alone. Two
+     * A track with no path — a scanner row that never said — has no directory to be in, and is the Songs tab's alone. Two
      * directories of the same name in different places stay two rows; the
      * subtitle is what tells them apart.
      */

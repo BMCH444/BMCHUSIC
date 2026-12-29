@@ -114,24 +114,6 @@ class AuthStore(context: Context) {
         RetiredServices.erase(context, settings, credentials = prefs)
 
     /**
-     * The WebDAV server password. Encrypted like every other credential here:
-     * a backup export carries the server URL and username in plain prefs, but
-     * never this.
-     */
-    var webdavPassword: String?
-        get() = prefs.getString(KEY_WEBDAV_PASSWORD, null)
-        set(value) = prefs.edit().putString(KEY_WEBDAV_PASSWORD, value).apply()
-
-    /**
-     * The SMB share password. Encrypted like every other credential here:
-     * exports carry the server, share and username in plain prefs, but never
-     * this.
-     */
-    var smbPassword: String?
-        get() = prefs.getString(KEY_SMB_PASSWORD, null)
-        set(value) = prefs.edit().putString(KEY_SMB_PASSWORD, value).apply()
-
-    /**
      * The channel the listener chose to act as, if they chose one.
      *
      * Stored beside the cookie rather than in the plain settings because it is
@@ -258,8 +240,6 @@ class AuthStore(context: Context) {
         private const val KEY_PENDING_TRANSITION_FROM = "pending_transition_from"
         private const val KEY_PENDING_TRANSITION_TO = "pending_transition_to"
         private const val KEY_TRANSITION_STARTED_AT = "transition_started_at"
-        private const val KEY_WEBDAV_PASSWORD = "webdav_password"
-        private const val KEY_SMB_PASSWORD = "smb_password"
         /** What earlier versions put before a setting's credential kept here. See [RetiredServices]. */
         internal const val SETTING_PREFIX = "setting."
     }

@@ -1217,7 +1217,7 @@ private fun InlineQueueRow(
             handle()
         }
         AsyncImage(
-            model = rememberRemoteArtworkUrl(song),
+            model = song.thumbnailUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier

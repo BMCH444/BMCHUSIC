@@ -26,7 +26,6 @@ import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -555,7 +554,7 @@ fun MiniPlayer(
 
 @Composable
 internal fun MiniPlayerArtwork(song: Song, autoMixArtwork: (@Composable (String?, Modifier) -> Unit)?) {
-    val model = rememberRemoteArtworkUrl(song)?.artworkAt(ROW_ART_PX)
+    val model = song?.thumbnailUrl?.artworkAt(ROW_ART_PX)
     val modifier = Modifier.fillMaxSize()
     if (autoMixArtwork != null) {
         autoMixArtwork(model, modifier)

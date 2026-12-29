@@ -17,9 +17,9 @@ object RetiredServices {
     private const val VERSION = 1
     private const val KEY_VERSION = "retired_services_version"
 
-    private val PREFIXES = listOf("discord_", "lastfm_", "listenbrainz_", "scrobble_", "spotify_", "signature_api_")
+    private val PREFIXES = listOf("discord_", "lastfm_", "listenbrainz_", "scrobble_", "spotify_", "signature_api_", "webdav_", "smb_")
     private val PREF_FILES = listOf("bitchord_scrobble_outbox")
-    private val CACHE_FOLDERS = listOf("canvas")
+    private val CACHE_FOLDERS = listOf("canvas", "remote_art")
     private val WEB_ORIGINS = listOf(
         "https://discord.com",
         "https://discordapp.com",

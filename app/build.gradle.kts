@@ -167,7 +167,7 @@ android {
              *
              * Nothing is renamed (-dontobfuscate), and every library that reaches
              * for classes by name — Rhino running YouTube's player JavaScript,
-             * NewPipe, InnerTubeX, QuickJS, SMBJ and BouncyCastle, ONNX's JNI,
+             * NewPipe, InnerTubeX, QuickJS, ONNX's JNI,
              * protobuf-lite, Ktor — is kept whole: see proguard-rules.pro. What R8
              * is left to optimise is Compose, Media3, coroutines and our own
              * code, which is where the time goes. Checked on a device through the
@@ -204,18 +204,8 @@ android {
     }
     packaging {
         resources {
-            // SMBJ's BouncyCastle and jspecify both ship this descriptor.
+            // Several libraries ship this descriptor.
             excludes += "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
-            // The BouncyCastle jars ship one licence between them.
-            pickFirsts += setOf("META-INF/LICENSE.md", "META-INF/LICENSE.txt", "META-INF/NOTICE.md")
-            // BouncyCastle data nothing here reads (~1.2 MB): the Picnic
-            // post-quantum signature tables and the certificate-path
-            // reviewer's message bundles. SMBJ only uses digests and AES/GCM.
-            excludes += setOf(
-                "org/bouncycastle/pqc/**",
-                "org/bouncycastle/x509/CertPathReviewerMessages*.properties",
-                "org/bouncycastle/pkix/CertPathReviewerMessages*.properties",
-            )
         }
     }
     buildFeatures {
@@ -352,9 +342,6 @@ dependencies {
     // ---- Images: Coil 3 + Palette (dominant colors for the mesh gradient) ----
     implementation("io.coil-kt.coil3:coil-compose:3.0.4")
     implementation("io.coil-kt.coil3:coil-network-okhttp:3.0.4")
-    // Title logos are PNG, but artist signatures are usually SVG — without
-    // this Coil can't decode them (see ArtistSignatureRepository).
-    implementation("io.coil-kt.coil3:coil-svg:3.0.4")
     // SF Symbols as Compose vectors, for the iOS-style settings and menus (as Convx uses).
     // Without its own dependencies: it asks for Compose 1.12, which needs a newer Android
     // Gradle plugin than this build, and the plain ImageVectors used here need nothing
@@ -425,9 +412,6 @@ dependencies {
     // ---- JS module execution: QuickJS VM for style source plugins ----
     // Held at InnerTubeX's version; the same VM runs QuickJsExecutor's module sources.
     implementation("io.github.dokar3:quickjs-kt-android:1.0.14")
-
-    // ---- SMB file shares: pure-Java SMB2/3 client (listing + streaming) ----
-    implementation("com.hierynomus:smbj:0.15.0")
 
     // ---- Automix: on-device beat/downbeat model (Beat This!, MIT-licensed) ----
     // onnxruntime-android 1.28.0 with libonnxruntime.so rebuilt from the same

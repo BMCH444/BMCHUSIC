@@ -20,7 +20,6 @@ import coil3.disk.directory
 import coil3.memory.MemoryCache
 import coil3.request.allowHardware
 import coil3.request.crossfade
-import coil3.svg.SvgDecoder
 import coil3.network.okhttp.OkHttpNetworkFetcherFactory
 import okhttp3.OkHttpClient
 import com.music.bitchord.auth.AuthStore
@@ -30,8 +29,6 @@ import com.music.bitchord.data.lyrics.LyricsTranslation
 import androidx.appcompat.app.AppCompatDelegate
 import com.music.bitchord.ui.player.AndroidPlayerHost
 import com.music.bitchord.ui.player.PlayerPlatform
-import com.music.bitchord.data.smb.SmbCoverFetcher
-import com.music.bitchord.data.webdav.WebDavCoilAuth
 import com.music.bitchord.playback.AudioCache
 import com.music.bitchord.playback.LastPlayed
 import com.music.bitchord.playback.BoundedContextPersistence
@@ -292,21 +289,10 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
      */
     override fun newImageLoader(context: PlatformContext): ImageLoader =
         ImageLoader.Builder(context)
-            // Covers on the WebDAV server need the credential or every one
-            // of them 401s — which reads as "this track has no artwork".
-            // Coil's own transport never sees Http.client's interceptor, so
-            // the header is attached per request instead. See WebDavCoilAuth.
             .components {
-                add(WebDavCoilAuth())
                 // A larger YouTube cover than the video has 404s; this
                 // falls back to the size every video has. See the class.
                 add(YouTubeThumbnailFallback())
-                // Covers filed on the SMB share; anything else falls
-                // through to Coil's own fetchers. See SmbCoverFetcher.
-                add(SmbCoverFetcher.Factory())
-                // Artist signatures are usually SVG, which Coil can't
-                // decode without this. See ArtistSignatureRepository.
-                add(SvgDecoder.Factory())
                 // Wikimedia 403s Coil's default client; see [coilHttpClient].
                 add(OkHttpNetworkFetcherFactory(callFactory = { coilHttpClient }))
             }

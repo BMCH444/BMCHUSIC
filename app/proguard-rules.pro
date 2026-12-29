@@ -37,16 +37,9 @@
 -keep class com.metrolist.** { *; }
 -keep class com.dokar.quickjs.** { *; }
 
-# ---- Native and crypto --------------------------------------------------------
-# ONNX Runtime and QuickJS are called from JNI, which R8 cannot see. SMBJ picks
-# its authenticators and event bus handlers reflectively.
+# ---- Native --------------------------------------------------------
+# ONNX Runtime and QuickJS are called from JNI, which R8 cannot see.
 -keep class ai.onnxruntime.** { *; }
--keep class com.hierynomus.** { *; }
--keep class net.engio.mbassy.** { *; }
-# BouncyCastle needs no keep rule: SMBJ (BCSecurityProvider) calls it directly,
-# so R8 traces what it uses. Its only lookups by name are inside its JCA
-# provider packages, and nothing registers BouncyCastleProvider.
--dontwarn org.bouncycastle.**
 -keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }
 # The vendored FFmpeg extension's JNI calls back into this by name to grow
 # its output buffer (native/ffmpeg/ffmpeg_jni.cc, JNI_OnLoad).
@@ -64,19 +57,17 @@
 -keep @kotlinx.serialization.Serializable class com.music.bitchord.** { *; }
 
 # ---- WebView bridges ------------------------------------------------------------
-# PoToken minting and the Spotify token page call back into these from JavaScript.
+# PoToken minting calls back into these from JavaScript.
 -keepclassmembers class * {
     @android.webkit.JavascriptInterface <methods>;
 }
 
 # ---- JVM-only APIs ------------------------------------------------------------
 # Referenced by desktop-only paths in Rhino (JSR-223, java.beans, dynalink),
-# mbassy's EL filters, SMBJ's Kerberos and Ktor's IntelliJ debugger probe. None
+# and Ktor's IntelliJ debugger probe. None
 # of them exist on Android and none of those paths run here — the debug build,
 # which R8 never touches, has always lived without them.
 -dontwarn java.beans.**
 -dontwarn java.lang.management.**
--dontwarn javax.el.**
 -dontwarn javax.script.**
 -dontwarn jdk.dynalink.**
--dontwarn org.ietf.jgss.**

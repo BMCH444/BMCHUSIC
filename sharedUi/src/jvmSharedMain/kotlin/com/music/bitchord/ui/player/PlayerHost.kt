@@ -73,13 +73,6 @@ interface PlayerHost {
     @Composable
     fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier) {}
 
-    /**
-     * Artwork for [song], resolving covers that live inside a remote file
-     * (WebDAV, SMB) where the platform can. Returns [Song.thumbnailUrl] otherwise.
-     */
-    @Composable
-    fun rememberRemoteArtworkUrl(song: Song?): String?
-
     /** The system output level the player's volume bar drives, if it drives one. */
     val volume: SystemVolume
 
@@ -531,10 +524,6 @@ internal fun rememberAudioOutputs(): List<AudioOutputDevice> = PlayerPlatform.ho
 @Composable
 internal fun rememberOutputPicker(onOpen: () -> Unit): () -> Unit =
     PlayerPlatform.host.rememberOutputPicker(onOpen)
-
-@Composable
-internal fun rememberRemoteArtworkUrl(song: Song?): String? =
-    PlayerPlatform.host.rememberRemoteArtworkUrl(song)
 
 @Composable
 internal fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =

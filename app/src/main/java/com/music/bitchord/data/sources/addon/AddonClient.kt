@@ -2,7 +2,6 @@ package com.music.bitchord.data.sources.addon
 
 import com.music.bitchord.data.Http
 import com.music.bitchord.data.TrackLog
-import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.sources.DeviceCodecs
 import com.music.bitchord.data.sources.module.SharedCalls
 import kotlinx.coroutines.CancellationException
@@ -622,11 +621,8 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         /**
          * The shared transport, with a ceiling on the whole call.
          *
-         * Derived from [Http.transportClient] rather than [Http.client]: an
-         * addon server must never receive the saved WebDAV credential, even
-         * when its hostname happens to match the configured WebDAV server.
-         * The transport still shares the connection pool, dispatcher and DNS
-         * with the rest of the app. What is added is [OkHttpClient.Builder.callTimeout]:
+         * Derived from [Http.client], so it shares the connection pool,
+         * dispatcher and DNS with the rest of the app. What is added is [OkHttpClient.Builder.callTimeout]:
          * the base client bounds each *read*, which a server dribbling a byte
          * at a time never trips, and an addon doing that would otherwise hold
          * a source-resolution slot indefinitely. The spec asks addons to
@@ -640,7 +636,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
          * fire first and the ceiling here would never be reached.
          */
         internal val client: OkHttpClient by lazy {
-            Http.transportClient.newBuilder()
+            Http.client.newBuilder()
                 .followRedirects(false)
                 .followSslRedirects(false)
                 .readTimeout(60, TimeUnit.SECONDS)

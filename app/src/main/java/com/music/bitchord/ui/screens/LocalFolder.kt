@@ -32,7 +32,6 @@ import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DownloadDone
 import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MusicNote
@@ -88,7 +87,6 @@ import com.music.bitchord.ui.components.ROW_DIVIDER_INSET
 import com.music.bitchord.ui.components.SearchPlayingBars
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.longPressMenuClickable
-import com.music.bitchord.ui.components.rememberRemoteArtworkUrl
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.theme.ArtworkPalette
@@ -120,16 +118,14 @@ class LocalFolder(
     /** Downloads only: the releases those files were asked for as — see [LocalGroups.albumsOf]. */
     val collections: List<DownloadedCollection> = emptyList(),
     /**
-     * Downloads only: holding a song or an album selects it, for [onDelete] and
-     * [onUpload] to act on, and the row's ⋮ carries the actions sheet instead.
+     * Downloads only: holding a song or an album selects it, for [onDelete] to
+     * act on, and the row's ⋮ carries the actions sheet instead.
      */
     val selectable: Boolean = false,
     val onOpenGroup: (LocalGroup) -> Unit,
     /** An album or artist held — its menu, with the rows it covers in hand. */
     val onGroupLongPress: (LocalGroup) -> Unit,
     val onDelete: ((List<Song>) -> Unit)? = null,
-    /** Copies the selection to WebDAV; null (no server configured) hides the action. */
-    val onUpload: ((List<Song>) -> Unit)? = null,
     /**
      * Cached songs only: saves tracks to Downloads straight from the song
      * cache. Set, it puts a download button on every row, Download all in the
@@ -654,16 +650,6 @@ private fun LocalGroup.albumSubtitle(): String {
     }
 }
 
-/**
- * The cover an album row or card shows: the release's own, else — for a
- * file-server track with no thumbnail — the picture embedded in its first file.
- */
-@Composable
-private fun LocalGroup.coverArt(): String? {
-    val fetched = rememberRemoteArtworkUrl(songs.firstOrNull())
-    return thumbnailUrl ?: fetched
-}
-
 private fun LocalGroup.placeholderIcon(): ImageVector = when {
     OfflinePlaylists.isLikedPage(browseId) -> Icons.Rounded.Favorite
     LocalGroups.isDirectory(browseId) -> Icons.Rounded.Folder
@@ -681,7 +667,7 @@ private fun AlbumGridCard(
     onClick: (LocalGroup) -> Unit,
     onLongPress: () -> Unit,
 ) {
-    val art = group.coverArt()
+    val art = group.thumbnailUrl
     Column(
         modifier = Modifier
             .clip(CARD_SHAPE)
@@ -733,7 +719,7 @@ private fun AlbumRow(
     onClick: (LocalGroup) -> Unit,
     onLongPress: () -> Unit,
 ) {
-    val art = group.coverArt()
+    val art = group.thumbnailUrl
     val shape = RoundedCornerShape(8.dp)
     Row(
         modifier = Modifier
@@ -842,15 +828,6 @@ internal fun LocalFolderSelectionBar(
             color = if (dark) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        folder.onUpload?.let { upload ->
-            SelectionAction(
-                icon = Icons.Rounded.FileUpload,
-                label = stringResource(R.string.upload_to_webdav),
-                color = MaterialTheme.colorScheme.primary,
-                enabled = count > 0,
-                onClick = { upload(chosen()) },
-            )
-        }
         folder.onDownload?.let { download ->
             SelectionAction(
                 icon = Icons.Rounded.Download,

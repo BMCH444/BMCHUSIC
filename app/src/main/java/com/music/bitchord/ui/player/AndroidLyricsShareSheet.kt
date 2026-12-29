@@ -2,11 +2,6 @@ package com.music.bitchord.ui.player
 
 import android.content.Intent
 import android.graphics.Bitmap
-import androidx.annotation.StringRes
-import androidx.compose.ui.draw.blur
-import com.music.bitchord.data.canvas.CanvasArtwork
-import com.music.bitchord.data.canvas.CanvasRepository
-import com.music.bitchord.data.canvas.CanvasSource
 import com.music.bitchord.ui.screens.SegmentedControl
 import java.io.File
 import androidx.compose.foundation.Image
@@ -105,34 +100,15 @@ internal fun AndroidLyricsShareSheet(
     // Remembered across shares: someone who takes the mark off wants it off.
     val showLogo by AppSettings.lyricsCardLogo.collectAsStateWithLifecycle()
 
-    // The song's animated covers, each offered as a background when it exists.
-    // The player's own gradient is the default, and all there is until these
-    // come back (or when neither does).
-    // The player's own clip is in hand already, so it is offered from the
-    // first frame; the other source fills in when its search comes back.
-    var clips by remember(request) {
-        mutableStateOf(
-            CanvasRepository.cached(request.song)?.let { mapOf(it.source to it) }.orEmpty(),
-        )
-    }
-    LaunchedEffect(request) {
-        clips = clips + runCatching { CanvasRepository.shareClipsFor(request.song) }.getOrDefault(emptyMap())
-    }
-    var background by remember(request) { mutableStateOf(ShareBackground.GRADIENT) }
-    // Video — the song, the words sweeping with it, on the gradient or a
-    // Canvas — or Image: the still card, every line lit white. Image has no
-    // background choice; the clip only exists in motion.
+    // Video — the song, the words sweeping with it — or Image: the still card,
+    // every line lit white.
     var asVideo by remember(request) { mutableStateOf(true) }
-    val clip = background.source?.takeIf { asVideo }?.let(clips::get)?.let { found ->
-        // A story is 9:16: the 3:4 rendition crops to it with less thrown away.
-        if (story) found.copy(url = found.portraitUrl ?: found.url) else found
-    }
     // Synced lines carry where they are sung: the share becomes a video of
     // that stretch of the song, each line lighting up as the vocal reaches it.
     val timeline = remember(request) { shareTimeline(request.lines) }
-    // Nothing would move in a video with no vocal to follow and no clip.
-    val videoPossible = timeline != null || clips.isNotEmpty()
-    val isVideo = asVideo && (clip != null || timeline != null)
+    // Nothing would move in a video with no vocal to follow.
+    val videoPossible = timeline != null
+    val isVideo = asVideo && videoPossible
     // Saving runs from the tap until the file is in the gallery: the export,
     // then the copy. "Saved!" only once both are done.
     var saving by remember(request) { mutableStateOf(false) }
@@ -141,13 +117,13 @@ internal fun AndroidLyricsShareSheet(
     // preview runs it on the song's own clock, so what is shared is what was
     // seen. [image] is the still card, for the frame's shape and for a PNG.
     var painter by remember(request) { mutableStateOf<LyricsCardPainter?>(null) }
-    LaunchedEffect(request, story, showLogo, background, asVideo) {
+    LaunchedEffect(request, story, showLogo) {
         image = null
         painter = null
         failed = false
         saved = false
         runCatching {
-            val paint = lyricsCardPainter(context, request, story, showLogo, transparent = clip != null)
+            val paint = lyricsCardPainter(context, request, story, showLogo, transparent = false)
             image = withContext(Dispatchers.Default) { paint.render(null) }
             painter = paint
         }.onFailure { failed = true }
@@ -157,14 +133,14 @@ internal fun AndroidLyricsShareSheet(
     var exporting by remember(request) { mutableStateOf(false) }
     var exported by remember(request) { mutableStateOf<Pair<Any, File>?>(null) }
     suspend fun videoFile(): File? {
-        val look = listOf(clip, story, showLogo)
+        val look = story to showLogo
         exported?.takeIf { it.first == look && it.second.exists() }?.let { return it.second }
         exporting = true
         return try {
-            // The export lays its own background — the clip, or the backdrop —
-            // so the card it is handed is always the bare one.
+            // The export lays the backdrop itself, so the card it is handed
+            // is always the bare one.
             val overlay = lyricsCardPainter(context, request, story, showLogo, transparent = true)
-            exportLyricsVideo(context, request, clip, overlay, portrait = story)
+            exportLyricsVideo(context, request, overlay)
                 ?.also { exported = look to it }
         } finally {
             exporting = false
@@ -206,22 +182,6 @@ internal fun AndroidLyricsShareSheet(
                 disabled = if (videoPossible) emptySet() else setOf(0),
             )
 
-            if (asVideo && videoPossible) {
-                // Apple and Spotify are always shown, greyed out when the song
-                // has none; the other providers' clip only when there is one.
-                val choices = ShareBackground.entries.filter {
-                    it != ShareBackground.OTHER || CanvasSource.OTHER in clips
-                }
-                SegmentedControl(
-                    options = choices.map { stringResource(it.label) },
-                    selectedIndex = choices.indexOf(background).coerceAtLeast(0),
-                    onSelect = { background = choices[it] },
-                    disabled = choices.withIndex()
-                        .filter { (_, choice) -> choice.source != null && choice.source !in clips }
-                        .mapTo(HashSet()) { it.index },
-                )
-            }
-
             val bitmap = image
             // The card is only as tall as its lines, so the frame follows it:
             // a strip comes out wide, a full verse narrow. Sized off the
@@ -245,20 +205,6 @@ internal fun AndroidLyricsShareSheet(
                         strokeWidth = 2.5.dp,
                         color = Color.White.copy(alpha = 0.75f),
                     )
-                }
-            } else if (clip != null) {
-                // The clip live under the card, blurred and dimmed the way the
-                // export draws it.
-                Box(modifier = preview, contentAlignment = Alignment.Center) {
-                    CanvasArtworkPlayer(
-                        canvas = clip,
-                        isPlaying = true,
-                        modifier = Modifier.matchParentSize().blur(PREVIEW_BLUR),
-                    )
-                    // As dark as the export's: about the player's own backdrop.
-                    Box(Modifier.matchParentSize().background(Color.Black.copy(alpha = CLIP_SCRIM)))
-                    CardPreview(painter, bitmap, timeline.takeIf { isVideo }, Modifier.matchParentSize())
-                    if (exporting) ExportSpinner()
                 }
             } else {
                 Box(modifier = preview, contentAlignment = Alignment.Center) {
@@ -399,19 +345,6 @@ internal fun AndroidLyricsShareSheet(
  */
 private const val LYRICS_FILE_NAME = "lyrics.png"
 
-/**
- * What the card sits on: the player's gradient, or one of the song's animated
- * covers — which turns Save and Share into a video.
- */
-private enum class ShareBackground(@param:StringRes val label: Int, val source: CanvasSource?) {
-    GRADIENT(R.string.lyrics_share_gradient, null),
-    APPLE(R.string.lyrics_share_apple_canvas, CanvasSource.APPLE),
-    SPOTIFY(R.string.lyrics_share_spotify_canvas, CanvasSource.SPOTIFY),
-
-    /** The player's clip when it came from Tidal or the community index: offered only then. */
-    OTHER(R.string.lyrics_share_canvas, CanvasSource.OTHER),
-}
-
 /** Over the preview while the video is being made. */
 @Composable
 private fun ExportSpinner() {
@@ -475,12 +408,6 @@ private const val PREVIEW_SCREEN_SHARE = 0.3f
 
 /** A beat on the finished verse before the preview loops back to the start. */
 private const val PREVIEW_REST_MS = 1_200L
-
-/** The black over the Canvas clip in the preview: the export's 60% dim. */
-private const val CLIP_SCRIM = 0.4f
-
-/** About the blur the export draws, at the preview's size. */
-private val PREVIEW_BLUR = 10.dp
 
 /** One fill for the sheet's plain controls: the story button, Save and the logo row. */
 private val PlainFill = Color.White.copy(alpha = 0.10f)

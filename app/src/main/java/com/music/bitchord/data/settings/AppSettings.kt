@@ -8,10 +8,7 @@ import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import androidx.media3.common.Player
-import com.music.bitchord.BuildConfig
 import com.music.bitchord.auth.AuthStore
-import com.music.bitchord.data.scrobbling.ScrobbleRetry
-import com.music.bitchord.data.canvas.SpotifyToken
 import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.sources.SourceKind
@@ -207,7 +204,7 @@ object AppSettings {
 
     private lateinit var prefs: SharedPreferences
 
-    /** Only for the Discord, WebDAV and SMB secrets — everything else on here is plain prefs. */
+    /** Only for the WebDAV and SMB secrets — everything else on here is plain prefs. */
     private lateinit var authStore: AuthStore
 
     /**
@@ -624,56 +621,6 @@ object AppSettings {
     val translationLanguage = MutableStateFlow("")
 
     /**
-     * Plays a looping video behind the cover art on the player when one is
-     * published for the track — Spotify's Canvas, Apple's motion artwork.
-     *
-     * Costs a video stream on top of the audio one and reaches three
-     * services that have nothing to do with playback, so it stays a switch —
-     * but it is the better default, and most tracks resolve to no canvas at
-     * all. See [CanvasRepository][com.music.bitchord.data.canvas.CanvasRepository].
-     */
-    val animatedCanvas = MutableStateFlow(true)
-
-    /**
-     * Whether [animatedCanvas] is allowed to actually stream on a metered
-     * connection, as distinct from the switch that turns the feature off
-     * altogether.
-     *
-     * Off by default. A canvas clip loops for as long as its track plays,
-     * and every loop past the first re-fetches the same few seconds of video
-     * — see [CanvasCache][com.music.bitchord.data.canvas.CanvasCache] for why
-     * that costs network at all rather than being answered from a buffer —
-     * so a few-second clip behind a four-minute track on cellular is not a
-     * flat video cost, it is that cost repeated dozens of times per song.
-     * That is the shape of the reported 8GB day: still art costs nothing
-     * here and stays up regardless of this setting.
-     */
-    val canvasOverCellular = MutableStateFlow(false)
-
-    val disableSpotifyCanvas = MutableStateFlow(false)
-
-    /** Automatically collapses the lower controls after Spotify Canvas settles. */
-    val spotifyCanvasAutoHide = MutableStateFlow(true)
-
-    /** Tries Spotify before Apple Music and the other animated-art providers. */
-    val prioritizeSpotifyCanvas = MutableStateFlow(false)
-    val effectiveSpotifyCanvasAutoHide = MutableStateFlow(true)
-    val effectivePrioritizeSpotifyCanvas = MutableStateFlow(false)
-
-    private fun updateEffectiveSpotifyCanvasSettings() {
-        effectiveSpotifyCanvasAutoHide.value = spotifyCanvasAutoHide.value && !disableSpotifyCanvas.value
-        effectivePrioritizeSpotifyCanvas.value = prioritizeSpotifyCanvas.value && !disableSpotifyCanvas.value
-    }
-
-    /**
-     * Secondary artist art: a user-hosted artist-signature API used only when
-     * Apple Music has no title logo. Blank URL means unconfigured and the
-     * lookup is skipped entirely — there is no hosted default.
-     */
-    val signatureApiEnabled = MutableStateFlow(false)
-    val signatureApiUrl = MutableStateFlow("")
-
-    /**
      * Blows the player's cover art out to a full-bleed banner running off the
      * top of the screen, rather than sitting it in a square card.
      *
@@ -768,18 +715,6 @@ object AppSettings {
 
     // ── Replay ──────────────────────────────────────────────────────────────
 
-    /**
-     * Whether Replay may work out a genre chart.
-     *
-     * Its own switch because it is the one part of Replay that isn't purely
-     * local: everything else on that page is counted on this device and never
-     * leaves it, while a genre has to be looked up by artist name — see
-     * [ArtistFacts][com.music.bitchord.data.stats.ArtistFacts]. On by default,
-     * since it sends a name and nothing else and the answer is what makes a
-     * quarter of the page exist; off, the genre chart simply isn't drawn.
-     */
-    val replayGenres = MutableStateFlow(true)
-
     // ── Library ─────────────────────────────────────────────────────────────
 
     /** Hides short clips, recorder output and non-music formats from Local Music. */
@@ -845,74 +780,6 @@ object AppSettings {
 
     /** How many playlists [pinnedPlaylists] can hold at once. */
     const val MAX_PINNED_PLAYLISTS = 5
-
-    // ── Scrobbling ──────────────────────────────────────────────────────
-
-    /** One release gate shared by the settings UI and the playback service. */
-    val scrobblingAvailable = true
-
-    val lastfmEnabled = MutableStateFlow(false)
-    val lastfmUsername = MutableStateFlow("")
-    val lastfmSessionKey = MutableStateFlow("")
-    val lastfmApiKey = MutableStateFlow("")
-    val lastfmSecret = MutableStateFlow("")
-    val lastfmEndpoint = MutableStateFlow("")
-    val lastfmScrobbleEnabled = MutableStateFlow(false)
-    val lastfmNowPlaying = MutableStateFlow(false)
-    val lastfmPrimaryArtistOnly = MutableStateFlow(false)
-    val scrobbleMinDuration = MutableStateFlow(30)
-    val scrobbleDelayPercent = MutableStateFlow(0.5f)
-    val scrobbleDelaySeconds = MutableStateFlow(180)
-    val listenBrainzEnabled = MutableStateFlow(false)
-    val listenBrainzToken = MutableStateFlow("")
-    val listenBrainzPrimaryArtistOnly = MutableStateFlow(false)
-    val spotifySpdcToken = MutableStateFlow("")
-
-    // ── Discord Rich Presence ───────────────────────────────────────────
-
-    /**
-     * The connected Discord account's token, mirrored out of [AuthStore] so
-     * [PlaybackService][com.music.bitchord.playback.PlaybackService] can pick
-     * up a login without polling for one. Empty means not connected.
-     *
-     * Only the mirror is here — the persisted copy is encrypted, because unlike
-     * a scrobbler key this one is the account itself.
-     */
-    val discordToken = MutableStateFlow("")
-
-    /**
-     * Who the token belongs to, cached at login. Kept so the settings screen
-     * can show the account without a round trip every time it opens, and can
-     * still show it offline.
-     */
-    val discordUsername = MutableStateFlow("")
-    val discordName = MutableStateFlow("")
-    val discordAvatar = MutableStateFlow("")
-
-    val discordRpcEnabled = MutableStateFlow(true)
-
-    /** Put the track title on the bold profile line, in place of the artist. */
-    val discordUseDetails = MutableStateFlow(false)
-
-    /** Show measured Hi-Res, Lossless, or Dolby specs on the presence card. */
-    val discordShowAudioQuality = MutableStateFlow(true)
-
-    /** Reveals the presence-shape controls: status, activity type/name, buttons. */
-    val discordAdvancedMode = MutableStateFlow(false)
-
-    val discordStatus = MutableStateFlow("online")
-    val discordActivityType = MutableStateFlow("listening")
-
-    /** Overrides the "Listening to ___" line; empty means the app's own name. */
-    val discordActivityName = MutableStateFlow("")
-
-    val discordButton1Text = MutableStateFlow("")
-    val discordButton1Visible = MutableStateFlow(true)
-    val discordButton2Text = MutableStateFlow("")
-    val discordButton2Visible = MutableStateFlow(true)
-
-    /** The notice about what connecting an account actually does has been read. */
-    val discordInfoDismissed = MutableStateFlow(false)
 
     /** Published by PlaybackService so the UI can open the system equalizer. */
     val audioSessionId = MutableStateFlow(0)
@@ -1042,8 +909,8 @@ object AppSettings {
     fun init(context: Context, authStore: AuthStore) {
         prefs = context.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE)
         this.authStore = authStore
-        moveSecretsOutOfSettings()
-        com.music.bitchord.data.spotify.LocalPlaylistStore.init(context)
+        authStore.eraseRetiredServices(context, prefs)
+        com.music.bitchord.data.LocalPlaylistStore.init(context)
         com.music.bitchord.data.OfflinePlaylists.init(
             context,
             likedTitle = context.getString(com.music.bitchord.R.string.auto_liked),
@@ -1067,32 +934,6 @@ object AppSettings {
         if (!this::prefs.isInitialized) return
         readAll()
     }
-
-    /**
-     * Credentials ([SECRETS]) live in [authStore]'s encrypted file, not this
-     * one: this file is in Android's Auto Backup, so a scrobbler session key or
-     * the Spotify cookie kept here was copied to the cloud in plain text and
-     * came back on any phone restored from it.
-     *
-     * Older versions kept them here, so they are moved once — and also after an
-     * Auto Backup restore from such a version, which writes them back. A value
-     * already in the encrypted store wins: it is the one written since.
-     */
-    private fun moveSecretsOutOfSettings() {
-        val stale = SECRETS.filter { prefs.contains(it) }
-        if (stale.isEmpty()) return
-        stale.forEach { key ->
-            val value = prefs.getString(key, null)
-            if (!value.isNullOrEmpty() && !authStore.hasSettingSecret(key)) {
-                authStore.setSettingSecret(key, value)
-            }
-        }
-        prefs.edit().apply { stale.forEach { remove(it) } }.apply()
-    }
-
-    private fun secret(key: String): String = authStore.settingSecret(key).orEmpty()
-
-    private fun putSecret(key: String, value: String) = authStore.setSettingSecret(key, value)
 
     private fun readAll() {
         migrateSingleQuality()
@@ -1215,14 +1056,6 @@ object AppSettings {
             reduceAnimation.value = false
             reduceDynamicBlur.value = false
         }
-        animatedCanvas.value = prefs.getBoolean(KEY_ANIMATED_CANVAS, true)
-        canvasOverCellular.value = prefs.getBoolean(KEY_CANVAS_OVER_CELLULAR, false)
-        disableSpotifyCanvas.value = prefs.getBoolean(KEY_DISABLE_SPOTIFY_CANVAS, false)
-        spotifyCanvasAutoHide.value = prefs.getBoolean(KEY_SPOTIFY_CANVAS_AUTO_HIDE, true)
-        prioritizeSpotifyCanvas.value = prefs.getBoolean(KEY_PRIORITIZE_SPOTIFY_CANVAS, false)
-        updateEffectiveSpotifyCanvasSettings()
-        signatureApiEnabled.value = prefs.getBoolean(KEY_SIGNATURE_API_ENABLED, false)
-        signatureApiUrl.value = normalizeSignatureApiUrl(prefs.getString(KEY_SIGNATURE_API_URL, "").orEmpty())
         fullBleedArtwork.value = true
         fullBleedDetailArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, false)
         showTotalDuration.value = prefs.getBoolean(KEY_SHOW_TOTAL_DURATION, false)
@@ -1245,23 +1078,6 @@ object AppSettings {
         prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
         audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         showCacheFolder.value = prefs.getBoolean(KEY_SHOW_CACHE_FOLDER, false)
-        lastfmEnabled.value = prefs.getBoolean(KEY_LASTFM_ENABLED, false)
-        lastfmUsername.value = prefs.getString(KEY_LASTFM_USERNAME, "").orEmpty()
-        lastfmSessionKey.value = secret(KEY_LASTFM_SESSION_KEY)
-        lastfmApiKey.value = secret(KEY_LASTFM_API_KEY).ifBlank { BuildConfig.LASTFM_API_KEY }
-        lastfmSecret.value = secret(KEY_LASTFM_SECRET).ifBlank { BuildConfig.LASTFM_SECRET }
-        lastfmEndpoint.value = prefs.getString(KEY_LASTFM_ENDPOINT, "").orEmpty()
-        lastfmScrobbleEnabled.value = prefs.getBoolean(KEY_LASTFM_SCROBBLE_ENABLED, false)
-        lastfmNowPlaying.value = prefs.getBoolean(KEY_LASTFM_NOW_PLAYING, false) && lastfmScrobbleEnabled.value
-        lastfmPrimaryArtistOnly.value = prefs.getBoolean(KEY_LASTFM_PRIMARY_ARTIST_ONLY, false)
-        scrobbleMinDuration.value = prefs.getInt(KEY_SCROBBLE_MIN_DURATION, 30)
-        scrobbleDelayPercent.value = prefs.getFloat(KEY_SCROBBLE_DELAY_PERCENT, 0.5f)
-        scrobbleDelaySeconds.value = prefs.getInt(KEY_SCROBBLE_DELAY_SECONDS, 180)
-        listenBrainzEnabled.value = prefs.getBoolean(KEY_LISTENBRAINZ_ENABLED, false)
-        listenBrainzToken.value = secret(KEY_LISTENBRAINZ_TOKEN)
-        listenBrainzPrimaryArtistOnly.value = prefs.getBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, false)
-        spotifySpdcToken.value = secret(KEY_SPOTIFY_SPDC_TOKEN)
-        replayGenres.value = prefs.getBoolean(KEY_REPLAY_GENRES, true)
         filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
         downloadedMusicSort.value = readLocalMusicSort(KEY_DOWNLOADED_MUSIC_SORT)
@@ -1293,22 +1109,6 @@ object AppSettings {
             webdavPassword.value,
         )
         pinnedPlaylists.value = readPinnedPlaylists()
-        discordToken.value = authStore.discordToken.orEmpty()
-        discordUsername.value = prefs.getString(KEY_DISCORD_USERNAME, "").orEmpty()
-        discordName.value = prefs.getString(KEY_DISCORD_NAME, "").orEmpty()
-        discordAvatar.value = prefs.getString(KEY_DISCORD_AVATAR, "").orEmpty()
-        discordRpcEnabled.value = prefs.getBoolean(KEY_DISCORD_RPC_ENABLED, true)
-        discordUseDetails.value = prefs.getBoolean(KEY_DISCORD_USE_DETAILS, false)
-        discordShowAudioQuality.value = prefs.getBoolean(KEY_DISCORD_SHOW_AUDIO_QUALITY, true)
-        discordAdvancedMode.value = prefs.getBoolean(KEY_DISCORD_ADVANCED_MODE, false)
-        discordStatus.value = prefs.getString(KEY_DISCORD_STATUS, "online").orEmpty()
-        discordActivityType.value = prefs.getString(KEY_DISCORD_ACTIVITY_TYPE, "listening").orEmpty()
-        discordActivityName.value = prefs.getString(KEY_DISCORD_ACTIVITY_NAME, "").orEmpty()
-        discordButton1Text.value = prefs.getString(KEY_DISCORD_BUTTON_1_TEXT, "").orEmpty()
-        discordButton1Visible.value = prefs.getBoolean(KEY_DISCORD_BUTTON_1_VISIBLE, true)
-        discordButton2Text.value = prefs.getString(KEY_DISCORD_BUTTON_2_TEXT, "").orEmpty()
-        discordButton2Visible.value = prefs.getBoolean(KEY_DISCORD_BUTTON_2_VISIBLE, true)
-        discordInfoDismissed.value = prefs.getBoolean(KEY_DISCORD_INFO_DISMISSED, false)
         updateEffectiveEcoSettings()
     }
 
@@ -2106,46 +1906,6 @@ object AppSettings {
         setPrioritizeSyllableSync(false)
     }
 
-    fun setAnimatedCanvas(value: Boolean) {
-        animatedCanvas.value = value
-        prefs.edit().putBoolean(KEY_ANIMATED_CANVAS, value).apply()
-    }
-
-    fun setCanvasOverCellular(value: Boolean) {
-        canvasOverCellular.value = value
-        prefs.edit().putBoolean(KEY_CANVAS_OVER_CELLULAR, value).apply()
-    }
-
-    fun setDisableSpotifyCanvas(value: Boolean) {
-        disableSpotifyCanvas.value = value
-        updateEffectiveSpotifyCanvasSettings()
-        prefs.edit().putBoolean(KEY_DISABLE_SPOTIFY_CANVAS, value).apply()
-    }
-
-    fun setSpotifyCanvasAutoHide(value: Boolean) {
-        spotifyCanvasAutoHide.value = value
-        updateEffectiveSpotifyCanvasSettings()
-        prefs.edit().putBoolean(KEY_SPOTIFY_CANVAS_AUTO_HIDE, value).apply()
-    }
-
-    fun setPrioritizeSpotifyCanvas(value: Boolean) {
-        prioritizeSpotifyCanvas.value = value
-        updateEffectiveSpotifyCanvasSettings()
-        prefs.edit().putBoolean(KEY_PRIORITIZE_SPOTIFY_CANVAS, value).apply()
-    }
-
-    fun setSignatureApiEnabled(value: Boolean) {
-        signatureApiEnabled.value = value
-        prefs.edit().putBoolean(KEY_SIGNATURE_API_ENABLED, value).apply()
-    }
-
-    /** Normalizes (trim + strip trailing slash); blank forgets the provider. */
-    fun setSignatureApiUrl(value: String) {
-        val normalized = normalizeSignatureApiUrl(value)
-        signatureApiUrl.value = normalized
-        prefs.edit().putString(KEY_SIGNATURE_API_URL, normalized).apply()
-    }
-
     fun setFullBleedArtwork(value: Boolean) {
         fullBleedArtwork.value = true
         prefs.edit().putBoolean(KEY_FULL_BLEED_ARTWORK, true).apply()
@@ -2189,61 +1949,6 @@ object AppSettings {
     fun setShowCacheFolder(value: Boolean) {
         showCacheFolder.value = value
         prefs.edit().putBoolean(KEY_SHOW_CACHE_FOLDER, value).apply()
-    }
-
-    fun setLastfmEnabled(value: Boolean) {
-        lastfmEnabled.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_ENABLED, value).apply()
-    }
-
-    fun setLastfmUsername(value: String) {
-        lastfmUsername.value = value
-        prefs.edit().putString(KEY_LASTFM_USERNAME, value).apply()
-    }
-
-    fun setLastfmSessionKey(value: String) {
-        lastfmSessionKey.value = value
-        putSecret(KEY_LASTFM_SESSION_KEY, value)
-        // Disconnecting is a sign-out: the listens waiting to be delivered
-        // belong to the account that just left and must not be sent under the
-        // next one, nor left on disk for it to find.
-        if (value.isBlank()) ScrobbleRetry.clearLastFm()
-    }
-
-    fun setLastfmApiKey(value: String) {
-        lastfmApiKey.value = value
-        putSecret(KEY_LASTFM_API_KEY, value)
-    }
-
-    fun setLastfmSecret(value: String) {
-        lastfmSecret.value = value
-        putSecret(KEY_LASTFM_SECRET, value)
-    }
-
-    fun setLastfmEndpoint(value: String) {
-        lastfmEndpoint.value = value
-        prefs.edit().putString(KEY_LASTFM_ENDPOINT, value).apply()
-    }
-
-    fun setSpotifySpdcToken(value: String) {
-        spotifySpdcToken.value = value
-        putSecret(KEY_SPOTIFY_SPDC_TOKEN, value)
-        SpotifyToken.invalidate()
-    }
-
-    fun setLastfmScrobbleEnabled(value: Boolean) {
-        lastfmScrobbleEnabled.value = value
-        if (!value) lastfmNowPlaying.value = false
-        prefs.edit()
-            .putBoolean(KEY_LASTFM_SCROBBLE_ENABLED, value)
-            .putBoolean(KEY_LASTFM_NOW_PLAYING, if (value) lastfmNowPlaying.value else false)
-            .apply()
-    }
-
-    fun setLastfmNowPlaying(value: Boolean) {
-        if (!lastfmScrobbleEnabled.value && value) return
-        lastfmNowPlaying.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_NOW_PLAYING, value).apply()
     }
 
     fun setOutputPcmMode(value: OutputPcmMode) {
@@ -2294,124 +1999,6 @@ object AppSettings {
     fun setDownloadLikedSongs(value: Boolean) {
         downloadLikedSongs.value = value
         prefs.edit().putBoolean(KEY_DOWNLOAD_LIKED_SONGS, value).apply()
-    }
-
-    fun setLastfmPrimaryArtistOnly(value: Boolean) {
-        lastfmPrimaryArtistOnly.value = value
-        prefs.edit().putBoolean(KEY_LASTFM_PRIMARY_ARTIST_ONLY, value).apply()
-    }
-
-    fun setScrobbleMinDuration(value: Int) {
-        scrobbleMinDuration.value = value
-        prefs.edit().putInt(KEY_SCROBBLE_MIN_DURATION, value).apply()
-    }
-
-    fun setScrobbleDelayPercent(value: Float) {
-        scrobbleDelayPercent.value = value
-        prefs.edit().putFloat(KEY_SCROBBLE_DELAY_PERCENT, value).apply()
-    }
-
-    fun setScrobbleDelaySeconds(value: Int) {
-        scrobbleDelaySeconds.value = value
-        prefs.edit().putInt(KEY_SCROBBLE_DELAY_SECONDS, value).apply()
-    }
-
-    fun setListenBrainzEnabled(value: Boolean) {
-        listenBrainzEnabled.value = value
-        prefs.edit().putBoolean(KEY_LISTENBRAINZ_ENABLED, value).apply()
-    }
-
-    fun setListenBrainzToken(value: String) {
-        listenBrainzToken.value = value
-        putSecret(KEY_LISTENBRAINZ_TOKEN, value)
-        if (value.isBlank()) ScrobbleRetry.clearListenBrainz()
-    }
-
-    fun setListenBrainzPrimaryArtistOnly(value: Boolean) {
-        listenBrainzPrimaryArtistOnly.value = value
-        prefs.edit().putBoolean(KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY, value).apply()
-    }
-
-    /** Writes through to the encrypted store; pass "" to disconnect. */
-    fun setDiscordToken(value: String) {
-        discordToken.value = value
-        authStore.discordToken = value.ifEmpty { null }
-    }
-
-    fun setDiscordAccount(username: String, name: String, avatar: String?) {
-        discordUsername.value = username
-        discordName.value = name
-        discordAvatar.value = avatar.orEmpty()
-        prefs.edit()
-            .putString(KEY_DISCORD_USERNAME, username)
-            .putString(KEY_DISCORD_NAME, name)
-            .putString(KEY_DISCORD_AVATAR, avatar.orEmpty())
-            .apply()
-    }
-
-    fun setDiscordRpcEnabled(value: Boolean) {
-        discordRpcEnabled.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_RPC_ENABLED, value).apply()
-    }
-
-    fun setDiscordUseDetails(value: Boolean) {
-        discordUseDetails.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_USE_DETAILS, value).apply()
-    }
-
-    fun setDiscordShowAudioQuality(value: Boolean) {
-        discordShowAudioQuality.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_SHOW_AUDIO_QUALITY, value).apply()
-    }
-
-    fun setDiscordAdvancedMode(value: Boolean) {
-        discordAdvancedMode.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_ADVANCED_MODE, value).apply()
-    }
-
-    fun setDiscordStatus(value: String) {
-        discordStatus.value = value
-        prefs.edit().putString(KEY_DISCORD_STATUS, value).apply()
-    }
-
-    fun setDiscordActivityType(value: String) {
-        discordActivityType.value = value
-        prefs.edit().putString(KEY_DISCORD_ACTIVITY_TYPE, value).apply()
-    }
-
-    fun setDiscordActivityName(value: String) {
-        discordActivityName.value = value
-        prefs.edit().putString(KEY_DISCORD_ACTIVITY_NAME, value).apply()
-    }
-
-    fun setDiscordButton1Text(value: String) {
-        discordButton1Text.value = value
-        prefs.edit().putString(KEY_DISCORD_BUTTON_1_TEXT, value).apply()
-    }
-
-    fun setDiscordButton1Visible(value: Boolean) {
-        discordButton1Visible.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_BUTTON_1_VISIBLE, value).apply()
-    }
-
-    fun setDiscordButton2Text(value: String) {
-        discordButton2Text.value = value
-        prefs.edit().putString(KEY_DISCORD_BUTTON_2_TEXT, value).apply()
-    }
-
-    fun setDiscordButton2Visible(value: Boolean) {
-        discordButton2Visible.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_BUTTON_2_VISIBLE, value).apply()
-    }
-
-    fun setDiscordInfoDismissed(value: Boolean) {
-        discordInfoDismissed.value = value
-        prefs.edit().putBoolean(KEY_DISCORD_INFO_DISMISSED, value).apply()
-    }
-
-    fun setReplayGenres(value: Boolean) {
-        replayGenres.value = value
-        prefs.edit().putBoolean(KEY_REPLAY_GENRES, value).apply()
     }
 
     fun setFilterNonMusicAudio(value: Boolean) {
@@ -2593,12 +2180,6 @@ object AppSettings {
         return stored.split(",").filter { it.isNotBlank() }
     }
 
-    /** Forgets the account: token and cached profile. */
-    fun clearDiscordAccount() {
-        setDiscordToken("")
-        setDiscordAccount("", "", null)
-    }
-
     // ── Backup ──────────────────────────────────────────────────────────────
 
     /**
@@ -2607,20 +2188,14 @@ object AppSettings {
      * Read off the preference file wholesale rather than assembled from the
      * flows above, so a setting added in a later build is in the backup the day
      * it is added instead of the day somebody remembers to list it here. What is
-     * *left out* is therefore the part worth stating explicitly, and it is
-     * [SECRETS]: an export is a file the user is about to put in Drive or a
-     * chat, and a scrobbler session key or an API secret in it is a credential
-     * that has left the device in plain text. Signing back in after a restore is
-     * a minute; a leaked session key is not recoverable at all.
+     * *left out* is only [DEVICE_LOCAL].
      *
-     * The Discord token is not here for the same reason and one more: it never
-     * reaches this file. It lives in the encrypted store — see [AuthStore] — and
-     * so does the YouTube cookie, which means neither can be exported by
-     * accident.
+     * No credential is in it: the YouTube cookie never reaches this file. It
+     * lives in the encrypted store — see [AuthStore].
      */
     fun exportPrefs(): Map<String, Any?> {
         if (!this::prefs.isInitialized) return emptyMap()
-        return prefs.all.filterKeys { it !in SECRETS && it !in DEVICE_LOCAL }
+        return prefs.all.filterKeys { it !in DEVICE_LOCAL }
     }
 
     /**
@@ -2628,16 +2203,15 @@ object AppSettings {
      *
      * A replace, not a merge: a partial restore leaves a device holding half of
      * one configuration and half of another, which is the one outcome nobody
-     * asked for. Keys in [SECRETS] survive untouched — they were never in the
-     * file being restored from, and clearing them would sign the user out of
-     * services the backup has nothing to say about.
+     * asked for. Keys in [DEVICE_LOCAL] survive untouched — they were never in the
+     * file being restored from.
      */
     fun importPrefs(values: Map<String, Any?>) {
         if (!this::prefs.isInitialized) return
-        val kept = prefs.all.filterKeys { it in SECRETS || it in DEVICE_LOCAL }
+        val kept = prefs.all.filterKeys { it in DEVICE_LOCAL }
         prefs.edit().apply {
             clear()
-            val incoming = values.filterKeys { it !in SECRETS && it !in DEVICE_LOCAL }
+            val incoming = values.filterKeys { it !in DEVICE_LOCAL }
             (kept + incoming).forEach { (key, value) ->
                 when (value) {
                     is Boolean -> putBoolean(key, value)
@@ -2652,18 +2226,6 @@ object AppSettings {
         }.apply()
         reload()
     }
-
-    /**
-     * Preferences an export must not carry — credentials, not configuration.
-     * See [exportPrefs].
-     */
-    private val SECRETS = setOf(
-        KEY_LASTFM_SESSION_KEY,
-        KEY_LASTFM_API_KEY,
-        KEY_LASTFM_SECRET,
-        KEY_LISTENBRAINZ_TOKEN,
-        KEY_SPOTIFY_SPDC_TOKEN,
-    )
 
     /**
      * Preferences that describe *this device* rather than this configuration,
@@ -2703,9 +2265,6 @@ object AppSettings {
 
     private fun normalizePerformanceRefreshRate(value: Int): Int =
         value.takeIf { it in 50..240 } ?: DEFAULT_PERFORMANCE_REFRESH_RATE
-
-    fun normalizeSignatureApiUrl(raw: String): String =
-        raw.trim().trimEnd('/').take(500)
 
     private const val KEY_QUALITY_LEGACY = "audio_quality"
     private const val KEY_QUALITY_WIFI = "audio_quality_wifi"
@@ -2792,13 +2351,6 @@ object AppSettings {
     private const val KEY_LYRICS_FONT_SIZE = "lyrics_font_size"
     private const val KEY_LYRICS_ALIGNMENT = "lyrics_alignment"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
-    private const val KEY_ANIMATED_CANVAS = "animated_canvas"
-    private const val KEY_CANVAS_OVER_CELLULAR = "canvas_over_cellular"
-    private const val KEY_DISABLE_SPOTIFY_CANVAS = "disable_spotify_canvas"
-    private const val KEY_SPOTIFY_CANVAS_AUTO_HIDE = "spotify_canvas_auto_hide"
-    private const val KEY_PRIORITIZE_SPOTIFY_CANVAS = "prioritize_spotify_canvas"
-    private const val KEY_SIGNATURE_API_ENABLED = "signature_api_enabled"
-    private const val KEY_SIGNATURE_API_URL = "signature_api_url"
     private const val KEY_FULL_BLEED_ARTWORK = "full_bleed_artwork"
     private const val KEY_FULL_BLEED_DETAIL_ARTWORK = "full_bleed_detail_artwork"
     private const val KEY_SHOW_TOTAL_DURATION = "show_total_duration"
@@ -2813,7 +2365,6 @@ object AppSettings {
     private const val KEY_SONG_LYRICS_PROVIDERS = "song_lyrics_providers"
     private const val MAX_SONG_LYRICS_PROVIDERS = 500
     private const val KEY_PRIORITIZE_SYLLABLE_SYNC = "prioritize_syllable_sync"
-    private const val KEY_REPLAY_GENRES = "replay_genres"
     private const val KEY_FILTER_NON_MUSIC_AUDIO = "filter_non_music_audio"
     private const val KEY_SHOW_CACHE_FOLDER = "show_cache_folder"
     private const val KEY_LOCAL_MUSIC_SORT = "local_music_sort"
@@ -2831,38 +2382,6 @@ object AppSettings {
     private const val KEY_SMB_USERNAME = "smb_username"
     private const val KEY_PINNED_PLAYLISTS = "pinned_playlists"
 
-    private const val KEY_LASTFM_ENABLED = "lastfm_enabled"
-    private const val KEY_LASTFM_USERNAME = "lastfm_username"
-    private const val KEY_LASTFM_SESSION_KEY = "lastfm_session_key"
-    private const val KEY_LASTFM_API_KEY = "lastfm_api_key"
-    private const val KEY_LASTFM_SECRET = "lastfm_secret"
-    private const val KEY_LASTFM_ENDPOINT = "lastfm_endpoint"
-    private const val KEY_LASTFM_SCROBBLE_ENABLED = "lastfm_scrobble_enabled"
-    private const val KEY_LASTFM_NOW_PLAYING = "lastfm_now_playing"
-    private const val KEY_LASTFM_PRIMARY_ARTIST_ONLY = "lastfm_primary_artist_only"
-    private const val KEY_SCROBBLE_MIN_DURATION = "scrobble_min_duration"
-    private const val KEY_SCROBBLE_DELAY_PERCENT = "scrobble_delay_percent"
-    private const val KEY_SCROBBLE_DELAY_SECONDS = "scrobble_delay_seconds"
-    private const val KEY_LISTENBRAINZ_ENABLED = "listenbrainz_enabled"
-    private const val KEY_LISTENBRAINZ_TOKEN = "listenbrainz_token"
-    private const val KEY_LISTENBRAINZ_PRIMARY_ARTIST_ONLY = "listenbrainz_primary_artist_only"
-    private const val KEY_SPOTIFY_SPDC_TOKEN = "spotify_spdc_token"
-
-    private const val KEY_DISCORD_USERNAME = "discord_username"
-    private const val KEY_DISCORD_NAME = "discord_name"
-    private const val KEY_DISCORD_AVATAR = "discord_avatar"
-    private const val KEY_DISCORD_RPC_ENABLED = "discord_rpc_enabled"
-    private const val KEY_DISCORD_USE_DETAILS = "discord_use_details"
-    private const val KEY_DISCORD_SHOW_AUDIO_QUALITY = "discord_show_audio_quality"
-    private const val KEY_DISCORD_ADVANCED_MODE = "discord_advanced_mode"
-    private const val KEY_DISCORD_STATUS = "discord_status"
-    private const val KEY_DISCORD_ACTIVITY_TYPE = "discord_activity_type"
-    private const val KEY_DISCORD_ACTIVITY_NAME = "discord_activity_name"
-    private const val KEY_DISCORD_BUTTON_1_TEXT = "discord_button_1_text"
-    private const val KEY_DISCORD_BUTTON_1_VISIBLE = "discord_button_1_visible"
-    private const val KEY_DISCORD_BUTTON_2_TEXT = "discord_button_2_text"
-    private const val KEY_DISCORD_BUTTON_2_VISIBLE = "discord_button_2_visible"
-    private const val KEY_DISCORD_INFO_DISMISSED = "discord_info_dismissed"
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
 }
 

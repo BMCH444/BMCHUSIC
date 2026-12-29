@@ -206,8 +206,6 @@
     <string name="your_listening_experience">تجربة استماعك</string>
     <string name="default_replay_holder">مستمع BMCHUSIC</string>
     <string name="member_since">عضو منذ</string>
-    <string name="import_spotify">استيراد من Spotify</string>
-    <string name="import_spotify_subtitle">من رابط قائمة تشغيل</string>
     <string name="sign_in_with_google">تسجيل الدخول باستخدام Google</string>
     <string name="top_picks_for_you">أبرز الاختيارات لك</string>
     <string name="top_pick_made_for_you">صُمّم لك</string>

@@ -57,10 +57,10 @@ interface PlayerHost {
 
 
     /** A Canvas already settled for [song], without a lookup. */
-    fun cachedCanvas(song: Song): CanvasArtwork?
+    fun cachedCanvas(song: Song): CanvasArtwork? = null
 
     /** Looks a Canvas up for [song]; null is the normal answer. */
-    suspend fun canvasFor(song: Song): CanvasArtwork?
+    suspend fun canvasFor(song: Song): CanvasArtwork? = null
 
     /**
      * Where [song]'s best part starts, in ms: the stretch listeners replay most,
@@ -71,7 +71,7 @@ interface PlayerHost {
 
     /** The looping clip over the cover, decoded however this platform decodes video. */
     @Composable
-    fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier)
+    fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier) {}
 
     /**
      * Artwork for [song], resolving covers that live inside a remote file
@@ -220,10 +220,10 @@ object PlayerPlatform {
 
 /** The settings the player reads, named and typed as the phone's AppSettings has them. */
 interface PlayerSettingsSource {
-    val animatedCanvas: StateFlow<Boolean>
+    val animatedCanvas: StateFlow<Boolean> get() = off
     val audioQualityCellular: StateFlow<AudioQuality>
     val audioQualityWifi: StateFlow<AudioQuality>
-    val canvasOverCellular: StateFlow<Boolean>
+    val canvasOverCellular: StateFlow<Boolean> get() = off
     val fullBleedArtwork: StateFlow<Boolean>
     val showTotalDuration: StateFlow<Boolean>
     val hideSongStatus: StateFlow<Boolean>
@@ -244,8 +244,8 @@ interface PlayerSettingsSource {
     /** A temporary cap over both ceilings, null when none applies — the watch's, on the phone. */
     val streamCeilingOverride: StateFlow<AudioQuality?>
     val preferUsbDac: StateFlow<Boolean>
-    val disableSpotifyCanvas: StateFlow<Boolean>
-    val prioritizeSpotifyCanvas: StateFlow<Boolean>
+    val disableSpotifyCanvas: StateFlow<Boolean> get() = off
+    val prioritizeSpotifyCanvas: StateFlow<Boolean> get() = off
     val reduceAnimation: StateFlow<Boolean>
     val reduceDynamicBlur: StateFlow<Boolean>
     /** Turns [LocalPlayerChrome] off: glyphs and text over the artwork in plain white. */
@@ -275,7 +275,7 @@ interface PlayerSettingsSource {
     /** The next transition as planned, while the mix popup is open between blends; null otherwise. */
     val smartMixPreview: StateFlow<MixTransitionView?>
     val smartTransitionWindow: StateFlow<TransitionWindow?>
-    val spotifyCanvasAutoHide: StateFlow<Boolean>
+    val spotifyCanvasAutoHide: StateFlow<Boolean> get() = off
     val syncedLyrics: StateFlow<Boolean>
     val translationLanguage: StateFlow<String>
     val showDirectQueueControls: StateFlow<Boolean> get() = DefaultFalseFlow
@@ -307,6 +307,7 @@ internal val PlayerSettings: PlayerSettingsSource
 
 private val defaultAutoMixArtwork: StateFlow<AutoMixArtworkPreferences> = MutableStateFlow(AutoMixArtworkPreferences())
 
+private val off: StateFlow<Boolean> = MutableStateFlow(false)
 private val defaultAnimatedLyricsBackdrop: StateFlow<Boolean> = MutableStateFlow(true)
 
 /** The lyric offset sheet's range, in milliseconds either way. */

@@ -6,12 +6,9 @@ import android.content.SharedPreferences
 /**
  * Encrypted-at-rest storage for credentials.
  *
- * Two live here: the YouTube Music session cookie, and — if the user turns on
- * the Discord integration — that account's own bearer token. Neither is a
- * password: the Google one is typed into accounts.google.com inside a WebView,
- * and the Discord one is read out of a completed login session. But both grant
- * full access to their account, so they don't go in the plain prefs the
- * scrobbler tokens use.
+ * The YouTube Music session cookie lives here. It is not a password — that is
+ * typed into accounts.google.com inside a WebView — but it grants full access
+ * to the account, so it stays out of the plain prefs.
  *
  * A restored file whose keyset this device can't unwrap is recreated, and a
  * Keystore that can't be used at all degrades to plain prefs rather than
@@ -112,27 +109,9 @@ class AuthStore(context: Context) {
     val isSignedIn: Boolean
         get() = activeSession?.cookie?.let { hasApiSid(it) } == true
 
-    /** The Discord account's bearer token. See DiscordRPC for why a user token. */
-    var discordToken: String?
-        get() = prefs.getString(KEY_DISCORD_TOKEN, null)
-        set(value) = prefs.edit().putString(KEY_DISCORD_TOKEN, value).apply()
-
-    /**
-     * A credential that belongs to a setting: a scrobbler session key, the
-     * Spotify session cookie, a lyrics API key. Kept here, beside the other
-     * credentials, rather than in the settings file — that file goes into
-     * Android's Auto Backup, and this one never does. Prefixed so a settings
-     * key can never collide with one of this store's own.
-     */
-    fun settingSecret(key: String): String? = prefs.getString(SETTING_PREFIX + key, null)
-
-    fun setSettingSecret(key: String, value: String?) {
-        prefs.edit().apply {
-            if (value.isNullOrEmpty()) remove(SETTING_PREFIX + key) else putString(SETTING_PREFIX + key, value)
-        }.apply()
-    }
-
-    fun hasSettingSecret(key: String): Boolean = prefs.contains(SETTING_PREFIX + key)
+    /** See [RetiredServices]. */
+    fun eraseRetiredServices(context: Context, settings: SharedPreferences) =
+        RetiredServices.erase(context, settings, credentials = prefs)
 
     /**
      * The WebDAV server password. Encrypted like every other credential here:
@@ -214,9 +193,6 @@ class AuthStore(context: Context) {
     }
 
     /**
-     * Signs out of YouTube Music only — the Discord login is a separate account.
-     */
-    /**
      * Persisted account-transition state.
      *
      * An account switch is not instantaneous: detaching the old account's
@@ -282,9 +258,9 @@ class AuthStore(context: Context) {
         private const val KEY_PENDING_TRANSITION_FROM = "pending_transition_from"
         private const val KEY_PENDING_TRANSITION_TO = "pending_transition_to"
         private const val KEY_TRANSITION_STARTED_AT = "transition_started_at"
-        private const val KEY_DISCORD_TOKEN = "discord_token"
         private const val KEY_WEBDAV_PASSWORD = "webdav_password"
         private const val KEY_SMB_PASSWORD = "smb_password"
-        private const val SETTING_PREFIX = "setting."
+        /** What earlier versions put before a setting's credential kept here. See [RetiredServices]. */
+        internal const val SETTING_PREFIX = "setting."
     }
 }

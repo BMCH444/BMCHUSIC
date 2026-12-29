@@ -1,0 +1,29 @@
+package com.music.bitchord
+
+import com.music.bitchord.auth.RetiredServices
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+class RetiredServicesTest {
+    @Test
+    fun `picks every key of a removed service`() {
+        val stored = setOf(
+            "discord_token",
+            "discord_rpc_enabled",
+            "setting.lastfm_session_key",
+            "lastfm_username",
+            "listenbrainz_enabled",
+            "setting.listenbrainz_token",
+            "scrobble_min_duration",
+            "setting.spotify_spdc_token",
+            "signature_api_url",
+        )
+        assertEquals(stored, RetiredServices.keysToErase(stored))
+    }
+
+    @Test
+    fun `leaves the YouTube session and current settings alone`() {
+        val stored = setOf("cookie", "google_account_sessions_v2", "channel_page_id", "theme_mode", "synced_lyrics")
+        assertEquals(emptySet<String>(), RetiredServices.keysToErase(stored))
+    }
+}

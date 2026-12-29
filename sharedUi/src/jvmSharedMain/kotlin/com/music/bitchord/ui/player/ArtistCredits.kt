@@ -46,8 +46,7 @@ fun artistCredits(
  * each fragment. Every credit it produces is marked as having no page of its own,
  * so nothing pretends otherwise and the reader's own search decides.
  *
- * The split is taken by exactly the rule BprimaryArtist()B uses — the same
- * separators, the same order, the same trim — so the browse id a track carries
+ * The first name on the line is the lead, so the browse id a track carries
  * for its main artist is never handed to a different name. The first credit is
  * that name and keeps the id; the rest have none.
  */

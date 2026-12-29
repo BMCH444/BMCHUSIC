@@ -193,8 +193,6 @@
     <string name="your_listening_experience">你的收聽體驗</string>
     <string name="default_replay_holder">BMCHUSIC 聽眾</string>
     <string name="member_since">加入時間</string>
-    <string name="import_spotify">從 Spotify 匯入</string>
-    <string name="import_spotify_subtitle">從播放列表連結</string>
     <string name="search_library_empty">搜尋本地音樂資料夾中的歌曲。</string>
     <string name="search_library_hint">歌曲、藝人和專輯</string>
     <string name="search_library_no_results">本地音樂中沒有與「%1$s」匹配的內容。</string>

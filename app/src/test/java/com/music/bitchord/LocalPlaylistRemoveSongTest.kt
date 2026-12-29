@@ -1,7 +1,7 @@
 package com.music.bitchord
 
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.spotify.LocalPlaylistStore
+import com.music.bitchord.data.LocalPlaylistStore
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Test

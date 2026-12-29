@@ -5,7 +5,6 @@ import com.music.bitchord.data.model.ArtistNameIndex
 import com.music.bitchord.data.model.ArtistRef
 import com.music.bitchord.data.model.completeArtistCredits
 import com.music.bitchord.data.model.creditSegments
-import com.music.bitchord.data.scrobbling.primaryArtist
 import com.music.bitchord.ui.player.artistCredits
 import org.junit.Assert.assertEquals
 import org.junit.Before
@@ -84,25 +83,21 @@ class ArtistCreditsTest {
     }
 
     @Test
-    fun `the lead credit of a split is the same name primaryArtist picks`() {
-        for (line in listOf(
-            "Anitta & Shakira",
-            "Anitta, Shakira",
-            "Drake ＆ 21 Savage",
-            "Beyoncé, Jay-Z & Kanye West",
-            "AC/DC",
-            "Florence and the Machine",
-            "Simon & Garfunkel",
-            "Tyler, The Creator",
-            "  spaced  &  out  ",
+    fun `the lead credit of a split is the first name on the line`() {
+        for ((line, lead) in listOf(
+            "Anitta & Shakira" to "Anitta",
+            "Anitta, Shakira" to "Anitta",
+            "Drake ＆ 21 Savage" to "Drake",
+            "Beyoncé, Jay-Z & Kanye West" to "Beyoncé",
+            "AC/DC" to "AC/DC",
+            "Florence and the Machine" to "Florence and the Machine",
+            "Simon & Garfunkel" to "Simon",
+            "Tyler, The Creator" to "Tyler",
+            "  spaced  &  out  " to "spaced",
         )) {
             val credits = split(line)
             assertTrue("no credits parsed from: $line", credits.isNotEmpty())
-            assertEquals(
-                "lead credit disagrees with primaryArtist for: $line",
-                line.primaryArtist(),
-                credits.first().name,
-            )
+            assertEquals("wrong lead credit for: $line", lead, credits.first().name)
         }
     }
 

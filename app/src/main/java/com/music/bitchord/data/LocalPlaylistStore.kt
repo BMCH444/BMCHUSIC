@@ -1,4 +1,4 @@
-package com.music.bitchord.data.spotify
+package com.music.bitchord.data
 
 import android.content.Context
 import android.content.SharedPreferences
@@ -16,6 +16,10 @@ data class LocalPlaylist(
     val browseId: String get() = "local:playlist:$id"
 }
 
+/**
+ * Playlists kept in the app rather than on YouTube Music: the ones imported by
+ * earlier versions, and any made while signed out.
+ */
 object LocalPlaylistStore {
     private const val PREF_NAME = "bitchord_local_playlists"
     private const val KEY_PLAYLISTS = "playlists_json"

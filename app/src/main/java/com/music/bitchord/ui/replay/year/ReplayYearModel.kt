@@ -7,7 +7,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.stats.ArtistFacts
 import com.music.bitchord.data.stats.ListeningStats
 import com.music.bitchord.data.stats.RankedSong
 import com.music.bitchord.data.stats.ReplayYearData
@@ -115,9 +114,7 @@ class ReplayYear(val data: ReplayYearData) {
         fun next(): Song? = claim(rest.firstOrNull { it.videoId !in used })
         fun prefer(song: Song?): Song? = claim(free(song)) ?: next()
 
-        val genreArtist = summary.genres.firstOrNull()?.title?.let { genre ->
-            summary.artists.firstOrNull { genre in ArtistFacts.genresFor(it.title) }?.title
-        }
+        val genreArtist: String? = null
         val topAlbum = summary.albums.firstOrNull()?.title
         fun byOutsideTop(artist: String?): Song? =
             artist?.let { topSongBy(songs, it, used + top) }

@@ -201,8 +201,6 @@
     <string name="your_listening_experience">내 감상 경험</string>
     <string name="default_replay_holder">BMCHUSIC 감상자</string>
     <string name="member_since">가입일</string>
-    <string name="import_spotify">Spotify 가져오기</string>
-    <string name="import_spotify_subtitle">플레이리스트 링크에서</string>
     <string name="sign_in_with_google">Google로 로그인</string>
     <string name="top_picks_for_you">회원님을 위한 추천</string>
     <string name="top_pick_made_for_you">회원님을 위한 맞춤</string>

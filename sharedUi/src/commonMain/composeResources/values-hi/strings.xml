@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">पॉकेट लॉक सक्रिय</string>
     <string name="lyrics_offset_per_song">केवल इस गाने के लिए सहेजें</string>
     <string name="lyrics_offset_use_global">वैश्विक समय उपयोग में है</string>
+    <string name="back">वापस</string>
+    <string name="close">बंद करें</string>
+    <string name="shuffle">शफ़ल</string>
+    <string name="sleep_timer">स्लीप टाइमर</string>
+    <string name="translate">अनुवाद</string>
+    <string name="lyrics_options">बोल के विकल्प</string>
+    <string name="songs">गाने</string>
+    <string name="continue_listening">सुनना जारी रखें</string>
+    <string name="search_all">सभी</string>
+    <string name="videos">वीडियो</string>
+    <string name="top_result">सबसे अच्छा नतीजा</string>
 </resources>

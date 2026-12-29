@@ -57,11 +57,10 @@ import com.music.bitchord.data.stats.Backup
 import com.music.bitchord.playback.AudioCache
 import com.music.bitchord.ui.components.SettingsChoice
 import com.music.bitchord.ui.components.SettingsGroup
-import com.music.bitchord.ui.components.SettingsPageTitle
 import com.music.bitchord.ui.components.SettingsRow
 import com.music.bitchord.ui.components.SettingsToggle
 import com.music.bitchord.ui.components.languageDisplayNameRes
-import com.music.bitchord.ui.icons.SfIcons
+import com.music.bitchord.ui.icons.AppIcons
 import java.util.Locale
 import kotlinx.coroutines.launch
 
@@ -89,7 +88,6 @@ fun SettingsScreen(
             .verticalScroll(rememberScrollState())
             .padding(contentPadding),
     ) {
-        SettingsPageTitle(stringResource(R.string.settings))
         AccountGroup(signedIn, account, channelName, onSignIn, onSwitchChannel, onSignOut)
         AppearanceGroup(onAppLanguage)
         SoundGroup(signedIn)
@@ -133,7 +131,7 @@ private fun AccountGroup(
                     Modifier.size(48.dp).clip(CircleShape).background(MaterialTheme.colorScheme.outline),
                     contentAlignment = Alignment.Center,
                 ) {
-                    Icon(SfIcons.Person, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Icon(AppIcons.Person, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
             Spacer(Modifier.width(14.dp))
@@ -187,13 +185,13 @@ private fun AppearanceGroup(onAppLanguage: () -> Unit) {
     SettingsGroup {
         SettingsRow(
             title = stringResource(R.string.language),
-            icon = SfIcons.Language,
+            icon = AppIcons.Language,
             subtitle = stringResource(languageDisplayNameRes(language)),
             onClick = onAppLanguage,
         )
         SettingsChoice(
             title = stringResource(R.string.appearance),
-            icon = SfIcons.Appearance,
+            icon = AppIcons.Appearance,
             options = listOf(
                 stringResource(R.string.system),
                 stringResource(R.string.light),
@@ -216,21 +214,21 @@ private fun SoundGroup(signedIn: Boolean) {
     SettingsGroup(stringResource(R.string.audio_quality)) {
         SettingsChoice(
             title = stringResource(R.string.on_wifi),
-            icon = SfIcons.Wifi,
+            icon = AppIcons.Wifi,
             options = choices,
             selectedIndex = if (wifi == AudioQuality.LOW) 0 else 1,
             onSelect = { AppSettings.setAudioQualityWifi(quality(it)) },
         )
         SettingsChoice(
             title = stringResource(R.string.on_mobile_data),
-            icon = SfIcons.SignalCellularAlt,
+            icon = AppIcons.SignalCellularAlt,
             options = choices,
             selectedIndex = if (mobile == AudioQuality.LOW) 0 else 1,
             onSelect = { AppSettings.setAudioQualityCellular(quality(it)) },
         )
         SettingsToggle(
             title = stringResource(R.string.loudness_normalization),
-            icon = SfIcons.VolumeUp,
+            icon = AppIcons.VolumeUp,
             subtitle = stringResource(R.string.loudness_normalization_subtitle),
             checked = levelled,
             onCheckedChange = AppSettings::setLoudnessNormalization,
@@ -239,7 +237,7 @@ private fun SoundGroup(signedIn: Boolean) {
         if (signedIn) {
             SettingsToggle(
                 title = stringResource(R.string.youtube_premium_audio),
-                icon = SfIcons.AutoAwesome,
+                icon = AppIcons.AutoAwesome,
                 subtitle = stringResource(R.string.youtube_premium_audio_subtitle),
                 checked = premium,
                 onCheckedChange = AppSettings::setYoutubePremiumAudio,
@@ -254,7 +252,7 @@ private fun LyricsGroup(onTranslationLanguage: () -> Unit) {
     SettingsGroup(stringResource(R.string.lyrics)) {
         SettingsRow(
             title = stringResource(R.string.translation_language),
-            icon = SfIcons.Translate,
+            icon = AppIcons.Translate,
             subtitle = if (language.isBlank()) {
                 stringResource(R.string.translation_language_subtitle)
             } else {
@@ -285,13 +283,13 @@ private fun StorageGroup() {
     SettingsGroup(stringResource(R.string.storage)) {
         SettingsToggle(
             title = stringResource(R.string.download_wifi_only),
-            icon = SfIcons.Download,
+            icon = AppIcons.Download,
             checked = wifiOnly,
             onCheckedChange = AppSettings::setWifiOnlyDownloads,
         )
         SettingsRow(
             title = stringResource(R.string.local_music_folder),
-            icon = SfIcons.Folder,
+            icon = AppIcons.Folder,
             subtitle = LocalMediaRepository.selectedFolderLabel(folder)
                 ?: stringResource(R.string.all_audio_folders),
             onClick = { pickFolder.launch(null) },
@@ -299,21 +297,21 @@ private fun StorageGroup() {
         if (folder.isNotBlank()) {
             SettingsRow(
                 title = stringResource(R.string.use_all_audio_folders),
-                icon = SfIcons.LibraryMusic,
+                icon = AppIcons.LibraryMusic,
                 onClick = { AppSettings.setLocalMusicFolderUri("") },
                 trailing = {},
             )
         }
         SettingsChoice(
             title = stringResource(R.string.song_cache_limit),
-            icon = SfIcons.Storage,
+            icon = AppIcons.Storage,
             options = AppSettings.CACHE_LIMITS_MB.map { if (it < 1024) "$it MB" else "${it / 1024} GB" },
             selectedIndex = AppSettings.CACHE_LIMITS_MB.indexOf((cacheLimit / (1024 * 1024)).toInt()),
             onSelect = { AppSettings.setAudioCacheLimitBytes(AppSettings.CACHE_LIMITS_MB[it] * 1024L * 1024) },
         )
         SettingsRow(
             title = stringResource(R.string.clear_song_cache),
-            icon = SfIcons.DeleteSweep,
+            icon = AppIcons.DeleteSweep,
             onClick = { confirmClear = true },
             trailing = {},
         )
@@ -341,7 +339,7 @@ private fun BatteryGroup() {
     SettingsGroup {
         SettingsToggle(
             title = stringResource(R.string.eco_mode),
-            icon = SfIcons.Performance,
+            icon = AppIcons.Performance,
             subtitle = stringResource(R.string.eco_mode_subtitle),
             checked = eco,
             onCheckedChange = AppSettings::setEcoMode,
@@ -385,13 +383,13 @@ private fun BackupGroup() {
     SettingsGroup(stringResource(R.string.your_data)) {
         SettingsRow(
             title = stringResource(R.string.export_data),
-            icon = SfIcons.FileUpload,
+            icon = AppIcons.FileUpload,
             subtitle = exported ?: stringResource(R.string.export_data_subtitle),
             onClick = { export.launch(Backup.suggestedName()) },
         )
         SettingsRow(
             title = stringResource(R.string.import_data),
-            icon = SfIcons.FileDownload,
+            icon = AppIcons.FileDownload,
             subtitle = imported ?: stringResource(R.string.import_data_subtitle),
             onClick = { confirmImport = true },
         )
@@ -416,13 +414,13 @@ private fun AboutGroup(onCrashReports: () -> Unit) {
     SettingsGroup {
         SettingsRow(
             title = stringResource(R.string.crash_reports),
-            icon = SfIcons.Bug,
+            icon = AppIcons.Bug,
             subtitle = crashes.size.takeIf { it > 0 }?.toString(),
             onClick = onCrashReports,
         )
         SettingsRow(
             title = "${stringResource(R.string.app_name)} ${BuildConfig.VERSION_NAME}",
-            icon = SfIcons.Info,
+            icon = AppIcons.Info,
             subtitle = "Based on BitChord · GPL-3.0",
             onClick = { runCatching { links.openUri(PROJECT_URL) } },
         )

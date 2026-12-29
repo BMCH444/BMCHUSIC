@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">防误触锁屏已开启</string>
     <string name="lyrics_offset_per_song">仅保存到当前歌曲</string>
     <string name="lyrics_offset_use_global">正在使用全局微调</string>
+    <string name="back">返回</string>
+    <string name="close">关闭</string>
+    <string name="shuffle">随机播放</string>
+    <string name="sleep_timer">睡眠定时器</string>
+    <string name="translate">翻译</string>
+    <string name="lyrics_options">歌词选项</string>
+    <string name="songs">歌曲</string>
+    <string name="continue_listening">继续收听</string>
+    <string name="search_all">全部</string>
+    <string name="videos">视频</string>
+    <string name="top_result">最佳结果</string>
 </resources>

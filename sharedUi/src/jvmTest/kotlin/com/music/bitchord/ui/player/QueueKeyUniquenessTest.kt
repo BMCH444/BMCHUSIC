@@ -32,8 +32,8 @@ class QueueKeyUniquenessTest {
     @Test
     fun `keys are unique across the whole split`() {
         val queue = listOf(song("now", "e", QueueTier.CONTEXT), song("a", "e"), song("b", "e"))
-        val tracks = splitQueue(queue, 0, showHistory = true)
-        val all = listOfNotNull(tracks.nowPlaying) + tracks.history + tracks.user + tracks.context + tracks.autoplay
+        val tracks = splitQueue(queue, 0)
+        val all = listOfNotNull(tracks.nowPlaying) + tracks.user + tracks.context + tracks.autoplay
         assertTrue(all.map { it.key }.let { it.size == it.toSet().size })
     }
 }

@@ -1,6 +1,5 @@
 package com.music.bitchord.data.settings
 
-import com.music.bitchord.ui.components.VideoThumbnails
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.ConnectivityManager
@@ -378,7 +377,6 @@ object AppSettings {
         ecoMode.value = prefs.getBoolean(KEY_ECO_MODE, false)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
         lyricsCardLogo.value = prefs.getBoolean(KEY_LYRICS_CARD_LOGO, true)
-        VideoThumbnails.square = true
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         songLyricsOffsets.value = readSongLyricsOffsets()

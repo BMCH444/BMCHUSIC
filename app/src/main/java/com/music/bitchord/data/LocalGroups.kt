@@ -7,6 +7,10 @@ import com.music.bitchord.download.DownloadedCollection
 import com.music.bitchord.download.Downloads
 import java.util.Locale
 
+/** The page of everything downloaded, and the page of every audio file on the phone. */
+const val DOWNLOADS_PAGE = "local:downloads"
+const val DEVICE_PAGE = "local:all"
+
 /**
  * One album, playlist or artist inside a device folder, opened from the
  * folder's Albums or Artists tab as a page of its own — the same release page

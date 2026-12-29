@@ -1,6 +1,7 @@
 package com.music.bitchord
 
 import com.music.bitchord.data.model.LikeStatus
+import com.music.bitchord.ui.shouldSkipAfterDislike
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

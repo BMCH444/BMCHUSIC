@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Khóa bỏ túi đang bật</string>
     <string name="lyrics_offset_per_song">Chỉ lưu cho bài hát này</string>
     <string name="lyrics_offset_use_global">Đang dùng đồng bộ chung</string>
+    <string name="back">Quay lại</string>
+    <string name="close">Đóng</string>
+    <string name="shuffle">Trộn bài</string>
+    <string name="sleep_timer">Hẹn giờ tắt</string>
+    <string name="translate">Dịch</string>
+    <string name="lyrics_options">Tùy chọn lời bài hát</string>
+    <string name="songs">Bài hát</string>
+    <string name="continue_listening">Nghe tiếp</string>
+    <string name="search_all">Tất cả</string>
+    <string name="videos">Video</string>
+    <string name="top_result">Kết quả hàng đầu</string>
 </resources>

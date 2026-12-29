@@ -695,4 +695,7 @@
     <string name="lyrics_video_media_load_failed">Ausgewähltes Hintergrundmedium konnte nicht geladen werden</string>
     <string name="lyrics_video_export_too_short">Titel muss für den Export mindestens 3 Sekunden lang sein</string>
     <string name="lyrics_video_no_media_selected">Bitte zuerst ein Foto oder Video wählen</string>
+    <string name="privacy_private">Privat</string>
+    <string name="privacy_unlisted">Nicht gelistet</string>
+    <string name="privacy_public">Öffentlich</string>
 </resources>

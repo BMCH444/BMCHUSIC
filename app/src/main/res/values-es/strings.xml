@@ -681,4 +681,7 @@
     <string name="lyrics_video_media_load_failed">No se pudo cargar el fondo seleccionado</string>
     <string name="lyrics_video_export_too_short">La canción debe durar al menos 3 segundos para exportar</string>
     <string name="lyrics_video_no_media_selected">Elige primero una foto o un vídeo</string>
+    <string name="privacy_private">Privada</string>
+    <string name="privacy_unlisted">Oculta</string>
+    <string name="privacy_public">Pública</string>
 </resources>

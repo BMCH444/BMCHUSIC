@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Taschensperre aktiv</string>
     <string name="lyrics_offset_per_song">Nur für diesen Titel speichern</string>
     <string name="lyrics_offset_use_global">Globales Timing verwenden</string>
+    <string name="back">Zurück</string>
+    <string name="close">Schließen</string>
+    <string name="shuffle">Zufallswiedergabe</string>
+    <string name="sleep_timer">Sleep-Timer</string>
+    <string name="translate">Übersetzen</string>
+    <string name="lyrics_options">Songtext-Optionen</string>
+    <string name="songs">Songs</string>
+    <string name="continue_listening">Weiterhören</string>
+    <string name="search_all">Alle</string>
+    <string name="videos">Videos</string>
+    <string name="top_result">Top-Treffer</string>
 </resources>

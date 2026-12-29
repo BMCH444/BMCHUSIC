@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Bloqueo de bolsillo activo</string>
     <string name="lyrics_offset_per_song">Guardar solo para esta canción</string>
     <string name="lyrics_offset_use_global">Usar ajuste global</string>
+    <string name="back">Volver</string>
+    <string name="close">Cerrar</string>
+    <string name="shuffle">Aleatorio</string>
+    <string name="sleep_timer">Temporizador</string>
+    <string name="translate">Traducir</string>
+    <string name="lyrics_options">Opciones de letra</string>
+    <string name="songs">Canciones</string>
+    <string name="continue_listening">Seguir escuchando</string>
+    <string name="search_all">Todo</string>
+    <string name="videos">Vídeos</string>
+    <string name="top_result">Mejor resultado</string>
 </resources>

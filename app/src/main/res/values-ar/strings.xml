@@ -665,4 +665,7 @@
     <string name="lyrics_video_media_load_failed">تعذر تحميل ملف الخلفية المختار</string>
     <string name="lyrics_video_export_too_short">يجب أن تكون الأغنية 3 ثوانٍ على الأقل للتصدير</string>
     <string name="lyrics_video_no_media_selected">اختر صورة أو فيديو أولًا</string>
+    <string name="privacy_private">خاصة</string>
+    <string name="privacy_unlisted">غير مدرجة</string>
+    <string name="privacy_public">عامة</string>
 </resources>

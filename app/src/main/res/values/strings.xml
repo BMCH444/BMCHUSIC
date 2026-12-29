@@ -669,4 +669,7 @@
     <string name="lyrics_video_media_load_failed">Could not load the selected background media</string>
     <string name="lyrics_video_export_too_short">Song must be at least 3 seconds long to export</string>
     <string name="lyrics_video_no_media_selected">Choose a photo or video first</string>
+    <string name="privacy_private">Private</string>
+    <string name="privacy_unlisted">Unlisted</string>
+    <string name="privacy_public">Public</string>
 </resources>

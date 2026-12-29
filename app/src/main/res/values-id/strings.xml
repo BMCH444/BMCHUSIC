@@ -676,4 +676,7 @@
     <string name="lyrics_video_media_load_failed">Tidak dapat memuat media latar belakang yang dipilih</string>
     <string name="lyrics_video_export_too_short">Lagu minimal harus 3 detik untuk diekspor</string>
     <string name="lyrics_video_no_media_selected">Pilih foto atau video terlebih dahulu</string>
+    <string name="privacy_private">Pribadi</string>
+    <string name="privacy_unlisted">Tidak publik</string>
+    <string name="privacy_public">Publik</string>
 </resources>

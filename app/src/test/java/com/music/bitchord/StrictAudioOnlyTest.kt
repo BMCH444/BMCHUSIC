@@ -1,24 +1,14 @@
 package com.music.bitchord
 
 import com.music.bitchord.data.YouTubeThumbnailFallback
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.components.VideoThumbnails
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Regression guard ensuring BMCHUSIC enforces strict audio-only playback,
- * full-screen artwork presentation, and multi-tier cover thumbnail fallbacks.
+ * Regression guard for audio-only playback and multi-tier cover thumbnail fallbacks.
  */
 class StrictAudioOnlyTest {
-
-    @Test
-    fun `full-screen cover art and square thumbnails remain permanently active`() {
-        assertTrue(AppSettings.fullBleedArtwork.value)
-        assertTrue(VideoThumbnails.square)
-    }
 
     @Test
     fun `thumbnail fallback walks progressively down YouTube resolutions`() {

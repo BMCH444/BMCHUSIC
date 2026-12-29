@@ -5,10 +5,8 @@ import android.content.ClipboardManager
 import android.content.Intent
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalButton
@@ -40,7 +37,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -52,7 +48,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.CrashReportEntry
 import com.music.bitchord.CrashReporter
 import com.music.bitchord.R
-import com.music.bitchord.ui.icons.SfIcons
+import com.music.bitchord.ui.components.MessageState
+import com.music.bitchord.ui.icons.AppIcons
 import java.text.DateFormat
 import java.util.Date
 
@@ -95,7 +92,7 @@ fun CrashReportsScreen(
                     )
                     TextButton(onClick = { CrashReporter.clearAll(context) }) {
                         Icon(
-                            imageVector = SfIcons.Trash,
+                            imageVector = AppIcons.Trash,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                         )
@@ -140,47 +137,8 @@ fun CrashReportsScreen(
                 )
             }
         } else {
-            item(key = "empty_state") {
-                Surface(
-                    modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(22.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                ) {
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 24.dp, vertical = 32.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(52.dp)
-                                .clip(RoundedCornerShape(16.dp))
-                                .background(MaterialTheme.colorScheme.surface),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = SfIcons.Bug,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary,
-                                modifier = Modifier.size(26.dp),
-                            )
-                        }
-                        Spacer(Modifier.height(14.dp))
-                        Text(
-                            text = stringResource(R.string.crash_reports_empty),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.SemiBold,
-                            color = MaterialTheme.colorScheme.onSurface,
-                        )
-                        Spacer(Modifier.height(6.dp))
-                        Text(
-                            text = stringResource(R.string.crash_reports_empty_subtitle),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+            item(key = "empty") {
+                MessageState(stringResource(R.string.crash_reports_empty) + "\n\n" + stringResource(R.string.crash_reports_empty_subtitle))
             }
         }
     }
@@ -201,7 +159,7 @@ private fun CrashReportCard(
 
     Surface(
         modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(20.dp),
+        shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -213,7 +171,7 @@ private fun CrashReportCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    imageVector = SfIcons.Warning,
+                    imageVector = AppIcons.Warning,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.error,
                     modifier = Modifier.size(22.dp),
@@ -239,7 +197,7 @@ private fun CrashReportCard(
                 }
                 IconButton(onClick = onDelete) {
                     Icon(
-                        imageVector = SfIcons.Trash,
+                        imageVector = AppIcons.Trash,
                         contentDescription = stringResource(R.string.crash_reports_clear),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
@@ -255,7 +213,7 @@ private fun CrashReportCard(
                 ) {
                     Surface(
                         modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(14.dp),
+                        shape = MaterialTheme.shapes.medium,
                         color = MaterialTheme.colorScheme.surface,
                     ) {
                         SelectionContainer {
@@ -282,7 +240,7 @@ private fun CrashReportCard(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         ) {
                             Icon(
-                                imageVector = SfIcons.ContentCopy,
+                                imageVector = AppIcons.ContentCopy,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                             )
@@ -300,7 +258,7 @@ private fun CrashReportCard(
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                         ) {
                             Icon(
-                                imageVector = SfIcons.Share,
+                                imageVector = AppIcons.Share,
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp),
                             )

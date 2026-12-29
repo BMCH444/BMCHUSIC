@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">防誤觸鎖定已開啟</string>
     <string name="lyrics_offset_per_song">僅儲存給這首歌曲</string>
     <string name="lyrics_offset_use_global">使用全域時軸微調</string>
+    <string name="back">返回</string>
+    <string name="close">關閉</string>
+    <string name="shuffle">隨機播放</string>
+    <string name="sleep_timer">睡眠定時器</string>
+    <string name="translate">翻譯</string>
+    <string name="lyrics_options">歌詞選項</string>
+    <string name="songs">歌曲</string>
+    <string name="continue_listening">繼續聆聽</string>
+    <string name="search_all">全部</string>
+    <string name="videos">影片</string>
+    <string name="top_result">最佳結果</string>
 </resources>

@@ -12,9 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -27,26 +27,10 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.music.bitchord.ui.icons.SfIcons
-
-/** The card a group of settings sits on. */
-internal val SettingsCardShape = RoundedCornerShape(24.dp)
+import com.music.bitchord.ui.icons.AppIcons
 
 private val PAGE_INSET = 16.dp
 private val ROW_INSET = 18.dp
-
-/** The large heading a page leads with, under the bar's own small one. */
-@Composable
-internal fun SettingsPageTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.displayLarge,
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = Modifier
-            .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 14.dp)
-            .semantics { heading() },
-    )
-}
 
 /** Related settings on one card, under an optional [title]. */
 @Composable
@@ -65,7 +49,7 @@ internal fun SettingsGroup(title: String? = null, content: @Composable ColumnSco
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(SettingsCardShape)
+                .clip(MaterialTheme.shapes.extraLarge)
                 .background(MaterialTheme.colorScheme.surfaceVariant)
                 .padding(vertical = 6.dp),
             content = content,
@@ -113,7 +97,7 @@ internal fun SettingsToggle(
     RowFrame(Modifier.toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange)) {
         RowText(icon, title, subtitle, MaterialTheme.colorScheme.onBackground, Modifier.weight(1f))
         Spacer(Modifier.width(12.dp))
-        IosSwitch(checked = checked, onCheckedChange = null)
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
@@ -128,12 +112,7 @@ internal fun SettingsChoice(
 ) {
     Column(Modifier.fillMaxWidth().padding(bottom = 10.dp)) {
         SettingsRow(title = title, icon = icon)
-        PillSegmentedControl(
-            options = options,
-            selectedIndex = selectedIndex,
-            onSelect = onSelect,
-            modifier = Modifier.padding(horizontal = ROW_INSET),
-        )
+        ChoiceBar(options, selectedIndex, onSelect, Modifier.padding(horizontal = ROW_INSET))
     }
 }
 
@@ -176,7 +155,7 @@ private fun RowText(icon: ImageVector?, title: String, subtitle: String?, titleC
 @Composable
 private fun Chevron() {
     Icon(
-        SfIcons.ChevronRight,
+        AppIcons.ChevronRight,
         contentDescription = null,
         tint = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.size(20.dp),

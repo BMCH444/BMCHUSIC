@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">เปิดใช้ล็อกกันสัมผัสแล้ว</string>
     <string name="lyrics_offset_per_song">บันทึกเฉพาะเพลงนี้เท่านั้น</string>
     <string name="lyrics_offset_use_global">ใช้เวลาซิงก์ส่วนกลาง</string>
+    <string name="back">กลับ</string>
+    <string name="close">ปิด</string>
+    <string name="shuffle">สุ่มเล่น</string>
+    <string name="sleep_timer">ตัวจับเวลาปิดเพลง</string>
+    <string name="translate">แปล</string>
+    <string name="lyrics_options">ตัวเลือกเนื้อเพลง</string>
+    <string name="songs">เพลง</string>
+    <string name="continue_listening">ฟังต่อ</string>
+    <string name="search_all">ทั้งหมด</string>
+    <string name="videos">วิดีโอ</string>
+    <string name="top_result">ผลลัพธ์ยอดนิยม</string>
 </resources>

@@ -695,4 +695,7 @@
     <string name="lyrics_video_media_load_failed">Impossible de charger le média d’arrière-plan sélectionné</string>
     <string name="lyrics_video_export_too_short">Le titre doit durer au moins 3 secondes pour l’export</string>
     <string name="lyrics_video_no_media_selected">Choisissez d’abord une photo ou une vidéo</string>
+    <string name="privacy_private">Privée</string>
+    <string name="privacy_unlisted">Non répertoriée</string>
+    <string name="privacy_public">Publique</string>
 </resources>

@@ -2,45 +2,25 @@ package com.music.bitchord
 
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
+import com.music.bitchord.ui.screens.pinnedFirst
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class LibraryShelfOrderingTest {
+    private fun item(id: String) = ShelfItem(title = id, subtitle = "Playlist", thumbnailUrl = null, videoId = null, browseId = id)
+    private val shelf = HomeShelf("Playlists", listOf(item("VL1"), item("VL2"), item("VL3")))
 
-    private fun item(id: String, title: String) = ShelfItem(
-        title = title,
-        subtitle = "Playlist",
-        thumbnailUrl = null,
-        videoId = null,
-        browseId = id,
-    )
+    private fun order(vararg pinned: String) = shelf.pinnedFirst(pinned.toList()).items.map { it.browseId }
 
     @Test
-    fun `pinned playlists appear at the start of the shelf items`() {
-        val p1 = item("VL1", "Chill Beats")
-        val p2 = item("VL2", "Workout Mix")
-        val p3 = item("VL3", "Study Session")
-        val shelf = HomeShelf("Playlists", listOf(p1, p2, p3))
-
-        val pinned = listOf("VL3")
-        val byId = shelf.items.filter { it.browseId != null }.associateBy { it.browseId }
-        val pinnedItems = pinned.mapNotNull { byId[it] }
-        val reordered = pinnedItems + shelf.items.filter { it !in pinnedItems.toSet() }
-
-        assertEquals(listOf(p3, p1, p2), reordered)
+    fun `pinned playlists lead, in the order they were pinned`() {
+        assertEquals(listOf("VL3", "VL1", "VL2"), order("VL3"))
+        assertEquals(listOf("VL3", "VL2", "VL1"), order("VL3", "VL2"))
     }
 
     @Test
-    fun `empty pinned list leaves original playlist order unchanged`() {
-        val p1 = item("VL1", "Rock")
-        val p2 = item("VL2", "Jazz")
-        val shelf = HomeShelf("Playlists", listOf(p1, p2))
-
-        val pinned = emptyList<String>()
-        val byId = shelf.items.filter { it.browseId != null }.associateBy { it.browseId }
-        val pinnedItems = pinned.mapNotNull { byId[it] }
-        val reordered = if (pinnedItems.isEmpty()) shelf.items else pinnedItems + shelf.items.filter { it !in pinnedItems.toSet() }
-
-        assertEquals(listOf(p1, p2), reordered)
+    fun `nothing pinned, or a pin for a playlist that is gone, leaves the order alone`() {
+        assertEquals(listOf("VL1", "VL2", "VL3"), order())
+        assertEquals(listOf("VL1", "VL2", "VL3"), order("VL9"))
     }
 }

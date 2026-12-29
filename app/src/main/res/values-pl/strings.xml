@@ -723,4 +723,7 @@
     <string name="lyrics_video_media_load_failed">Nie udało się wczytać wybranego tła</string>
     <string name="lyrics_video_export_too_short">Utwór musi trwać co najmniej 3 sekundy, aby wyeksportować</string>
     <string name="lyrics_video_no_media_selected">Najpierw wybierz zdjęcie lub wideo</string>
+    <string name="privacy_private">Prywatna</string>
+    <string name="privacy_unlisted">Niepubliczna</string>
+    <string name="privacy_public">Publiczna</string>
 </resources>

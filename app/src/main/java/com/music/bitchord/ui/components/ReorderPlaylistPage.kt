@@ -19,16 +19,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,9 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
@@ -52,23 +44,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import coil3.compose.AsyncImage
 import com.music.bitchord.R
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UiState
-import com.music.bitchord.data.model.UserPlaylist
 import com.music.bitchord.data.model.artworkAt
-import com.music.bitchord.ui.theme.ArtworkPalette
+import com.music.bitchord.ui.icons.AppIcons
 
 /**
  * Rearranges one of the account's playlists: every entry with a handle to drag
  * it by, and nothing sent until Save.
  *
- * Drawn in place of the playlist page's own track list, on that page's
- * artwork colours ([palette]), rather than in a sheet over it — the page is
- * already the playlist, and a sheet's own drag-to-dismiss was one more
- * gesture competing with the rows'. Back closes it, as the X does.
+ * Drawn in place of the playlist's own page rather than in a sheet over it: a
+ * sheet's drag-to-dismiss would compete with the rows'. Back closes it.
  *
  * Held locally and saved as one edit, rather than sent a move at a time while
  * dragging, because a drag passes through a dozen positions on the way to the
@@ -80,10 +68,8 @@ import com.music.bitchord.ui.theme.ArtworkPalette
  */
 @Composable
 fun ReorderPlaylistPage(
-    playlist: UserPlaylist,
     entries: UiState<List<Song>>,
     saving: Boolean,
-    palette: ArtworkPalette,
     onSave: (List<Song>) -> Unit,
     onClose: () -> Unit,
     modifier: Modifier = Modifier,
@@ -94,58 +80,14 @@ fun ReorderPlaylistPage(
     val order = remember(original) { mutableStateListOf<Song>().apply { addAll(original) } }
     val changed = order.map { it.setVideoId } != original.map { it.setVideoId }
 
-    Column(modifier.fillMaxSize().padding(top = topBarContentPadding())) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 8.dp, end = 22.dp, bottom = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(onClick = onClose) {
-                Icon(
-                    Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.back),
-                    tint = palette.onBackground,
-                )
+    Column(modifier.fillMaxSize()) {
+        PageTopBar(stringResource(R.string.reorder_songs), onBack = onClose) {
+            Button({ onSave(order.toList()) }, enabled = changed && !saving) {
+                if (saving) CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                else Text(stringResource(R.string.save_order))
             }
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.reorder_songs),
-                    style = MaterialTheme.typography.titleLarge,
-                    color = palette.onBackground,
-                )
-                Text(
-                    text = playlist.title,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = palette.onBackgroundVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            // The page's filled pill — white with dark text, as its Play is.
-            Button(
-                onClick = { onSave(order.toList()) },
-                enabled = changed && !saving,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Color.White,
-                    contentColor = Color.Black,
-                    disabledContainerColor = Color.White.copy(alpha = 0.16f),
-                    disabledContentColor = palette.onBackgroundVariant,
-                ),
-            ) {
-                if (saving) {
-                    CircularProgressIndicator(
-                        strokeWidth = 2.dp,
-                        color = palette.onBackground,
-                        modifier = Modifier.size(16.dp),
-                    )
-                } else {
-                    Text(stringResource(R.string.save_order))
-                }
-            }
+            Spacer(Modifier.width(10.dp))
         }
-        HorizontalDivider(thickness = 0.5.dp, color = palette.divider)
-
         when (entries) {
             UiState.Loading -> Box(
                 modifier = Modifier
@@ -155,7 +97,7 @@ fun ReorderPlaylistPage(
             ) {
                 CircularProgressIndicator(
                     strokeWidth = 2.5.dp,
-                    color = palette.onBackground,
+                    color = MaterialTheme.colorScheme.onBackground,
                     modifier = Modifier.size(26.dp),
                 )
             }
@@ -163,11 +105,11 @@ fun ReorderPlaylistPage(
             is UiState.Error -> Text(
                 text = entries.message,
                 style = MaterialTheme.typography.bodyMedium,
-                color = palette.onBackgroundVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(horizontal = 22.dp, vertical = 24.dp),
             )
 
-            is UiState.Success -> ReorderableSongList(order, enabled = !saving, palette, contentPadding)
+            is UiState.Success -> ReorderableSongList(order, enabled = !saving, contentPadding)
         }
     }
 }
@@ -186,7 +128,6 @@ fun ReorderPlaylistPage(
 private fun ReorderableSongList(
     order: MutableList<Song>,
     enabled: Boolean,
-    palette: ArtworkPalette,
     contentPadding: PaddingValues,
 ) {
     val listState = rememberLazyListState()
@@ -268,8 +209,7 @@ private fun ReorderableSongList(
             }
             ReorderRow(
                 song = song,
-                palette = palette,
-                lifted = dragging,
+                    lifted = dragging,
                 enabled = enabled,
                 onDragStart = start,
                 onDrag = drag,
@@ -287,7 +227,6 @@ private fun ReorderableSongList(
 @Composable
 private fun ReorderRow(
     song: Song,
-    palette: ArtworkPalette,
     lifted: Boolean,
     enabled: Boolean,
     onDragStart: () -> Unit,
@@ -314,39 +253,27 @@ private fun ReorderRow(
         modifier = modifier
             .fillMaxWidth()
             // Opaque when lifted: it is drawn over the rows it passes.
-            .background(if (lifted) palette.elevated.compositeOver(palette.background) else Color.Transparent)
+            .background(if (lifted) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent)
             .then(gestures)
-            .padding(start = 22.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+            .padding(start = PAGE_GUTTER, end = 8.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        AsyncImage(
-            model = song.artworkAt(ROW_ART_PX),
-            contentDescription = null,
-            modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(7.dp))
-                .thumbnailBorder(RoundedCornerShape(7.dp))
-                .background(palette.elevated),
-        )
-        Spacer(Modifier.width(16.dp))
+        Cover(song.artworkAt(ROW_ART_PX), Modifier.size(ROW_COVER))
+        Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            ExplicitSongTitle(
-                song = song,
-                style = MaterialTheme.typography.bodyLarge,
-                color = palette.onBackground,
-            )
+            SongTitle(song.title, song.isExplicit == true, MaterialTheme.typography.titleMedium, MaterialTheme.colorScheme.onBackground)
             Text(
                 text = song.artist,
                 style = MaterialTheme.typography.bodyMedium,
-                color = palette.onBackgroundVariant,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
         }
         Icon(
-            imageVector = Icons.Rounded.DragHandle,
+            imageVector = AppIcons.DragHandle,
             contentDescription = stringResource(R.string.drag_to_reorder),
-            tint = palette.onBackgroundVariant,
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier
                 .size(48.dp)
                 .padding(12.dp)

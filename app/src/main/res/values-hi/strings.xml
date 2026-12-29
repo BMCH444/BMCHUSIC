@@ -695,4 +695,7 @@
     <string name="lyrics_video_media_load_failed">चयनित पृष्ठभूमि मीडिया लोड नहीं हो सका</string>
     <string name="lyrics_video_export_too_short">निर्यात के लिए गाना कम से कम 3 सेकंड लंबा होना चाहिए</string>
     <string name="lyrics_video_no_media_selected">पहले फ़ोटो या वीडियो चुनें</string>
+    <string name="privacy_private">निजी</string>
+    <string name="privacy_unlisted">असूचीबद्ध</string>
+    <string name="privacy_public">सार्वजनिक</string>
 </resources>

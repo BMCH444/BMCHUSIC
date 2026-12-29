@@ -676,4 +676,7 @@
     <string name="lyrics_video_media_load_failed">選択した背景メディアを読み込めませんでした</string>
     <string name="lyrics_video_export_too_short">書き出しには曲が3秒以上である必要があります</string>
     <string name="lyrics_video_no_media_selected">先に写真または動画を選択してください</string>
+    <string name="privacy_private">非公開</string>
+    <string name="privacy_unlisted">限定公開</string>
+    <string name="privacy_public">公開</string>
 </resources>

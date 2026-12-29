@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Kunci saku aktif</string>
     <string name="lyrics_offset_per_song">Simpan khusus lagu ini saja</string>
     <string name="lyrics_offset_use_global">Menggunakan waktu global</string>
+    <string name="back">Kembali</string>
+    <string name="close">Tutup</string>
+    <string name="shuffle">Acak</string>
+    <string name="sleep_timer">Timer tidur</string>
+    <string name="translate">Terjemah</string>
+    <string name="lyrics_options">Opsi lirik</string>
+    <string name="songs">Lagu</string>
+    <string name="continue_listening">Lanjut mendengarkan</string>
+    <string name="search_all">Semua</string>
+    <string name="videos">Video</string>
+    <string name="top_result">Hasil teratas</string>
 </resources>

@@ -3,6 +3,7 @@ package com.music.bitchord
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.SongSort
 import com.music.bitchord.playback.contextEntryKey
+import com.music.bitchord.ui.inPageOrder
 import com.music.bitchord.ui.screens.matching
 import com.music.bitchord.ui.screens.sortedForDetail
 import org.junit.Assert.assertFalse

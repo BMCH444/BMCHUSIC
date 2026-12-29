@@ -3,6 +3,7 @@ package com.music.bitchord.ui.navigation
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateListOf
 import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.MoodGenre
 
 /**
  * A page pushed over the tabs: Settings and every page under it, and the
@@ -21,15 +22,11 @@ sealed interface AppRoute {
     /** A Library shelf's "Show all" — its own cards laid out again as a grid. */
     data class LibraryShowAll(val shelf: HomeShelf) : AppRoute
 
-    /**
-     * An artist page's "Show all" for one shelf. Not a page of its own: the
-     * artist page draws the shelf in place, so this only records that it is
-     * open — which is what lets an album opened from it come back to it.
-     */
+    /** An artist page's "Show all" for one shelf, by the page it is on. */
     data class ArtistShelf(val browseId: String, val shelf: HomeShelf) : AppRoute
 
-    /** Find Your Mood's Show all: every mood and activity, as a grid. */
-    data object Moods : AppRoute
+    /** The playlists of one mood or genre, from Search. */
+    data class Mood(val mood: MoodGenre) : AppRoute
 
     /** Saved local uncaught crash logs viewer. */
     data object CrashReports : AppRoute

@@ -670,4 +670,7 @@
     <string name="lyrics_video_media_load_failed">Seçilen arka plan medyası yüklenemedi</string>
     <string name="lyrics_video_export_too_short">Dışa aktarma için şarkı en az 3 saniye olmalıdır</string>
     <string name="lyrics_video_no_media_selected">Önce bir fotoğraf veya video seçin</string>
+    <string name="privacy_private">Gizli</string>
+    <string name="privacy_unlisted">Liste dışı</string>
+    <string name="privacy_public">Herkese açık</string>
 </resources>

@@ -154,7 +154,7 @@
     <string name="shelf_mixed_for_you">تشكيلات لك</string>
     <string name="shelf_new_releases">إصدارات جديدة</string>
     <string name="shelf_quick_picks">اختيارات سريعة</string>
-    <string name="shelf_recents">الأخيرة</string>
+    <string name="shelf_recents">سمعتها مؤخرًا</string>
     <string name="shelf_recommended_music_videos">مقاطع فيديو موسيقية مقترحة</string>
     <string name="shelf_shorts">مقاطع قصيرة</string>
     <string name="shelf_similar_to">مشابه لـ %1$s</string>
@@ -257,4 +257,15 @@
     <string name="pocket_lock_enabled">قفل اللمس مفعّل</string>
     <string name="lyrics_offset_per_song">حفظ لهذه الأغنية فقط</string>
     <string name="lyrics_offset_use_global">استخدام التوقيت العام</string>
+    <string name="back">رجوع</string>
+    <string name="close">إغلاق</string>
+    <string name="shuffle">تشغيل عشوائي</string>
+    <string name="sleep_timer">مؤقت النوم</string>
+    <string name="translate">ترجمة</string>
+    <string name="lyrics_options">خيارات الكلمات</string>
+    <string name="songs">الأغاني</string>
+    <string name="continue_listening">أكمل الاستماع</string>
+    <string name="search_all">الكل</string>
+    <string name="videos">الفيديوهات</string>
+    <string name="top_result">أفضل نتيجة</string>
 </resources>

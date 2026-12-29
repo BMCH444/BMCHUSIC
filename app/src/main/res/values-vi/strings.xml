@@ -603,4 +603,7 @@
     <string name="lyrics_video_media_load_failed">Không thể tải tệp nền đã chọn</string>
     <string name="lyrics_video_export_too_short">Bài hát phải dài ít nhất 3 giây để xuất video</string>
     <string name="lyrics_video_no_media_selected">Hãy chọn ảnh hoặc video trước</string>
+    <string name="privacy_private">Riêng tư</string>
+    <string name="privacy_unlisted">Không công khai</string>
+    <string name="privacy_public">Công khai</string>
 </resources>

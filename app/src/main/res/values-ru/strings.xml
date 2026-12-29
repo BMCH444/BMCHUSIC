@@ -722,4 +722,7 @@
     <string name="lyrics_video_media_load_failed">Не удалось загрузить выбранный фон</string>
     <string name="lyrics_video_export_too_short">Для экспорта трек должен быть длиннее 3 секунд</string>
     <string name="lyrics_video_no_media_selected">Сначала выберите фото или видео</string>
+    <string name="privacy_private">Закрытый</string>
+    <string name="privacy_unlisted">Доступ по ссылке</string>
+    <string name="privacy_public">Открытый</string>
 </resources>

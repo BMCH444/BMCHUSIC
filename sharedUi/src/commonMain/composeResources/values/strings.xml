@@ -257,4 +257,15 @@
     <string name="pocket_lock_enabled">Pocket lock active</string>
     <string name="lyrics_offset_per_song">Save for this song only</string>
     <string name="lyrics_offset_use_global">Using global timing</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="shuffle">Shuffle</string>
+    <string name="sleep_timer">Sleep timer</string>
+    <string name="translate">Translate</string>
+    <string name="lyrics_options">Lyrics options</string>
+    <string name="songs">Songs</string>
+    <string name="continue_listening">Continue listening</string>
+    <string name="search_all">All</string>
+    <string name="videos">Videos</string>
+    <string name="top_result">Top result</string>
 </resources>

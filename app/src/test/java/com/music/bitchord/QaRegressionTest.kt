@@ -1,9 +1,6 @@
 package com.music.bitchord
 
 import com.music.bitchord.data.stats.Backup
-import com.music.bitchord.ui.components.floatingBarDragDelta
-import com.music.bitchord.ui.components.floatingBarPillTranslationX
-import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,16 +17,6 @@ class QaRegressionTest {
         } else {
             File(projectRoot, "src/main/res")
         }
-    }
-
-    @Test
-    fun `floating bottom bar pill translation and drag delta respect RTL`() {
-        assertEquals(120f, floatingBarPillTranslationX(120f, isRtl = false), 0.001f)
-        assertEquals(-120f, floatingBarPillTranslationX(120f, isRtl = true), 0.001f)
-
-        // Swiping physically left (negative delta) moves start->end (positive tab progress) in RTL.
-        assertEquals(24f, floatingBarDragDelta(24f, isRtl = false), 0.001f)
-        assertEquals(24f, floatingBarDragDelta(-24f, isRtl = true), 0.001f)
     }
 
     @Test

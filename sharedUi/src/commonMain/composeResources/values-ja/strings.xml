@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">ポケットロック有効</string>
     <string name="lyrics_offset_per_song">この曲のみに保存</string>
     <string name="lyrics_offset_use_global">全体のタイミングを使用中</string>
+    <string name="back">戻る</string>
+    <string name="close">閉じる</string>
+    <string name="shuffle">シャッフル</string>
+    <string name="sleep_timer">スリープタイマー</string>
+    <string name="translate">翻訳</string>
+    <string name="lyrics_options">歌詞のオプション</string>
+    <string name="songs">曲</string>
+    <string name="continue_listening">続きを聴く</string>
+    <string name="search_all">すべて</string>
+    <string name="videos">動画</string>
+    <string name="top_result">上位の検索結果</string>
 </resources>

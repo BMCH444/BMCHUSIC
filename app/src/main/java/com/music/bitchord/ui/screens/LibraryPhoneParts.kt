@@ -1,84 +1,49 @@
 package com.music.bitchord.ui.screens
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.R
+import com.music.bitchord.data.DEVICE_PAGE
+import com.music.bitchord.data.DOWNLOADS_PAGE
+import com.music.bitchord.data.LocalPlaylist
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.download.SavedCollection
+import com.music.bitchord.ui.icons.AppIcons
 
-// The phone's halves of the shared Library page: its list of folders, what
-// sits on its "On device" shelf.
-
-/**
- * The phone's folders, drawn as a list at the top of the page: Downloads and
- * Local Music.
- */
 @Composable
 fun libraryLinks(): List<LibraryLink> {
-    fun link(title: String, subtitle: String, browseId: String, icon: ImageVector = deviceFolderIcon(browseId) ?: Icons.Rounded.Folder) = LibraryLink(
-        item = ShelfItem(
-            title = title,
-            subtitle = subtitle,
-            thumbnailUrl = null,
-            videoId = null,
-            browseId = browseId,
-        ),
-        icon = icon,
-    )
-    return listOfNotNull(
-        link(
-            stringResource(R.string.downloads),
-            stringResource(R.string.downloaded_songs),
-            "local:downloads",
-        ),
-        link(
-            stringResource(R.string.local_music),
-            stringResource(R.string.audio_files_on_device),
-            "local:all",
-        ),
+    fun link(title: String, subtitle: String, browseId: String, icon: ImageVector) =
+        LibraryLink(ShelfItem(title = title, subtitle = subtitle, thumbnailUrl = null, videoId = null, browseId = browseId), icon)
+    return listOf(
+        link(stringResource(R.string.downloads), stringResource(R.string.downloaded_songs), DOWNLOADS_PAGE, AppIcons.Download),
+        link(stringResource(R.string.local_music), stringResource(R.string.audio_files_on_device), DEVICE_PAGE, AppIcons.Folder),
     )
 }
 
-/**
- * The phone's "On device" shelf: the playlists and albums downloaded whole —
- * the same promise the folders above it make, here, now, without a network.
- * Nothing is truncated: the shelf is a row that scrolls, so "all of them"
- * costs nothing.
- */
+/** What lives on this phone and has a page of its own: albums saved whole, and playlists kept here. */
 @Composable
-fun libraryDeviceItems(downloadedReleases: List<SavedCollection>): List<ShelfItem> {
+fun libraryDeviceItems(
+    releases: List<SavedCollection>,
+    imported: List<LocalPlaylist>,
+): List<ShelfItem> {
     val downloadedPlaylist = stringResource(R.string.downloaded_playlist)
-    return downloadedReleases.map { release ->
+    return releases.map { release ->
         ShelfItem(
             title = release.title,
-            // The credit the release was downloaded with, because this is also
-            // what the page it opens bills itself by — see `headerLines`, which
-            // reads the kind and the owner back out of it. Saying "Downloaded
-            // playlist" here instead would make that header read "Downloaded
-            // playlist" over "PLAYLIST • 12 SONGS", and the shelf this card is on
-            // already says where it lives.
             subtitle = release.subtitle.ifBlank { if (release.playlist) downloadedPlaylist else "" },
             thumbnailUrl = release.thumbnailUrl,
             videoId = null,
             browseId = Downloads.pageIdFor(release.id),
         )
+    } + imported.map { playlist ->
+        ShelfItem(
+            title = playlist.title,
+            subtitle = stringResource(R.string.local_playlist_subtitle, playlist.songs.size),
+            thumbnailUrl = playlist.songs.firstOrNull { !it.thumbnailUrl.isNullOrBlank() }?.thumbnailUrl,
+            videoId = null,
+            browseId = playlist.browseId,
+        )
     }
 }
-
-/**
- * The glyph a device folder is drawn with — its row on the Library page, and
- * the placeholder cover its own page opens on. Null for anything that isn't
- * one of the folders.
- */
-fun deviceFolderIcon(browseId: String): ImageVector? = when (browseId) {
-    "local:downloads" -> Icons.Rounded.Download
-    "local:all" -> Icons.Rounded.Folder
-    else -> null
-}
-

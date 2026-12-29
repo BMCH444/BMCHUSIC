@@ -653,4 +653,7 @@
     <string name="lyrics_video_media_load_failed">Impossibile caricare il file di sfondo selezionato</string>
     <string name="lyrics_video_export_too_short">Il brano deve durare almeno 3 secondi per l’esportazione</string>
     <string name="lyrics_video_no_media_selected">Scegli prima una foto o un video</string>
+    <string name="privacy_private">Privata</string>
+    <string name="privacy_unlisted">Non in elenco</string>
+    <string name="privacy_public">Pubblica</string>
 </resources>

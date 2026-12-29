@@ -696,4 +696,7 @@
     <string name="lyrics_video_media_load_failed">לא ניתן לטעון את קובץ הרקע שנבחר</string>
     <string name="lyrics_video_export_too_short">השיר חייב להיות באורך 3 שניות לפחות לייצוא</string>
     <string name="lyrics_video_no_media_selected">בחר תמונה או וידאו תחילה</string>
+    <string name="privacy_private">פרטי</string>
+    <string name="privacy_unlisted">לא רשום</string>
+    <string name="privacy_public">ציבורי</string>
 </resources>

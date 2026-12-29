@@ -1,141 +1,34 @@
 package com.music.bitchord.ui.player
 
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.unit.IntSize
-import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.lyrics.LyricLine
-import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.LastPlayerScreen
-import com.music.bitchord.data.settings.LyricsFontSize
-import com.music.bitchord.data.settings.LyricsTextAlignment
-import com.music.bitchord.data.settings.PlayerTheme
-import com.music.bitchord.data.settings.MixBlend
-import com.music.bitchord.data.settings.MixTransitionView
-import com.music.bitchord.data.settings.TransitionWindow
-import com.music.bitchord.playback.AutoMixVisualState
-import dev.chrisbanes.haze.HazeState
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/**
- * Everything the player takes from the application it is drawn in.
- *
- * The player itself — its layout, its gestures, its animations, the lyric sheet
- * and the queue — is one piece of code for the phone and the desktop alike.
- * What differs is underneath it: where settings are kept, how a looping clip is
- * decoded, what an audio output is. Each
- * application answers those once, here, and installs its answer with
- * [PlayerPlatform.install] before the player is first drawn.
- */
+/** What the player needs from the app around it. Installed once, before the player is first drawn. */
 interface PlayerHost {
     val settings: PlayerSettingsSource
 
-    /** Optional in-process feed; platforms without AutoMix leave it absent. */
-    val autoMixVisualState: StateFlow<AutoMixVisualState?>? get() = null
+    suspend fun translateLyrics(trackId: String, lines: List<LyricLine>, targetLanguageTag: String): LyricsTranslationResult
 
-    /** Visual-only seek intent, before the scrubber dispatches its transport command. */
-    fun onAutoMixScrubIntent() = Unit
+    suspend fun romanizeLyrics(trackId: String, lines: List<LyricLine>, targetLanguageTag: String): LyricsRomanizationResult
 
-    /** Incoming layer only. [blur] is off for thumbnails, independently of the reveal. */
-    @Composable
-    fun autoMixIncomingReveal(
-        eased: () -> Float,
-        reducedMotion: () -> Boolean,
-        generation: Long,
-        blur: Boolean,
-    ): Modifier = Modifier.graphicsLayer { alpha = eased() }
-
-    val supportsAutoMixCanvas: Boolean get() = false
-
-
-    /** A Canvas already settled for [song], without a lookup. */
-    fun cachedCanvas(song: Song): CanvasArtwork? = null
-
-    /** Looks a Canvas up for [song]; null is the normal answer. */
-    suspend fun canvasFor(song: Song): CanvasArtwork? = null
-
-    /** The looping clip over the cover, decoded however this platform decodes video. */
-    @Composable
-    fun CanvasVideo(spec: CanvasVideoSpec, modifier: Modifier) {}
-
-    /** The system output level the player's volume bar drives, if it drives one. */
-    val volume: SystemVolume
-
-    /** The outputs the output drawer lists, the active one marked. */
-    @Composable
-    fun rememberAudioOutputs(): List<AudioOutputDevice>
-
-    /**
-     * Wraps opening the output drawer in whatever it needs first — on Android,
-     * the Bluetooth permission that lets it name headphones.
-     */
-    @Composable
-    fun rememberOutputPicker(onOpen: () -> Unit): () -> Unit
-
-    fun selectAudioOutput(id: Int?)
-
-    suspend fun translateLyrics(
-        trackId: String,
-        lines: List<LyricLine>,
-        targetLanguageTag: String,
-    ): LyricsTranslationResult
-
-    suspend fun romanizeLyrics(
-        trackId: String,
-        lines: List<LyricLine>,
-        targetLanguageTag: String,
-    ): LyricsRomanizationResult
-
-    /** A short, non-blocking notice — a Toast on the phone. */
+    /** A short, non-blocking notice. */
     fun showMessage(message: String)
-
-    /**
-     * The ⋯ menu's frost for the player's drawers and popups — see
-     * [PlayerFrost]. Null where the platform can't draw it, and the drawers
-     * fall back to the player's haze.
-     */
-    @Composable
-    fun rememberPlayerFrost(): PlayerFrost? = null
-
-    /**
-     * Whether lines can be put on a share card here. False hides the pick mode
-     * altogether rather than offering a mode with nowhere to put its result.
-     */
-    val lyricsShareAvailable: Boolean get() = false
-
-    /**
-     * The picked lines, drawn as a picture this platform can write out and send.
-     * Absent, and so never called, where [lyricsShareAvailable] is false.
-     */
-    @Composable
-    fun LyricsShareSheet(hazeState: HazeState, request: LyricsShareRequest, onDismiss: () -> Unit) = Unit
-
-    /** Whether local 9:16 BMCH Lyrics Video export is supported on this platform. */
-    val lyricsVideoExportAvailable: Boolean get() = false
-
-    /**
-     * Full BMCH Lyrics Video studio sheet: 30s segment selector, WYSIWYG 9:16
-     * preview, resolution/FPS configuration, and Media3 MP4 export.
-     */
-    @Composable
-    fun LyricsVideoExportSheet(
-        hazeState: HazeState,
-        request: LyricsVideoExportRequest,
-        onDismiss: () -> Unit,
-    ) = Unit
-
 }
 
-private val DefaultFalseFlow = MutableStateFlow(false)
-private val DefaultLyricsFontSizeFlow = MutableStateFlow(LyricsFontSize.DEFAULT)
-private val DefaultLyricsAlignmentFlow = MutableStateFlow(LyricsTextAlignment.AUTO)
-private val DefaultEmptyIntMapFlow = MutableStateFlow<Map<String, Int>>(emptyMap())
+/** The settings the player reads, named and typed as AppSettings has them. */
+interface PlayerSettingsSource {
+    val reduceAnimation: StateFlow<Boolean>
 
-/** Where the installed [PlayerHost] lives. */
+    /** A language code, or blank to follow the app's own. */
+    val translationLanguage: StateFlow<String>
+
+    /** How far each song's lyrics are shifted against the sound, by video id. */
+    val songLyricsOffsets: StateFlow<Map<String, Int>>
+
+    fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?)
+}
+
 object PlayerPlatform {
     @Volatile
     private var installed: PlayerHost? = null
@@ -148,108 +41,11 @@ object PlayerPlatform {
     }
 }
 
-/** The settings the player reads, named and typed as the phone's AppSettings has them. */
-interface PlayerSettingsSource {
-    val animatedCanvas: StateFlow<Boolean> get() = off
-    val fullBleedArtwork: StateFlow<Boolean>
-    val showTotalDuration: StateFlow<Boolean>
-    val hideSongStatus: StateFlow<Boolean>
-    /** Hides the lyrics preview strip on the main and mini player screens. */
-    val hideLyricsPreview: StateFlow<Boolean>
-    val showQueueHistory: StateFlow<Boolean>
-    val hideVolumeBar: StateFlow<Boolean>
-    /** Hide the device status bar while the player is up. Always false where there is none. */
-    val hideStatusBar: StateFlow<Boolean>
-    val lastPlayerScreen: StateFlow<LastPlayerScreen>
-    val playerTheme: StateFlow<PlayerTheme>
-    val lyricsBlur: StateFlow<Boolean>
-    /** Slowly orbit artwork colours behind full-screen lyrics. */
-    val animatedLyricsBackdrop: StateFlow<Boolean> get() = defaultAnimatedLyricsBackdrop
-    val lyricsOffsetMs: StateFlow<Int>
-    val lyricsSourceOrder: StateFlow<List<LyricsSource>>
-    val disableSpotifyCanvas: StateFlow<Boolean> get() = off
-    val prioritizeSpotifyCanvas: StateFlow<Boolean> get() = off
-    val reduceAnimation: StateFlow<Boolean>
-    val reduceDynamicBlur: StateFlow<Boolean>
-    /** Turns [LocalPlayerChrome] off: glyphs and text over the artwork in plain white. */
-    val disableBlendEffects: StateFlow<Boolean>
-    val smartFadeEnabled: StateFlow<Boolean> get() = off
-    val autoMixArtwork: StateFlow<AutoMixArtworkPreferences> get() = defaultAutoMixArtwork
-    /** True only while an analysed Automix transition is audibly mixing two tracks. */
-    val smartMixInProgress: StateFlow<Boolean> get() = off
-    /** The Automix blend in flight, for the scrubber's beat glow; null between blends. */
-    val smartMixBlend: StateFlow<MixBlend?> get() = nothing
-    /** The Automix blend in flight laid out for the mix popup; null between blends. */
-    val smartMixView: StateFlow<MixTransitionView?> get() = nothing
-    /** Progress through [smartMixView]'s blend, 0..1. */
-    val smartMixProgress: StateFlow<Float> get() = zero
-    /** The next transition as planned, while the mix popup is open between blends; null otherwise. */
-    val smartMixPreview: StateFlow<MixTransitionView?> get() = nothing
-    val smartTransitionWindow: StateFlow<TransitionWindow?> get() = nothing
-    val spotifyCanvasAutoHide: StateFlow<Boolean> get() = off
-    val syncedLyrics: StateFlow<Boolean>
-    val translationLanguage: StateFlow<String>
-    val showDirectQueueControls: StateFlow<Boolean> get() = DefaultFalseFlow
-    val lyricsFontSize: StateFlow<LyricsFontSize> get() = DefaultLyricsFontSizeFlow
-    val lyricsTextAlignment: StateFlow<LyricsTextAlignment> get() = DefaultLyricsAlignmentFlow
-    val songLyricsOffsets: StateFlow<Map<String, Int>> get() = DefaultEmptyIntMapFlow
-    val ecoMode: StateFlow<Boolean> get() = DefaultFalseFlow
-
-    fun setLastPlayerScreen(value: LastPlayerScreen)
-    fun setLyricsOffsetMs(value: Int)
-    fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?) = Unit
-    fun setLyricsFontSize(value: LyricsFontSize) = Unit
-    fun setLyricsTextAlignment(value: LyricsTextAlignment) = Unit
-    /** Whether the mix popup is up, so the host lays out [smartMixPreview] for it. */
-    fun setMixViewOpen(open: Boolean) = Unit
-}
-
-/** The player's name for the installed host's settings, read where AppSettings used to be. */
 internal val PlayerSettings: PlayerSettingsSource
     get() = PlayerPlatform.host.settings
 
-private val defaultAutoMixArtwork: StateFlow<AutoMixArtworkPreferences> = MutableStateFlow(AutoMixArtworkPreferences())
-
-private val off: StateFlow<Boolean> = MutableStateFlow(false)
-private val zero: StateFlow<Float> = MutableStateFlow(0f)
-private val nothing: StateFlow<Nothing?> = MutableStateFlow(null)
-private val defaultAnimatedLyricsBackdrop: StateFlow<Boolean> = MutableStateFlow(true)
-
-/** The lyric offset sheet's range, in milliseconds either way. */
-const val MIN_LYRICS_OFFSET_MS = -5_000
+/** How far lyrics can be shifted, in milliseconds either way. */
 const val MAX_LYRICS_OFFSET_MS = 5_000
-
-/** A system output level, 0..1, and the means to set it. */
-interface SystemVolume {
-    /** The level as the system reports it, following hardware keys and other apps. */
-    val level: StateFlow<Float>
-    fun set(level: Float)
-
-    /**
-     * Reads the level again. Android keeps one media volume per output and
-     * swaps which is in force on a route change without announcing it.
-     */
-    fun refresh()
-}
-
-enum class AudioOutputKind { PHONE, WIRED, USB, BLUETOOTH, HDMI, OTHER }
-
-data class AudioOutputDevice(
-    val id: Int,
-    /** Blank for a device with no name of its own; the drawer supplies one. */
-    val name: String,
-    val kind: AudioOutputKind,
-    val isActive: Boolean = false,
-    /**
-     * What shape of thing a [AudioOutputKind.BLUETOOTH] device is. Buds and
-     * speakers connect as the same A2DP sink, so this is worked out from the
-     * device's name and class — and [BluetoothForm.UNKNOWN] wherever neither
-     * says, rather than a guess drawn as fact.
-     */
-    val form: BluetoothForm = BluetoothForm.UNKNOWN,
-)
-
-enum class BluetoothForm { UNKNOWN, BUDS, HEADPHONES, SPEAKER, CAR }
 
 sealed interface LyricsTranslationResult {
     data class Translated(val lines: List<LyricLine>) : LyricsTranslationResult
@@ -263,143 +59,20 @@ sealed interface LyricsRomanizationResult {
     data object Unavailable : LyricsRomanizationResult
 }
 
-/** How a clip fills the bounds supplied by its caller. */
-enum class CanvasContentMode {
-    CROP,
-    FIT_PORTRAIT,
-}
-
-/** Everything [CanvasArtworkPlayer] is asked, handed to the platform's decoder as one value. */
-class CanvasVideoSpec(
-    val canvas: CanvasArtwork,
-    val isPlaying: Boolean,
-    val contentMode: CanvasContentMode,
-    val alignPortraitTop: Boolean,
-    val onAspectRatioChanged: (Float) -> Unit,
-    val portraitRevealBounds: IntSize,
-    val presentationAlpha: () -> Float,
-    val onRenderedChanged: (Boolean) -> Unit,
-    val onFrameCaptured: (ImageBitmap) -> Unit,
-    val refreshFrameEveryMs: Long?,
-    val frameCapturePx: Int,
-    val onCoverChanged: (Float) -> Unit,
-    val bottomFade: Float,
-    val bottomFadeEndPx: Float?,
-    val pausedForTransition: Boolean,
-    val resumeDelayMs: Long,
-    val startPositionMs: Long,
-    val revealInstantly: Boolean,
-    val captureStill: Boolean,
-    val onStillCaptured: (ImageBitmap?, Long) -> Unit,
-    val onResumed: () -> Unit,
-    val nowPlaying: Boolean = false,
-    val organicReveal: CanvasOrganicReveal? = null,
+/** A song and its words, handed over to be made into a short vertical or square clip. */
+data class LyricsVideoExportRequest(
+    val song: Song,
+    val artworkUrl: String?,
+    val durationMs: Long,
+    val lines: List<LyricLine>,
+    val translatedLines: List<LyricLine>? = null,
+    val initialPositionMs: Long = 0L,
+    val lyricsOffsetMs: Int = 0,
 )
 
-/** Audio-clock coverage, independent of the video slot's presentation alpha. */
-class CanvasOrganicReveal(
-    val generation: Long,
-    val progress: () -> Float,
-    val allowSpatialMask: Boolean,
-    val outgoingStill: CanvasStillRevealTarget? = null,
-)
-
-/** The still sleeve's full-width, top-aligned bounds in the outgoing view's pixels. */
-class CanvasStillRevealTarget(
-    val bounds: IntSize,
-    val bottomFade: Float,
-    val presentationAlpha: () -> Float,
-)
-
-/**
- * The looping video that plays over a track's cover art — see
- * [PlayerHost.CanvasVideo] for the decoder behind it on each platform.
- */
-@Composable
-fun CanvasArtworkPlayer(
-    canvas: CanvasArtwork,
-    isPlaying: Boolean,
-    modifier: Modifier = Modifier,
-    contentMode: CanvasContentMode = CanvasContentMode.CROP,
-    alignPortraitTop: Boolean = false,
-    onAspectRatioChanged: (Float) -> Unit = {},
-    portraitRevealBounds: IntSize = IntSize.Zero,
-    presentationAlpha: () -> Float = { 1f },
-    onRenderedChanged: (Boolean) -> Unit = {},
-    onFrameCaptured: (ImageBitmap) -> Unit = {},
-    refreshFrameEveryMs: Long? = null,
-    /**
-     * 0 for no frames at all, which saves a main-thread readback on each
-     * fade-in: only a caller that takes [onFrameCaptured] asks for a size.
-     */
-    frameCapturePx: Int = 0,
-    onCoverChanged: (Float) -> Unit = {},
-    bottomFade: Float = 0f,
-    bottomFadeEndPx: Float? = null,
-    pausedForTransition: Boolean = false,
-    /** How long the clip holds still after [pausedForTransition] lifts before it plays on. */
-    resumeDelayMs: Long = 0L,
-    /** Where in the clip to start — a still's position, so its first frame is that still. */
-    startPositionMs: Long = 0L,
-    /** Shows the first frame at once rather than fading it in: there is a still under it that it matches. */
-    revealInstantly: Boolean = false,
-    /**
-     * Asks for the frame on screen, once each time this turns true, through
-     * [onStillCaptured] with the position it was taken at — null if it could
-     * not be read. Only while [pausedForTransition], so the frame holds still.
-     */
-    captureStill: Boolean = false,
-    onStillCaptured: (ImageBitmap?, Long) -> Unit = { _, _ -> },
-    /** The clip has moved on from the frame it was last captured or started at. */
-    onResumed: () -> Unit = {},
-    nowPlaying: Boolean = false,
-    /** Optional spatial reveal for a compatible incoming slot. */
-    organicReveal: CanvasOrganicReveal? = null,
-) {
-    PlayerPlatform.host.CanvasVideo(
-        CanvasVideoSpec(
-            canvas = canvas,
-            isPlaying = isPlaying,
-            contentMode = contentMode,
-            alignPortraitTop = alignPortraitTop,
-            onAspectRatioChanged = onAspectRatioChanged,
-            portraitRevealBounds = portraitRevealBounds,
-            presentationAlpha = presentationAlpha,
-            onRenderedChanged = onRenderedChanged,
-            onFrameCaptured = onFrameCaptured,
-            refreshFrameEveryMs = refreshFrameEveryMs,
-            frameCapturePx = frameCapturePx,
-            onCoverChanged = onCoverChanged,
-            bottomFade = bottomFade,
-            bottomFadeEndPx = bottomFadeEndPx,
-            pausedForTransition = pausedForTransition,
-            resumeDelayMs = resumeDelayMs,
-            startPositionMs = startPositionMs,
-            revealInstantly = revealInstantly,
-            captureStill = captureStill,
-            onStillCaptured = onStillCaptured,
-            onResumed = onResumed,
-            nowPlaying = nowPlaying,
-            organicReveal = organicReveal,
-        ),
-        modifier,
-    )
-}
-
-/** The longest edge of a frame handed to [CanvasArtworkPlayer]'s onFrameCaptured. */
-const val CANVAS_FRAME_CAPTURE_PX = 128
-
-/** Media3's repeat modes, by value, so the transport can speak them without Media3. */
+/** Media3's repeat modes, by value, so the player can speak them without Media3. */
 object RepeatModes {
     const val OFF = 0
     const val ONE = 1
     const val ALL = 2
 }
-
-@Composable
-internal fun rememberAudioOutputs(): List<AudioOutputDevice> = PlayerPlatform.host.rememberAudioOutputs()
-
-@Composable
-internal fun rememberOutputPicker(onOpen: () -> Unit): () -> Unit =
-    PlayerPlatform.host.rememberOutputPicker(onOpen)
-

@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">נעילת כיס פעילה</string>
     <string name="lyrics_offset_per_song">שמור לשיר זה בלבד</string>
     <string name="lyrics_offset_use_global">משתמש בתזמון הגלובלי</string>
+    <string name="back">חזרה</string>
+    <string name="close">סגירה</string>
+    <string name="shuffle">ערבוב</string>
+    <string name="sleep_timer">טיימר שינה</string>
+    <string name="translate">תרגום</string>
+    <string name="lyrics_options">אפשרויות מילים</string>
+    <string name="songs">שירים</string>
+    <string name="continue_listening">להמשיך להאזין</string>
+    <string name="search_all">הכול</string>
+    <string name="videos">סרטונים</string>
+    <string name="top_result">התוצאה המובילה</string>
 </resources>

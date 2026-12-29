@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Cep kilidi etkin</string>
     <string name="lyrics_offset_per_song">Yalnızca bu şarkı için kaydet</string>
     <string name="lyrics_offset_use_global">Genel zamanlama kullanılıyor</string>
+    <string name="back">Geri</string>
+    <string name="close">Kapat</string>
+    <string name="shuffle">Karışık</string>
+    <string name="sleep_timer">Uyku zamanlayıcısı</string>
+    <string name="translate">Çevir</string>
+    <string name="lyrics_options">Söz seçenekleri</string>
+    <string name="songs">Şarkılar</string>
+    <string name="continue_listening">Dinlemeye devam et</string>
+    <string name="search_all">Tümü</string>
+    <string name="videos">Videolar</string>
+    <string name="top_result">En iyi sonuç</string>
 </resources>

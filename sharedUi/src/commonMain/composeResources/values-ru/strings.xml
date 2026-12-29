@@ -180,4 +180,15 @@
     <string name="pocket_lock_enabled">Карманная блокировка включена</string>
     <string name="lyrics_offset_per_song">Сохранить только для этого трека</string>
     <string name="lyrics_offset_use_global">Используется общий сдвиг</string>
+    <string name="back">Назад</string>
+    <string name="close">Закрыть</string>
+    <string name="shuffle">Перемешать</string>
+    <string name="sleep_timer">Таймер сна</string>
+    <string name="translate">Перевод</string>
+    <string name="lyrics_options">Параметры текста</string>
+    <string name="songs">Песни</string>
+    <string name="continue_listening">Продолжить</string>
+    <string name="search_all">Все</string>
+    <string name="videos">Видео</string>
+    <string name="top_result">Лучший результат</string>
 </resources>

@@ -676,4 +676,7 @@
     <string name="lyrics_video_media_load_failed">無法載入所選的背景媒體</string>
     <string name="lyrics_video_export_too_short">歌曲長度必須至少 3 秒才能匯出</string>
     <string name="lyrics_video_no_media_selected">請先選擇照片或影片</string>
+    <string name="privacy_private">私人</string>
+    <string name="privacy_unlisted">不公開</string>
+    <string name="privacy_public">公開</string>
 </resources>

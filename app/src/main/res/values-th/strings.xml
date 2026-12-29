@@ -651,4 +651,7 @@
     <string name="lyrics_video_media_load_failed">ไม่สามารถโหลดสื่อพื้นหลังที่เลือกได้</string>
     <string name="lyrics_video_export_too_short">เพลงต้องมีความยาวอย่างน้อย 3 วินาทีเพื่อส่งออก</string>
     <string name="lyrics_video_no_media_selected">เลือกรูปภาพหรือวิดีโอก่อน</string>
+    <string name="privacy_private">ส่วนตัว</string>
+    <string name="privacy_unlisted">ไม่เป็นสาธารณะ</string>
+    <string name="privacy_public">สาธารณะ</string>
 </resources>

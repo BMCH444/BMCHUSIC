@@ -1,7 +1,6 @@
 package com.music.bitchord.ui.screens
 
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,16 +9,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,14 +65,17 @@ import com.music.bitchord.sharedui.resources.search_library_no_results
 import com.music.bitchord.sharedui.resources.songs
 import com.music.bitchord.sharedui.resources.top_result
 import com.music.bitchord.sharedui.resources.videos
-import com.music.bitchord.ui.components.ChoiceBar
+import com.music.bitchord.ui.components.ChipRow
 import com.music.bitchord.ui.components.MediaRow
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
+import com.music.bitchord.ui.components.PANE_GUTTER
+import com.music.bitchord.ui.components.PanePart
 import com.music.bitchord.ui.components.SearchField
 import com.music.bitchord.ui.components.SectionHeader
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.cardText
+import com.music.bitchord.ui.components.paneSlice
 import com.music.bitchord.ui.components.songListSkeleton
 import com.music.bitchord.ui.icons.AppIcons
 import org.jetbrains.compose.resources.StringResource
@@ -149,7 +147,7 @@ fun SearchScreen(
     val typing = ui.suggestions.isNotEmpty() && !ui.onDevice
     LoadMoreAtEnd(listState, ui.results is UiState.Success && !ui.onDevice && !ui.loadingMore && !typing, actions.loadMore)
 
-    Column(modifier.fillMaxSize().statusBarsPadding()) {
+    Column(modifier.fillMaxSize()) {
         SearchField(
             query = ui.query,
             onQueryChange = actions.changeQuery,
@@ -159,15 +157,19 @@ fun SearchScreen(
             onSubmit = actions.submit,
         )
         if (ui.query.isEmpty()) {
-            ChoiceBar(
-                options = listOf("YouTube Music", stringResource(Res.string.on_device)),
+            ChipRow(
+                labels = listOf("YouTube Music", stringResource(Res.string.on_device)),
                 selected = if (ui.onDevice) 1 else 0,
                 onSelect = { actions.searchDevice(it == 1) },
-                modifier = Modifier.padding(horizontal = PAGE_GUTTER).padding(bottom = 4.dp),
+                modifier = Modifier.padding(bottom = 4.dp),
             )
         } else if (ui.results != null && !typing && !ui.onDevice) {
             // Left up over an empty or a failed answer too: it is the way out of one.
-            FilterRow(ui.filter, actions.changeFilter)
+            ChipRow(
+                labels = SearchFilter.entries.map { stringResource(it.title) },
+                selected = ui.filter.ordinal,
+                onSelect = { actions.changeFilter(SearchFilter.entries[it]) },
+            )
         }
         LazyColumn(Modifier.weight(1f).fillMaxWidth(), listState, contentPadding) {
             when {
@@ -215,26 +217,6 @@ private val SearchFilter.title: StringResource
         SearchFilter.LIBRARY -> Res.string.library
     }
 
-@Composable
-private fun FilterRow(selected: SearchFilter, onSelect: (SearchFilter) -> Unit) {
-    LazyRow(contentPadding = PaddingValues(horizontal = PAGE_GUTTER), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(SearchFilter.entries) { filter ->
-            FilterChip(
-                selected = filter == selected,
-                onClick = { onSelect(filter) },
-                label = { Text(stringResource(filter.title)) },
-                shape = MaterialTheme.shapes.small,
-                border = null,
-                colors = FilterChipDefaults.filterChipColors(
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = MaterialTheme.colorScheme.onPrimary,
-                ),
-            )
-        }
-    }
-}
-
 private class SearchSection(val title: StringResource?, val rows: List<SearchResult>)
 
 /** An unfiltered search answers with every kind at once, so it is sorted into kinds. */
@@ -266,7 +248,7 @@ private fun LazyListScope.results(
     isPlaying: Boolean,
 ) {
     val isCurrent = playingRowMatcher(rows.mapNotNull { it.song }, currentSong)
-    itemsIndexed(rows, key = { index, row -> "$keyPrefix:$index:${row.song?.videoId ?: (row as SearchResult.Browse).item.browseId}" }) { _, row ->
+    itemsIndexed(rows, key = { index, row -> "$keyPrefix:$index:${row.song?.videoId ?: (row as SearchResult.Browse).item.browseId}" }) { index, row ->
         val song = row.song
         if (song != null) {
             SongRow(
@@ -276,6 +258,7 @@ private fun LazyListScope.results(
                 onSwipeToQueue = { actions.queueSong(song) },
                 isCurrent = isCurrent(song),
                 isPlaying = isPlaying && isCurrent(song),
+                pane = PanePart.of(index, rows.size),
             )
         } else {
             val item = (row as SearchResult.Browse).item
@@ -285,6 +268,8 @@ private fun LazyListScope.results(
                 subtitle = cardText(item.subtitle),
                 thumbnailUrl = item.thumbnailUrl.artworkAt(ROW_ART_PX),
                 onClick = { actions.openItem(item) },
+                modifier = Modifier.paneSlice(PanePart.of(index, rows.size)),
+                gutter = PANE_GUTTER,
                 onLongPress = { actions.openItemMenu(item) }.takeIf { !artist },
                 onMore = { actions.openItemMenu(item) }.takeIf { !artist },
                 coverShape = if (artist) CircleShape else MaterialTheme.shapes.small,
@@ -310,6 +295,7 @@ private fun LazyListScope.deviceResults(ui: SearchUi, actions: SearchActions, cu
                     onSwipeToQueue = { actions.queueSong(song) },
                     isCurrent = isCurrent(song),
                     isPlaying = isPlaying && isCurrent(song),
+                    pane = PanePart.of(index, songs.size),
                 )
             }
         }
@@ -351,8 +337,10 @@ private fun LazyListScope.history(history: List<SearchHistoryEntity>, actions: S
             TextButton(onClick = actions.clearHistory) { Text(stringResource(Res.string.clear)) }
         }
     }
-    items(history, key = { "history:${it.id}" }) { entry ->
+    itemsIndexed(history, key = { _, entry -> "history:${entry.id}" }) { index, entry ->
         MediaRow(
+            modifier = Modifier.paneSlice(PanePart.of(index, history.size)),
+            gutter = PANE_GUTTER,
             title = entry.title,
             subtitle = cardText(entry.subtitle),
             thumbnailUrl = entry.artworkUrl.artworkAt(ROW_ART_PX),

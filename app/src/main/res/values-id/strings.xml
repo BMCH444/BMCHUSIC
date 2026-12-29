@@ -8,7 +8,6 @@
     <string name="library">Perpustakaan</string>
     <string name="home">Beranda</string>
     <string name="play">Putar</string>
-    <string name="listen_now">Dengarkan Sekarang</string>
     <string name="downloads">Unduhan</string>
     <string name="downloaded_songs">Lagu yang diunduh</string>
     <string name="local_music">Musik Lokal</string>
@@ -329,7 +328,6 @@
     <string name="sort_default">Urutan default</string>
     <string name="sort_track_number">Nomor trek</string>
 
-    <string name="sort_library">Urutkan</string>
 
     <string name="sort_songs">Urutkan lagu</string>
 
@@ -474,4 +472,7 @@
     <string name="export_succeeded">Setelan diekspor</string>
     <string name="import_succeeded">Setelan diimpor</string>
     <string name="playlist_not_created">Playlist tidak dibuat. Coba lagi.</string>
+    <string name="good_morning">Selamat pagi</string>
+    <string name="good_afternoon">Selamat siang</string>
+    <string name="good_evening">Selamat malam</string>
 </resources>

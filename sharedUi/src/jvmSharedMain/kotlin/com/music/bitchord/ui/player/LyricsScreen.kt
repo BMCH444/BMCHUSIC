@@ -23,12 +23,13 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -64,6 +66,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.lyrics.LyricAlignment
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.isGeniusSectionHeader
+import com.music.bitchord.data.model.ROW_ART_PX
+import com.music.bitchord.data.model.Song
+import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.playback.PlaybackPosition
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.close_lyrics
@@ -71,19 +76,20 @@ import com.music.bitchord.sharedui.resources.lyrics_by
 import com.music.bitchord.sharedui.resources.lyrics_options
 import com.music.bitchord.sharedui.resources.lyrics_saved_with_download
 import com.music.bitchord.sharedui.resources.no_lyrics_for_track
-import com.music.bitchord.sharedui.resources.pause
 import com.music.bitchord.sharedui.resources.play
 import com.music.bitchord.sharedui.resources.translate
+import com.music.bitchord.ui.components.Cover
 import com.music.bitchord.ui.components.faded
 import com.music.bitchord.ui.components.fadedLayer
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
-import com.music.bitchord.ui.theme.Dusk
+import com.music.bitchord.ui.theme.Ice
+import com.music.bitchord.ui.theme.glass
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
-/** The words, following the voice, on night blue. */
+/** The words, following the voice. */
 @Composable
 internal fun LyricsPage(
     state: NowPlaying,
@@ -97,38 +103,35 @@ internal fun LyricsPage(
     var optionsOpen by remember { mutableStateOf(false) }
     KeepScreenOn(state.isPlaying)
 
-    Surface(color = Dusk.Night, contentColor = Color.White, modifier = Modifier.fillMaxSize()) {
+    Column(
+        Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        LyricsTopBar(song, extrasUi, hasLyrics = !lyrics.lines.isNullOrEmpty(), onBack = onBack)
+        Box(Modifier.weight(1f).widthIn(max = 720.dp).fillMaxWidth()) {
+            val lines = lyrics.lines
+            when {
+                !lines.isNullOrEmpty() -> LyricLines(state, position, lines, extrasUi.extras.lines, actions.seekTo)
+                lyrics.unavailable -> Text(
+                    stringResource(Res.string.no_lyrics_for_track),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Ice.NightMuted,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.align(Alignment.Center).padding(32.dp),
+                )
+                else -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Ice.NightMuted)
+            }
+        }
+        LyricsCaption(lyrics) { optionsOpen = true }
         Column(
-            Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Modifier
+                .widthIn(max = 600.dp)
+                .padding(start = 14.dp, end = 14.dp, top = 4.dp, bottom = 12.dp)
+                .glass(RoundedCornerShape(30.dp))
+                .padding(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 12.dp),
         ) {
-            LyricsTopBar(song.title, extrasUi, hasLyrics = !lyrics.lines.isNullOrEmpty(), onBack = onBack)
-            Box(Modifier.weight(1f).widthIn(max = 720.dp).fillMaxWidth()) {
-                val lines = lyrics.lines
-                when {
-                    !lines.isNullOrEmpty() -> LyricLines(state, position, lines, extrasUi.extras.lines, actions.seekTo)
-                    lyrics.unavailable -> Text(
-                        stringResource(Res.string.no_lyrics_for_track),
-                        style = MaterialTheme.typography.titleMedium,
-                        color = Dusk.NightMuted,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.align(Alignment.Center).padding(32.dp),
-                    )
-                    else -> CircularProgressIndicator(Modifier.align(Alignment.Center), color = Dusk.NightMuted)
-                }
-            }
-            Column(Modifier.widthIn(max = 560.dp).padding(horizontal = 28.dp)) {
-                LyricsCaption(lyrics) { optionsOpen = true }
-                SeekSection(state, position, actions, Color.White, middle = {
-                    IconButton(onClick = actions.playPause) {
-                        Icon(
-                            if (state.isPlaying) AppIcons.Pause else AppIcons.Play,
-                            stringResource(if (state.isPlaying) Res.string.pause else Res.string.play),
-                            Modifier.size(30.dp),
-                        )
-                    }
-                })
-            }
+            SeekSection(state, position, actions)
+            Transport(state, actions, big = 58.dp)
         }
     }
     if (optionsOpen) {
@@ -144,48 +147,36 @@ internal fun LyricsPage(
 }
 
 @Composable
-private fun LyricsTopBar(title: String, extrasUi: LyricExtrasUi, hasLyrics: Boolean, onBack: () -> Unit) {
+private fun LyricsTopBar(song: Song, extrasUi: LyricExtrasUi, hasLyrics: Boolean, onBack: () -> Unit) {
     val haptics = rememberHaptics()
+    val glass = MaterialTheme.glass
     val on = extrasUi.extras.shown == LyricExtra.TRANSLATION
-    val loading = extrasUi.extras.loading == LyricExtra.TRANSLATION
-    Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.widthIn(min = PILL_WIDTH)) {
-            IconButton(onClick = onBack) {
-                Icon(AppIcons.ChevronDown, stringResource(Res.string.close_lyrics), Modifier.size(30.dp))
+    val ink = if (on) glass.onButton else Color.White
+    Row(Modifier.fillMaxWidth().height(68.dp).padding(start = 18.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Cover(song.artworkAt(ROW_ART_PX), Modifier.size(46.dp), MaterialTheme.shapes.small)
+        Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+            Text(song.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(song.artist, style = MaterialTheme.typography.bodySmall, color = Ice.NightMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        if (hasLyrics) {
+            Row(
+                Modifier
+                    .then(if (on) Modifier.clip(CircleShape).background(glass.button) else Modifier.glass(CircleShape))
+                    .toggleable(on, role = Role.Switch) { haptics.play(Haptic.Tap); extrasUi.toggleTranslation() }
+                    .heightIn(min = 36.dp)
+                    .padding(horizontal = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (extrasUi.extras.loading == LyricExtra.TRANSLATION) CircularProgressIndicator(Modifier.size(14.dp), color = ink, strokeWidth = 2.dp)
+                Text(stringResource(Res.string.translate), style = MaterialTheme.typography.labelLarge, color = ink, maxLines = 1)
             }
         }
-        Text(
-            title,
-            style = MaterialTheme.typography.titleSmall,
-            color = Dusk.Haze,
-            textAlign = TextAlign.Center,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
-        )
-        Box(Modifier.widthIn(min = PILL_WIDTH), contentAlignment = Alignment.CenterEnd) {
-            if (hasLyrics) {
-                Surface(
-                    onClick = { haptics.play(Haptic.Tap); extrasUi.toggleTranslation() },
-                    shape = CircleShape,
-                    color = if (on) Dusk.Haze else Color.White.copy(alpha = 0.12f),
-                    contentColor = if (on) Dusk.Night else Color.White,
-                ) {
-                    Row(
-                        Modifier.heightIn(min = 34.dp).padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        if (loading) CircularProgressIndicator(Modifier.size(14.dp), color = Color.White, strokeWidth = 2.dp)
-                        Text(stringResource(Res.string.translate), style = MaterialTheme.typography.labelLarge, maxLines = 1)
-                    }
-                }
-            }
+        IconButton(onClick = onBack) {
+            Icon(AppIcons.ChevronDown, stringResource(Res.string.close_lyrics), Modifier.size(30.dp))
         }
     }
 }
-
-private val PILL_WIDTH = 76.dp
 
 /** Whose words these are. It is also the way into everything that can be changed about them. */
 @Composable
@@ -201,11 +192,11 @@ private fun LyricsCaption(lyrics: PlayerLyrics, onOpen: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        Icon(AppIcons.Sliders, contentDescription = stringResource(Res.string.lyrics_options), tint = Dusk.NightMuted, modifier = Modifier.size(18.dp))
+        Icon(AppIcons.Sliders, contentDescription = stringResource(Res.string.lyrics_options), tint = Ice.NightMuted, modifier = Modifier.size(18.dp))
         Text(
             text ?: stringResource(Res.string.lyrics_options),
             style = MaterialTheme.typography.labelMedium,
-            color = Dusk.NightMuted,
+            color = Ice.NightMuted,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -283,7 +274,7 @@ private fun LyricRow(line: LyricLine, extra: String?, sung: Boolean, timed: Bool
     // Laid out at one size and scaled, so a line lighting up never moves the ones around it.
     val scale by animateFloatAsState(if (sung && timed) 1f else RESTING_SCALE, label = "lyricScale")
     val lit = sung && !header
-    val color by animateColorAsState(if (lit) Color.White else Dusk.NightMuted, label = "lyricColor")
+    val color by animateColorAsState(if (lit) Color.White else Ice.NightMuted, label = "lyricColor")
     val fade by animateFloatAsState(if (lit) 1f else RESTING_ALPHA, label = "lyricFade")
     val rtl = remember(line.text) { isRtl(line.text) }
     val atEnd = line.alignment == LyricAlignment.End
@@ -298,9 +289,9 @@ private fun LyricRow(line: LyricLine, extra: String?, sung: Boolean, timed: Bool
             },
     ) {
         val style = MaterialTheme.typography.headlineSmall.copy(
-            fontSize = if (header) 16.sp else 25.sp,
-            lineHeight = if (header) 24.sp else 36.sp,
-            fontWeight = if (header) FontWeight.Medium else FontWeight.SemiBold,
+            fontSize = if (header) 16.sp else 27.sp,
+            lineHeight = if (header) 24.sp else 40.sp,
+            fontWeight = if (header) FontWeight.Medium else FontWeight.Bold,
             textAlign = align,
             textDirection = TextDirection.Content,
         )
@@ -316,7 +307,7 @@ private fun LyricRow(line: LyricLine, extra: String?, sung: Boolean, timed: Bool
             Text(
                 extra,
                 style = MaterialTheme.typography.bodyLarge.copy(textAlign = align, textDirection = TextDirection.Content),
-                color = if (sung) Dusk.Haze else Dusk.NightMuted,
+                color = if (sung) Ice.Glow else Ice.NightMuted,
                 modifier = Modifier.fillMaxWidth().padding(top = 2.dp).faded(if (sung) 1f else RESTING_ALPHA),
             )
         }

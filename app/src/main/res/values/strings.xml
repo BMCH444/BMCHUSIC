@@ -8,7 +8,6 @@
     <string name="library">Library</string>
     <string name="home">Home</string>
     <string name="play">Play</string>
-    <string name="listen_now">Listen Now</string>
     <string name="downloads">Downloads</string>
     <string name="downloaded_songs">Downloaded songs</string>
     <string name="local_music">Local Music</string>
@@ -284,7 +283,6 @@
     <string name="sort_date_modified">Date modified (newest first)</string>
     <string name="sort_default">Default order</string>
     <string name="sort_track_number">Track number</string>
-    <string name="sort_library">Sort</string>
     <string name="sort_songs">Sort songs</string>
     <string name="use_all_audio_folders">Use all audio folders</string>
     <string name="album">album</string>
@@ -439,4 +437,7 @@
     <string name="export_succeeded">Settings exported</string>
     <string name="import_succeeded">Settings imported</string>
     <string name="playlist_not_created">The playlist wasn’t created. Try again.</string>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
 </resources>

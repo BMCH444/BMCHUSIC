@@ -100,8 +100,12 @@
     <string name="translate">แปล</string>
     <string name="lyrics_options">ตัวเลือกเนื้อเพลง</string>
     <string name="songs">เพลง</string>
-    <string name="continue_listening">ฟังต่อ</string>
     <string name="search_all">ทั้งหมด</string>
     <string name="videos">วิดีโอ</string>
     <string name="top_result">ผลลัพธ์ยอดนิยม</string>
+    <string name="download">ดาวน์โหลด</string>
+    <string name="share">แชร์</string>
+    <string name="account_and_settings">บัญชีและการตั้งค่า</string>
+    <string name="show_as_grid">แสดงเป็นภาพปก</string>
+    <string name="show_as_list">แสดงเป็นรายการ</string>
 </resources>

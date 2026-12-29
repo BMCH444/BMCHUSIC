@@ -121,10 +121,10 @@ class AppNavigatorTest {
 
     @Test
     fun showAllIsARouteLikeAnyOther() {
-        navigator.push(AppRoute.LibraryShowAll(HomeShelf("Playlists", emptyList())))
-        assertTrue(navigator.visibleRoute() is AppRoute.LibraryShowAll)
+        navigator.push(AppRoute.ArtistShelf("UC1", HomeShelf("Playlists", emptyList())))
+        assertTrue(navigator.visibleRoute() is AppRoute.ArtistShelf)
         releases += "playlist"
         assertTrue(navigator.pop())
-        assertTrue(navigator.visibleRoute() is AppRoute.LibraryShowAll)
+        assertTrue(navigator.visibleRoute() is AppRoute.ArtistShelf)
     }
 }

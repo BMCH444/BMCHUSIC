@@ -8,7 +8,6 @@
     <string name="library">Libreria</string>
     <string name="home">Home</string>
     <string name="play">Riproduci</string>
-    <string name="listen_now">Ascolta ora</string>
     <string name="downloads">Download</string>
     <string name="downloaded_songs">Brani scaricati</string>
     <string name="local_music">Musica locale</string>
@@ -338,7 +337,6 @@
 
 
 
-    <string name="sort_library">Ordina</string>
 
     <string name="subscribe">Iscriviti</string>
 
@@ -446,4 +444,7 @@
     <string name="export_succeeded">Impostazioni esportate</string>
     <string name="import_succeeded">Impostazioni importate</string>
     <string name="playlist_not_created">La playlist non è stata creata. Riprova.</string>
+    <string name="good_morning">Buongiorno</string>
+    <string name="good_afternoon">Buon pomeriggio</string>
+    <string name="good_evening">Buonasera</string>
 </resources>

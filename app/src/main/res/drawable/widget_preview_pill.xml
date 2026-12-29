@@ -10,10 +10,10 @@
     android:viewportHeight="64">
 
     <path
-        android:fillColor="#E6161F2A"
+        android:fillColor="#E60C1C2E"
         android:pathData="M32,0L218,0A32,32 0,0 1,218 64L32,64A32,32 0,0 1,32 0Z" />
     <path
-        android:fillColor="#FF476A8A"
+        android:fillColor="#FF2F86A6"
         android:pathData="M32,6A26,26 0,1 1,32 58A26,26 0,1 1,32 6Z" />
 
     <!-- Title. -->

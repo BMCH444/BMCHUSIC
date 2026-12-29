@@ -100,8 +100,12 @@
     <string name="translate">अनुवाद</string>
     <string name="lyrics_options">बोल के विकल्प</string>
     <string name="songs">गाने</string>
-    <string name="continue_listening">सुनना जारी रखें</string>
     <string name="search_all">सभी</string>
     <string name="videos">वीडियो</string>
     <string name="top_result">सबसे अच्छा नतीजा</string>
+    <string name="download">डाउनलोड करें</string>
+    <string name="share">शेयर करें</string>
+    <string name="account_and_settings">खाता और सेटिंग</string>
+    <string name="show_as_grid">कवर के रूप में दिखाएं</string>
+    <string name="show_as_list">सूची के रूप में दिखाएं</string>
 </resources>

@@ -31,10 +31,10 @@ import androidx.compose.ui.unit.dp
 
 @Composable
 private fun Block(modifier: Modifier, shape: Shape = MaterialTheme.shapes.extraSmall) {
-    val color = MaterialTheme.colorScheme.surfaceVariant
+    val color = MaterialTheme.colorScheme.onBackground
     val alpha = rememberInfiniteTransition(label = "skeleton")
         .animateFloat(1f, 0.45f, infiniteRepeatable(tween(900), RepeatMode.Reverse), label = "skeletonAlpha")
-    Box(modifier.clip(shape).drawBehind { drawRect(color, alpha = alpha.value) })
+    Box(modifier.clip(shape).drawBehind { drawRect(color, alpha = 0.14f * alpha.value) })
 }
 
 @Composable

@@ -102,8 +102,12 @@
     <string name="translate">번역</string>
     <string name="lyrics_options">가사 옵션</string>
     <string name="songs">음악</string>
-    <string name="continue_listening">이어서 듣기</string>
     <string name="search_all">전체</string>
     <string name="videos">동영상</string>
     <string name="top_result">상위 검색결과</string>
+    <string name="download">다운로드</string>
+    <string name="share">공유</string>
+    <string name="account_and_settings">계정 및 설정</string>
+    <string name="show_as_grid">커버로 보기</string>
+    <string name="show_as_list">목록으로 보기</string>
 </resources>

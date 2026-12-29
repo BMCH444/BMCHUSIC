@@ -8,7 +8,6 @@
     <string name="library">資料庫</string>
     <string name="home">首頁</string>
     <string name="play">播放</string>
-    <string name="listen_now">立即收聽</string>
     <string name="downloads">下載內容</string>
     <string name="downloaded_songs">已下載的歌曲</string>
     <string name="local_music">本地音樂</string>
@@ -328,7 +327,6 @@
     <string name="sort_default">預設排序</string>
     <string name="sort_track_number">曲目編號</string>
 
-    <string name="sort_library">排序</string>
 
     <string name="sort_songs">排序列</string>
 
@@ -474,4 +472,7 @@
     <string name="export_succeeded">已匯出設定</string>
     <string name="import_succeeded">已匯入設定</string>
     <string name="playlist_not_created">播放清單未建立,請再試一次。</string>
+    <string name="good_morning">早安</string>
+    <string name="good_afternoon">午安</string>
+    <string name="good_evening">晚安</string>
 </resources>

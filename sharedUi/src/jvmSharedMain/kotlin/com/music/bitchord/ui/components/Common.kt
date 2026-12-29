@@ -37,6 +37,7 @@ import com.music.bitchord.sharedui.resources.ic_google_g
 import com.music.bitchord.sharedui.resources.show_all
 import com.music.bitchord.sharedui.resources.sign_in_with_google
 import com.music.bitchord.sharedui.resources.sign_in_youtube_music
+import com.music.bitchord.ui.theme.glass
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -44,7 +45,7 @@ import org.jetbrains.compose.resources.stringResource
 val PAGE_GUTTER = 18.dp
 
 /** The side of a cover in a sideways shelf: two whole ones and the edge of a third on a phone. */
-val SHELF_CARD_WIDTH = 142.dp
+val SHELF_CARD_WIDTH = 146.dp
 
 /** The side of the cover in a track row. */
 val ROW_COVER = 52.dp
@@ -52,7 +53,7 @@ val ROW_COVER = 52.dp
 /** A page of track rows stops growing here, so a tablet shows two side by side. */
 fun trackColumnWidth(available: Dp): Dp = minOf(available * 0.86f, 400.dp)
 
-val GRID_SPACING = 14.dp
+val GRID_SPACING = 13.dp
 
 /** How many covers fit across a grid [available] wide. */
 fun gridColumns(available: Dp): Int =
@@ -93,8 +94,7 @@ fun ChoiceBar(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
     Row(
         modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.medium)
-            .background(MaterialTheme.colorScheme.surfaceVariant)
+            .glass(MaterialTheme.shapes.medium)
             .padding(4.dp),
     ) {
         options.forEachIndexed { index, label ->
@@ -103,7 +103,7 @@ fun ChoiceBar(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
                 Modifier
                     .weight(1f)
                     .clip(MaterialTheme.shapes.small)
-                    .background(if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant)
+                    .then(if (active) Modifier.background(MaterialTheme.glass.button) else Modifier)
                     .selectable(active, role = Role.RadioButton) { onSelect(index) }
                     .heightIn(min = 40.dp)
                     .padding(horizontal = 8.dp),
@@ -112,7 +112,7 @@ fun ChoiceBar(options: List<String>, selected: Int, onSelect: (Int) -> Unit, mod
                 Text(
                     label,
                     style = MaterialTheme.typography.labelLarge,
-                    color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (active) MaterialTheme.glass.onButton else MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -138,20 +138,19 @@ fun SignInCard(onSignIn: () -> Unit, modifier: Modifier = Modifier) {
     Column(
         modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.primaryContainer)
+            .glass(MaterialTheme.shapes.large)
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Text(
             stringResource(Res.string.sign_in_youtube_music),
             style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onPrimaryContainer,
+            color = MaterialTheme.colorScheme.onBackground,
         )
         Row(
             Modifier
                 .clip(MaterialTheme.shapes.medium)
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.glass.button)
                 .clickable(role = Role.Button, onClick = onSignIn)
                 .heightIn(min = 48.dp)
                 .padding(horizontal = 18.dp),
@@ -162,7 +161,7 @@ fun SignInCard(onSignIn: () -> Unit, modifier: Modifier = Modifier) {
             Text(
                 stringResource(Res.string.sign_in_with_google),
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = MaterialTheme.glass.onButton,
             )
         }
     }

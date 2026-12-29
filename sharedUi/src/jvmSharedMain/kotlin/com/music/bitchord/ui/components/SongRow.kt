@@ -36,14 +36,17 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.ROW_ART_PX
 import com.music.bitchord.data.model.Song
@@ -56,9 +59,9 @@ import com.music.bitchord.ui.AppUi
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.abs
 
 /** One track, on every page that lists them. Swiping it queues it; holding it, or its dots, opens its menu. */
 @Composable
@@ -74,9 +77,12 @@ fun SongRow(
     isCurrent: Boolean = false,
     isPlaying: Boolean = false,
     selected: Boolean = false,
+    /** Set where the row shares one pane of glass with its neighbours. */
+    pane: PanePart? = null,
+    gutter: Dp = if (pane == null) PAGE_GUTTER else PANE_GUTTER,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    SwipeToQueueBox(onSwipeToQueue, modifier) {
+    SwipeToQueueBox(onSwipeToQueue, if (pane == null) modifier else modifier.paneSlice(pane)) {
         MediaRow(
             title = song.title,
             subtitle = listOfNotNull(song.artist.takeIf { it.isNotBlank() }, song.downloadFormat).joinToString(" · "),
@@ -90,6 +96,7 @@ fun SongRow(
             isCurrent = isCurrent,
             isPlaying = isPlaying,
             selected = selected,
+            gutter = gutter,
             trailing = trailing,
         )
     }
@@ -114,21 +121,25 @@ fun MediaRow(
     selected: Boolean = false,
     coverShape: Shape = MaterialTheme.shapes.small,
     coverIcon: ImageVector = AppIcons.MusicNote,
+    gutter: Dp = PAGE_GUTTER,
+    /** Stands where the cover would. */
+    cover: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
         modifier
             .fillMaxWidth()
-            .background(if (selected) colors.primaryContainer else colors.background)
+            .then(if (selected) Modifier.background(colors.primaryContainer) else Modifier)
             .combinedClickable(onClick = onClick, onLongClick = onLongPress)
             .heightIn(min = 64.dp)
-            .padding(start = PAGE_GUTTER, end = if (onMore != null || trailing != null) 4.dp else PAGE_GUTTER)
+            .padding(start = gutter, end = if (onMore != null || trailing != null) 4.dp else gutter)
             .padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(if (trackNumber == null) ROW_COVER else 28.dp), contentAlignment = Alignment.Center) {
-            if (trackNumber == null) Cover(thumbnailUrl, Modifier.fillMaxSize(), coverShape, icon = coverIcon)
+            if (cover != null) cover()
+            else if (trackNumber == null) Cover(thumbnailUrl, Modifier.fillMaxSize(), coverShape, icon = coverIcon)
             when {
                 isCurrent && isPlaying -> PlayingBars()
                 trackNumber != null -> Text(
@@ -219,18 +230,25 @@ fun SwipeToQueueBox(onSwipeToQueue: (() -> Unit)?, modifier: Modifier = Modifier
         state = state,
         modifier = modifier,
         backgroundContent = {
-            val moving = runCatching { abs(state.requireOffset()) > 0f }.getOrDefault(false)
-            if (moving) {
-                Row(
-                    Modifier.fillMaxSize().background(MaterialTheme.colorScheme.primaryContainer).padding(horizontal = PAGE_GUTTER),
-                    horizontalArrangement = if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) Arrangement.Start else Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val tint = MaterialTheme.colorScheme.onPrimaryContainer
-                    Icon(AppIcons.PlayLast, contentDescription = null, tint = tint, modifier = Modifier.size(22.dp))
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(Res.string.queue), style = MaterialTheme.typography.labelLarge, color = tint)
-                }
+            val colors = MaterialTheme.colorScheme
+            Row(
+                Modifier
+                    .fillMaxSize()
+                    // The rows are see-through, so this shows only where the row has slid away from.
+                    .drawWithContent {
+                        val slid = runCatching { state.requireOffset() }.getOrDefault(0f)
+                        if (slid == 0f) return@drawWithContent
+                        val left = if (slid > 0f) 0f else size.width + slid
+                        clipRect(left = left, right = left + abs(slid)) { this@drawWithContent.drawContent() }
+                    }
+                    .background(colors.primaryContainer)
+                    .padding(horizontal = PAGE_GUTTER),
+                horizontalArrangement = if (state.dismissDirection == SwipeToDismissBoxValue.StartToEnd) Arrangement.Start else Arrangement.End,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(AppIcons.PlayLast, contentDescription = null, tint = colors.onPrimaryContainer, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(Res.string.queue), style = MaterialTheme.typography.labelLarge, color = colors.onPrimaryContainer)
             }
         },
     ) { content() }

@@ -9,7 +9,6 @@
     <string name="library">Biblioteka</string>
     <string name="home">Główna</string>
     <string name="play">Odtwórz</string>
-    <string name="listen_now">Posłuchaj teraz</string>
     <string name="downloads">Pobrane</string>
     <string name="downloaded_songs">Pobrane piosenki</string>
     <string name="local_music">Muzyka lokalna</string>
@@ -362,7 +361,6 @@
     <string name="sort_default">Kolejność domyślna</string>
     <string name="sort_track_number">Numer utworu</string>
 
-    <string name="sort_library">Sortuj</string>
 
     <string name="sort_songs">Sortuj utwory</string>
 
@@ -510,4 +508,7 @@
     <string name="export_succeeded">Wyeksportowano ustawienia</string>
     <string name="import_succeeded">Zaimportowano ustawienia</string>
     <string name="playlist_not_created">Playlista nie została utworzona. Spróbuj ponownie.</string>
+    <string name="good_morning">Dzień dobry</string>
+    <string name="good_afternoon">Miłego popołudnia</string>
+    <string name="good_evening">Dobry wieczór</string>
 </resources>

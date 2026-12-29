@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.R
@@ -53,16 +54,12 @@ fun FolderSortSheet(selected: LocalMusicSort, onSelect: (LocalMusicSort) -> Unit
 )
 
 @Composable
-fun LibrarySortSheet(selected: LibrarySort, onSelect: (LibrarySort) -> Unit, onDismiss: () -> Unit) = SortSheet(
-    LibrarySort.entries,
-    selected,
-    {
-        when (it) {
-            LibrarySort.DEFAULT -> R.string.sort_default
-            LibrarySort.TITLE_ASC -> R.string.sort_title_ascending
-            LibrarySort.TITLE_DESC -> R.string.sort_title_descending
-        }
-    },
-    onSelect,
-    onDismiss,
-)
+fun LibrarySortSheet(selected: LibrarySort, onSelect: (LibrarySort) -> Unit, onDismiss: () -> Unit) =
+    SortSheet(LibrarySort.entries, selected, { it.label }, onSelect, onDismiss)
+
+val LibrarySort.label: Int
+    @StringRes get() = when (this) {
+        LibrarySort.DEFAULT -> R.string.sort_default
+        LibrarySort.TITLE_ASC -> R.string.sort_title_ascending
+        LibrarySort.TITLE_DESC -> R.string.sort_title_descending
+    }

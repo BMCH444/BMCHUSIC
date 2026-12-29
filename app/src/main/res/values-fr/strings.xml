@@ -8,7 +8,6 @@
     <string name="library">Bibliothèque</string>
     <string name="home">Accueil</string>
     <string name="play">Lecture</string>
-    <string name="listen_now">Écouter maintenant</string>
     <string name="downloads">Téléchargements</string>
     <string name="downloaded_songs">Chansons téléchargées</string>
     <string name="local_music">Musique locale</string>
@@ -341,7 +340,6 @@
     <string name="sort_default">Ordre par défaut</string>
     <string name="sort_track_number">Numéro de piste</string>
 
-    <string name="sort_library">Trier</string>
 
     <string name="sort_songs">Trier les morceaux</string>
 
@@ -488,4 +486,7 @@
     <string name="export_succeeded">Réglages exportés</string>
     <string name="import_succeeded">Réglages importés</string>
     <string name="playlist_not_created">La playlist n’a pas été créée. Réessayez.</string>
+    <string name="good_morning">Bonjour</string>
+    <string name="good_afternoon">Bon après-midi</string>
+    <string name="good_evening">Bonsoir</string>
 </resources>

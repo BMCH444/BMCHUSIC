@@ -10,6 +10,9 @@ import com.music.bitchord.download.Downloads
 object AndroidAppUiHost : AppUiHost {
     override val pinnedPlaylists = AppSettings.pinnedPlaylists
     override val librarySort = AppSettings.librarySort
+    override val libraryGrid = AppSettings.libraryGrid
+
+    override fun setLibraryGrid(on: Boolean) = AppSettings.setLibraryGrid(on)
 
     @Composable
     override fun downloadedIds(): Set<String> {

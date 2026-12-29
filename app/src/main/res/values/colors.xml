@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand">#FF476A8A</color>
     <!-- The page colour of RivoTheme, so the first frame lands on the same one. -->
-    <color name="splash_background">#FFF0F3F6</color>
+    <color name="splash_background">#FFDCEBF4</color>
 </resources>

@@ -100,8 +100,12 @@
     <string name="translate">翻译</string>
     <string name="lyrics_options">歌词选项</string>
     <string name="songs">歌曲</string>
-    <string name="continue_listening">继续收听</string>
     <string name="search_all">全部</string>
     <string name="videos">视频</string>
     <string name="top_result">最佳结果</string>
+    <string name="download">下载</string>
+    <string name="share">分享</string>
+    <string name="account_and_settings">账号和设置</string>
+    <string name="show_as_grid">以封面显示</string>
+    <string name="show_as_list">以列表显示</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.music.bitchord.ui.player
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +24,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -43,11 +45,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -69,15 +74,13 @@ import com.music.bitchord.sharedui.resources.next_in_queue
 import com.music.bitchord.sharedui.resources.now_playing
 import com.music.bitchord.sharedui.resources.queue
 import com.music.bitchord.sharedui.resources.remove_from_queue
-import com.music.bitchord.sharedui.resources.repeat_all
-import com.music.bitchord.sharedui.resources.repeat_off
-import com.music.bitchord.sharedui.resources.repeat_one
 import com.music.bitchord.sharedui.resources.shuffle
 import com.music.bitchord.ui.components.Cover
 import com.music.bitchord.ui.components.faded
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.theme.glass
 import kotlin.math.roundToInt
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
@@ -89,64 +92,62 @@ internal fun QueuePage(state: NowPlaying, actions: PlayerActions, onBack: () -> 
     val listState = rememberLazyListState()
     val drag = rememberQueueDrag(listState, tracks, actions.move)
     val reduceMotion by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
-    Surface(color = playerBackground(), contentColor = playerInk(), modifier = Modifier.fillMaxSize()) {
-        Box(Modifier.fillMaxSize().statusBarsPadding()) {
-            Column(Modifier.widthIn(max = 640.dp).fillMaxSize().align(Alignment.TopCenter)) {
-                Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onBack) { Icon(AppIcons.ChevronDown, stringResource(Res.string.close), Modifier.size(30.dp)) }
-                    Text(stringResource(Res.string.queue), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp))
-                }
-                PlayModes(state, actions)
-                Box(Modifier.weight(1f)) {
-                    LazyColumn(
-                        state = listState,
-                        contentPadding = PaddingValues(bottom = 96.dp),
-                        modifier = Modifier.fillMaxSize(),
-                    ) {
-                        tracks.nowPlaying?.let { track ->
-                            item(key = "now-heading") { SectionHeading(stringResource(Res.string.now_playing)) }
-                            item(key = track.key) { QueueRow(track.song, Modifier.fillMaxWidth(), current = true) }
-                        }
-                        section(QueueSection.USER, tracks, drag, reduceMotion, actions) {
-                            SectionHeading(stringResource(Res.string.next_in_queue)) {
-                                TextButton(onClick = actions.clearQueue) { Text(stringResource(Res.string.clear)) }
-                            }
-                        }
-                        section(QueueSection.CONTEXT, tracks, drag, reduceMotion, actions) {
-                            val source = tracks.context.first().song.let { it.playbackSource ?: it.albumName }
-                                ?: state.song.playbackSource ?: state.song.albumName
-                            SectionHeading(if (source.isNullOrBlank()) stringResource(Res.string.queue) else stringResource(Res.string.next_from, source))
-                        }
-                        section(QueueSection.AUTOPLAY, tracks, drag, reduceMotion, actions) {
-                            SectionHeading(stringResource(Res.string.autoplay))
-                        }
-                        if (state.autoplay && tracks.autoplay.isEmpty()) {
-                            item(key = "autoplay-promise") {
-                                Text(
-                                    stringResource(Res.string.autoplay_empty_description),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = playerInk(),
-                                    modifier = Modifier.padding(horizontal = GUTTER, vertical = 20.dp).faded(0.7f),
-                                )
-                            }
+    Box(Modifier.fillMaxSize().statusBarsPadding()) {
+        Column(Modifier.widthIn(max = 640.dp).fillMaxSize().align(Alignment.TopCenter)) {
+            Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = onBack) { Icon(AppIcons.ChevronDown, stringResource(Res.string.close), Modifier.size(30.dp)) }
+                Text(stringResource(Res.string.queue), style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(start = 4.dp))
+            }
+            PlayModes(state, actions)
+            Box(Modifier.weight(1f)) {
+                LazyColumn(
+                    state = listState,
+                    contentPadding = PaddingValues(bottom = 96.dp),
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    tracks.nowPlaying?.let { track ->
+                        item(key = "now-heading") { SectionHeading(stringResource(Res.string.now_playing)) }
+                        item(key = track.key) { QueueRow(track.song, Modifier.fillMaxWidth(), current = true) }
+                    }
+                    section(QueueSection.USER, tracks, drag, reduceMotion, actions) {
+                        SectionHeading(stringResource(Res.string.next_in_queue)) {
+                            TextButton(onClick = actions.clearQueue) { Text(stringResource(Res.string.clear)) }
                         }
                     }
-                    // The held row, drawn over the list where the finger is. Its own slot
-                    // stays behind, invisible, trading places with the rows it passes.
-                    drag.held?.let { held ->
-                        Surface(
-                            color = MaterialTheme.colorScheme.surface,
-                            shape = MaterialTheme.shapes.medium,
-                            shadowElevation = 6.dp,
-                            modifier = Modifier.offset { IntOffset(0, drag.heldTop.roundToInt()) }.padding(horizontal = 8.dp),
-                        ) {
-                            QueueRow(held.song, Modifier.fillMaxWidth(), gutter = GUTTER - 8.dp) { Handle(Modifier) }
+                    section(QueueSection.CONTEXT, tracks, drag, reduceMotion, actions) {
+                        val source = tracks.context.first().song.let { it.playbackSource ?: it.albumName }
+                            ?: state.song.playbackSource ?: state.song.albumName
+                        SectionHeading(if (source.isNullOrBlank()) stringResource(Res.string.queue) else stringResource(Res.string.next_from, source))
+                    }
+                    section(QueueSection.AUTOPLAY, tracks, drag, reduceMotion, actions) {
+                        SectionHeading(stringResource(Res.string.autoplay))
+                    }
+                    if (state.autoplay && tracks.autoplay.isEmpty()) {
+                        item(key = "autoplay-promise") {
+                            Text(
+                                stringResource(Res.string.autoplay_empty_description),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.padding(horizontal = GUTTER, vertical = 20.dp).faded(0.7f),
+                            )
                         }
+                    }
+                }
+                // The held row, drawn over the list where the finger is. Its own slot
+                // stays behind, invisible, trading places with the rows it passes.
+                drag.held?.let { held ->
+                    Surface(
+                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        shape = MaterialTheme.shapes.medium,
+                        shadowElevation = 6.dp,
+                        modifier = Modifier.offset { IntOffset(0, drag.heldTop.roundToInt()) }.padding(horizontal = 8.dp),
+                    ) {
+                        QueueRow(held.song, Modifier.fillMaxWidth(), gutter = GUTTER - 8.dp) { Handle(Modifier) }
                     }
                 }
             }
-            Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp)) { notice() }
         }
+        Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(16.dp)) { notice() }
     }
 }
 
@@ -166,13 +167,7 @@ private fun PlayModes(state: NowPlaying, actions: PlayerActions) {
         }
         ModeButton(
             if (state.repeatMode == RepeatModes.ONE) AppIcons.RepeatOne else AppIcons.Repeat,
-            stringResource(
-                when (state.repeatMode) {
-                    RepeatModes.ONE -> Res.string.repeat_one
-                    RepeatModes.ALL -> Res.string.repeat_all
-                    else -> Res.string.repeat_off
-                },
-            ),
+            stringResource(repeatLabel(state.repeatMode)),
             state.repeatMode != RepeatModes.OFF,
             Modifier.weight(1f),
         ) {
@@ -188,17 +183,18 @@ private fun PlayModes(state: NowPlaying, actions: PlayerActions) {
 
 @Composable
 private fun ModeButton(icon: ImageVector, label: String, on: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    Surface(
-        selected = on,
-        onClick = onClick,
-        shape = MaterialTheme.shapes.medium,
-        color = if (on) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
-        contentColor = if (on) MaterialTheme.colorScheme.onPrimary else playerInk(),
-        modifier = modifier,
+    val glass = MaterialTheme.glass
+    val shape = MaterialTheme.shapes.medium
+    val ink = if (on) glass.onButton else MaterialTheme.colorScheme.onBackground
+    Box(
+        modifier
+            .then(if (on) Modifier.clip(shape).background(glass.button) else Modifier.glass(shape))
+            .toggleable(on, role = Role.Switch) { onClick() },
+        contentAlignment = Alignment.Center,
     ) {
         Column(Modifier.padding(horizontal = 6.dp, vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
+            Text(label, style = MaterialTheme.typography.labelMedium, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -212,7 +208,7 @@ private fun SectionHeading(title: String, trailing: @Composable () -> Unit = {})
         Text(
             title,
             style = MaterialTheme.typography.titleSmall,
-            color = playerInk(),
+            color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).faded(0.7f),
@@ -291,7 +287,15 @@ private fun Removable(track: QueueTrack, onRemove: (Int) -> Unit, modifier: Modi
         enableDismissFromStartToEnd = false,
         backgroundContent = {
             Box(
-                Modifier.fillMaxSize().padding(horizontal = 8.dp).clip(MaterialTheme.shapes.medium).padding(horizontal = GUTTER),
+                Modifier
+                    .fillMaxSize()
+                    // The rows are see-through: only what one has slid away from is shown.
+                    .drawWithContent {
+                        val slid = runCatching { state.requireOffset() }.getOrDefault(0f)
+                        if (slid < 0f) clipRect(left = size.width + slid) { this@drawWithContent.drawContent() }
+                        if (slid > 0f) clipRect(right = slid) { this@drawWithContent.drawContent() }
+                    }
+                    .padding(horizontal = 8.dp).clip(MaterialTheme.shapes.medium).padding(horizontal = GUTTER),
                 contentAlignment = Alignment.CenterEnd,
             ) {
                 Icon(AppIcons.Trash, contentDescription = null, tint = MaterialTheme.colorScheme.error)
@@ -300,9 +304,7 @@ private fun Removable(track: QueueTrack, onRemove: (Int) -> Unit, modifier: Modi
         modifier = modifier.semantics {
             customActions = listOf(CustomAccessibilityAction(label) { onRemove(current.timelineIndex); true })
         },
-    ) {
-        Surface(color = playerBackground(), contentColor = playerInk()) { content() }
-    }
+    ) { content() }
 }
 
 private const val STAYED_MS = 600L
@@ -329,7 +331,7 @@ private fun QueueRow(
             Text(
                 song.artist,
                 style = MaterialTheme.typography.bodySmall,
-                color = playerInk(),
+                color = MaterialTheme.colorScheme.onBackground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.faded(0.7f),
@@ -345,7 +347,7 @@ private fun Handle(modifier: Modifier) {
         Icon(
             AppIcons.DragHandle,
             contentDescription = stringResource(Res.string.drag_to_reorder),
-            tint = playerInk().copy(alpha = 0.5f),
+            tint = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.55f),
             modifier = Modifier.size(22.dp),
         )
     }

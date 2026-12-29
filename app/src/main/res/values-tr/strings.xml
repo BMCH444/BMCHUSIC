@@ -8,7 +8,6 @@
     <string name="library">Kitaplık</string>
     <string name="home">Ana sayfa</string>
     <string name="play">Çal</string>
-    <string name="listen_now">Şimdi Dinle</string>
     <string name="downloads">İndirmeler</string>
     <string name="downloaded_songs">İndirilen şarkılar</string>
     <string name="local_music">Yerel Müzik</string>
@@ -321,7 +320,6 @@
 
 
 
-    <string name="sort_library">Sırala</string>
 
     <string name="subscribe">Abone ol</string>
 
@@ -463,4 +461,7 @@
     <string name="export_succeeded">Ayarlar dışa aktarıldı</string>
     <string name="import_succeeded">Ayarlar içe aktarıldı</string>
     <string name="playlist_not_created">Çalma listesi oluşturulamadı. Tekrar deneyin.</string>
+    <string name="good_morning">Günaydın</string>
+    <string name="good_afternoon">İyi günler</string>
+    <string name="good_evening">İyi akşamlar</string>
 </resources>

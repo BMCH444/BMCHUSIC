@@ -104,8 +104,12 @@
     <string name="translate">Translate</string>
     <string name="lyrics_options">Lyrics options</string>
     <string name="songs">Songs</string>
-    <string name="continue_listening">Continue listening</string>
     <string name="search_all">All</string>
     <string name="videos">Videos</string>
     <string name="top_result">Top result</string>
+    <string name="download">Download</string>
+    <string name="share">Share</string>
+    <string name="account_and_settings">Account and settings</string>
+    <string name="show_as_grid">Show as covers</string>
+    <string name="show_as_list">Show as a list</string>
 </resources>

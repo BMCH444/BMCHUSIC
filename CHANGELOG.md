@@ -5,8 +5,12 @@
 BMCHUSIC is now **Rivo**: a new name, a new logo and a smaller, simpler app. It installs over 1.4.0 and keeps the account, downloads, playlists and settings.
 
 ### Changed
-- Every page is rebuilt with one quiet blue palette, light and dark, and one typeface.
-- The player, queue and lyrics show only what is needed to listen.
+- Every page is rebuilt out of glass: soft lights behind, clear panes in front, and a mini player and tabs that float over the page. Light and dark.
+- The player, lyrics, albums and playlists take their colours from the cover.
+- Home can be narrowed to one mood from the row at its top.
+- The Library is one list with filters, a search, and rows or covers.
+- Swipe the mini player sideways to change track, or pull it up to open the player.
+- Download, share, sleep timer and queue are one tap away in the player.
 - The lyrics video has fewer choices: pick the lines, pick a look, share.
 - A backup file now holds the settings only. Older files still import.
 

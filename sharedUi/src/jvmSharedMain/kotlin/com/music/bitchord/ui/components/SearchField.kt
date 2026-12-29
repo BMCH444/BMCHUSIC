@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.clear_search
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.theme.glass
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -41,27 +42,28 @@ fun SearchField(
     onSubmit: () -> Unit = {},
 ) {
     val focus = LocalFocusManager.current
-    val colors = MaterialTheme.colorScheme
+    val glass = MaterialTheme.glass
+    val ink = glass.onButton
     Row(
         modifier
             .fillMaxWidth()
-            .height(50.dp)
+            .height(52.dp)
             .clip(MaterialTheme.shapes.medium)
-            .background(colors.surfaceVariant)
+            .background(glass.button)
             .padding(start = 16.dp, end = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(AppIcons.Search, contentDescription = null, tint = colors.onSurfaceVariant, modifier = Modifier.size(22.dp))
+        Icon(AppIcons.Search, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp))
         Box(Modifier.weight(1f).padding(horizontal = 12.dp)) {
             if (query.isEmpty()) {
-                Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(placeholder, style = MaterialTheme.typography.bodyLarge, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.faded(0.75f))
             }
             BasicTextField(
                 value = query,
                 onValueChange = onQueryChange,
                 singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-                cursorBrush = SolidColor(colors.primary),
+                textStyle = MaterialTheme.typography.bodyLarge.copy(color = ink),
+                cursorBrush = SolidColor(ink),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                 keyboardActions = KeyboardActions {
                     onSubmit()
@@ -77,7 +79,7 @@ fun SearchField(
                     focusRequester.requestFocus()
                 },
             ) {
-                Icon(AppIcons.Close, contentDescription = stringResource(Res.string.clear_search), tint = colors.onSurfaceVariant, modifier = Modifier.size(20.dp))
+                Icon(AppIcons.Close, contentDescription = stringResource(Res.string.clear_search), tint = ink, modifier = Modifier.size(20.dp))
             }
         }
     }

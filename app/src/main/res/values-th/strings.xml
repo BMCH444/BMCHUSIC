@@ -8,7 +8,6 @@
     <string name="library">คลังเพลง</string>
     <string name="home">หน้าแรก</string>
     <string name="play">เล่น</string>
-    <string name="listen_now">ฟังตอนนี้</string>
     <string name="downloads">การดาวน์โหลด</string>
     <string name="downloaded_songs">เพลงที่ดาวน์โหลดไว้</string>
     <string name="local_music">เพลงในเครื่อง</string>
@@ -330,7 +329,6 @@
     <string name="sort_default">Default order</string>
     <string name="sort_track_number">Track number</string>
 
-    <string name="sort_library">Sort</string>
 
     <string name="sort_songs">Sort songs</string>
 
@@ -449,4 +447,7 @@
     <string name="export_succeeded">ส่งออกการตั้งค่าแล้ว</string>
     <string name="import_succeeded">นำเข้าการตั้งค่าแล้ว</string>
     <string name="playlist_not_created">สร้างเพลย์ลิสต์ไม่สำเร็จ ลองอีกครั้ง</string>
+    <string name="good_morning">สวัสดีตอนเช้า</string>
+    <string name="good_afternoon">สวัสดีตอนบ่าย</string>
+    <string name="good_evening">สวัสดีตอนเย็น</string>
 </resources>

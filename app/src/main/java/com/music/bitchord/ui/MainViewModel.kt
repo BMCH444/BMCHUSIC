@@ -1,40 +1,42 @@
 package com.music.bitchord.ui
 
 import android.app.Application
+import android.util.Log
+import android.util.LruCache
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.music.bitchord.R
 import com.music.bitchord.auth.AuthStore
-import com.music.bitchord.auth.SignedIn
+import com.music.bitchord.auth.BrowserSession
+import com.music.bitchord.auth.CapturedSession
 import com.music.bitchord.auth.GoogleAccountSession
+import com.music.bitchord.auth.SignedIn
+import com.music.bitchord.auth.WebSessionMode
 import com.music.bitchord.auth.YouTubeProfile
 import com.music.bitchord.auth.profileId
 import com.music.bitchord.auth.sessionId
 import com.music.bitchord.data.AppUpdateChecker
-import com.music.bitchord.data.LocalMediaRepository
+import com.music.bitchord.data.DEVICE_PAGE
+import com.music.bitchord.data.DOWNLOADS_PAGE
 import com.music.bitchord.data.LikeState
+import com.music.bitchord.data.LocalGroup
+import com.music.bitchord.data.LocalGroups
+import com.music.bitchord.data.LocalMediaRepository
+import com.music.bitchord.data.OfflinePlaylists
 import com.music.bitchord.data.YtMusicRepository
-import android.util.Log
-import kotlinx.coroutines.flow.first
-import kotlin.coroutines.cancellation.CancellationException
+import com.music.bitchord.data.innertube.Innertube
+import com.music.bitchord.data.innertube.PlaybackTracker
+import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.lyrics.EmbeddedLyrics
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsRepository
 import com.music.bitchord.data.lyrics.LyricsSource
-import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.navigation.AppNavigator
-import com.music.bitchord.data.innertube.Innertube
-import com.music.bitchord.data.innertube.PlaybackTracker
-import com.music.bitchord.data.innertube.StreamResolver
-import com.music.bitchord.auth.CapturedSession
-import com.music.bitchord.auth.WebSessionMode
-import com.music.bitchord.auth.BrowserSession
+import com.music.bitchord.data.matchesSearch
 import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.model.AccountChannel
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.DetailPage
 import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.withoutRepeatsOf
 import com.music.bitchord.data.model.LibraryPage
 import com.music.bitchord.data.model.LibraryState
 import com.music.bitchord.data.model.LikeStatus
@@ -42,26 +44,34 @@ import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.PlaylistPrivacy
 import com.music.bitchord.data.model.SearchFilter
+import com.music.bitchord.data.model.SearchHistoryEntity
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.SubscriptionState
 import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.model.UserPlaylist
-import com.music.bitchord.data.model.SearchHistoryEntity
+import com.music.bitchord.data.model.withoutRepeatsOf
+import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.SearchHistory
 import com.music.bitchord.download.Downloads
-import android.util.LruCache
+import com.music.bitchord.playback.AudioCache
+import com.music.bitchord.playback.BoundedContextRequests
+import com.music.bitchord.playback.contextEntryKey
+import com.music.bitchord.ui.navigation.AppNavigator
+import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.atomic.AtomicLong
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.withTimeoutOrNull
-import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -71,22 +81,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.drop
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import com.music.bitchord.playback.AudioCache
-import com.music.bitchord.playback.BoundedContextRequests
-import com.music.bitchord.playback.contextEntryKey
-import com.music.bitchord.data.DEVICE_PAGE
-import com.music.bitchord.data.DOWNLOADS_PAGE
-import com.music.bitchord.data.LocalGroup
-import com.music.bitchord.data.LocalGroups
-import com.music.bitchord.data.OfflinePlaylists
-import com.music.bitchord.data.matchesSearch
-import java.util.Locale
-import java.util.concurrent.ConcurrentHashMap
-import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** What the Search tab searches: YouTube Music, or the Local Music folder on this device. */
 enum class SearchSource { YOUTUBE, LIBRARY }
@@ -135,6 +135,15 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _moodGenreShelves = MutableStateFlow<UiState<List<HomeShelf>>>(UiState.Loading)
     val moodGenreShelves: StateFlow<UiState<List<HomeShelf>>> = _moodGenreShelves.asStateFlow()
+
+    private val _homeMood = MutableStateFlow<MoodGenre?>(null)
+
+    /** The mood Home is narrowed to, apart from the one opened from Search. */
+    val homeMood: StateFlow<MoodGenre?> = _homeMood.asStateFlow()
+
+    private val _homeMoodShelves = MutableStateFlow<UiState<List<HomeShelf>>>(UiState.Loading)
+    val homeMoodShelves: StateFlow<UiState<List<HomeShelf>>> = _homeMoodShelves.asStateFlow()
+    private var homeMoodJob: Job? = null
 
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
@@ -1482,16 +1491,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun openMoodGenre(item: MoodGenre) {
         _moodGenreShelves.value = UiState.Loading
-        viewModelScope.launch {
-            _moodGenreShelves.value = YtMusicRepository.moodGenreShelves(item.browseId, item.params).fold(
-                onSuccess = { shelves ->
-                    if (shelves.isEmpty()) UiState.Error(text(R.string.nothing_to_explore))
-                    else UiState.Success(shelves)
-                },
-                onFailure = { UiState.Error(it.friendly()) },
-            )
-        }
+        viewModelScope.launch { _moodGenreShelves.value = moodShelves(item) }
     }
+
+    /** Narrows Home to [mood], or opens it up again. */
+    fun chooseHomeMood(mood: MoodGenre?) {
+        homeMoodJob?.cancel()
+        _homeMood.value = mood
+        if (mood == null) return
+        _homeMoodShelves.value = UiState.Loading
+        homeMoodJob = viewModelScope.launch { _homeMoodShelves.value = moodShelves(mood) }
+    }
+
+    private suspend fun moodShelves(item: MoodGenre): UiState<List<HomeShelf>> =
+        YtMusicRepository.moodGenreShelves(item.browseId, item.params).fold(
+            onSuccess = { shelves ->
+                if (shelves.isEmpty()) UiState.Error(text(R.string.nothing_to_explore))
+                else UiState.Success(shelves)
+            },
+            onFailure = { UiState.Error(it.friendly()) },
+        )
 
     /** Tapping a tab should leave any pushed page behind. */
     fun clearDetail() {

@@ -13,6 +13,7 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.model.playingRowMatcher
 import com.music.bitchord.ui.components.MessageState
+import com.music.bitchord.ui.components.PanePart
 import com.music.bitchord.ui.components.SongRow
 import com.music.bitchord.ui.components.songListSkeleton
 
@@ -47,6 +48,7 @@ fun HistoryScreen(
                         onSwipeToQueue = { onSongSwipe(song) },
                         isCurrent = isCurrent(song),
                         isPlaying = isPlaying && isCurrent(song),
+                        pane = PanePart.of(index, state.data.size),
                     )
                 }
             }

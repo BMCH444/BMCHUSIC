@@ -1,6 +1,5 @@
 package com.music.bitchord.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -19,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
@@ -28,6 +26,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.theme.glass
 
 private val PAGE_INSET = 16.dp
 private val ROW_INSET = 18.dp
@@ -49,8 +48,7 @@ internal fun SettingsGroup(title: String? = null, content: @Composable ColumnSco
         Column(
             Modifier
                 .fillMaxWidth()
-                .clip(MaterialTheme.shapes.extraLarge)
-                .background(MaterialTheme.colorScheme.surfaceVariant)
+                .glass(MaterialTheme.shapes.extraLarge)
                 .padding(vertical = 6.dp),
             content = content,
         )

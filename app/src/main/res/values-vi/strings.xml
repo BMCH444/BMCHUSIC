@@ -9,7 +9,6 @@
     <string name="library">Thư viện</string>
     <string name="home">Trang chủ</string>
     <string name="play">Phát</string>
-    <string name="listen_now">Nghe ngay</string>
     <string name="downloads">Tải xuống</string>
     <string name="downloaded_songs">Bài hát đã tải</string>
     <string name="local_music">Nhạc trên thiết bị</string>
@@ -233,7 +232,6 @@
     <string name="sort_date_modified">Ngày sửa đổi (mới nhất trước)</string>
     <string name="sort_default">Thứ tự mặc định</string>
     <string name="sort_track_number">Số thứ tự bài hát</string>
-    <string name="sort_library">Sắp xếp</string>
     <string name="sort_songs">Sắp xếp bài hát</string>
     <string name="use_all_audio_folders">Dùng tất cả thư mục âm thanh</string>
     <string name="album">album</string>
@@ -401,4 +399,7 @@
     <string name="export_succeeded">Đã xuất cài đặt</string>
     <string name="import_succeeded">Đã nhập cài đặt</string>
     <string name="playlist_not_created">Chưa tạo được danh sách phát. Hãy thử lại.</string>
+    <string name="good_morning">Chào buổi sáng</string>
+    <string name="good_afternoon">Chào buổi chiều</string>
+    <string name="good_evening">Chào buổi tối</string>
 </resources>

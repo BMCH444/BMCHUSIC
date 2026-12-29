@@ -3,10 +3,13 @@ package com.music.bitchord.ui
 import android.Manifest
 import android.content.Context
 import android.os.Build
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -15,10 +18,15 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,7 +39,6 @@ import com.music.bitchord.data.DOWNLOADS_PAGE
 import com.music.bitchord.data.LocalMediaRepository
 import com.music.bitchord.data.LocalPlaylistStore
 import com.music.bitchord.data.OfflinePlaylists
-import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.BrowseItem
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.DetailPage
@@ -43,23 +50,28 @@ import com.music.bitchord.data.model.UiState
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.SongSort
 import com.music.bitchord.data.toGroup
+import com.music.bitchord.download.DownloadSession
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.playback.PlayerState
 import com.music.bitchord.playback.QueueSource
 import com.music.bitchord.playback.contextEntryKey
 import com.music.bitchord.ui.components.BrowseTarget
+import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.PageTopBar
 import com.music.bitchord.ui.components.ReorderPlaylistPage
-import com.music.bitchord.ui.navigation.AppRoute
+import com.music.bitchord.ui.components.SearchField
+import com.music.bitchord.ui.components.TabHeader
+import com.music.bitchord.ui.components.label
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.navigation.AppRoute
 import com.music.bitchord.ui.screens.CrashReportsScreen
 import com.music.bitchord.ui.screens.DetailActions
 import com.music.bitchord.ui.screens.DetailScreen
 import com.music.bitchord.ui.screens.DownloadsButton
 import com.music.bitchord.ui.screens.DownloadsScreen
 import com.music.bitchord.ui.screens.HistoryScreen
+import com.music.bitchord.ui.screens.HomeMoods
 import com.music.bitchord.ui.screens.HomeScreen
-import com.music.bitchord.ui.screens.LibraryGridPage
 import com.music.bitchord.ui.screens.LibraryScreen
 import com.music.bitchord.ui.screens.LocalFolder
 import com.music.bitchord.ui.screens.LocalFolderState
@@ -72,10 +84,15 @@ import com.music.bitchord.ui.screens.SettingsScreen
 import com.music.bitchord.ui.screens.ShelfGridPage
 import com.music.bitchord.ui.screens.libraryDeviceItems
 import com.music.bitchord.ui.screens.libraryLinks
+import java.time.LocalTime
 import kotlinx.coroutines.launch
 
-/** Room after the last row, so it does not sit against the mini player. */
-private val PagePadding = PaddingValues(top = 4.dp, bottom = 20.dp)
+/** How much of the foot of a page the mini player and the tabs float over. */
+val LocalFloorRoom = compositionLocalOf { 0.dp }
+
+/** Lets the last row be scrolled clear of what floats over the page. */
+private val PagePadding: PaddingValues
+    @Composable get() = PaddingValues(top = 4.dp, bottom = LocalFloorRoom.current + 16.dp)
 
 @Composable
 private fun BarButton(icon: ImageVector, label: Int, highlighted: Boolean = false, onClick: () -> Unit) {
@@ -95,30 +112,64 @@ internal fun TabPage(app: AppState, index: Int, player: PlayerState, listState: 
     else -> LibraryTab(app, listState)
 }
 
+/** The top of a tab. Its picture leads to the account and the settings. */
+@Composable
+private fun TabTop(app: AppState, title: String, actions: @Composable RowScope.() -> Unit) {
+    val account by app.viewModel.account.collectAsStateWithLifecycle()
+    TabHeader(title, account?.thumbnailUrl, onAvatar = { app.navigator.push(AppRoute.Settings) }, actions = actions)
+}
+
+@Composable
+private fun greeting(): String = stringResource(
+    when (LocalTime.now().hour) {
+        in 4..11 -> R.string.good_morning
+        in 12..17 -> R.string.good_afternoon
+        else -> R.string.good_evening
+    },
+)
+
 @Composable
 private fun HomeTab(app: AppState, player: PlayerState, listState: LazyListState) {
     val viewModel = app.viewModel
     val state by viewModel.home.collectAsStateWithLifecycle()
+    val explore by viewModel.explore.collectAsStateWithLifecycle()
+    val mood by viewModel.homeMood.collectAsStateWithLifecycle()
+    val moodShelves by viewModel.homeMoodShelves.collectAsStateWithLifecycle()
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
     val loadingMore by viewModel.homeLoadingMore.collectAsStateWithLifecycle()
     val update by viewModel.updateAvailable.collectAsStateWithLifecycle()
-    LaunchedEffect(Unit) { viewModel.onHomeShown() }
+    val downloading by DownloadSession.state.collectAsStateWithLifecycle()
+    val openPhoneFiles = rememberPhoneFilesOpener(viewModel)
+    val downloads = stringResource(R.string.downloads)
+    LaunchedEffect(Unit) {
+        viewModel.onHomeShown()
+        viewModel.onExploreShown()
+    }
+    BackHandler(mood != null) { viewModel.chooseHomeMood(null) }
     Column {
-        PageTopBar(stringResource(R.string.listen_now)) {
+        TabTop(app, greeting()) {
             if (update != null) BarButton(AppIcons.Upgrade, R.string.software_update, highlighted = true) { app.sheet = Sheet.Update }
-            DownloadsButton { app.navigator.push(AppRoute.Downloads) }
-            BarButton(AppIcons.Sliders, R.string.settings) { app.navigator.push(AppRoute.Settings) }
+            if (signedIn) BarButton(AppIcons.Clock, R.string.listening_history) { app.openHistory() }
+            if (downloading.visible) DownloadsButton { app.navigator.push(AppRoute.Downloads) }
+            else BarButton(AppIcons.Download, R.string.downloads) {
+                openPhoneFiles()
+                viewModel.openDetail(DOWNLOADS_PAGE, downloads)
+            }
         }
         HomeScreen(
             state = state,
             listState = listState,
+            moods = HomeMoods(
+                all = remember(explore) { (explore as? UiState.Success)?.data.orEmpty().flatMap { it.items }.distinctBy { it.title }.take(HOME_MOODS) },
+                chosen = mood,
+                shelves = moodShelves,
+                choose = viewModel::chooseHomeMood,
+            ),
             currentSong = player.song,
             isPlaying = player.isPlaying,
             signedIn = signedIn,
             onSignIn = { app.webSession = WebSessionMode.SIGN_IN },
-            onPlayPause = app.playback::playPause,
-            onOpenPlayer = app.player::open,
             onItemClick = { item, shelf -> app.openOrPlay(item, QueueSource(shelf, PlaybackSourceType.HOME)) },
             onItemLongPress = app::openMenu,
             onRetry = viewModel::loadHome,
@@ -131,23 +182,47 @@ private fun HomeTab(app: AppState, player: PlayerState, listState: LazyListState
     }
 }
 
+/** The rest are a tap away, on the search page. */
+private const val HOME_MOODS = 16
+
 @Composable
 private fun LibraryTab(app: AppState, listState: LazyListState) {
     val viewModel = app.viewModel
     val state by viewModel.library.collectAsStateWithLifecycle()
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
     val refreshing by viewModel.refreshing.collectAsStateWithLifecycle()
+    val sort by AppSettings.librarySort.collectAsStateWithLifecycle()
     val saved by Downloads.saved.collectAsStateWithLifecycle()
     val collections by Downloads.collections.collectAsStateWithLifecycle()
     val imported by LocalPlaylistStore.playlists.collectAsStateWithLifecycle()
     val releases = remember(saved, collections) { Downloads.savedReleases() }
     val openPhoneFiles = rememberPhoneFilesOpener(viewModel)
+    var searching by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    val field = remember { FocusRequester() }
+    fun closeSearch() {
+        searching = false
+        query = ""
+    }
     LaunchedEffect(Unit) { viewModel.onLibraryShown() }
+    BackHandler(searching) { closeSearch() }
     Column {
-        PageTopBar(stringResource(R.string.library)) {
+        TabTop(app, stringResource(R.string.library)) {
             DownloadsButton { app.navigator.push(AppRoute.Downloads) }
-            if (signedIn) BarButton(AppIcons.History, R.string.listening_history) { app.openHistory() }
-            BarButton(AppIcons.Sliders, R.string.settings) { app.navigator.push(AppRoute.Settings) }
+            BarButton(if (searching) AppIcons.Close else AppIcons.Search, if (searching) R.string.close_search else R.string.search_this_list) {
+                if (searching) closeSearch() else searching = true
+            }
+            BarButton(AppIcons.Add, R.string.new_playlist) { app.sheet = Sheet.NewPlaylist() }
+        }
+        if (searching) {
+            SearchField(
+                query,
+                { query = it },
+                stringResource(R.string.search_this_list),
+                Modifier.padding(horizontal = PAGE_GUTTER).padding(bottom = 8.dp),
+                focusRequester = field,
+            )
+            LaunchedEffect(Unit) { field.requestFocus() }
         }
         LibraryScreen(
             signedIn = signedIn,
@@ -155,13 +230,14 @@ private fun LibraryTab(app: AppState, listState: LazyListState) {
             listState = listState,
             links = libraryLinks(),
             deviceItems = libraryDeviceItems(releases, imported),
+            query = query,
+            sortLabel = stringResource(sort.label),
+            onSort = { app.sheet = Sheet.LibrarySort },
             onItemClick = { item ->
                 if (item.browseId == DEVICE_PAGE || item.browseId == DOWNLOADS_PAGE) openPhoneFiles()
                 app.openItem(item)
             },
             onItemLongPress = app::openMenu,
-            onNewPlaylist = { app.sheet = Sheet.NewPlaylist() },
-            onShowAll = { app.navigator.push(AppRoute.LibraryShowAll(it)) },
             onSignIn = { app.webSession = WebSessionMode.SIGN_IN },
             onRetry = viewModel::loadLibrary,
             refreshing = MainViewModel.Feed.LIBRARY in refreshing,
@@ -206,57 +282,60 @@ private fun SearchTab(app: AppState, player: PlayerState, listState: LazyListSta
     LaunchedEffect(Unit) { viewModel.onExploreShown() }
     val searchSource = QueueSource(stringResource(R.string.search), PlaybackSourceType.SEARCH)
     fun open(item: BrowseItem) = viewModel.openDetail(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type)
-    SearchScreen(
-        ui = SearchUi(
-            query, filter, results, loadingMore, suggestions, quickResults, history, moods,
-            onDevice = source == SearchSource.LIBRARY,
-            deviceResults = deviceResults,
-        ),
-        actions = SearchActions(
-            changeQuery = viewModel::onQueryChange,
-            submit = viewModel::submitSearch,
-            search = viewModel::searchFor,
-            changeFilter = viewModel::onFilterChange,
-            searchDevice = { onDevice ->
-                if (onDevice) openPhoneFiles()
-                viewModel.setSearchSource(if (onDevice) SearchSource.LIBRARY else SearchSource.YOUTUBE)
-            },
-            loadMore = viewModel::loadMoreSearchResults,
-            playSong = { song ->
-                viewModel.recordEntity(SearchHistoryEntity(song.videoId, song.title, song.artist, song.thumbnailUrl, EntityType.TRACK))
-                playback.playOne(song, searchSource)
-            },
-            playDeviceSong = { songs, index ->
-                playback.playFrom(songs, index, QueueSource(context.getString(R.string.local_music), PlaybackSourceType.BROWSE, DEVICE_PAGE))
-            },
-            openSongMenu = app::openSongMenu,
-            queueSong = { playback.addToQueue(listOf(it)) },
-            openItem = { item ->
-                viewModel.recordEntity(SearchHistoryEntity(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type.entityType))
-                open(item)
-            },
-            openItemMenu = { item ->
-                if (item.type != BrowseType.ARTIST) app.openBrowseMenu(BrowseTarget(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type))
-            },
-            openHistory = { entry ->
-                if (entry.entityType == EntityType.TRACK) playback.playOne(Song(entry.id, entry.title, entry.subtitle, entry.artworkUrl), searchSource)
-                else viewModel.openDetail(entry.id, entry.title, entry.subtitle, entry.artworkUrl)
-            },
-            removeHistory = viewModel::removeSearch,
-            clearHistory = viewModel::clearSearchHistory,
-            openMood = { mood ->
-                viewModel.openMoodGenre(mood)
-                app.navigator.push(AppRoute.Mood(mood))
-            },
-        ),
-        currentSong = player.song,
-        isPlaying = player.isPlaying,
-        listState = listState,
-        scrollReset = scrollReset,
-        focusRequested = app.searchFocusRequested,
-        onFocusHandled = { app.searchFocusRequested = false },
-        contentPadding = PagePadding,
-    )
+    Column {
+        TabTop(app, stringResource(R.string.search)) {}
+        SearchScreen(
+            ui = SearchUi(
+                query, filter, results, loadingMore, suggestions, quickResults, history, moods,
+                onDevice = source == SearchSource.LIBRARY,
+                deviceResults = deviceResults,
+            ),
+            actions = SearchActions(
+                changeQuery = viewModel::onQueryChange,
+                submit = viewModel::submitSearch,
+                search = viewModel::searchFor,
+                changeFilter = viewModel::onFilterChange,
+                searchDevice = { onDevice ->
+                    if (onDevice) openPhoneFiles()
+                    viewModel.setSearchSource(if (onDevice) SearchSource.LIBRARY else SearchSource.YOUTUBE)
+                },
+                loadMore = viewModel::loadMoreSearchResults,
+                playSong = { song ->
+                    viewModel.recordEntity(SearchHistoryEntity(song.videoId, song.title, song.artist, song.thumbnailUrl, EntityType.TRACK))
+                    playback.playOne(song, searchSource)
+                },
+                playDeviceSong = { songs, index ->
+                    playback.playFrom(songs, index, QueueSource(context.getString(R.string.local_music), PlaybackSourceType.BROWSE, DEVICE_PAGE))
+                },
+                openSongMenu = app::openSongMenu,
+                queueSong = { playback.addToQueue(listOf(it)) },
+                openItem = { item ->
+                    viewModel.recordEntity(SearchHistoryEntity(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type.entityType))
+                    open(item)
+                },
+                openItemMenu = { item ->
+                    if (item.type != BrowseType.ARTIST) app.openBrowseMenu(BrowseTarget(item.browseId, item.title, item.subtitle, item.thumbnailUrl, item.type))
+                },
+                openHistory = { entry ->
+                    if (entry.entityType == EntityType.TRACK) playback.playOne(Song(entry.id, entry.title, entry.subtitle, entry.artworkUrl), searchSource)
+                    else viewModel.openDetail(entry.id, entry.title, entry.subtitle, entry.artworkUrl)
+                },
+                removeHistory = viewModel::removeSearch,
+                clearHistory = viewModel::clearSearchHistory,
+                openMood = { mood ->
+                    viewModel.openMoodGenre(mood)
+                    app.navigator.push(AppRoute.Mood(mood))
+                },
+            ),
+            currentSong = player.song,
+            isPlaying = player.isPlaying,
+            listState = listState,
+            scrollReset = scrollReset,
+            focusRequested = app.searchFocusRequested,
+            onFocusHandled = { app.searchFocusRequested = false },
+            contentPadding = PagePadding,
+        )
+    }
 }
 
 private val BrowseType.entityType: EntityType
@@ -292,19 +371,6 @@ internal fun RoutePage(app: AppState, route: AppRoute, player: PlayerState) {
             AppRoute.Downloads -> {
                 PageTopBar(stringResource(R.string.downloads), onBack = back)
                 DownloadsScreen(onCleared = back, contentPadding = PagePadding)
-            }
-            is AppRoute.LibraryShowAll -> {
-                PageTopBar(route.shelf.title, onBack = back) {
-                    BarButton(AppIcons.Sort, R.string.sort_library) { app.sheet = Sheet.LibrarySort }
-                }
-                LibraryGridPage(
-                    shelf = route.shelf,
-                    gridState = rememberLazyGridState(),
-                    onItemClick = app::openItem,
-                    onItemLongPress = app::openMenu,
-                    contentPadding = PagePadding,
-                    onNewPlaylist = { app.sheet = Sheet.NewPlaylist() }.takeIf { route.shelf.title == YtMusicRepository.PLAYLISTS_SHELF },
-                )
             }
             is AppRoute.ArtistShelf -> {
                 PageTopBar(route.shelf.title, onBack = back)

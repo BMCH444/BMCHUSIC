@@ -9,8 +9,13 @@ interface AppUiHost {
     /** Playlist browse ids pinned to the front of the Library's Playlists shelf, in pin order. */
     val pinnedPlaylists: StateFlow<List<String>>
 
-    /** How a Library "Show all" grid is ordered. */
+    /** How the Library is ordered. */
     val librarySort: StateFlow<LibrarySort>
+
+    /** Whether the Library is covers side by side rather than rows. */
+    val libraryGrid: StateFlow<Boolean>
+
+    fun setLibraryGrid(on: Boolean)
 
     /** Video ids of the tracks already downloaded, for the mark on their rows. */
     @Composable

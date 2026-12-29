@@ -100,8 +100,12 @@
     <string name="translate">Terjemah</string>
     <string name="lyrics_options">Opsi lirik</string>
     <string name="songs">Lagu</string>
-    <string name="continue_listening">Lanjut mendengarkan</string>
     <string name="search_all">Semua</string>
     <string name="videos">Video</string>
     <string name="top_result">Hasil teratas</string>
+    <string name="download">Unduh</string>
+    <string name="share">Bagikan</string>
+    <string name="account_and_settings">Akun dan setelan</string>
+    <string name="show_as_grid">Tampilkan sebagai sampul</string>
+    <string name="show_as_list">Tampilkan sebagai daftar</string>
 </resources>

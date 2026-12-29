@@ -100,8 +100,12 @@
     <string name="translate">Перевод</string>
     <string name="lyrics_options">Параметры текста</string>
     <string name="songs">Песни</string>
-    <string name="continue_listening">Продолжить</string>
     <string name="search_all">Все</string>
     <string name="videos">Видео</string>
     <string name="top_result">Лучший результат</string>
+    <string name="download">Загрузить</string>
+    <string name="share">Поделиться</string>
+    <string name="account_and_settings">Аккаунт и настройки</string>
+    <string name="show_as_grid">Показать обложками</string>
+    <string name="show_as_list">Показать списком</string>
 </resources>

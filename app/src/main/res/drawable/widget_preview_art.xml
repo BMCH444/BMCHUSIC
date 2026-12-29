@@ -13,9 +13,9 @@
     <corners android:radius="@dimen/widget_corner_radius" />
     <gradient
         android:angle="270"
-        android:centerColor="#FF2A3F54"
+        android:centerColor="#FF27538A"
         android:centerY="0.45"
-        android:endColor="#FF161F2A"
-        android:startColor="#FF476A8A"
+        android:endColor="#FF0C1C2E"
+        android:startColor="#FF2F86A6"
         android:type="linear" />
 </shape>

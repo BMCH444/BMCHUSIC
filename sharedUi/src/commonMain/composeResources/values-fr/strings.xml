@@ -100,8 +100,12 @@
     <string name="translate">Traduire</string>
     <string name="lyrics_options">Options des paroles</string>
     <string name="songs">Chansons</string>
-    <string name="continue_listening">Continuer l'écoute</string>
     <string name="search_all">Tout</string>
     <string name="videos">Vidéos</string>
     <string name="top_result">Meilleur résultat</string>
+    <string name="download">Télécharger</string>
+    <string name="share">Partager</string>
+    <string name="account_and_settings">Compte et paramètres</string>
+    <string name="show_as_grid">Afficher en pochettes</string>
+    <string name="show_as_list">Afficher en liste</string>
 </resources>

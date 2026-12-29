@@ -16,19 +16,23 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.isImeVisible
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -41,10 +45,14 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.music.bitchord.R
@@ -71,19 +79,23 @@ import com.music.bitchord.playback.PlayerState
 import com.music.bitchord.playback.QueueSource
 import com.music.bitchord.playback.rememberMediaController
 import com.music.bitchord.playback.rememberPlayerState
+import com.music.bitchord.ui.components.Backdrop
 import com.music.bitchord.ui.components.BottomTab
 import com.music.bitchord.ui.components.BottomTabBar
 import com.music.bitchord.ui.components.LocalPlayingBarsMotion
 import com.music.bitchord.ui.components.MiniPlayer
+import com.music.bitchord.ui.components.MiniPlayerActions
 import com.music.bitchord.ui.components.NoticeHost
+import com.music.bitchord.ui.components.behindGlass
+import com.music.bitchord.ui.components.rememberBackdrop
 import com.music.bitchord.ui.icons.AppIcons
 import com.music.bitchord.ui.navigation.AppDestination
 import com.music.bitchord.ui.onboarding.OnboardingScreen
-import com.music.bitchord.ui.player.PlayerPage
 import com.music.bitchord.ui.player.rememberPlayerSheetState
 import com.music.bitchord.ui.theme.SystemBarIcons
-import kotlinx.coroutines.flow.filterNotNull
+import com.music.bitchord.ui.theme.pageLight
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 
 /**
@@ -109,7 +121,7 @@ fun RivoApp(darkTheme: Boolean, viewModel: MainViewModel = viewModel()) {
     val onboarded by AppSettings.onboardingComplete.collectAsStateWithLifecycle()
     AppEffects(app, onboarded)
     LaunchedEffect(controller) { if (controller != null) followLinks(app, context) }
-    SystemBarIcons(dark = !darkTheme && !(playerSheet.isOpen && app.playerPage == PlayerPage.LYRICS))
+    SystemBarIcons(dark = !darkTheme && !playerSheet.isOpen)
 
     val details by viewModel.detailStack.collectAsStateWithLifecycle()
     BackHandler(app.navigator.entries.isNotEmpty() || details.isNotEmpty() || app.tab != TAB_HOME) { app.back() }
@@ -117,29 +129,34 @@ fun RivoApp(darkTheme: Boolean, viewModel: MainViewModel = viewModel()) {
     // A sheet types over the page; only a field on the page itself needs the room.
     val typing = WindowInsets.isImeVisible && app.sheet == null
     val lists = List(3) { rememberLazyListState() }
+    val lean by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
+    val backdrop = rememberBackdrop(enabled = !lean)
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .drawWithContent { if (!playerSheet.coversPage) drawContent() }
-                .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
-        ) {
-            CompositionLocalProvider(LocalPlayingBarsMotion provides !playerSheet.isOpen) {
-                Pages(app, player, details, lists, Modifier.weight(1f).then(if (typing) Modifier.imePadding() else Modifier))
-            }
-            NoticeHost(app.notice)
-            if (!typing) {
-                player.song?.let { song ->
-                    MiniPlayer(
-                        song = song,
-                        isPlaying = player.isPlaying,
-                        isLoading = player.isLoading,
-                        progress = { if (player.durationMs > 0L) (player.position.positionMs.toFloat() / player.durationMs).coerceIn(0f, 1f) else 0f },
-                        onPlayPause = app.playback::playPause,
-                        onOpen = playerSheet::open,
-                    )
+        Scaffold(
+            modifier = Modifier.drawWithContent { if (!playerSheet.coversPage) drawContent() },
+            containerColor = Color.Transparent,
+            contentColor = MaterialTheme.colorScheme.onBackground,
+            contentWindowInsets = WindowInsets(0),
+            snackbarHost = { NoticeHost(app.notice) },
+            bottomBar = {
+                if (!typing) {
+                    FloatingBars(app, player, backdrop) { scope.launch { lists[app.tab].animateToTop() } }
                 }
-                Tabs(app) { scope.launch { lists[app.tab].animateToTop() } }
+            },
+        ) { bars ->
+            CompositionLocalProvider(
+                LocalPlayingBarsMotion provides !playerSheet.isOpen,
+                LocalFloorRoom provides bars.calculateBottomPadding(),
+            ) {
+                Pages(
+                    app, player, details, lists,
+                    Modifier
+                        .fillMaxSize()
+                        .behindGlass(backdrop)
+                        .pageLight()
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                        .then(if (typing) Modifier.imePadding() else Modifier),
+                )
             }
         }
         AppPlayer(app, player)
@@ -151,8 +168,44 @@ fun RivoApp(darkTheme: Boolean, viewModel: MainViewModel = viewModel()) {
     AppSheets(app)
 }
 
+/** The mini player and the tabs, floating over the foot of the page. */
 @Composable
-private fun Tabs(app: AppState, onScrollToTop: () -> Unit) {
+private fun FloatingBars(app: AppState, player: PlayerState, backdrop: Backdrop?, onScrollToTop: () -> Unit) {
+    val floor = MaterialTheme.colorScheme.background
+    Box(
+        Modifier
+            .fillMaxWidth()
+            .background(Brush.verticalGradient(0f to floor.copy(alpha = 0f), 0.5f to floor.copy(alpha = 0.45f), 1f to floor.copy(alpha = 0.92f)))
+            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Column(Modifier.widthIn(max = 600.dp).padding(start = 14.dp, end = 14.dp, bottom = 10.dp)) {
+            player.song?.let { song ->
+                val signedIn by app.viewModel.signedIn.collectAsStateWithLifecycle()
+                MiniPlayer(
+                    song = song,
+                    isPlaying = player.isPlaying,
+                    isLoading = player.isLoading,
+                    liked = if (signedIn || song.localUri != null) app.viewModel.likeStatus(song) == LikeStatus.LIKE else null,
+                    progress = { if (player.durationMs > 0L) (player.position.positionMs.toFloat() / player.durationMs).coerceIn(0f, 1f) else 0f },
+                    actions = MiniPlayerActions(
+                        open = app.player::open,
+                        playPause = app.playback::playPause,
+                        next = { if (player.hasNext) app.playback.next() },
+                        previous = app.playback::previous,
+                        toggleLike = { app.viewModel.toggleLike(song) },
+                    ),
+                    backdrop = backdrop,
+                )
+                Spacer(Modifier.height(8.dp))
+            }
+            Tabs(app, backdrop, onScrollToTop)
+        }
+    }
+}
+
+@Composable
+private fun Tabs(app: AppState, backdrop: Backdrop?, onScrollToTop: () -> Unit) {
     val tabs = listOf(
         BottomTab(stringResource(R.string.home), AppIcons.Home, AppIcons.HomeFilled),
         BottomTab(stringResource(R.string.search), AppIcons.Search),
@@ -172,7 +225,7 @@ private fun Tabs(app: AppState, onScrollToTop: () -> Unit) {
                 else -> app.openTab(index)
             }
         },
-        Modifier.navigationBarsPadding(),
+        backdrop = backdrop,
     )
 }
 
@@ -211,7 +264,8 @@ private fun Pages(
         contentKey = { it.key },
         transitionSpec = {
             if (initialState is AppDestination.Tab && targetState is AppDestination.Tab) EnterTransition.None togetherWith ExitTransition.None
-            else fadeIn(tween(180)) togetherWith fadeOut(tween(180))
+            // The pages are see-through, so the old one has to be gone before the new one shows.
+            else fadeIn(tween(200, delayMillis = 70)) togetherWith fadeOut(tween(70))
         },
         label = "page",
         modifier = modifier.fillMaxWidth(),

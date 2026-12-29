@@ -108,6 +108,8 @@ private fun AppState.playerActions(song: Song) = PlayerActions(
     openQueueSongMenu = { sheet = Sheet.SongMenu(it, inQueue = true) },
     chooseLyricsProvider = viewModel::selectLyricsProvider,
     forgetLyricsProvider = { viewModel.clearSongLyricsProvider(song.videoId) },
+    download = { downloads.start(listOf(song)) }.takeIf { song.localUri == null },
+    share = { share(songUrl(song.videoId), song.title) }.takeIf { song.localUri == null },
     makeLyricsVideo = { sheet = Sheet.LyricsVideo(it) },
 )
 

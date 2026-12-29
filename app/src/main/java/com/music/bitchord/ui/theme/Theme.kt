@@ -13,8 +13,8 @@ import androidx.core.view.WindowCompat
  * is the wrong input the moment the in-app theme disagrees with it: Light theme
  * on a phone in dark mode left white icons on a white bar, invisible. The bars
  * have to follow the content the app is actually painting. The player is
- * always night blue and so always wants light glyphs; every other surface
- * follows the theme. Hence a parameter rather than reading it here.
+ * always dark and so always wants light glyphs; every other surface follows
+ * the theme. Hence a parameter rather than reading it here.
  */
 @Composable
 fun SystemBarIcons(dark: Boolean) {

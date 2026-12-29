@@ -1,8 +1,6 @@
 package com.music.bitchord.ui.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
@@ -23,6 +21,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -32,7 +32,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.CARD_ART_PX
@@ -43,6 +42,7 @@ import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.theme.glass
 
 /**
  * Which of these cards is the track that is playing. By id where one of them
@@ -63,9 +63,7 @@ fun Shelf(
     modifier: Modifier = Modifier,
     currentSong: Song? = null,
     isPlaying: Boolean = false,
-    pinned: List<String> = emptyList(),
     onShowAll: (() -> Unit)? = null,
-    leading: (@Composable () -> Unit)? = null,
 ) {
     val playing = remember(shelf.items, currentSong) { shelf.items.playingItem(currentSong) }
     Column(modifier.padding(bottom = 18.dp)) {
@@ -78,14 +76,12 @@ fun Shelf(
                 contentPadding = PaddingValues(horizontal = PAGE_GUTTER),
                 horizontalArrangement = Arrangement.spacedBy(GRID_SPACING),
             ) {
-                if (leading != null) item(key = "leading") { leading() }
                 itemsIndexed(shelf.items, key = { index, _ -> keys[index] }) { _, item ->
                     ShelfCard(
                         item = item,
                         onClick = { onItemClick(item) },
                         onLongPress = onItemLongPress?.let { { it(item) } },
                         isPlaying = isPlaying && item === playing,
-                        isPinned = item.browseId != null && item.browseId in pinned,
                     )
                 }
             }
@@ -108,9 +104,9 @@ private fun TrackPages(
     BoxWithConstraints {
         val width = trackColumnWidth(maxWidth)
         val state = rememberLazyListState()
-        LazyRow(state = state, flingBehavior = rememberSnapFlingBehavior(state)) {
+        LazyRow(state = state, contentPadding = PaddingValues(horizontal = PAGE_GUTTER - 5.dp), flingBehavior = rememberSnapFlingBehavior(state)) {
             items(pages) { page ->
-                Column(Modifier.width(width)) {
+                Column(Modifier.width(width).padding(horizontal = 5.dp).glass(MaterialTheme.shapes.large).padding(vertical = 4.dp)) {
                     page.forEach { item ->
                         MediaRow(
                             title = item.title,
@@ -121,6 +117,7 @@ private fun TrackPages(
                             downloadedId = item.videoId,
                             isCurrent = item === playing,
                             isPlaying = isPlaying && item === playing,
+                            gutter = PANE_GUTTER,
                         )
                     }
                 }
@@ -138,42 +135,26 @@ fun ShelfCard(
     modifier: Modifier = Modifier.width(SHELF_CARD_WIDTH),
     isPlaying: Boolean = false,
     isPinned: Boolean = false,
-    selected: Boolean = false,
+    /** An artist's picture is round. */
+    round: Boolean = false,
+    icon: ImageVector? = null,
 ) {
     Column(
         modifier
-            .clip(MaterialTheme.shapes.medium)
+            // Square at the foot: a round corner would cut into the last line.
+            .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongPress),
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(1f), contentAlignment = Alignment.Center) {
-            Cover(item.thumbnailUrl.artworkAt(CARD_ART_PX), Modifier.fillMaxSize(), MaterialTheme.shapes.medium, noteSize = 34.dp)
+            if (icon != null) IconTile(icon, Modifier.fillMaxSize(), COVER_SHAPE, size = 48.dp)
+            else Cover(item.thumbnailUrl.artworkAt(CARD_ART_PX), Modifier.fillMaxSize(), if (round) CircleShape else COVER_SHAPE, noteSize = 34.dp)
             if (isPlaying) PlayingBars()
-            if (selected) {
-                Box(
-                    Modifier.fillMaxSize().clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(AppIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimary, modifier = Modifier.size(34.dp))
-                }
-            }
         }
         CardText(item.title, cardText(item.subtitle), isPinned)
     }
 }
 
-/** The tile that makes something new, in line with the covers it will sit among. */
-@Composable
-fun NewCard(label: String, onClick: () -> Unit, modifier: Modifier = Modifier.width(SHELF_CARD_WIDTH), icon: ImageVector = AppIcons.Add) {
-    Column(modifier.clip(MaterialTheme.shapes.medium).clickable(role = Role.Button, onClick = onClick)) {
-        Box(
-            Modifier.fillMaxWidth().aspectRatio(1f).clip(MaterialTheme.shapes.medium).background(MaterialTheme.colorScheme.primaryContainer),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(34.dp))
-        }
-        CardText(label, "")
-    }
-}
+private val COVER_SHAPE = RoundedCornerShape(20.dp)
 
 @Composable
 private fun CardText(title: String, subtitle: String, isPinned: Boolean = false) {

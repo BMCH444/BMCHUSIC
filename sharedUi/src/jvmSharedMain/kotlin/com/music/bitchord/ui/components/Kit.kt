@@ -37,6 +37,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.toRect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
@@ -50,6 +51,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.music.bitchord.ui.icons.AppIcons
+import com.music.bitchord.ui.theme.Ice
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -103,6 +105,15 @@ fun Cover(
     }
 }
 
+/** A cover for what has no picture of its own, such as the liked songs: [icon] on a bright tile. */
+@Composable
+fun IconTile(icon: ImageVector, modifier: Modifier = Modifier, shape: Shape = MaterialTheme.shapes.small, size: Dp = 26.dp) {
+    Box(
+        modifier.clip(shape).background(Brush.linearGradient(listOf(Ice.Glow, Color(0xFF4D86C6)))),
+        contentAlignment = Alignment.Center,
+    ) { Icon(icon, contentDescription = null, tint = Color(0xFF0D2438), modifier = Modifier.size(size)) }
+}
+
 private const val COVER_RETRIES = 3
 private const val COVER_RETRY_DELAY_MS = 3_000L
 
@@ -110,7 +121,7 @@ private const val COVER_RETRY_DELAY_MS = 3_000L
  * Fades what it is on as a whole. Words take this rather than a see-through colour:
  * joined Arabic letters overlap, and would show a brighter spot at every join.
  */
-internal fun Modifier.faded(alpha: Float): Modifier = drawWithContent { fadedLayer(alpha) { drawContent() } }
+fun Modifier.faded(alpha: Float): Modifier = drawWithContent { fadedLayer(alpha) { drawContent() } }
 
 /** Draws [content] into a layer [alpha] strong, with room around it for tails and dots that reach out of their line. */
 internal inline fun DrawScope.fadedLayer(alpha: Float, content: () -> Unit) {

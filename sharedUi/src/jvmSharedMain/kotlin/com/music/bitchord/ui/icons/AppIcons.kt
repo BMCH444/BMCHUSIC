@@ -3,6 +3,7 @@ package com.music.bitchord.ui.icons
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.rounded.List
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
 import androidx.compose.material.icons.automirrored.rounded.QueueMusic
@@ -12,16 +13,14 @@ import androidx.compose.material.icons.outlined.HeartBroken
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.Lyrics
 import androidx.compose.material.icons.rounded.AccountCircle
 import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.Apps
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.Cached
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Close
@@ -37,11 +36,12 @@ import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Headphones
+import androidx.compose.material.icons.rounded.GridView
 import androidx.compose.material.icons.rounded.HeartBroken
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
+import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Mic
@@ -52,7 +52,6 @@ import androidx.compose.material.icons.rounded.NorthWest
 import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PhoneAndroid
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlaylistRemove
 import androidx.compose.material.icons.rounded.PushPin
@@ -70,7 +69,6 @@ import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.WarningAmber
@@ -81,18 +79,17 @@ import androidx.compose.ui.graphics.vector.ImageVector
 object AppIcons {
     val AccountPlaceholder: ImageVector get() = Icons.Rounded.AccountCircle
     val Add: ImageVector get() = Icons.Rounded.Add
+    val AddCircle: ImageVector get() = Icons.Rounded.AddCircleOutline
     val AddToPlaylist: ImageVector get() = Icons.AutoMirrored.Rounded.PlaylistAdd
     val Album: ImageVector get() = Icons.Rounded.Album
     val Appearance: ImageVector get() = Icons.Rounded.Palette
-    val Apps: ImageVector get() = Icons.Rounded.Apps
     val ArrowBack: ImageVector get() = Icons.AutoMirrored.Rounded.ArrowBack
     val Artist: ImageVector get() = Icons.Rounded.Mic
     val AutoAwesome: ImageVector get() = Icons.Rounded.AutoAwesome
-    val Bluetooth: ImageVector get() = Icons.Rounded.Headphones
     val Bug: ImageVector get() = Icons.Rounded.BugReport
-    val Cached: ImageVector get() = Icons.Rounded.Cached
     val Check: ImageVector get() = Icons.Rounded.Check
     val ChevronDown: ImageVector get() = Icons.Rounded.KeyboardArrowDown
+    val ChevronUp: ImageVector get() = Icons.Rounded.KeyboardArrowUp
     val ChevronRight: ImageVector get() = Icons.AutoMirrored.Rounded.KeyboardArrowRight
     val Clock: ImageVector get() = Icons.Rounded.Schedule
     val Close: ImageVector get() = Icons.Rounded.Close
@@ -108,7 +105,7 @@ object AppIcons {
     val FileUpload: ImageVector get() = Icons.Rounded.FileUpload
     val Folder: ImageVector get() = Icons.Rounded.Folder
     val FillIn: ImageVector get() = Icons.Rounded.NorthWest
-    val Font: ImageVector get() = Icons.Rounded.TextFields
+    val Grid: ImageVector get() = Icons.Rounded.GridView
     val Heart: ImageVector get() = Icons.Rounded.FavoriteBorder
     val HeartFilled: ImageVector get() = Icons.Rounded.Favorite
     val History: ImageVector get() = Icons.Rounded.History
@@ -120,7 +117,6 @@ object AppIcons {
     val Library: ImageVector get() = Icons.Outlined.LibraryMusic
     val LibraryFilled: ImageVector get() = Icons.Rounded.LibraryMusic
     val LibraryMusic: ImageVector get() = Icons.Rounded.LibraryMusic
-    val Lyrics: ImageVector get() = Icons.Outlined.Lyrics
     val More: ImageVector get() = Icons.Rounded.MoreVert
     val MusicNote: ImageVector get() = Icons.Rounded.MusicNote
     val Next: ImageVector get() = Icons.Rounded.SkipNext
@@ -129,7 +125,6 @@ object AppIcons {
     val Pencil: ImageVector get() = Icons.Rounded.Edit
     val Performance: ImageVector get() = Icons.Rounded.Speed
     val Person: ImageVector get() = Icons.Rounded.Person
-    val Phone: ImageVector get() = Icons.Rounded.PhoneAndroid
     val Pin: ImageVector get() = Icons.Rounded.PushPin
     val Play: ImageVector get() = Icons.Rounded.PlayArrow
     val PlayLast: ImageVector get() = Icons.AutoMirrored.Rounded.QueueMusic
@@ -141,6 +136,7 @@ object AppIcons {
     val Reorder: ImageVector get() = Icons.Rounded.SwapVert
     val Repeat: ImageVector get() = Icons.Rounded.Repeat
     val RepeatOne: ImageVector get() = Icons.Rounded.RepeatOne
+    val Rows: ImageVector get() = Icons.AutoMirrored.Rounded.List
     val Search: ImageVector get() = Icons.Rounded.Search
     val Settings: ImageVector get() = Icons.Rounded.Settings
     val Share: ImageVector get() = Icons.Rounded.Share

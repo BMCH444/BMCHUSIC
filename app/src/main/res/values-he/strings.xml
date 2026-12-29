@@ -9,7 +9,6 @@
     <string name="library">ספרייה</string>
     <string name="home">בית</string>
     <string name="play">הפעלה</string>
-    <string name="listen_now">האזן עכשיו</string>
     <string name="downloads">הורדות</string>
     <string name="downloaded_songs">שירים שהורדו</string>
     <string name="local_music">מוזיקה מקומית</string>
@@ -342,7 +341,6 @@
     <string name="sort_default">סדר ברירת מחדל</string>
     <string name="sort_track_number">מספר רצועה</string>
 
-    <string name="sort_library">מיין</string>
 
     <string name="sort_songs">מיין שירים</string>
 
@@ -489,4 +487,7 @@
     <string name="export_succeeded">ההגדרות יוצאו</string>
     <string name="import_succeeded">ההגדרות יובאו</string>
     <string name="playlist_not_created">הפלייליסט לא נוצר. נסו שוב.</string>
+    <string name="good_morning">בוקר טוב</string>
+    <string name="good_afternoon">צהריים טובים</string>
+    <string name="good_evening">ערב טוב</string>
 </resources>

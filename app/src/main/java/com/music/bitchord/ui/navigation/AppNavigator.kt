@@ -19,9 +19,6 @@ sealed interface AppRoute {
     data object History : AppRoute
     data object Downloads : AppRoute
 
-    /** A Library shelf's "Show all" — its own cards laid out again as a grid. */
-    data class LibraryShowAll(val shelf: HomeShelf) : AppRoute
-
     /** An artist page's "Show all" for one shelf, by the page it is on. */
     data class ArtistShelf(val browseId: String, val shelf: HomeShelf) : AppRoute
 

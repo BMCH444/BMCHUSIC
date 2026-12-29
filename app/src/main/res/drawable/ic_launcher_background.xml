@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The water behind the launcher icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="108dp" android:height="108dp" android:viewportWidth="200" android:viewportHeight="200">
+    <path android:pathData="M0,0H200V200H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="200" android:endY="200">
+                <item android:offset="0" android:color="#FF1B4F8F" />
+                <item android:offset="0.5" android:color="#FF2F8FB8" />
+                <item android:offset="1" android:color="#FF5FD0CF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0H200V200H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="30" android:centerY="30" android:gradientRadius="84">
+                <item android:offset="0" android:color="#CC4B4FC4" />
+                <item android:offset="0.45" android:color="#8C4B4FC4" />
+                <item android:offset="1" android:color="#004B4FC4" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M0,0H200V200H0Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="radial" android:centerX="170" android:centerY="170" android:gradientRadius="80">
+                <item android:offset="0" android:color="#CC8FF0E0" />
+                <item android:offset="0.45" android:color="#8C8FF0E0" />
+                <item android:offset="1" android:color="#008FF0E0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

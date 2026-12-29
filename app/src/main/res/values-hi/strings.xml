@@ -8,7 +8,6 @@
     <string name="library">लाइब्रेरी</string>
     <string name="home">होम</string>
     <string name="play">चलाएं</string>
-    <string name="listen_now">अभी सुनें</string>
     <string name="downloads">डाउनलोड</string>
     <string name="downloaded_songs">डाउनलोड किए गए गाने</string>
     <string name="local_music">लोकल संगीत</string>
@@ -341,7 +340,6 @@
     <string name="sort_default">डिफ़ॉल्ट क्रम</string>
     <string name="sort_track_number">ट्रैक नंबर</string>
 
-    <string name="sort_library">क्रमबद्ध करें</string>
 
     <string name="sort_songs">गाने क्रमबद्ध करें</string>
 
@@ -488,4 +486,7 @@
     <string name="export_succeeded">सेटिंग्स निर्यात हुईं</string>
     <string name="import_succeeded">सेटिंग्स आयात हुईं</string>
     <string name="playlist_not_created">प्लेलिस्ट नहीं बनी। फिर कोशिश करें।</string>
+    <string name="good_morning">सुप्रभात</string>
+    <string name="good_afternoon">नमस्ते</string>
+    <string name="good_evening">शुभ संध्या</string>
 </resources>

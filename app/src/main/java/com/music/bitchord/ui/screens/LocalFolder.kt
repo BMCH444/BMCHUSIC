@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
@@ -43,8 +42,11 @@ import com.music.bitchord.ui.components.ChoiceBar
 import com.music.bitchord.ui.components.MediaRow
 import com.music.bitchord.ui.components.MessageState
 import com.music.bitchord.ui.components.PAGE_GUTTER
+import com.music.bitchord.ui.components.PANE_GUTTER
+import com.music.bitchord.ui.components.PanePart
 import com.music.bitchord.ui.components.SheetRow
 import com.music.bitchord.ui.components.SongRow
+import com.music.bitchord.ui.components.paneSlice
 import com.music.bitchord.ui.icons.AppIcons
 
 /**
@@ -186,10 +188,11 @@ internal fun LazyListScope.localFolderItems(
                 isCurrent = isCurrent(song),
                 isPlaying = isPlaying && isCurrent(song),
                 selected = song.videoId in state.selectedIds,
+                pane = PanePart.of(index, songs.size),
             )
         }
     } else {
-        items(groups, key = { it.browseId }) { group ->
+        itemsIndexed(groups, key = { _, group -> group.browseId }) { index, group ->
             // An artist or a folder is a way in, not a thing that was saved.
             val whole = group.type != BrowseType.OTHER
             MediaRow(
@@ -200,6 +203,8 @@ internal fun LazyListScope.localFolderItems(
                 onLongPress = { if (pickable && whole) state.toggle(group) else folder.onGroupMenu(group) },
                 onMore = { folder.onGroupMenu(group) },
                 selected = group in state,
+                modifier = Modifier.paneSlice(PanePart.of(index, groups.size)),
+                gutter = PANE_GUTTER,
                 coverShape = if (LocalGroups.isArtist(group.browseId)) CircleShape else MaterialTheme.shapes.small,
                 coverIcon = pageIcon(group.browseId, group.type),
             )

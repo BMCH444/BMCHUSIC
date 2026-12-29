@@ -28,7 +28,6 @@ import com.music.bitchord.playback.loadAutoplayTracks
 import com.music.bitchord.playback.playBoundedContext
 import com.music.bitchord.playback.playSongs
 import com.music.bitchord.playback.removeQueueItemWithUndo
-import com.music.bitchord.playback.replayFromHistory
 import com.music.bitchord.playback.toMediaItem
 import com.music.bitchord.playback.toSong
 import com.music.bitchord.playback.toggleAutoplay
@@ -237,12 +236,8 @@ class PlaybackActions(
 
     fun jumpTo(index: Int) {
         val c = controller ?: return
-        val played = player.queue.getOrNull(index)?.takeIf { index < c.currentMediaItemIndex }
-        scope.launch {
-            // A song already heard comes back as a new entry, so what is queued stays queued.
-            if (played == null || !c.replayFromHistory(index, played)) c.seekTo(index, 0L)
-            c.play()
-        }
+        c.seekTo(index, 0L)
+        c.play()
     }
 
     fun move(from: Int, to: Int) {

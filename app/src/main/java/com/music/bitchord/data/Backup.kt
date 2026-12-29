@@ -1,4 +1,4 @@
-package com.music.bitchord.data.stats
+package com.music.bitchord.data
 
 import android.content.Context
 import android.net.Uri
@@ -19,19 +19,10 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 /**
- * The whole of what this app knows about you, as one JSON file you own.
- *
- * Two errands, and they are the same errand: moving to a new phone, and being
- * able to see what is being kept. The listening log lives only on this
- * device, which is the point of it — and the flip side of that is that a factory
- * reset takes it with no way back, so there has to be a way out.
- *
- * ## What is in it
- *
- * Every preference except credentials (see [AppSettings.exportPrefs]), and every
- * month of listening. Not the audio cache, the downloads or the artwork: those
- * are megabytes that re-fetch themselves, and a backup that is mostly cache is
- * one nobody keeps.
+ * This app's settings as one JSON file the listener owns, to carry to a new
+ * phone: every preference except credentials (see [AppSettings.exportPrefs]).
+ * Not the audio cache or the downloads, which would make it a file too big to
+ * keep.
  *
  * ## Typed values rather than a JSON object
  *
@@ -65,7 +56,7 @@ object Backup {
      * has no path to and no permission for. The picker grants access to that one
      * document and nothing else, which is the correct amount.
      */
-    suspend fun exportTo(context: Context, target: Uri): Result<Int> = withContext(Dispatchers.IO) {
+    suspend fun exportTo(context: Context, target: Uri): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.openOutputStream(target, "wt")
                 ?.use { writeTo(it) }
@@ -74,37 +65,33 @@ object Backup {
     }
 
     /**
-     * Writes a backup into [out], returning how many months of listening it
-     * held. [out] is left open: the caller owns it.
+     * Writes a backup into [out], which is left open: the caller owns it.
      *
      * Streamed rather than built as one String and then copied to bytes, which
      * held the whole file in memory twice over.
      */
     @OptIn(ExperimentalSerializationApi::class)
-    suspend fun writeTo(out: OutputStream): Int = withContext(Dispatchers.IO) {
-        val buckets = ListeningStats.exportAll()
+    suspend fun writeTo(out: OutputStream): Unit = withContext(Dispatchers.IO) {
         val file = BackupFile(
             versionName = BuildConfig.VERSION_NAME,
             exportedAt = Instant.now().toString(),
             settings = AppSettings.exportPrefs().mapNotNull { (key, value) ->
                 PrefValue.of(value)?.let { key to it }
             }.toMap(),
-            listening = buckets,
         )
         json.encodeToStream(BackupFile.serializer(), file, out)
         out.flush()
-        buckets.size
     }
 
     /**
-     * Reads [source] and replaces this device's settings and listening with it.
+     * Reads [source] and replaces this device's settings with it.
      *
      * Validated before anything is written: a file that isn't one of ours, or is
      * from a schema this build can't read, is refused whole. A half-applied
      * import is worse than a refused one — it leaves settings from two devices
      * mixed together with nothing to say which came from where.
      */
-    suspend fun importFrom(context: Context, source: Uri): Result<Summary> = withContext(Dispatchers.IO) {
+    suspend fun importFrom(context: Context, source: Uri): Result<Unit> = withContext(Dispatchers.IO) {
         runCatching {
             context.contentResolver.openInputStream(source)
                 ?.use { readFrom(it) }
@@ -118,7 +105,7 @@ object Backup {
      * this device is touched. [input] is left open: the caller owns it.
      */
     @OptIn(ExperimentalSerializationApi::class)
-    suspend fun readFrom(input: InputStream): Summary = withContext(Dispatchers.IO) {
+    suspend fun readFrom(input: InputStream): Unit = withContext(Dispatchers.IO) {
         val file = runCatching { json.decodeFromStream(BackupFile.serializer(), input) }
             .getOrElse { error("That doesn't look like a BMCHUSIC backup") }
         require(file.app == APP_TAG) { "That backup is from another app" }
@@ -126,26 +113,11 @@ object Backup {
             "That backup was written by a newer version of BMCHUSIC"
         }
 
-        ListeningStats.importAll(file.listening)
         AppSettings.importPrefs(file.settings.mapValues { it.value.decoded() })
         // Shares AppSettings' preference file, so it has already been
         // overwritten by the line above — it just doesn't know yet.
         SearchHistory.reload()
-        Summary(
-            months = file.listening.size,
-            settings = file.settings.size,
-            from = file.versionName,
-            at = file.exportedAt,
-        )
     }
-
-    /** What an import turned out to contain, for the line shown afterwards. */
-    data class Summary(
-        val months: Int,
-        val settings: Int,
-        val from: String,
-        val at: String,
-    )
 
     private const val APP_TAG = "bitchord"
 
@@ -164,7 +136,6 @@ object Backup {
         val versionName: String = "",
         val exportedAt: String = "",
         val settings: Map<String, PrefValue> = emptyMap(),
-        val listening: List<StoredBucket> = emptyList(),
     )
 
     /** One preference, with the type it has to be restored as. */

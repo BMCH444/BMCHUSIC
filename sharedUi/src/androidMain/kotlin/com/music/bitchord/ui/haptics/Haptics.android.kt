@@ -94,15 +94,6 @@ private fun rhythmOf(haptic: Haptic): List<Beat> = when (haptic) {
         Beat(Beat.Kind.Click, 0.85f, 0),
         Beat(Beat.Kind.LowTick, 0.4f, 22),
     )
-    Haptic.Expand -> listOf(
-        Beat(Beat.Kind.Tick, 0.3f, 0),
-        Beat(Beat.Kind.Tick, 0.45f, 12),
-        Beat(Beat.Kind.Click, 0.6f, 12),
-    )
-    Haptic.Slam -> listOf(
-        Beat(Beat.Kind.Click, 1f, 0),
-        Beat(Beat.Kind.LowTick, 0.6f, 24),
-    )
 }
 
 // ── The motor ─────────────────────────────────────────────────────────────────
@@ -283,7 +274,8 @@ private class HapticDevice private constructor(
  * on a device that has it. Gating the call sites would very likely be enough on
  * its own; keeping the references out of [HapticDevice] entirely means it can't
  * come down to how eagerly a particular runtime resolves them.
- */@RequiresApi(Build.VERSION_CODES.R)
+ */
+@RequiresApi(Build.VERSION_CODES.R)
 private object Primitives {
     /**
      * Only the two primitives that exist on API 30 are checked, because they're

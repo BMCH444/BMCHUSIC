@@ -21,7 +21,6 @@ import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.SongMenu
 import com.music.bitchord.data.model.SubscriptionState
 import com.music.bitchord.data.model.UserPlaylist
-import com.music.bitchord.data.model.WatchTarget
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
@@ -397,36 +396,8 @@ object InnertubeParser {
             subscriberCountText = subscriberCount(header),
             monthlyListenerCount = monthlyListeners(header),
             subscription = subscription(header),
-            radio = headerWatchTarget(header, "startRadioButton"),
-            shuffle = headerWatchTarget(header, "playButton"),
         )
     }
-
-    /**
-     * The queue behind one of the artist header's buttons — `startRadioButton`
-     * is Mix (an `RDEM…` radio), `playButton` is Shuffle (`RDAO…`). Both are a
-     * `watchEndpoint` carrying a seed track and params; the params arrive
-     * percent-encoded and are decoded here, since `next` wants them as base64.
-     */
-    private fun headerWatchTarget(header: JsonElement?, button: String): WatchTarget? {
-        val endpoint = header.o("musicImmersiveHeaderRenderer").o(button)
-            .o("buttonRenderer").o("navigationEndpoint").o("watchEndpoint")
-            ?: return null
-        val playlistId = endpoint.s("playlistId") ?: return null
-        return WatchTarget(
-            playlistId = playlistId,
-            videoId = endpoint.s("videoId"),
-            params = endpoint.s("params")?.let { java.net.URLDecoder.decode(it, "UTF-8") },
-        )
-    }
-
-    /**
-     * Every card on a page of two-row items, wherever it sits — a carousel on
-     * Home, a grid on a "More" page such as Mixed for you. Used where the
-     * caller wants the cards and not the shelves they came in.
-     */
-    fun parseTwoRowItemsDeep(root: JsonElement): List<ShelfItem> =
-        collectRenderers(root, "musicTwoRowItemRenderer").mapNotNull(::parseTwoRowItem)
 
     /**
      * The header's subscribe button, as state rather than as a label — see
@@ -719,11 +690,9 @@ object InnertubeParser {
         // do not — the release is billed once in the header and the per-track
         // duration sits in a `fixedColumns` entry off to the right instead.
         // Nothing here read that column, so every track parsed off an album page
-        // came back with a null duration, and two things downstream quietly got
-        // worse for it: [LyricsTag.forTrack] fell back to matching on title and
-        // artist alone against providers that key on runtime, and
-        // [TrackMatcher] lost the one check that separates the album cut from
-        // the extended mix sitting beside it in a source's search results.
+        // came back with a null duration, and [LyricsTag.forTrack] fell back to
+        // matching on title and artist alone against providers that key on
+        // runtime.
         val duration = parts.lastOrNull()?.takeIf { it.matches(DURATION) }
             ?: renderer.a("fixedColumns").orEmpty().firstNotNullOfOrNull { column ->
                 column.o("musicResponsiveListItemFixedColumnRenderer")
@@ -1289,17 +1258,6 @@ object InnertubeParser {
             )
         }.distinctBy { it.key }
 
-    /**
-     * How many rows of a watch queue YouTube paired with their other version
-     * (a `playlistPanelVideoWrapperRenderer`), and how many of those pairs
-     * offered an audio track — for the debug log, since signed-out responses
-     * carry no pairs at all.
-     */
-    fun watchQueuePairs(root: JsonElement): Pair<Int, Int> {
-        val wrappers = collectRenderers(root, "playlistPanelVideoWrapperRenderer")
-        return wrappers.size to wrappers.count { wrapper -> wrapperRenderers(wrapper).any { it.isAudioTrack() } }
-    }
-
     private fun wrapperRenderers(wrapper: JsonObject): List<JsonObject> =
         listOfNotNull(wrapper.o("primaryRenderer").o("playlistPanelVideoRenderer")) +
             wrapper.a("counterpart").orEmpty().mapNotNull { it.o("counterpartRenderer").o("playlistPanelVideoRenderer") }
@@ -1316,29 +1274,24 @@ object InnertubeParser {
     /**
      * Tracks of a watch queue (`next` response) — the AutoPlay radio mix.
      *
-     * With [preferAudio], a row YouTube pairs with its other version — an
-     * official video and the song it's a video of, the Song/Video switch in
-     * YouTube Music — comes back as the song, so it plays as audio straight
-     * away instead of being matched to its audio version afterwards. Without
-     * it, both halves of a pair are read, as they always have been.
-     *
-     * [preferVideo] is the other way round: a pair comes back as its music
-     * video, for a queue that plays on from a video.
+     * YouTube pairs some rows with their other version: an official video and
+     * the song it's a video of. With [preferVideo] a pair comes back as its
+     * music video, for a queue that plays on from a video. Without it, both
+     * halves of a pair are read.
      */
-    fun parseWatchQueue(root: JsonElement, preferAudio: Boolean = false, preferVideo: Boolean = false): List<Song> {
+    fun parseWatchQueue(root: JsonElement, preferVideo: Boolean = false): List<Song> {
         val out = LinkedHashMap<String, Song>()
-        // Each pair stands in the queue as one row: the audio half where
+        // Each pair stands in the queue as one row: the video half where
         // there is one, and the other half dropped.
         val replacements = HashMap<String, JsonObject>()
         val dropped = HashSet<String>()
-        if (preferAudio || preferVideo) {
+        if (preferVideo) {
             collectRenderers(root, "playlistPanelVideoWrapperRenderer").forEach { wrapper ->
                 val halves = wrapperRenderers(wrapper)
                 val primary = halves.firstOrNull() ?: return@forEach
-                val audio = halves.firstOrNull { if (preferVideo) !it.isAudioTrack() else it.isAudioTrack() }
-                    ?: return@forEach
+                val video = halves.firstOrNull { !it.isAudioTrack() } ?: return@forEach
                 val primaryId = primary.s("videoId") ?: return@forEach
-                replacements[primaryId] = audio
+                replacements[primaryId] = video
                 halves.filter { it !== primary }.mapNotNullTo(dropped) { it.s("videoId") }
             }
         }

@@ -12,8 +12,3 @@ enum class LibrarySort {
     TITLE_DESC,
 }
 
-/** Display mode for music lists: compact rows or grid cards. */
-enum class LibraryViewType {
-    LIST,
-    GRID,
-}

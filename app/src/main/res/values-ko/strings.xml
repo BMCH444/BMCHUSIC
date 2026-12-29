@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">지금 재생 중</string>
-    <string name="download_channel_name">다운로드</string>
-    <string name="download_channel_description">음악 폴더에 저장하는 중인 곡</string>
     <string name="download_notification_title">다운로드 중</string>
-    <string name="download_notification_queued">%1$s · %2$d곡 대기 중</string>
     <string name="cancel">취소</string>
-    <string name="save">저장</string>
     <string name="close">닫기</string>
     <string name="back">뒤로</string>
     <string name="settings">설정</string>
     <string name="search">검색</string>
     <string name="clear_search">검색 지우기</string>
     <string name="library">라이브러리</string>
-    <string name="radio">라디오</string>
     <string name="home">홈</string>
     <string name="play">재생</string>
     <string name="explore">탐색</string>
@@ -21,12 +16,10 @@
     <string name="downloads">다운로드</string>
     <string name="downloaded_songs">다운로드한 곡</string>
     <string name="local_music">로컬 음악</string>
-    <string name="search_source_youtube" translatable="false">YouTube</string>
     <string name="audio_files_on_device">기기의 오디오 파일</string>
     <string name="on_device">기기 내</string>
     <string name="playlists">재생목록</string>
     <string name="new_playlist">새 재생목록</string>
-    <string name="saved_to_youtube_music">YouTube Music에 저장했습니다</string>
     <string name="sign_in">로그인</string>
     <string name="sign_out">로그아웃</string>
     <string name="signed_in">로그인함</string>
@@ -60,7 +53,6 @@
     <string name="download_all">모두 다운로드</string>
     <string name="top_songs">인기 음악</string>
     <string name="suggested">추천</string>
-    <string name="song_count">%1$d곡</string>
     <plurals name="song_count_plural">
         <item quantity="one">%1$d곡</item>
         <item quantity="other">%1$d곡</item>
@@ -69,47 +61,26 @@
         <item quantity="one">트랙 %1$d개</item>
         <item quantity="other">트랙 %1$d개</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="one">아티스트 %1$d명</item>
-        <item quantity="other">아티스트 %1$d명</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="one">앨범 %1$d개</item>
-        <item quantity="other">앨범 %1$d개</item>
-    </plurals>
     <string name="songs">음악</string>
     <string name="artists">아티스트</string>
     <string name="albums">앨범</string>
-    <string name="no_album_metadata">출처 앨범을 명시한 음악이 없습니다.</string>
-    <string name="search_empty">YouTube Music의 수많은 곡들을 검색하세요.</string>
     <string name="recent_searches">최근 검색</string>
     <string name="clear">지우기</string>
     <string name="search_hint">아티스트, 음악, 가사 등</string>
     <string name="recent_search_edit">“%1$s” 편집</string>
     <string name="recent_search_remove">최근 검색에서 “%1$s” 제거</string>
     <string name="storage_required_read">로컬 오디오 파일을 읽으려면 저장공간 권한이 필요합니다</string>
-    <string name="sharing_coming_soon">공유 기능은 출시 예정입니다</string>
     <string name="already_downloaded">이미 다운로드함</string>
     <plurals name="downloading_song_count">
         <item quantity="one">%1$d곡 다운로드 중</item>
         <item quantity="other">%1$d곡 다운로드 중</item>
     </plurals>
-    <string name="lossless_audio">무손실 음원</string>
-    <string name="prefer_lossless">무손실 음원 선호</string>
-    <string name="lossless_source_subtitle">원본 그대로의 FLAC 및 ALAC</string>
-    <string name="overridden">덮어써짐</string>
-    <string name="add_module_source">모듈 소스 추가</string>
     <string name="youtube_premium_audio">YouTube Premium 오디오</string>
     <string name="youtube_premium_audio_subtitle">Premium 사용 중: 기본 160kbps 대신 더 높은 음질의 약 256kbps Opus로 스트리밍</string>
-    <string name="spotify_empty_playlists">이 계정에 재생목록이 없습니다</string>
-    <string name="spotify_track_unavailable">YouTube Music에서 해당 곡을 찾을 수 없습니다</string>
     <string name="now_playing">지금 재생</string>
     <string name="selected">선택함</string>
     <string name="select_all">모두 선택</string>
     <string name="song_cache_cleared">음악 캐시 지우기 완료</string>
-    <string name="no_dolby_atmos">이 기기에는 Dolby Atmos 패널이 없습니다</string>
-    <string name="dolby_atmos_open_failed">Dolby Atmos 설정을 열 수 없습니다</string>
-    <string name="update_available">업데이트 가능: v%1$s</string>
     <string name="software_update">소프트웨어 업데이트</string>
     <string name="update_available_body">BMCHUSIC %1$s 버전을 다운로드할 수 있습니다.</string>
     <string name="update_downloading_body">BMCHUSIC %1$s 다운로드 중…</string>
@@ -122,14 +93,7 @@
     <string name="try_again">다시 시도</string>
     <string name="open_releases_page">릴리스 페이지 열기</string>
     <string name="whats_new">새로운 기능</string>
-    <string name="log_copied">로그 복사함 · %1$d줄</string>
     <string name="sign_in_youtube_music">YouTube Music에 로그인</string>
-    <string name="choose_a_channel">채널 선택</string>
-    <string name="channel_session_unavailable">아직 이 페이지에 세션 없음 — 먼저 YouTube Music을 여세요</string>
-    <string name="channel_switch_instructions">아바타를 골라 전환하고, 이 채널 사용 버튼을 누르세요</string>
-    <string name="use_this_channel">이 채널 사용</string>
-    <string name="sign_in_discord">Discord에 로그인</string>
-    <string name="personalized_recommendations">개인화된 추천 제공</string>
     <string name="play_next">다음에 재생</string>
     <string name="queue">대기열</string>
     <string name="checking">확인 중…</string>
@@ -144,26 +108,19 @@
     <string name="widget_previous">이전</string>
     <string name="widget_artwork">앨범 아트</string>
     <string name="widget_nothing_played">아직 재생 안 함</string>
-    <string name="widget_open_bitchord">BMCHUSIC 열기</string>
     <string name="widget_preview_title">곡 제목</string>
     <string name="widget_preview_artist">아티스트</string>
     <string name="widget_pill_label">지금 재생 4×1</string>
     <string name="widget_pill_description">곡 정보, 좋아요, 셔플, 재생 컨트롤 버튼을 행 하나에 배열합니다.</string>
     <string name="widget_preview_pill">곡 제목 - 아티스트</string>
     <string name="download_wifi_only">Wi-Fi에서만 다운로드</string>
-    <string name="convert_to_audio">오디오로 변환</string>
-    <string name="convert_to_video">비디오로 변환</string>
-    <string name="converting_to_audio">오디오로 변환 중…</string>
     <string name="export_data">데이터 내보내기</string>
-    <string name="export_data_subtitle">설정 및 재생 기록을 JSON 파일 하나로 내보냅니다</string>
     <string name="import_data">데이터 가져오기</string>
-    <string name="import_data_subtitle">이 기기에서 설정 및 기록을 교체합니다</string>
     <string name="import_backup_title">백업을 가져오시겠습니까?</string>
     <string name="choose_file">파일 선택</string>
     <string name="cancel_all">모두 취소</string>
     <string name="language">언어</string>
     <string name="app_language">앱 언어</string>
-    <string name="app_language_description">BMCHUSIC에서 사용할 언어를 선택하세요.</string>
     <string name="english">영어</string>
     <string name="arabic">아랍어</string>
     <string name="spanish">스페인어</string>
@@ -175,7 +132,6 @@
     <string name="hindi">힌디어</string>
     <string name="japanese">일본어</string>
     <string name="russian">러시아어</string>
-    <string name="chinese">중국어 (간체)</string>
     <string name="chinese_simplified">중국어 (간체)</string>
     <string name="chinese_traditional">중국어 (번체)</string>
     <string name="hebrew">히브리어</string>
@@ -184,40 +140,13 @@
     <string name="thai">태국어</string>
     <string name="korean">한국어</string>
     <string name="show_all">모두 표시</string>
-    <string name="grid_view">격자</string>
-    <string name="list_view">목록</string>
-    <string name="switch_to_grid_view">격자 보기로 전환</string>
-    <string name="switch_to_list_view">목록 보기로 전환</string>
     <string name="audio_quality">오디오 품질</string>
     <string name="appearance">모양</string>
     <string name="storage">저장공간</string>
     <string name="your_data">백업 및 복원</string>
-    <string name="lossless_hq_audio">무손실 / HQ 음원</string>
     <string name="on_wifi">Wi-Fi에서</string>
     <string name="on_mobile_data">모바일 데이터에서</string>
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">스마트 오디오 정렬</string>
-    <string name="smart_version_alignment_subtitle">오디오 파형을 분석해 정확히 일치하는 재생 시점을 맞춥니다</string>
-    <string name="app_icon">앱 아이콘</string>
     <string name="app_icon_default">기본값</string>
-    <string name="app_icon_liquid_glass" translatable="false">Liquid Glass</string>
-    <string name="app_icon_liquid_glass_dark" translatable="false">Liquid Glass Dark</string>
-    <string name="app_icon_liquid_glass_clear" translatable="false">Liquid Glass Clear</string>
-    <string name="app_icon_liquid_glass_clear_dark" translatable="false">Liquid Glass Clear Dark</string>
-    <string name="app_icon_samsung_glass" translatable="false">Samsung Glass</string>
-    <string name="app_icon_samsung_glass_dark" translatable="false">Samsung Glass Dark</string>
-    <string name="app_icon_samsung_glass_clear" translatable="false">Samsung Glass Clear</string>
-    <string name="app_icon_samsung_glass_clear_dark" translatable="false">Samsung Glass Clear Dark</string>
-    <string name="app_icon_pixel_glass" translatable="false">Pixel Glass</string>
-    <string name="app_icon_pixel_glass_dark" translatable="false">Pixel Glass Dark</string>
-    <string name="app_icon_pixel_glass_clear" translatable="false">Pixel Glass Clear</string>
-    <string name="app_icon_pixel_glass_clear_dark" translatable="false">Pixel Glass Clear Dark</string>
-    <string name="full_screen_cover_art">전체화면 커버 아트</string>
-    <string name="synced_lyrics">싱크 가사</string>
-    <string name="synced_lyrics_subtitle">지금 불리는 가사를 밝게 표시합니다</string>
     <string name="song_cache_limit">음악 캐시 제한</string>
     <string name="clear_song_cache">음악 캐시 지우기</string>
     <string name="low">낮음</string>
@@ -225,13 +154,10 @@
     <string name="system">시스템</string>
     <string name="light">밝게</string>
     <string name="dark">어둡게</string>
-    <string name="full_screen_cover_art_subtitle">커버를 정사각형에 가두지 않고 화면 모서리까지 확대합니다</string>
-    <string name="beta">베타</string>
     <string name="add_to_queue">대기열에 추가</string>
     <string name="after_this_song">이 곡 다음에</string>
     <string name="clear_name">이름 지우기</string>
     <string name="translation_language">번역 언어</string>
-    <string name="translation_language_description">번역 버튼을 눌렀을 때 가사를 번역할 언어입니다.</string>
     <string name="translation_language_app_default">앱 언어</string>
     <string name="translation_language_subtitle">앱 언어 따르기</string>
     <string name="search_languages">언어 검색</string>
@@ -242,7 +168,6 @@
     <string name="create_playlist">재생목록 생성</string>
     <string name="delete">삭제</string>
     <string name="dislike">싫어요</string>
-    <string name="done">완료</string>
     <string name="download">다운로드</string>
     <string name="downloaded">다운로드 완료</string>
     <string name="drag_to_reorder">드래그해서 순서 변경</string>
@@ -262,10 +187,8 @@
     <string name="start_radio">라디오 시작</string>
     <string name="shared_link">공유 링크</string>
     <string name="radio_started">%1$s 라디오 시작함</string>
-    <string name="saved_to_bitchord_folder">Music/BMCHUSIC에 저장 완료</string>
     <string name="nothing_downloading">다운로드 중인 항목 없음</string>
     <string name="nothing_to_explore">지금은 탐색할 항목 없음</string>
-    <string name="no_youtube_music_results">YouTube Music 내 결과 없음</string>
     <string name="library_empty">아직 라이브러리에 아무것도 없음</string>
     <string name="history_sign_in_required">로그인하여 무엇을 들었는지 확인하세요</string>
     <string name="history_empty">아직 재생한 항목 없음</string>
@@ -275,7 +198,6 @@
     <string name="no_internet_connection">인터넷 연결 없음</string>
     <string name="youtube_request_rejected">YouTube Music에서 요청을 거부했습니다. 로그인을 다시 시도해 보세요.</string>
     <string name="something_went_wrong">문제가 발생했습니다</string>
-    <string name="unknown_artist">알 수 없는 아티스트</string>
     <plurals name="downloads_failed_count">
         <item quantity="one">다운로드 · %1$d개 실패</item>
         <item quantity="other">다운로드 · %1$d개 실패</item>
@@ -296,23 +218,12 @@
         <item quantity="one">%1$d곡 모두 다운로드 완료</item>
         <item quantity="other">%1$d곡 모두 다운로드 완료</item>
     </plurals>
-    <string name="your_playlists">내 재생목록</string>
     <string name="who_can_see_it">볼 수 있는 사람</string>
     <string name="about_artist">아티스트 정보</string>
-    <string name="recent_album">최근 앨범</string>
-    <string name="recent_single">최근 싱글</string>
-    <string name="recent_ep">최근 EP</string>
     <string name="about_album">앨범 정보</string>
     <string name="nothing_matches">“%1$s”에 맞는 항목 없음</string>
     <string name="close_search">검색 닫기</string>
     <string name="less">덜보기</string>
-    <string name="song_count_with_minutes">%1$s, %2$d분</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d분</string>
-    <plurals name="hour_count">
-        <item quantity="one">%1$d시간</item>
-        <item quantity="other">%1$d시간</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="one">%1$d곡이 다음에 재생됩니다</item>
         <item quantity="other">%1$d곡이 다음에 재생됩니다</item>
@@ -360,42 +271,24 @@
     <string name="save_order">저장</string>
     <string name="saved_to_downloads">다운로드에 저장함</string>
     <string name="saved_to_youtube_music_account">YouTube Music 계정에 저장함</string>
-    <string name="search_this_folder">이 폴더 검색</string>
     <string name="search_this_list">이 목록 검색</string>
     <string name="share">공유</string>
     <string name="sleep_timer">수면 타이머</string>
     <string name="subscribers">구독자 %1$s</string>
     <string name="turn_off_timer">타이머 끄기</string>
-    <string name="undo_dislike">싫어요 취소</string>
     <plurals name="minute_count">
         <item quantity="one">%1$d분</item>
         <item quantity="other">%1$d분</item>
     </plurals>
-    <string name="couldnt_draw_picture">사진을 생성할 수 없음</string>
     <string name="hours_minutes_short">%1$d시간 %2$d분</string>
-    <string name="lyrics_share_title">가사 공유</string>
-    <string name="lyrics_share_description">선택한 가사가 커버와 함께 카드에 나타납니다.</string>
-    <string name="lyrics_share_story">스토리로 변환</string>
-    <string name="lyrics_share_story_revert">카드로 변환</string>
-    <string name="lyrics_share_video">동영상</string>
-    <string name="lyrics_share_image">이미지</string>
-    <string name="lyrics_share_saving">저장 중…</string>
-    <string name="lyrics_share_show_logo">BMCHUSIC 로고 표시</string>
     <string name="minutes_short">%1$d분</string>
-    <string name="pinned">고정</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">%1$s</string>
     <string name="saved_bang">저장했습니다!</string>
-    <string name="share_your_lyrics">내 가사 카드 전송</string>
-    <string name="your_lyrics_card">내 가사 카드</string>
     <string name="all_audio_folders">모든 오디오 폴더</string>
     <string name="local_music_folder">로컬 음악 폴더</string>
-    <string name="sort_music">음악 정렬</string>
     <string name="sort_title_ascending">이름순 (오름차순)</string>
     <string name="sort_title_descending">이름순 (내림차순)</string>
     <string name="sort_date_added">추가한 날짜 (최신순)</string>
     <string name="sort_date_added_oldest">추가한 날짜 (날짜순)</string>
-    <string name="sort_date_added_toggle">추가한 날짜</string>
     <string name="sort_date_modified">변경한 날짜 (최신순)</string>
     <string name="sort_default">기본 순서</string>
     <string name="sort_track_number">트랙 번호</string>
@@ -404,9 +297,7 @@
     <string name="use_all_audio_folders">모든 오디오 폴더 사용</string>
     <string name="album">앨범</string>
     <string name="artist">아티스트</string>
-    <string name="webdav_server_url">서버 URL</string>
     <string name="playlist">재생목록</string>
-    <string name="playlist_action">재생목록</string>
     <string name="open">열기</string>
     <string name="open_playlist">재생목록 열기</string>
     <string name="pin">고정</string>
@@ -417,37 +308,18 @@
     <string name="delete_download">다운로드 삭제</string>
     <string name="delete_playlist_confirmation">“%1$s” 재생목록을 삭제하시겠습니까? 다시 눌러 삭제하세요.</string>
     <string name="delete_download_confirmation">이 기기에서 “%1$s” 다운로드를 삭제하시겠습니까? 다시 눌러 삭제하세요.</string>
-    <string name="running">실행 중</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">가져오지 않음</string>
-    <string name="version_cut_fetching">가져오는 중</string>
-    <string name="version_cut_measuring">분석하는 중</string>
-    <string name="version_cut_aligned">정렬됨</string>
-    <string name="advanced_automix">고급 자동 믹스</string>
-    <string name="advanced_automix_subtitle">DJ처럼 믹싱합니다. 비트에 맞춰 전환하며, 어울리지 않는 곡 사이는 컷으로 넘깁니다. 처리를 추가로 요하지 않습니다.</string>
-    <string name="import_backup_warning">이 기기의 설정과 감상 기록을 파일의 내용으로 교체하게 됩니다. 유지하고 싶다면 먼저 현재 데이터를 내보내세요.</string>
     <string name="youtube_music_account">YouTube Music 계정</string>
     <string name="tap_to_sign_in_google">눌러서 Google로 로그인</string>
-    <string name="export_succeeded">설정 및 %1$s 내보냄</string>
     <string name="export_failed">내보내기 실패: %1$s</string>
-    <string name="import_succeeded">v%2$s에서 %1$s 가져옴</string>
     <string name="import_failed">가져오기 실패: %1$s</string>
     <string name="unknown_error">알 수 없는 오류</string>
-    <string name="no_listening_history">감상 기록 없음</string>
-    <plurals name="listening_month_count">
-        <item quantity="one">%1$d개월 동안 감상</item>
-        <item quantity="other">%1$d개월 동안 감상</item>
-    </plurals>
     <string name="no_local_albums">여기에 앨범이나 재생목록으로 표시할 항목이 없습니다. 앨범이나 재생목록 전체를 다운로드하면 여기에 나타납니다.</string>
     <string name="switch_account">계정 전환</string>
     <string name="accounts">계정</string>
-    <string name="profiles">프로필</string>
     <string name="personal">개인</string>
     <string name="brand_account">브랜드 계정</string>
     <string name="add_account">계정 추가</string>
     <string name="manage_accounts">계정 관리</string>
-    <string name="current_account">현재 계정</string>
-    <string name="current_profile">현재 프로필</string>
     <string name="selected_account">선택한 계정</string>
     <string name="choose_profile">프로필 선택</string>
     <string name="use_this_profile">이 프로필 사용</string>
@@ -456,25 +328,17 @@
 
     <string name="vietnamese">베트남어</string>
 
-    <string name="miscellaneous_footer">켠 경우 최근 앱 화면에서 앱을 닫으면 음악 재생도 멈춥니다.</string>
 
     <string name="loudness_normalization">체감 음량 평준화</string>
 
     <string name="loudness_normalization_subtitle">모든 음악의 체감 음량을 같게 조절합니다</string>
 
-    <string name="loudness_target">목표 체감 음량</string>
 
-    <string name="loudness_target_subtitle">조용할수록 헤드폰에 적합하고, 클수록 차량이나 폰 스피커에 적합합니다</string>
 
-    <string name="loudness_target_value">%1$s LUFS</string>
 
-    <string name="pipeline_loudness">체감 음량</string>
 
-    <string name="loudness_measuring">측정 중…</string>
 
-    <string name="lyrics_debug_logs">가사 디버그 로그</string>
 
-    <string name="lyrics_debug_logs_subtitle">가사 창에 실시간 API 쿼리와 스크래퍼 활동 표시</string>
 
     <string name="shelf_trending_community_playlists">인기 급상승 커뮤니티 재생목록</string>
 
@@ -502,29 +366,17 @@
 
     <string name="shelf_for_you">맞춤 추천</string>
 
-    <string name="shelf_energy_boosters">에너지 충전</string>
 
-    <string name="shelf_feel_good">행복한 기분</string>
 
-    <string name="shelf_commute">출퇴근길</string>
 
-    <string name="shelf_workout">운동</string>
 
-    <string name="shelf_focus">집중</string>
 
-    <string name="shelf_relax">휴식</string>
 
-    <string name="shelf_sleep">잠자기</string>
 
-    <string name="shelf_party">파티</string>
 
-    <string name="shelf_romance">로맨스</string>
 
-    <string name="shelf_sad">슬픔</string>
 
-    <string name="shelf_100_on_repeat">무한 반복한 곡</string>
 
-    <string name="shelf_new_albums_singles">새 앨범 및 싱글</string>
 
     <string name="shelf_hits_today">오늘의 히트곡</string>
 
@@ -585,43 +437,23 @@
     <string name="song_info_unavailable">정보 없음</string>
     <string name="song_info_error">일부 정보를 불러오지 못했습니다.</string>
     <string name="song_info_retry">재시도</string>
-    <string name="find_your_mood">분위기 찾기</string>
-    <string name="no_audio_version">이 동영상의 오디오 버전을 찾을 수 없습니다</string>
-    <string name="no_video_version">이 노래의 동영상 버전을 찾을 수 없습니다</string>
     <string name="find_a_playlist">재생목록 찾기</string>
     <string name="no_playlists_match">“%1$s”와(과) 일치하는 재생목록이 없습니다</string>
-    <plurals name="queue_removed_count">
-        <item quantity="other">%1$d곡 제거됨</item>
-    </plurals>
     <string name="queue_removed_song">%1$s 제거됨</string>
     <string name="queue_undo_action">실행취소</string>
     <string name="queue_cleared">대기열을 비웠습니다</string>
-    <string name="queue_selected_count">%1$d개 선택됨</string>
-    <string name="queue_playlist_added">%2$d곡 중 %1$d곡 추가됨</string>
-    <string name="queue_playlist_partial">%1$s (호환되지 않음 %2$d, 이미 있음 %3$d, 실패 %4$d)</string>
 
     <string name="lyrics">가사</string>
     <string name="export_lyrics_video">가사 영상 내보내기</string>
-    <string name="export_lyrics_video_action">9:16 MP4 내보내기</string>
     <string name="lyrics_video_segment_label">30초 클립 구간</string>
     <string name="lyrics_video_arabic_translation">아랍어 번역 포함</string>
     <string name="lyrics_video_translating">가사를 아랍어로 번역 중…</string>
     <string name="lyrics_video_translation_unavailable">지금은 아랍어 번역을 사용할 수 없습니다</string>
-    <string name="lyrics_video_already_arabic">이 가사는 이미 아랍어입니다</string>
     <string name="lyrics_video_watermark">BMCHUSIC 워터마크</string>
-    <string name="lyrics_video_include_audio">동기화된 곡 오디오 포함</string>
-    <string name="lyrics_video_resolution">해상도</string>
-    <string name="lyrics_video_fps">프레임 속도</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">이 기기에서는 60 FPS를 지원하지 않습니다</string>
     <string name="lyrics_video_rendering">가사 영상 렌더링 중…</string>
-    <string name="lyrics_video_missing_lyrics">영상을 내보낼 가사가 없습니다</string>
     <string name="lyrics_video_insufficient_storage">저장 공간 부족 (필요 %1$d MB, 남음 %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">오프라인에서 곡 오디오를 사용할 수 없거나 차단되었습니다</string>
-    <string name="lyrics_video_export_cancelled">영상 내보내기가 취소되었습니다</string>
     <string name="lyrics_video_export_failed">가사 영상을 내보내지 못했습니다</string>
-    <string name="lyrics_video_reexport">다른 클립 내보내기</string>
     <string name="save_to_device">기기에 저장</string>
     <string name="crash_reports">오류 보고서</string>
     <string name="crash_reports_empty">저장된 오류 보고서 없음</string>
@@ -634,26 +466,16 @@
     <string name="crash_reports_count">보고서 %1$d개</string>
     <string name="eco_mode">에코 및 배터리 절약 모드</string>
     <string name="eco_mode_subtitle">배터리를 절약하고 발열을 줄이기 위해 강한 블러, 유휴 애니메이션, 사전 로드를 줄입니다</string>
-    <string name="pocket_lock">포켓 잠금</string>
-    <string name="pocket_lock_subtitle">감상 중 화면 터치 오작동 방지</string>
-    <string name="lyrics_video_background">배경 스타일</string>
     <string name="lyrics_video_bg_cover">앨범 아트</string>
     <string name="lyrics_video_bg_photo">사용자 지정 사진</string>
-    <string name="lyrics_video_bg_video">사용자 지정 동영상</string>
-    <string name="lyrics_video_bg_color">단색</string>
-    <string name="lyrics_video_pick_photo">사진 선택</string>
-    <string name="lyrics_video_pick_video">동영상 선택</string>
-    <string name="lyrics_video_change_media">미디어 변경</string>
-    <string name="lyrics_video_blur">배경 흐림</string>
-    <string name="lyrics_video_dim">배경 어둡기</string>
-    <string name="lyrics_video_aspect_ratio">화면 비율</string>
-    <string name="lyrics_video_ratio_portrait">9:16 스토리</string>
-    <string name="lyrics_video_ratio_square">1:1 정사각형</string>
-    <string name="lyrics_video_font_scale">가사 크기</string>
     <string name="lyrics_video_media_load_failed">선택한 배경 미디어를 불러올 수 없습니다</string>
-    <string name="lyrics_video_export_too_short">내보내려면 곡 길이가 3초 이상이어야 합니다</string>
-    <string name="lyrics_video_no_media_selected">먼저 사진이나 동영상을 선택하세요</string>
     <string name="privacy_private">비공개</string>
     <string name="privacy_unlisted">일부 공개</string>
     <string name="privacy_public">공개</string>
+    <string name="export_data_subtitle">설정을 파일 하나로 저장</string>
+    <string name="import_data_subtitle">이 기기의 설정을 바꿉니다</string>
+    <string name="import_backup_warning">이 기기의 설정이 파일의 설정으로 바뀝니다. 지금 설정을 남겨 두려면 먼저 내보내세요.</string>
+    <string name="export_succeeded">설정을 내보냈습니다</string>
+    <string name="import_succeeded">설정을 가져왔습니다</string>
+    <string name="playlist_not_created">재생목록을 만들지 못했습니다. 다시 시도하세요.</string>
 </resources>

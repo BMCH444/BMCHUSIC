@@ -3,9 +3,6 @@ package com.music.bitchord.playback
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.media.AudioDeviceCallback
-import android.media.AudioDeviceInfo
-import android.media.AudioManager
 import android.media.audiofx.AudioEffect
 import android.net.Uri
 import android.os.Bundle
@@ -67,10 +64,8 @@ import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.lyrics.EmbeddedLyrics
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsRepository
-import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.model.NOTIFICATION_ART_PX
 import com.music.bitchord.data.model.PlaybackSourceType
-import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.BrowseItem
@@ -87,7 +82,6 @@ import com.music.bitchord.auth.SignedIn
 import com.music.bitchord.data.LikeState
 import com.music.bitchord.data.TrackLog
 import com.music.bitchord.data.innertube.PlaybackTracker
-import com.music.bitchord.data.stats.ListeningRecorder
 import com.music.bitchord.data.innertube.PlayerClient
 import com.music.bitchord.data.innertube.StreamResolver
 import com.music.bitchord.data.model.LikeStatus
@@ -102,11 +96,9 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.collect
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
@@ -150,17 +142,9 @@ const val ACTION_START_STATION = "com.music.bitchord.action.START_STATION"
 const val ACTION_BEGIN_RADIO_QUEUE = "com.music.bitchord.action.BEGIN_RADIO_QUEUE"
 const val ACTION_COMMIT_RADIO_QUEUE = "com.music.bitchord.action.COMMIT_RADIO_QUEUE"
 
-/** Move an existing queue occurrence without resolving or copying its media source. */
-const val ACTION_QUEUE_MOVE_TO_USER = "com.music.bitchord.action.QUEUE_MOVE_TO_USER"
 const val EXTRA_QUEUE_MOVE_INDEX = "bitchord.queueMove.index"
 const val EXTRA_QUEUE_MOVE_ENTRY = "bitchord.queueMove.entry"
 const val EXTRA_QUEUE_MOVE_MEDIA = "bitchord.queueMove.media"
-
-/**
- * Play a history row again from the queue screen, keeping later history as
- * history. Takes the same index/entry/media extras as [ACTION_QUEUE_MOVE_TO_USER].
- */
-const val ACTION_QUEUE_REPLAY_HISTORY = "com.music.bitchord.action.QUEUE_REPLAY_HISTORY"
 
 /** A full first page for an explicitly requested station. */
 private const val INITIAL_STATION_TRACKS = 24
@@ -459,33 +443,6 @@ class PlaybackService : MediaLibraryService() {
         }
     }
 
-    private val audioManager by lazy { getSystemService(AudioManager::class.java) }
-    private val outputDeviceCallback = object : AudioDeviceCallback() {
-        override fun onAudioDevicesAdded(addedDevices: Array<AudioDeviceInfo>) {
-            queueUndoRouteRevision++
-            invalidateQueueUndo()
-            // Plugging something in moves the music to it. Always — a choice
-            // made an hour ago about the speaker is not a standing instruction
-            // to ignore the headphones now going in, and there is no row in the
-            // picker for "go back to following the system", so a stuck choice
-            // would be a picker that had quietly broken the obvious behaviour.
-            AudioRouting.forget()
-            applyOutputRoute()
-        }
-        override fun onAudioDevicesRemoved(removedDevices: Array<AudioDeviceInfo>) {
-            queueUndoRouteRevision++
-            invalidateQueueUndo()
-            // A chosen output that has been unplugged is no longer a choice.
-            // Left set, its id matches nothing — and ids are reused, so it
-            // would eventually match whatever device the framework hands that
-            // number to next. See [AudioRouting].
-            if (removedDevices.any { it.id == AudioRouting.selectedId.value }) {
-                AudioRouting.forget()
-            }
-            applyOutputRoute()
-        }
-    }
-
     /** The one player, for the service's whole life. */
     private var player: ExoPlayer? = null
 
@@ -564,11 +521,8 @@ class PlaybackService : MediaLibraryService() {
     private val startStationCommand = SessionCommand(ACTION_START_STATION, Bundle.EMPTY)
     private val beginRadioQueueCommand = SessionCommand(ACTION_BEGIN_RADIO_QUEUE, Bundle.EMPTY)
     private val commitRadioQueueCommand = SessionCommand(ACTION_COMMIT_RADIO_QUEUE, Bundle.EMPTY)
-    private val queueMoveToUserCommand = SessionCommand(ACTION_QUEUE_MOVE_TO_USER, Bundle.EMPTY)
-    private val queueReplayHistoryCommand = SessionCommand(ACTION_QUEUE_REPLAY_HISTORY, Bundle.EMPTY)
-    private val queueMoveMutex = Mutex()
+    private val queueEditMutex = Mutex()
     private val queueRemoveUndoCommand = SessionCommand(ACTION_QUEUE_REMOVE_WITH_UNDO, Bundle.EMPTY)
-    private val queueRemoveEntriesUndoCommand = SessionCommand(ACTION_QUEUE_REMOVE_ENTRIES_WITH_UNDO, Bundle.EMPTY)
     private val queueClearUndoCommand = SessionCommand(ACTION_QUEUE_CLEAR_WITH_UNDO, Bundle.EMPTY)
     private val queueUndoCommand = SessionCommand(ACTION_QUEUE_UNDO, Bundle.EMPTY)
 
@@ -584,9 +538,6 @@ class PlaybackService : MediaLibraryService() {
         val window: QueueWindowSnapshot?,
         val edits: BoundedQueueEditState,
         val source: QueueSource?,
-        val routeRevision: Long,
-        val outputId: Int?,
-        val selectedOutputId: Int?,
     )
 
     private data class QueueUndoEdit(
@@ -610,7 +561,6 @@ class PlaybackService : MediaLibraryService() {
     private var queueUndoEdit: QueueUndoEdit? = null
     private var queueUndoExpiryJob: Job? = null
     private var queueUndoRestoreBatch: QueueUndoRestoreBatch? = null
-    private var queueUndoRouteRevision = 0L
     private var queueUndoInvalidationRevision = 0L
     private var queueUndoMutationSettled: CompletableDeferred<Unit>? = null
 
@@ -700,12 +650,6 @@ class PlaybackService : MediaLibraryService() {
             // already flipped that — but this is where hasNext/hasPrevious and
             // the artwork are known to be settled.
             publishWidgetState()
-
-            // The listening record has to be told a pause happened, not merely
-            // stop being told about play: its sampler measures the gap between
-            // ticks, and an unclosed one across a pause is an afternoon on the
-            // lock screen arriving as an afternoon of listening.
-            if (!isPlaying) ListeningRecorder.onStopped()
 
             if (isPlaying) {
                 startLyricsTicker()
@@ -921,8 +865,6 @@ class PlaybackService : MediaLibraryService() {
 
         val exoPlayer = buildPlayer()
         player = exoPlayer
-        audioManager?.registerAudioDeviceCallback(outputDeviceCallback, null)
-        applyOutputRoute()
 
         applySettings(exoPlayer)
         observeSettings()
@@ -1209,9 +1151,6 @@ class PlaybackService : MediaLibraryService() {
             window = boundedContextWindow?.snapshot(),
             edits = boundedEditState,
             source = boundedContextSource,
-            routeRevision = queueUndoRouteRevision,
-            outputId = resolveActiveOutputDevice()?.id,
-            selectedOutputId = AudioRouting.selectedId.value,
         )
     }
 
@@ -1233,58 +1172,6 @@ class PlaybackService : MediaLibraryService() {
     private fun isQueueUndoRestoring(raw: ExoPlayer): Boolean = queueUndoRestoreBatch?.let {
         it.player === raw && (it.applying || it.matches(raw))
     } == true
-
-    private fun queueEntryIdentities(args: Bundle): List<QueueEntryIdentity>? {
-        val mediaIds = args.getStringArrayList(EXTRA_QUEUE_BULK_MEDIA_IDS) ?: return null
-        val entryIds = args.getStringArrayList(EXTRA_QUEUE_BULK_ENTRY_IDS) ?: return null
-        val hasEntryIds = args.getBooleanArray(EXTRA_QUEUE_BULK_ENTRY_ID_PRESENT) ?: return null
-        val occurrences = args.getIntArray(EXTRA_QUEUE_BULK_OCCURRENCES) ?: return null
-        if (mediaIds.isEmpty() || mediaIds.size != entryIds.size ||
-            mediaIds.size != hasEntryIds.size || mediaIds.size != occurrences.size
-        ) return null
-        if (mediaIds.indices.any {
-                mediaIds[it].isBlank() || occurrences[it] < 0 ||
-                    (hasEntryIds[it] && entryIds[it].isEmpty()) ||
-                    (!hasEntryIds[it] && entryIds[it].isNotEmpty())
-            }
-        ) return null
-        return mediaIds.indices.map { index ->
-            QueueEntryIdentity(
-                mediaIds[index],
-                entryIds[index].takeIf { hasEntryIds[index] },
-                occurrences[index],
-            )
-        }
-    }
-
-    private fun resolveQueueEntryIndices(
-        before: QueueUndoFingerprint,
-        identities: List<QueueEntryIdentity>,
-        window: QueueWindow?,
-    ): List<Int> {
-        val candidates = HashMap<Pair<String, String?>, MutableList<Int>>()
-        before.items.forEachIndexed { index, item ->
-            candidates.getOrPut(item.mediaId to item.queueEntryId) { mutableListOf() } += index
-        }
-        val requested = HashSet<QueueEntryIdentity>()
-        val indices = mutableListOf<Int>()
-        identities.forEach { identity ->
-            if (!requested.add(identity)) return@forEach
-            // Keyed by both ids, so the row found is that entry's occurrence.
-            val index = candidates[identity.mediaId to identity.queueEntryId]
-                ?.getOrNull(identity.occurrence) ?: return@forEach
-            val item = before.items[index]
-            if (index > before.currentIndex && item.queueTier == QueueTier.CONTEXT) {
-                val canonicalIndex = item.canonicalIndex
-                val cycleId = item.contextCycleId
-                if (window == null || canonicalIndex == null || cycleId == null ||
-                    !window.exclude(QueueWindowEntry(canonicalIndex, cycleId))
-                ) return@forEach
-            }
-            indices += index
-        }
-        return indices.sorted()
-    }
 
     private suspend fun finishQueueUndoRemoval(
         before: QueueUndoFingerprint,
@@ -1325,55 +1212,6 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         return true
-    }
-
-    private suspend fun removeQueueEntriesWithUndo(args: Bundle): Boolean {
-        val before = queueUndoFingerprint() ?: return false
-        val identities = queueEntryIdentities(args) ?: return false
-        if (before.window != null &&
-            (before.contextToken != before.contextRegistryToken || boundedContextWindow == null)
-        ) return false
-
-        val contextWindow = before.window?.let { QueueWindow.restore(it) }
-        val indices = resolveQueueEntryIndices(before, identities, contextWindow)
-        if (indices.isEmpty()) return false
-        val raw = before.player
-        val oldPosition = raw.currentPosition.coerceAtLeast(0L)
-        val removedCurrent = before.currentIndex in indices
-        invalidateQueueUndo()
-        boundedContextWindow = contextWindow
-        val mutationSettled = CompletableDeferred<Unit>()
-        queueUndoMutationSettled = mutationSettled
-        try {
-            var end = indices.size
-            while (end > 0) {
-                var start = end - 1
-                while (start > 0 && indices[start - 1] == indices[start] - 1) start--
-                raw.removeMediaItems(indices[start], indices[end - 1] + 1)
-                end = start
-            }
-        } catch (error: Exception) {
-            queueUndoMutationSettled = null
-            boundedContextWindow = before.window?.let { QueueWindow.restore(it) }
-            throw error
-        }
-        val removedCount = before.items.size - raw.mediaItemCount
-        if (removedCount <= 0) {
-            queueUndoMutationSettled = null
-            boundedContextWindow = before.window?.let { QueueWindow.restore(it) }
-            return false
-        }
-        return finishQueueUndoRemoval(
-            before = before,
-            raw = raw,
-            oldPosition = oldPosition,
-            removedCurrent = removedCurrent,
-            mutationSettled = mutationSettled,
-            removedCount = removedCount,
-            messageForCount = { count ->
-                resources.getQuantityString(R.plurals.queue_removed_count, count, count)
-            },
-        )
     }
 
     /** Same native remove/clear semantics as before; only this command records an inverse. */
@@ -1482,100 +1320,6 @@ class PlaybackService : MediaLibraryService() {
         } finally {
             if (queueUndoRestoreBatch === batch) queueUndoRestoreBatch = null
         }
-    }
-
-    /**
-     * A queue-screen tap on a history row. Outside a bounded context, the row is played again at the playhead (see
-     * [QueueCoordinator.replayFromHistory]). A bounded context's cursor follows
-     * its CONTEXT rows' source order, so there it stays the plain backward seek it always was. False means the
-     * row could not be found or the caller should fall back to that seek.
-     */
-    private fun replayFromHistory(args: Bundle): Boolean {
-        val activePlayer = activeSessionPlayer() ?: return false
-        val requestedIndex = args.getInt(EXTRA_QUEUE_MOVE_INDEX, -1)
-        val entryId = args.getString(EXTRA_QUEUE_MOVE_ENTRY)
-        val mediaId = args.getString(EXTRA_QUEUE_MOVE_MEDIA)
-        val candidates = (0 until activePlayer.mediaItemCount).filter { index ->
-            val candidate = activePlayer.getMediaItemAt(index)
-            candidate.mediaId == mediaId && candidate.queueEntryId == entryId
-        }
-        val originalIndex = if (entryId != null) {
-            candidates.singleOrNull() ?: candidates.firstOrNull { it == requestedIndex }
-        } else candidates.firstOrNull { it == requestedIndex }
-        if (originalIndex == null || originalIndex >= activePlayer.currentMediaItemIndex) return false
-        val original = activePlayer.getMediaItemAt(originalIndex)
-        if (boundedContextWindow != null && original.queueTier == QueueTier.CONTEXT) return false
-        if (!activePlayer.replayFromHistory(originalIndex)) return false
-        player?.let(::saveQueueSnapshotImmediately)
-        return true
-    }
-
-    private fun moveQueueEntryToUser(args: Bundle): Boolean {
-        val activePlayer = mediaSession?.player ?: return false
-        val requestedIndex = args.getInt(EXTRA_QUEUE_MOVE_INDEX, -1)
-        val entryId = args.getString(EXTRA_QUEUE_MOVE_ENTRY)
-        val mediaId = args.getString(EXTRA_QUEUE_MOVE_MEDIA)
-        val candidates = (0 until activePlayer.mediaItemCount).filter { index ->
-            val candidate = activePlayer.getMediaItemAt(index)
-            candidate.mediaId == mediaId && candidate.queueEntryId == entryId
-        }
-        val originalIndex = if (entryId != null) {
-            candidates.singleOrNull() ?: candidates.firstOrNull { it == requestedIndex }
-        } else candidates.firstOrNull { it == requestedIndex }
-        if (originalIndex == null || originalIndex == activePlayer.currentMediaItemIndex) return false
-        val from = originalIndex
-        val wasHistory = from < activePlayer.currentMediaItemIndex
-        val item = activePlayer.getMediaItemAt(from)
-        val timeline = (0 until activePlayer.mediaItemCount).map { activePlayer.getMediaItemAt(it).toSong() }
-        val insertion = QueueCoordinator.findUserQueueInsertionIndex(
-            timeline = timeline,
-            currentIndex = activePlayer.currentMediaItemIndex,
-            isNext = false,
-        )
-        val target = if (from < insertion) insertion - 1 else insertion
-        if (item.queueTier == QueueTier.USER_QUEUE && from == target) return false
-        val window = boundedContextWindow
-        if (!wasHistory && item.queueTier == QueueTier.CONTEXT && window != null) {
-            if (boundedContextToken == null ||
-                boundedContextRegistry.snapshot()?.contextToken != boundedContextToken
-            ) return false
-            val canonicalIndex = item.canonicalIndex ?: return false
-            val cycleId = item.contextCycleId ?: return false
-            // The canonical index identifies this source occurrence, even when
-            // other source positions have the same media id. Filtering this
-            // cycle prevents refill/refresh from recreating the promoted row.
-            val excluded = window.snapshot().excludedEntries
-            val lastPlannedOccurrence = cycleId > window.cycleId &&
-                (0 until window.canonicalSize).none { index ->
-                    index != canonicalIndex && QueueWindowEntry(index, cycleId) !in excluded
-                }
-            // Materialization and commit admit only the immediately following
-            // cycle. Retain its last source occurrence rather than strand refill;
-            // the move still succeeds, so this one occurrence can appear twice.
-            if (!lastPlannedOccurrence &&
-                !window.exclude(QueueWindowEntry(canonicalIndex, cycleId))
-            ) return false
-        }
-        // This is the session's native player, not a controller round-trip through
-        // resolveMediaItems: retain canonical metadata, URI, and occurrence identity.
-        activePlayer.replaceMediaItem(from, QueueShuffle.withQueueMetadata(item, newTier = QueueTier.USER_QUEUE))
-        if (from != target) activePlayer.moveMediaItem(from, target)
-        if (from == target) {
-            val entryId = item.queueEntryId
-            if (entryId != null) {
-                mediaSession?.let { session ->
-                    val extras = Bundle(session.sessionExtras)
-                    val revision = extras.getLong(EXTRA_QUEUE_REFRESH_REVISION, 0L) + 1L
-                    extras.putLong(EXTRA_QUEUE_REFRESH_REVISION, revision)
-                    extras.putString(EXTRA_QUEUE_REFRESH_ENTRY_ID, entryId)
-                    extras.putString(EXTRA_QUEUE_REFRESH_MEDIA_ID, item.mediaId)
-                    extras.putString(EXTRA_QUEUE_REFRESH_TIER, QueueTier.USER_QUEUE.name)
-                    session.setSessionExtras(extras)
-                }
-            }
-        }
-        player?.let(::saveQueueSnapshotImmediately)
-        return true
     }
 
     private fun toggleShuffleFromSession() {
@@ -2329,11 +2073,6 @@ class PlaybackService : MediaLibraryService() {
         PlaybackTracker.onTrackChanged(lastPositionSeconds)
         lastPositionSeconds = 0
 
-        // And the local record, which needs the transition even when the track
-        // id doesn't change: repeat-one plays the same song again, and without
-        // this the second play through is a continuation of the first and is
-        // never counted.
-        ListeningRecorder.onStopped()
         val ended = previousEnded
 
         // "Sleep after this song": the queue moving on by itself is the
@@ -2876,14 +2615,6 @@ class PlaybackService : MediaLibraryService() {
                     player.currentMediaItem?.mediaId?.let {
                         PlaybackTracker.onProgress(it, lastPositionSeconds)
                     }
-                    // The device's own listening record — see [ListeningRecorder],
-                    // which counts wall-clock time between ticks rather than
-                    // reading the position. This loop is the only place in the app
-                    // that ticks exactly while audio is coming out, which is what
-                    // makes it the right place to count from.
-                    player.currentMediaItem?.toSong()?.let {
-                        ListeningRecorder.onSample(it, player.duration)
-                    }
                     // Only two primitive preference values. Queue JSON is
                     // written from onTimelineChanged, never from this loop.
                     savePlaybackState(player)
@@ -3018,24 +2749,7 @@ class PlaybackService : MediaLibraryService() {
         player.repeatMode = AppSettings.repeatMode.value
     }
 
-    /** The output the listener picked, or null to follow the system. */
-    private fun preferredAudioDevice(): AudioDeviceInfo? =
-        audioManager?.let { AudioRouting.infoFor(it, AudioRouting.selectedId.value) }
-
-    private fun applyOutputRoute() {
-        player?.setPreferredAudioDevice(preferredAudioDevice())
-    }
-
-    private fun resolveActiveOutputDevice(): AudioDeviceInfo? {
-        val manager = audioManager ?: return null
-        val infos = runCatching { manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS) }.getOrNull() ?: return null
-        return preferredAudioDevice() ?: AudioRouting.activeOf(infos, null)
-    }
-
     private fun observeSettings() {
-        scope.launch {
-            AudioRouting.selectedId.drop(1).collect { applyOutputRoute() }
-        }
         scope.launch {
             AppSettings.effectiveEcoMode
                 .drop(1)
@@ -3045,16 +2759,7 @@ class PlaybackService : MediaLibraryService() {
                 }
         }
         scope.launch {
-            lyricsSettingChanges(
-                AppSettings.syncedLyrics,
-                AppSettings.lyricsSources,
-                AppSettings.lyricsSourceOrder,
-                AppSettings.prioritizeSyllableSync,
-                AppSettings.preferredLyricsProvider,
-                AppSettings.songLyricsProviders,
-            ).collect {
-                loadLyricsForCurrentTrack()
-            }
+            AppSettings.songLyricsProviders.collect { loadLyricsForCurrentTrack() }
         }
         scope.launch {
             AppSettings.loudnessNormalization.collect { applyVolume() }
@@ -3092,7 +2797,6 @@ class PlaybackService : MediaLibraryService() {
         queueUndoRestoreBatch = null
         queueUndoMutationSettled = null
         closeAudioEffectSession()
-        audioManager?.unregisterAudioDeviceCallback(outputDeviceCallback)
         player?.let {
             saveQueueSnapshot(it)
             savePlaybackState(it)
@@ -3113,9 +2817,6 @@ class PlaybackService : MediaLibraryService() {
         PlaybackTracker.onPlaybackFinished(
             player?.currentPosition?.div(1000) ?: lastPositionSeconds,
         )
-        // Last chance to get the current track's minutes onto disk: the scope is
-        // cancelled a few lines down and the sampler goes with it.
-        ListeningRecorder.onStopped()
         scope.cancel()
         mediaSession?.release()
         mediaSession = null
@@ -3132,19 +2833,12 @@ class PlaybackService : MediaLibraryService() {
             return
         }
 
-        if (!AppSettings.syncedLyrics.value) {
-            serviceLyrics = null
-            stopLyricsTicker()
-            return
-        }
-
         val trackDurationMs = (player?.duration ?: 0L).takeIf { it > 0 } ?: 0L
 
         serviceLyricsJob?.cancel()
         serviceLyricsJob = scope.launch(Dispatchers.IO) {
             val localUri = currentSong.localUri
-            val plan = AppSettings.effectiveLyricsPlan(currentSong.videoId)
-            val embedded = if (plan.rememberedForSong == null) {
+            val embedded = if (AppSettings.songLyricsProviders.value[currentSong.videoId] == null) {
                 localUri?.let { EmbeddedLyrics.forUri(this@PlaybackService, it) }
             } else {
                 null
@@ -3158,9 +2852,7 @@ class PlaybackService : MediaLibraryService() {
                         artist = currentSong.artist,
                         durationMs = trackDurationMs,
                         album = currentSong.albumName,
-                        sources = plan.sources,
-                        order = plan.order,
-                        prioritizeSyllableSync = AppSettings.prioritizeSyllableSync.value && plan.rememberedForSong == null,
+                        sources = AppSettings.lyricsOrder(currentSong.videoId),
                     )
                 } catch (c: CancellationException) {
                     throw c
@@ -3199,7 +2891,7 @@ class PlaybackService : MediaLibraryService() {
         val currentSong = exoPlayer.currentMediaItem?.toSong() ?: return
         val lines = serviceLyrics
         val pos = exoPlayer.currentPosition
-        val subtitleText = if (lines != null && lines.isNotEmpty() && AppSettings.syncedLyrics.value) {
+        val subtitleText = if (!lines.isNullOrEmpty()) {
             val idx = lines.indexOfLast { it.timeMs <= pos }
             val currentLine = lines.getOrNull(idx)
             if (currentLine != null && !currentLine.isGap && currentLine.text.isNotBlank()) {
@@ -3453,18 +3145,6 @@ class PlaybackService : MediaLibraryService() {
             )
         }
 
-        /**
-         * The queue screen's history tap: [QueueCoordinator.replayFromHistory]
-         * on the native player, so the moved row keeps its source and metadata.
-         * Not a [seekTo] override, which every surface shares and which keeps
-         * an earlier index a plain backward seek.
-         */
-        fun replayFromHistory(index: Int): Boolean {
-            if (index !in 0 until wrappedPlayer.currentMediaItemIndex) return false
-            onUserIntent()
-            return QueueCoordinator.replayFromHistory(wrappedPlayer, index)
-        }
-
         override fun seekToPreviousMediaItem() {
             onUserIntent()
             wrappedPlayer.seekToPrevious()
@@ -3510,10 +3190,7 @@ class PlaybackService : MediaLibraryService() {
                 .add(startStationCommand)
                 .add(beginRadioQueueCommand)
                 .add(commitRadioQueueCommand)
-                .add(queueMoveToUserCommand)
-                .add(queueReplayHistoryCommand)
                 .add(queueRemoveUndoCommand)
-                .add(queueRemoveEntriesUndoCommand)
                 .add(queueClearUndoCommand)
                 .add(queueUndoCommand)
                 .build()
@@ -3541,43 +3218,18 @@ class PlaybackService : MediaLibraryService() {
             args: Bundle,
         ): ListenableFuture<SessionResult> {
             when (customCommand.customAction) {
-                ACTION_QUEUE_REMOVE_WITH_UNDO, ACTION_QUEUE_REMOVE_ENTRIES_WITH_UNDO,
-                ACTION_QUEUE_CLEAR_WITH_UNDO, ACTION_QUEUE_UNDO -> {
+                ACTION_QUEUE_REMOVE_WITH_UNDO, ACTION_QUEUE_CLEAR_WITH_UNDO, ACTION_QUEUE_UNDO -> {
                     val editArgs = Bundle(args)
                     return scope.future {
-                        queueMoveMutex.withLock {
+                        queueEditMutex.withLock {
                             val success = when (customCommand.customAction) {
                                 ACTION_QUEUE_UNDO -> undoQueueEdit(editArgs)
-                                ACTION_QUEUE_REMOVE_ENTRIES_WITH_UNDO ->
-                                    removeQueueEntriesWithUndo(editArgs)
                                 else -> removeQueueWithUndo(
                                     editArgs,
                                     customCommand.customAction == ACTION_QUEUE_CLEAR_WITH_UNDO,
                                 )
                             }
                             SessionResult(if (success) SessionResult.RESULT_SUCCESS else SessionError.ERROR_INVALID_STATE)
-                        }
-                    }
-                }
-                ACTION_QUEUE_MOVE_TO_USER -> {
-                    val moveArgs = Bundle(args)
-                    return scope.future {
-                        queueMoveMutex.withLock {
-                            SessionResult(
-                                if (moveQueueEntryToUser(moveArgs)) SessionResult.RESULT_SUCCESS
-                                else SessionError.ERROR_INVALID_STATE,
-                            )
-                        }
-                    }
-                }
-                ACTION_QUEUE_REPLAY_HISTORY -> {
-                    val replayArgs = Bundle(args)
-                    return scope.future {
-                        queueMoveMutex.withLock {
-                            SessionResult(
-                                if (replayFromHistory(replayArgs)) SessionResult.RESULT_SUCCESS
-                                else SessionError.ERROR_INVALID_STATE,
-                            )
                         }
                     }
                 }
@@ -4613,26 +4265,6 @@ private fun withoutUnreliablePlatformDecoders(selector: MediaCodecSelector) =
  */
 private val ffmpegDecodesAlac by lazy { FfmpegLibrary.supportsFormat(MimeTypes.AUDIO_ALAC) }
 private val ffmpegDecodesAc4 by lazy { FfmpegLibrary.supportsFormat(MimeTypes.AUDIO_AC4) }
-
-/**
- * Every lyric setting the service's lyrics depend on, emitting once per real
- * change. The order and the syllable preference pick a different answer from
- * the same providers, so each of them is a reload as much as the switch is.
- */
-internal fun lyricsSettingChanges(
-    synced: Flow<Boolean>,
-    sources: Flow<Set<LyricsSource>>,
-    order: Flow<List<LyricsSource>>,
-    prioritizeSyllableSync: Flow<Boolean>,
-    preferredProvider: Flow<LyricsSource?> = kotlinx.coroutines.flow.flowOf(null),
-    songProviders: Flow<Map<String, LyricsSource>> = kotlinx.coroutines.flow.flowOf(emptyMap()),
-): Flow<List<Any>> = combine(
-    combine(synced, sources, order, prioritizeSyllableSync) { s, src, o, p -> listOf(s, src, o, p) },
-    preferredProvider,
-    songProviders,
-) { base, pref, perSong ->
-    base + listOf(pref ?: "auto", perSong)
-}.distinctUntilChanged()
 
 /** The session wrapper when present, so a pause of ours counts like the listener's own. */
 internal fun sleepPauseTarget(sessionPlayer: Player?, localPlayer: Player?): Player? = sessionPlayer ?: localPlayer

@@ -38,8 +38,7 @@ class LyricsSharedDocumentsRegressionTest {
             title = "Bring Me To Life",
             artist = "Evanescence",
             durationMs = 237_000L,
-            sources = setOf(LyricsSource.LYRICS_PLUS, LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
-            order = listOf(LyricsSource.LYRICS_PLUS, LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
+            sources = listOf(LyricsSource.LYRICS_PLUS, LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
             onSourceResult = { source, hit -> if (hit == null) cleanMisses.add(source) },
             onSourceError = { source -> errors.add(source) },
             documentGetter = { url ->
@@ -69,8 +68,7 @@ class LyricsSharedDocumentsRegressionTest {
             title = "Mirror Test",
             artist = "Tester",
             durationMs = 180_000L,
-            sources = setOf(LyricsSource.LYRICS_PLUS),
-            order = listOf(LyricsSource.LYRICS_PLUS),
+            sources = listOf(LyricsSource.LYRICS_PLUS),
             onSourceError = { source -> errors.add(source) },
             documentGetter = { url ->
                 if (url.contains("lyrics-plus-backend.vercel.app")) {
@@ -97,8 +95,7 @@ class LyricsSharedDocumentsRegressionTest {
             title = "Fallback Test",
             artist = "Tester",
             durationMs = 180_000L,
-            sources = setOf(LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
-            order = listOf(LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
+            sources = listOf(LyricsSource.BETTER_LYRICS, LyricsSource.UNISON),
             onSourceError = { source -> errors.add(source) },
             documentGetter = { url ->
                 if (url.contains("unison.boidu.dev")) {
@@ -140,8 +137,7 @@ class LyricsSharedDocumentsRegressionTest {
                 title = "Concurrent Track",
                 artist = "Tester",
                 durationMs = 200_000L,
-                sources = setOf(LyricsSource.UNISON),
-                order = listOf(LyricsSource.UNISON),
+                sources = listOf(LyricsSource.UNISON),
                 onSourceStarted = { bothStarted.countDown() },
                 useCache = true,
                 documentGetter = getter,
@@ -153,8 +149,7 @@ class LyricsSharedDocumentsRegressionTest {
                 title = "Concurrent Track",
                 artist = "Tester",
                 durationMs = 200_000L,
-                sources = setOf(LyricsSource.UNISON),
-                order = listOf(LyricsSource.UNISON),
+                sources = listOf(LyricsSource.UNISON),
                 onSourceStarted = { bothStarted.countDown() },
                 useCache = true,
                 documentGetter = getter,

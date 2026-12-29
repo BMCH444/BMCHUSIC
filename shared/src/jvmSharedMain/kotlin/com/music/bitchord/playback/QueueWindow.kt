@@ -89,10 +89,6 @@ class QueueWindow(
     val canonicalSize: Int
         get() = canonicalCount
 
-    /** Alias that reads naturally in code dealing with the canonical registry. */
-    val canonicalN: Int
-        get() = canonicalCount
-
     /** Compact alias for the canonical registry size used in queue-window notes. */
     val n: Int
         get() = canonicalCount
@@ -259,11 +255,9 @@ class QueueWindow(
             }
             return restored
         }
-
-        fun fromSnapshot(snapshot: QueueWindowSnapshot): QueueWindow = restore(snapshot)
     }
 
-    /** Add canonical indices [canonicalN, newCanonicalSize) without rebuilding old order. */
+    /** Add canonical indices [canonicalSize, newCanonicalSize) without rebuilding old order. */
     fun extendTo(newCanonicalSize: Int): QueueWindow {
         require(newCanonicalSize >= canonicalCount) {
             "cannot shrink a QueueWindow from $canonicalCount to $newCanonicalSize"
@@ -363,9 +357,6 @@ class QueueWindow(
         repeatAll: Boolean = false,
     ): List<QueueWindowEntry> = upcoming(count, repeatAll)
 
-    /** Number of entries currently available to [upcoming] without changing state. */
-    fun upcomingCount(repeatAll: Boolean = false): Int = upcoming(WINDOW_AHEAD, repeatAll).size
-
     /**
      * Exclude an upcoming occurrence from materialization, not from logical traversal or history.
      * The owner must first verify that the physical row is an upcoming CONTEXT row in this window.
@@ -415,9 +406,6 @@ class QueueWindow(
 
     /** Short alias for automatic player-driven advancement. */
     fun advance(repeatAll: Boolean = false): QueueWindowEntry? = advanceAutomatically(repeatAll)
-
-    /** Alias used by integrations that name the operation after the player event. */
-    fun nextAutomatic(repeatAll: Boolean = false): QueueWindowEntry? = advanceAutomatically(repeatAll)
 
     /**
      * Explicit Next.  It follows the stable logical order even when the target was consumed; an

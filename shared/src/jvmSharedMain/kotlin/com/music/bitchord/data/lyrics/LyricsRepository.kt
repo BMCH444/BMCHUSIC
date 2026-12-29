@@ -15,9 +15,8 @@ import java.util.concurrent.atomic.AtomicInteger
 /**
  * Where the player gets its lyrics.
  *
- * Sources tried in [order] — the user's own priority list in Settings,
- * defaulting to [LyricsSource.offered]; a [hidden][LyricsSource.hidden] one is
- * never asked, whatever the saved settings say:
+ * The sources, in [LyricsSource]'s order unless the listener picked one for
+ * the song:
  *
  *  - [LrcRed] — Apple Music TTML filed by ISRC, and the catalogue
  *    [BiniLyrics] itself answers from.
@@ -25,14 +24,13 @@ import java.util.concurrent.atomic.AtomicInteger
  *    per-syllable, from independent hosts so one having a bad day
  *    doesn't cost the timing.
  *  - [LyricsPlus] — the YouLy+ backend; finest timing of the lot, flakiest hosting.
- *  - [SimpMusicLyrics] — keyed on the video id, so it can't fetch the wrong edit.
  *  - [Unison] — contributed rather than licensed; thin, and occasionally the
  *    only place a track exists.
  *  - [LrcLib], [KuGou] — line-synced only, but between them
  *    almost always up, and [KuGou] carries a lot that the others don't.
  *
- * Every enabled source is asked *at the same time*, but their answers are
- * taken in [order]: the loop awaits them one at a time in that sequence, so a
+ * Every source is asked *at the same time*, but their answers are taken in
+ * order: the loop awaits them one at a time in that sequence, so a
  * lower-priority source finishing first never preempts one still pending
  * ahead of it. Asked one after another instead, a miss on each source would
  * cost its own round trip before the next was even tried, and a track with no
@@ -40,9 +38,8 @@ import java.util.concurrent.atomic.AtomicInteger
  * eight of them. Run together, a miss costs whatever the slowest one needed
  * to still be waited on took.
  *
- * A word-timed answer wins outright. Failing that, a line-timed one is taken
- * from the highest-priority source that had it — better a whole line lighting
- * up in sync than the right animation on lyrics that don't exist.
+ * The first timed answer wins, word by word or line by line. A plain one is
+ * only for when nobody has timings.
  *
  * ### Matching on the recording
  *
@@ -61,31 +58,13 @@ import java.util.concurrent.atomic.AtomicInteger
  * can skip it entirely: its own tags name the recording, which is what the
  * [isrc] parameter is for.
  *
- * Only run when the user has [LyricsSource.BINI_LYRICS] enabled. It is a
- * request to a third party like any other, and a source somebody has turned off
- * is a source this app does not contact — not even for something it would only
- * use to help the sources they left on.
+ * Not run when [LyricsSource.BINI_LYRICS] is not among the sources asked.
  */
 object LyricsRepository {
 
     /** Lyrics, and which source they turned out to come from. */
     data class Result(val source: LyricsSource, val lines: List<LyricLine>)
 
-    /**
-     * [sources] is the user's pick from Settings; anything not in it is not
-     * contacted at all. An empty set means no lyrics, which is the same answer
-     * as switching the feature off. [order] is tried first-to-last; a source
-     * missing from it (an upgrade that added one after the order was last
-     * saved) falls in after everything named, in [LyricsSource]'s own order.
-     *
-     * [prioritizeSyllableSync] decides what happens once *something* has come
-     * back: off, the highest-priority source's own answer is taken as-is,
-     * word-synced or not — priority is priority, and second-guessing it with
-     * more network calls after it has already answered is not what "first"
-     * was supposed to mean. On, a merely line-synced answer is kept only as a
-     * fallback, and the search keeps going through the rest of [order] for a
-     * word-synced one, taking the top-priority source that has one.
-     */
     /** Outcome of asking one provider for one track, before caching/ranking. */
     internal sealed interface FetchOutcome {
         data class Hit(val lines: List<LyricLine>) : FetchOutcome
@@ -128,15 +107,14 @@ object LyricsRepository {
         isrcs.clear()
     }
 
+    /** Asks [sources], first to last, for the words of one track. */
     suspend fun lyrics(
         videoId: String,
         title: String,
         artist: String,
         durationMs: Long,
         album: String? = null,
-        sources: Set<LyricsSource> = LyricsSource.entries.toSet(),
-        order: List<LyricsSource> = LyricsSource.entries,
-        prioritizeSyllableSync: Boolean = false,
+        sources: List<LyricsSource> = LyricsSource.entries,
         isrc: String? = null,
         /** Called from the provider job itself, including for lazily-started providers. */
         onSourceStarted: ((LyricsSource) -> Unit)? = null,
@@ -156,8 +134,6 @@ object LyricsRepository {
         durationMs = durationMs,
         album = album,
         sources = sources,
-        order = order,
-        prioritizeSyllableSync = prioritizeSyllableSync,
         isrc = isrc,
         onSourceStarted = onSourceStarted,
         onSourceResult = onSourceResult,
@@ -172,9 +148,7 @@ object LyricsRepository {
         artist: String,
         durationMs: Long,
         album: String? = null,
-        sources: Set<LyricsSource> = LyricsSource.entries.toSet(),
-        order: List<LyricsSource> = LyricsSource.entries,
-        prioritizeSyllableSync: Boolean = false,
+        sources: List<LyricsSource> = LyricsSource.entries,
         isrc: String? = null,
         onSourceStarted: ((LyricsSource) -> Unit)? = null,
         onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
@@ -183,9 +157,7 @@ object LyricsRepository {
         useCache: Boolean = true,
         documentGetter: (String) -> String? = DEFAULT_DOCUMENT_GETTER,
     ): Result? {
-        val sequence = (order + LyricsSource.offered)
-            .distinct()
-            .filter { it in sources && !it.hidden }
+        val sequence = sources.distinct()
         if (sequence.isEmpty()) return null
 
         val searchTitle = title.forLyricsSearch()
@@ -208,7 +180,6 @@ object LyricsRepository {
                     searchTitle = searchTitle,
                     searchArtist = searchArtist,
                     durationMs = durationMs,
-                    prioritizeSyllableSync = prioritizeSyllableSync,
                     onSourceStarted = onSourceStarted,
                     onSourceResult = onSourceResult,
                     onSourceError = onSourceError,
@@ -242,7 +213,6 @@ object LyricsRepository {
         searchTitle: String,
         searchArtist: String,
         durationMs: Long,
-        prioritizeSyllableSync: Boolean,
         onSourceStarted: ((LyricsSource) -> Unit)? = null,
         onSourceResult: ((LyricsSource, Result?) -> Unit)? = null,
         onSourceError: ((LyricsSource) -> Unit)? = null,
@@ -307,7 +277,7 @@ object LyricsRepository {
         }
 
         try {
-            pick(racing.map { (source, job) -> source to suspend { job.await() } }, prioritizeSyllableSync)
+            pick(racing.map { (source, job) -> source to suspend { job.await() } })
         } finally {
             racing.forEach { it.second.cancel() }
         }
@@ -358,33 +328,19 @@ object LyricsRepository {
     }
 
     /**
-     * The first word-synced result in [racing] order; failing that, the first
-     * line-synced one; failing that, the first plain one. Without
-     * [prioritizeSyllableSync], the first timed result wins outright.
-     *
-     * Plain and line-synced are kept apart: a plain result that happened to
-     * arrive first must not shadow a line-synced one further down the order.
+     * The first timed result in [racing] order; failing that, the first plain
+     * one, which must not shadow a timed one further down the order.
      */
-    internal suspend fun pick(
-        racing: List<Pair<LyricsSource, suspend () -> Result?>>,
-        prioritizeSyllableSync: Boolean,
-    ): Result? {
-        var lineSynced: Result? = null
+    internal suspend fun pick(racing: List<Pair<LyricsSource, suspend () -> Result?>>): Result? {
         var plain: Result? = null
         for ((source, await) in racing) {
-            // If we already found a line-synced or better result, skip Genius completely
-            if ((lineSynced ?: plain) != null && source == LyricsSource.GENIUS) continue
-
+            // Genius only has plain text, and there is some already.
+            if (plain != null && source == LyricsSource.GENIUS) continue
             val found = runCatching { await() }.getOrNull() ?: continue
-            if (found.lines.any { it.isWordSynced }) return found
-            if (found.lines.any { it.timeMs > 0 }) {
-                if (!prioritizeSyllableSync) return found
-                if (lineSynced == null) lineSynced = found
-            } else if (plain == null) {
-                plain = found
-            }
+            if (found.lines.any { it.isWordSynced || it.timeMs > 0 }) return found
+            if (plain == null) plain = found
         }
-        return lineSynced ?: plain
+        return plain
     }
 
     private suspend fun fetch(
@@ -412,12 +368,10 @@ object LyricsRepository {
                     ?.also { remember(videoId, it.isrc) }
                     ?.lines
             LyricsSource.UNISON -> Unison.lyrics(title, artist, durationMs, album, get)
-            LyricsSource.SIMP_MUSIC -> SimpMusicLyrics.lyrics(videoId, durationMs, directGet)
             LyricsSource.YOUTUBE_TRANSCRIPT -> YouTubeTranscriptLyrics.lyricsOrThrow(videoId)
             LyricsSource.YOUTUBE_MUSIC -> YouTubeMusicLyrics.lyricsOrThrow(videoId)
             LyricsSource.LRCLIB -> LrcLib.lyricsOrThrow(title, artist, durationMs)
             LyricsSource.KUGOU -> KuGou.lyrics(title, artist, durationMs, album, directGet)
-            LyricsSource.MEGALOBIZ -> Megalobiz.lyrics(title, artist)
             LyricsSource.GENIUS -> Genius.lyricsOrThrow(title, artist)
         }
         // An instrumental's "pure music, please enjoy" is no lyrics, whoever relays it.

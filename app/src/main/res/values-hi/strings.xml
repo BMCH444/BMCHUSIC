@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">अभी चल रहा है</string>
-    <string name="download_channel_name">डाउनलोड</string>
-    <string name="download_channel_description">आपके संगीत फ़ोल्डर में सेव हो रहे गाने</string>
     <string name="download_notification_title">डाउनलोड हो रहा है</string>
-    <string name="download_notification_queued">%1$s · %2$d और कतार में</string>
     <string name="cancel">रद्द करें</string>
-    <string name="save">सेव करें</string>
     <string name="close">बंद करें</string>
     <string name="back">वापस</string>
     <string name="settings">सेटिंग्स</string>
     <string name="search">खोजें</string>
     <string name="clear_search">खोज साफ़ करें</string>
     <string name="library">लाइब्रेरी</string>
-    <string name="radio">रेडियो</string>
     <string name="home">होम</string>
     <string name="play">चलाएं</string>
     <string name="explore">एक्सप्लोर करें</string>
@@ -25,7 +20,6 @@
     <string name="on_device">डिवाइस पर</string>
     <string name="playlists">प्लेलिस्ट</string>
     <string name="new_playlist">नई प्लेलिस्ट</string>
-    <string name="saved_to_youtube_music">YouTube Music में सेव की गई</string>
     <string name="sign_in">साइन इन करें</string>
     <string name="sign_out">साइन आउट करें</string>
     <string name="signed_in">साइन इन है</string>
@@ -39,49 +33,29 @@
     <string name="download_all">सभी डाउनलोड करें</string>
     <string name="top_songs">टॉप गाने</string>
     <string name="suggested">सुझाए गए</string>
-    <string name="song_count">%1$d गाना</string>
     <plurals name="song_count_plural">
         <item quantity="one">%1$d गाना</item>
         <item quantity="other">%1$d गाने</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="one">%1$d कलाकार</item>
-        <item quantity="other">%1$d कलाकार</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="one">%1$d एल्बम</item>
-        <item quantity="other">%1$d एल्बम</item>
-    </plurals>
     <string name="songs">गाने</string>
     <string name="artists">कलाकार</string>
     <string name="albums">एल्बम</string>
-    <string name="no_album_metadata">इनमें से कोई भी ट्रैक यह नहीं बताता कि वह किस एल्बम का है।</string>
-    <string name="search_empty">YouTube Music पर लाखों गाने खोजें।</string>
     <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">साफ़ करें</string>
     <string name="search_hint">कलाकार, गाने, लिरिक्स और बहुत कुछ</string>
     <string name="recent_search_edit">“%1$s” संपादित करें</string>
     <string name="recent_search_remove">हाल की खोजों से “%1$s” हटाएं</string>
     <string name="storage_required_read">लोकल ऑडियो फ़ाइलें पढ़ने के लिए स्टोरेज अनुमति ज़रूरी है</string>
-    <string name="sharing_coming_soon">शेयरिंग जल्द आ रही है</string>
     <string name="already_downloaded">पहले से डाउनलोड है</string>
     <plurals name="downloading_song_count">
         <item quantity="one">%1$d गाना डाउनलोड हो रहा है</item>
         <item quantity="other">%1$d गाने डाउनलोड हो रहे हैं</item>
     </plurals>
-    <string name="lossless_audio">लॉसलेस ऑडियो</string>
-    <string name="prefer_lossless">लॉसलेस को प्राथमिकता दें</string>
-    <string name="lossless_source_subtitle">सीधे स्रोत से FLAC और ALAC</string>
-    <string name="overridden">बदल दिया गया</string>
-    <string name="add_module_source">मॉड्यूल स्रोत जोड़ें</string>
     <string name="youtube_premium_audio">YouTube Premium ऑडियो</string>
     <string name="youtube_premium_audio_subtitle">मेरे पास Premium है: सामान्य 160 kbps के बजाय उच्च गुणवत्ता वाला ~256 kbps Opus स्ट्रीम करें</string>
     <string name="now_playing">अभी चल रहा है</string>
     <string name="selected">चयनित</string>
     <string name="song_cache_cleared">गाना कैश साफ़ किया गया</string>
-    <string name="no_dolby_atmos">इस डिवाइस पर कोई Dolby Atmos पैनल नहीं है</string>
-    <string name="dolby_atmos_open_failed">Dolby Atmos सेटिंग्स नहीं खोली जा सकीं</string>
-    <string name="update_available">अपडेट उपलब्ध है: v%1$s</string>
     <string name="software_update">सॉफ़्टवेयर अपडेट</string>
     <string name="update_available_body">BMCHUSIC %1$s डाउनलोड के लिए उपलब्ध है।</string>
     <string name="update_downloading_body">BMCHUSIC %1$s डाउनलोड हो रहा है…</string>
@@ -94,10 +68,7 @@
     <string name="try_again">फिर से कोशिश करें</string>
     <string name="open_releases_page">रिलीज़ पेज खोलें</string>
     <string name="whats_new">नया क्या है</string>
-    <string name="log_copied">लॉग कॉपी किया गया · %1$d लाइनें</string>
     <string name="sign_in_youtube_music">YouTube Music में साइन इन करें</string>
-    <string name="sign_in_discord">Discord में साइन इन करें</string>
-    <string name="personalized_recommendations">अपने लिए पर्सनलाइज़्ड सुझाव पाएं</string>
     <string name="play_next">आगे चलाएं</string>
     <string name="queue">कतार</string>
     <string name="checking">जांच हो रही है…</string>
@@ -112,7 +83,6 @@
     <string name="widget_previous">पिछला</string>
     <string name="widget_artwork">एल्बम आर्ट</string>
     <string name="widget_nothing_played">अभी तक कुछ नहीं चलाया गया</string>
-    <string name="widget_open_bitchord">BMCHUSIC खोलें</string>
     <string name="widget_preview_title">गाने का शीर्षक</string>
     <string name="widget_preview_artist">कलाकार</string>
     <string name="widget_pill_label">अभी चल रहा है 4×1</string>
@@ -120,15 +90,12 @@
     <string name="widget_preview_pill">गाने का शीर्षक - कलाकार</string>
     <string name="download_wifi_only">केवल Wi-Fi पर डाउनलोड करें</string>
     <string name="export_data">डेटा एक्सपोर्ट करें</string>
-    <string name="export_data_subtitle">सेटिंग्स और सुनने का इतिहास, एक JSON फ़ाइल के रूप में</string>
     <string name="import_data">डेटा इंपोर्ट करें</string>
-    <string name="import_data_subtitle">इस डिवाइस की सेटिंग्स और इतिहास बदल देता है</string>
     <string name="import_backup_title">बैकअप इंपोर्ट करें?</string>
     <string name="choose_file">फ़ाइल चुनें</string>
     <string name="cancel_all">सभी रद्द करें</string>
     <string name="language">भाषा</string>
     <string name="app_language">ऐप की भाषा</string>
-    <string name="app_language_description">BMCHUSIC द्वारा उपयोग की जाने वाली भाषा चुनें।</string>
     <string name="english">अंग्रेज़ी</string>
     <string name="arabic">अरबी</string>
     <string name="spanish">स्पैनिश</string>
@@ -140,7 +107,6 @@
     <string name="hindi">हिन्दी</string>
     <string name="japanese">जापानी</string>
     <string name="russian">रूसी</string>
-    <string name="chinese">चीनी (सरलीकृत)</string>
     <string name="chinese_simplified">चीनी (सरलीकृत)</string>
     <string name="chinese_traditional">चीनी (पारंपरिक)</string>
     <string name="hebrew">हिब्रू</string>
@@ -149,20 +115,12 @@
     <string name="thai">थाई</string>
     <string name="korean">कोरियाई</string>
     <string name="show_all">सभी देखें</string>
-    <string name="grid_view">ग्रिड</string>
-    <string name="list_view">लिस्ट</string>
-    <string name="switch_to_grid_view">ग्रिड व्यू पर स्विच करें</string>
-    <string name="switch_to_list_view">लिस्ट व्यू पर स्विच करें</string>
     <string name="audio_quality">ऑडियो क्वालिटी</string>
     <string name="appearance">दिखावट</string>
     <string name="storage">स्टोरेज</string>
     <string name="your_data">बैकअप और रीस्टोर</string>
-    <string name="lossless_hq_audio">लॉसलेस / HQ ऑडियो</string>
     <string name="on_wifi">Wi-Fi पर</string>
     <string name="on_mobile_data">मोबाइल डेटा पर</string>
-    <string name="full_screen_cover_art">फ़ुल-स्क्रीन कवर आर्ट</string>
-    <string name="synced_lyrics">सिंक किए गए लिरिक्स</string>
-    <string name="synced_lyrics_subtitle">गाए जाने के साथ प्लेयर पर शब्दों को हाइलाइट करता है</string>
     <string name="song_cache_limit">गाना कैश सीमा</string>
     <string name="clear_song_cache">गाना कैश साफ़ करें</string>
     <string name="low">कम</string>
@@ -170,8 +128,6 @@
     <string name="system">सिस्टम</string>
     <string name="light">लाइट</string>
     <string name="dark">डार्क</string>
-    <string name="full_screen_cover_art_subtitle">चौकोर स्लीव के बजाय कवर को प्लेयर के किनारों तक ले जाता है</string>
-    <string name="beta">बीटा</string>
     <string name="add_to_queue">कतार में जोड़ें</string>
     <string name="after_this_song">इस गाने के बाद</string>
     <string name="clear_name">नाम साफ़ करें</string>
@@ -181,7 +137,6 @@
     <string name="create_playlist">प्लेलिस्ट बनाएं</string>
     <string name="delete">मिटाएं</string>
     <string name="dislike">नापसंद</string>
-    <string name="done">हो गया</string>
     <string name="download">डाउनलोड करें</string>
     <string name="downloaded">डाउनलोड किया गया</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
@@ -198,10 +153,8 @@
     <string name="downloads_finished">डाउनलोड · पूरे हुए</string>
     <string name="downloading_progress">डाउनलोड हो रहा है · %1$d%%</string>
     <string name="starting">शुरू हो रहा है</string>
-    <string name="saved_to_bitchord_folder">Music/BMCHUSIC में सेव किया गया</string>
     <string name="nothing_downloading">कुछ भी डाउनलोड नहीं हो रहा</string>
     <string name="nothing_to_explore">अभी एक्सप्लोर करने के लिए कुछ नहीं है</string>
-    <string name="no_youtube_music_results">YouTube Music से कोई नतीजे नहीं मिले</string>
     <string name="library_empty">आपकी लाइब्रेरी में अभी कुछ नहीं है</string>
     <string name="history_sign_in_required">आपने क्या सुना है, यह देखने के लिए साइन इन करें</string>
     <string name="history_empty">अभी तक कुछ नहीं चलाया गया</string>
@@ -211,7 +164,6 @@
     <string name="no_internet_connection">इंटरनेट कनेक्शन नहीं है</string>
     <string name="youtube_request_rejected">YouTube Music ने अनुरोध अस्वीकार कर दिया। फिर से साइन इन करने की कोशिश करें।</string>
     <string name="something_went_wrong">कुछ गड़बड़ हो गई</string>
-    <string name="unknown_artist">अज्ञात कलाकार</string>
     <plurals name="downloads_failed_count">
         <item quantity="one">डाउनलोड · %1$d विफल</item>
         <item quantity="other">डाउनलोड · %1$d विफल</item>
@@ -232,20 +184,12 @@
         <item quantity="one">सभी %1$d गाना डाउनलोड हुआ</item>
         <item quantity="other">सभी %1$d गाने डाउनलोड हुए</item>
     </plurals>
-    <string name="your_playlists">आपकी प्लेलिस्ट</string>
     <string name="who_can_see_it">इसे कौन देख सकता है</string>
     <string name="about_artist">कलाकार के बारे में</string>
     <string name="about_album">एल्बम के बारे में</string>
     <string name="nothing_matches">यहां कुछ भी “%1$s” से मेल नहीं खाता</string>
     <string name="close_search">खोज बंद करें</string>
     <string name="less">कम</string>
-    <string name="song_count_with_minutes">%1$s, %2$d मिनट</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d मिनट</string>
-    <plurals name="hour_count">
-        <item quantity="one">%1$d घंटा</item>
-        <item quantity="other">%1$d घंटे</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="one">%1$d गाना आगे चलेगा</item>
         <item quantity="other">%1$d गाने आगे चलेंगे</item>
@@ -281,7 +225,6 @@
     <string name="save_name">नाम सेव करें</string>
     <string name="saved_to_downloads">डाउनलोड्स में सेव किया गया</string>
     <string name="saved_to_youtube_music_account">आपके YouTube Music खाते में सेव किया गया</string>
-    <string name="search_this_folder">इस फ़ोल्डर में खोजें</string>
     <string name="search_this_list">इस लिस्ट में खोजें</string>
     <string name="share">शेयर करें</string>
     <string name="sleep_timer">स्लीप टाइमर</string>
@@ -289,31 +232,15 @@
     <string name="start_sleep_timer">टाइमर शुरू करें</string>
     <string name="subscribers">%1$s सब्सक्राइबर</string>
     <string name="turn_off_timer">टाइमर बंद करें</string>
-    <string name="undo_dislike">नापसंद वापस लें</string>
     <plurals name="minute_count">
         <item quantity="one">%1$d मिनट</item>
         <item quantity="other">%1$d मिनट</item>
     </plurals>
-    <string name="couldnt_draw_picture">तस्वीर नहीं बन सकी</string>
     <string name="hours_minutes_short">%1$dh %2$dm</string>
-    <string name="lyrics_share_title">गाने के शब्द साझा करें</string>
-    <string name="lyrics_share_description">आपकी चुनी हुई पंक्तियाँ, कवर के साथ एक कार्ड पर।</string>
-    <string name="lyrics_share_story">स्टोरी में बदलें</string>
-    <string name="lyrics_share_story_revert">कार्ड में बदलें</string>
-    <string name="lyrics_share_video">वीडियो</string>
-    <string name="lyrics_share_image">इमेज</string>
-    <string name="lyrics_share_saving">सेव हो रहा है…</string>
-    <string name="lyrics_share_show_logo">BMCHUSIC लोगो दिखाएँ</string>
     <string name="minutes_short">%1$d मि.</string>
-    <string name="pinned">पिन किया गया</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, ज़्यादातर %1$s के आसपास।</string>
     <string name="saved_bang">सहेजा गया!</string>
-    <string name="share_your_lyrics">शब्द कार्ड भेजें</string>
-    <string name="your_lyrics_card">आपका शब्द कार्ड</string>
     <string name="all_audio_folders">सभी ऑडियो फ़ोल्डर</string>
     <string name="local_music_folder">लोकल संगीत फ़ोल्डर</string>
-    <string name="sort_music">संगीत क्रमबद्ध करें</string>
     <string name="sort_title_ascending">वर्णानुक्रम (A से Z)</string>
     <string name="sort_title_descending">वर्णानुक्रम (Z से A)</string>
     <string name="sort_date_added">जोड़ने की तारीख (नए सबसे पहले)</string>
@@ -321,7 +248,6 @@
     <string name="use_all_audio_folders">सभी ऑडियो फ़ोल्डर इस्तेमाल करें</string>
     <string name="album">एल्बम</string>
     <string name="artist">कलाकार</string>
-    <string name="webdav_server_url">सर्वर URL</string>
     <string name="playlist">प्लेलिस्ट</string>
     <string name="open">खोलें</string>
     <string name="open_playlist">प्लेलिस्ट खोलें</string>
@@ -333,32 +259,15 @@
     <string name="delete_download">डाउनलोड मिटाएं</string>
     <string name="delete_playlist_confirmation">“%1$s” मिटाएं? पुष्टि के लिए फिर से टैप करें।</string>
     <string name="delete_download_confirmation">“%1$s” को इस डिवाइस से हटाएं? पुष्टि के लिए फिर से टैप करें।</string>
-    <string name="running">चल रहा है</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">नहीं लाया गया</string>
-    <string name="version_cut_fetching">लाया जा रहा है</string>
-    <string name="version_cut_measuring">विश्लेषण हो रहा है</string>
-    <string name="version_cut_aligned">अलाइन हो गया</string>
-    <string name="advanced_automix">एडवांस्ड ऑटोमिक्स</string>
-    <string name="advanced_automix_subtitle">DJ की तरह मिक्स करता है: बीट्स को मिलाए रखता है, हर बदलाव बीट पर करता है और जो गाने मेल नहीं खाते उनके बीच कट करता है। कोई अतिरिक्त प्रोसेसिंग नहीं।</string>
-    <string name="import_backup_warning">इससे इस डिवाइस की सेटिंग्स और सुनने का इतिहास फ़ाइल की सामग्री से बदल जाता है। अगर मौजूदा डेटा रखना चाहते हैं तो पहले उसे एक्सपोर्ट करें।</string>
     <string name="youtube_music_account">YouTube Music खाता</string>
     <string name="tap_to_sign_in_google">Google से साइन इन करने के लिए टैप करें</string>
-    <string name="export_succeeded">सेटिंग्स और %1$s एक्सपोर्ट किए गए</string>
     <string name="export_failed">एक्सपोर्ट विफल: %1$s</string>
-    <string name="import_succeeded">v%2$s से %1$s इंपोर्ट किया गया</string>
     <string name="import_failed">इंपोर्ट विफल: %1$s</string>
     <string name="unknown_error">अज्ञात त्रुटि</string>
-    <string name="no_listening_history">सुनने का कोई इतिहास नहीं</string>
-    <plurals name="listening_month_count">
-        <item quantity="one">%1$d महीने का सुनना</item>
-        <item quantity="other">%1$d महीनों का सुनना</item>
-    </plurals>
     <string name="no_local_albums">यहां अभी तक कुछ भी किसी एल्बम या प्लेलिस्ट का हिस्सा नहीं है। पूरा एल्बम या प्लेलिस्ट डाउनलोड करें और यह यहां दिखेगा।</string>
 
     <string name="vietnamese">वियतनामी</string>
 
-    <string name="miscellaneous_footer">चालू होने पर, हाल के ऐप्स स्क्रीन से ऐप बंद करने पर संगीत प्लेबैक भी रुक जाएगा।</string>
 
     <plurals name="track_count_plural">
         <item quantity="one">%1$d ट्रैक</item>
@@ -377,44 +286,27 @@
 
     <string name="card_views_format">%1$s बार देखा गया</string>
 
-    <string name="channel_session_unavailable">यहाँ अभी कोई सत्र नहीं है — पहले YouTube Music खोलें</string>
 
-    <string name="channel_switch_instructions">अवतार से बदलें, फिर \'इस चैनल का उपयोग करें\' पर टैप करें</string>
 
-    <string name="choose_a_channel">चैनल चुनें</string>
 
     <string name="choose_profile">प्रोफ़ाइल चुनें</string>
 
-    <string name="convert_to_audio">ऑडियो में बदलें</string>
-    <string name="convert_to_video">वीडियो में बदलें</string>
 
-    <string name="converting_to_audio">ऑडियो में बदला जा रहा है…</string>
 
-    <string name="current_account">वर्तमान खाता</string>
 
-    <string name="current_profile">वर्तमान प्रोफ़ाइल</string>
 
-    <string name="lyrics_debug_logs">बोल डीबग लॉग</string>
 
-    <string name="lyrics_debug_logs_subtitle">लिरिक्स पैनल में लाइव API क्वेरी दिखाएं</string>
 
     <string name="manage_accounts">खाते प्रबंधित करें</string>
 
     <string name="personal">व्यक्तिगत</string>
 
-    <string name="playlist_action">प्लेलिस्ट</string>
 
     <string name="loudness_normalization">लाउडनेस नॉर्मलाइज़ेशन</string>
     <string name="loudness_normalization_subtitle">हर ट्रैक को एक जैसी लाउडनेस पर लाता है</string>
-    <string name="loudness_target">लक्ष्य लाउडनेस</string>
-    <string name="loudness_target_subtitle">कम हेडफ़ोन के लिए ठीक है; ज़्यादा कार या फ़ोन स्पीकर के लिए</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">लाउडनेस</string>
-    <string name="loudness_measuring">माप रहे हैं…</string>
 
     <string name="profile_unavailable">इस पृष्ठ पर अभी कोई साइन-इन प्रोफ़ाइल उपलब्ध नहीं है।</string>
 
-    <string name="profiles">प्रोफ़ाइलें</string>
 
     <string name="radio_started">%1$s रेडियो शुरू हुआ</string>
 
@@ -422,7 +314,6 @@
 
     <string name="selected_account">चयनित खाता</string>
 
-    <string name="shelf_100_on_repeat">लगातार रिपीट</string>
 
     <string name="shelf_artists_on_the_rise">उभरते कलाकार</string>
 
@@ -430,17 +321,13 @@
 
     <string name="shelf_charts">चार्ट्स</string>
 
-    <string name="shelf_commute">सफ़र के दौरान</string>
 
     <string name="shelf_concerts">कॉन्सर्ट्स</string>
 
-    <string name="shelf_energy_boosters">एनर्जी बूस्टर्स</string>
 
     <string name="shelf_featured_playlists_for_you">आपके लिए चुनिंदा प्लेलिस्ट</string>
 
-    <string name="shelf_feel_good">मनपसंद धुनें</string>
 
-    <string name="shelf_focus">फोकस</string>
 
     <string name="shelf_for_you">आपके लिए</string>
 
@@ -456,11 +343,9 @@
 
     <string name="shelf_mixed_for_you">आपके लिए मिक्स</string>
 
-    <string name="shelf_new_albums_singles">नए एल्बम और सिंगल्स</string>
 
     <string name="shelf_new_releases">नई रिलीज़</string>
 
-    <string name="shelf_party">पार्टी</string>
 
     <string name="shelf_quick_picks">त्वरित चयन</string>
 
@@ -468,11 +353,8 @@
 
     <string name="shelf_recommended_music_videos">अनुशंसित संगीत वीडियो</string>
 
-    <string name="shelf_relax">रिलैक्स</string>
 
-    <string name="shelf_romance">रोमांटिक</string>
 
-    <string name="shelf_sad">उदास</string>
 
     <string name="shelf_shorts">Shorts</string>
 
@@ -480,7 +362,6 @@
 
     <string name="shelf_single">सिंगल</string>
 
-    <string name="shelf_sleep">नींद</string>
 
     <string name="shelf_song_item">गाना</string>
 
@@ -492,13 +373,11 @@
 
     <string name="shelf_trending_community_playlists">ट्रेंडिंग कम्युनिटी प्लेलिस्ट</string>
 
-    <string name="shelf_workout">वर्कआउट</string>
 
     <string name="shelf_youtube_charts">YouTube चार्ट्स</string>
 
     <string name="sort_date_added_oldest">जोड़े जाने की तारीख (पुराने पहले)</string>
 
-    <string name="sort_date_added_toggle">जोड़े जाने की तारीख</string>
 
     <string name="sort_default">डिफ़ॉल्ट क्रम</string>
     <string name="sort_track_number">ट्रैक नंबर</string>
@@ -519,7 +398,6 @@
 
     <string name="unsubscribe">सदस्यता छोड़ें</string>
 
-    <string name="use_this_channel">इस चैनल का उपयोग करें</string>
 
     <string name="use_this_profile">इस प्रोफ़ाइल का उपयोग करें</string>
 
@@ -559,16 +437,9 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">स्मार्ट ऑडियो अलाइनमेंट</string>
-    <string name="smart_version_alignment_subtitle">ठीक मेल खाने वाला प्लेबैक पल ढूँढने के लिए ऑडियो वेवफ़ॉर्म का विश्लेषण करता है</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -597,12 +468,6 @@
     <string name="clear_song_cache_title">सॉन्ग कैश साफ़ करें?</string>
     <string name="clear_song_cache_warning">सभी कैश किए गए गाने हटा दिए जाएँगे और कैश किए गए गानों का फ़ोल्डर खाली हो जाएगा। अगली बार चलाने पर वे फिर से स्ट्रीम होंगे।</string>
     <string name="local_playlist_subtitle">%1$d गाने · इस डिवाइस पर</string>
-    <string name="recent_album">हाल का एल्बम</string>
-    <string name="recent_ep">हाल की EP</string>
-    <string name="recent_single">हाल का सिंगल</string>
-    <string name="spotify_empty_playlists">इस खाते में कोई प्लेलिस्ट नहीं</string>
-    <string name="spotify_track_unavailable">वह गाना YouTube Music पर नहीं मिला</string>
-    <string name="app_icon">ऐप आइकन</string>
     <string name="app_icon_default">डिफ़ॉल्ट</string>
     <string name="onboarding_connect_title">अपना YouTube खाता कनेक्ट करें</string>
     <string name="onboarding_connect_body">अपनी लाइब्रेरी, प्लेलिस्ट और मिक्स साथ लाएँ।</string>
@@ -617,8 +482,6 @@
     <string name="song_info_unavailable">उपलब्ध नहीं</string>
     <string name="song_info_error">कुछ जानकारी लोड नहीं हो सकी।</string>
     <string name="song_info_retry">फिर से कोशिश करें</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">खोली गई फ़ाइल</string>
     <string name="folders">फ़ोल्डर</string>
     <string name="folder">फ़ोल्डर</string>
@@ -626,44 +489,25 @@
     <string name="offline_playlist_empty">यह प्लेलिस्ट अभी खाली है। गानों के मेनू से उन्हें जोड़ें।</string>
     <string name="offline_liked_empty">इस डिवाइस पर पसंद किए गए गाने यहाँ दिखेंगे</string>
     <string name="saved_on_this_device">इस डिवाइस पर सेव किया गया</string>
-    <string name="find_your_mood">अपना मूड खोजें</string>
     <string name="remove_from_history">इतिहास से हटाएँ</string>
     <string name="remove_from_history_failed">इतिहास से नहीं हटाया जा सका</string>
     <string name="find_a_playlist">प्लेलिस्ट खोजें</string>
     <string name="no_playlists_match">“%1$s” से कोई प्लेलिस्ट मेल नहीं खाती</string>
-    <plurals name="queue_removed_count">
-        <item quantity="one">%1$d गाना हटाया गया</item>
-        <item quantity="other">%1$d गाने हटाए गए</item>
-    </plurals>
     <string name="queue_removed_song">%1$s हटाया गया</string>
     <string name="queue_undo_action">पहले जैसा करें</string>
     <string name="queue_cleared">कतार खाली की गई</string>
-    <string name="queue_selected_count">%1$d चुने गए</string>
-    <string name="queue_playlist_added">%2$d में से %1$d गाने जोड़े गए</string>
-    <string name="queue_playlist_partial">%1$s (%2$d असंगत, %3$d पहले से मौजूद, %4$d विफल)</string>
 
     <string name="lyrics">बोल</string>
     <string name="export_lyrics_video">लिरिक्स वीडियो निर्यात करें</string>
-    <string name="export_lyrics_video_action">9:16 MP4 निर्यात करें</string>
     <string name="lyrics_video_segment_label">30 सेकंड क्लिप</string>
     <string name="lyrics_video_arabic_translation">अरबी अनुवाद शामिल करें</string>
     <string name="lyrics_video_translating">बोल का अरबी में अनुवाद हो रहा है…</string>
     <string name="lyrics_video_translation_unavailable">अरबी अनुवाद अभी उपलब्ध नहीं है</string>
-    <string name="lyrics_video_already_arabic">ये बोल पहले से अरबी में हैं</string>
     <string name="lyrics_video_watermark">BMCHUSIC वॉटरमार्क</string>
-    <string name="lyrics_video_include_audio">सिंक ऑडियो शामिल करें</string>
-    <string name="lyrics_video_resolution">रिज़ॉल्यूशन</string>
-    <string name="lyrics_video_fps">फ़्रेम दर</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">इस डिवाइस पर 60 FPS समर्थित नहीं है</string>
     <string name="lyrics_video_rendering">लिरिक्स वीडियो रेंडर हो रहा है…</string>
-    <string name="lyrics_video_missing_lyrics">वीडियो निर्यात करने के लिए कोई बोल उपलब्ध नहीं हैं</string>
     <string name="lyrics_video_insufficient_storage">पर्याप्त संग्रहण नहीं है (%1$d MB आवश्यक, केवल %2$d MB खाली)</string>
     <string name="lyrics_video_audio_unavailable">गाने का ऑडियो ऑफ़लाइन उपलब्ध नहीं या अवरुद्ध है</string>
-    <string name="lyrics_video_export_cancelled">वीडियो निर्यात रद्द किया गया</string>
     <string name="lyrics_video_export_failed">लिरिक्स वीडियो निर्यात नहीं हो सका</string>
-    <string name="lyrics_video_reexport">अन्य क्लिप निर्यात करें</string>
     <string name="save_to_device">डिवाइस में सहेजें</string>
     <string name="crash_reports">क्रैश रिपोर्ट</string>
     <string name="crash_reports_empty">कोई क्रैश रिपोर्ट सहेजी नहीं गई</string>
@@ -676,26 +520,16 @@
     <string name="crash_reports_count">%1$d रिपोर्ट</string>
     <string name="eco_mode">इको और बैटरी सेवर</string>
     <string name="eco_mode_subtitle">बैटरी बचाने के लिए भारी ब्लर, निष्क्रिय एनीमेशन और बैकग्राउंड प्रीफ़ेच कम करें</string>
-    <string name="pocket_lock">पॉकेट लॉक</string>
-    <string name="pocket_lock_subtitle">सुनते समय स्क्रीन टच अक्षम करें</string>
-    <string name="lyrics_video_background">पृष्ठभूमि शैली</string>
     <string name="lyrics_video_bg_cover">एल्बम कवर</string>
     <string name="lyrics_video_bg_photo">कस्टम फ़ोटो</string>
-    <string name="lyrics_video_bg_video">कस्टम वीडियो</string>
-    <string name="lyrics_video_bg_color">ठोस रंग</string>
-    <string name="lyrics_video_pick_photo">फ़ोटो चुनें</string>
-    <string name="lyrics_video_pick_video">वीडियो चुनें</string>
-    <string name="lyrics_video_change_media">मीडिया बदलें</string>
-    <string name="lyrics_video_blur">पृष्ठभूमि ब्लर</string>
-    <string name="lyrics_video_dim">पृष्ठभूमि डिम</string>
-    <string name="lyrics_video_aspect_ratio">आस्पेक्ट रेशियो</string>
-    <string name="lyrics_video_ratio_portrait">9:16 स्टोरी</string>
-    <string name="lyrics_video_ratio_square">1:1 वर्गाकार</string>
-    <string name="lyrics_video_font_scale">लिरिक्स आकार</string>
     <string name="lyrics_video_media_load_failed">चयनित पृष्ठभूमि मीडिया लोड नहीं हो सका</string>
-    <string name="lyrics_video_export_too_short">निर्यात के लिए गाना कम से कम 3 सेकंड लंबा होना चाहिए</string>
-    <string name="lyrics_video_no_media_selected">पहले फ़ोटो या वीडियो चुनें</string>
     <string name="privacy_private">निजी</string>
     <string name="privacy_unlisted">असूचीबद्ध</string>
     <string name="privacy_public">सार्वजनिक</string>
+    <string name="export_data_subtitle">आपकी सेटिंग्स, एक फ़ाइल में</string>
+    <string name="import_data_subtitle">इस डिवाइस की सेटिंग्स बदल देता है</string>
+    <string name="import_backup_warning">इस डिवाइस की सेटिंग्स फ़ाइल की सेटिंग्स से बदल जाएँगी। उन्हें रखना हो तो पहले निर्यात करें।</string>
+    <string name="export_succeeded">सेटिंग्स निर्यात हुईं</string>
+    <string name="import_succeeded">सेटिंग्स आयात हुईं</string>
+    <string name="playlist_not_created">प्लेलिस्ट नहीं बनी। फिर कोशिश करें।</string>
 </resources>

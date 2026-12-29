@@ -116,19 +116,14 @@ object AppSettings {
     /** Repeat mode for the player — Off, All, or One. */
     val repeatMode = MutableStateFlow(Player.REPEAT_MODE_OFF)
 
-    /** Show Shuffle and Repeat buttons directly alongside playback buttons in player. */
-    val showDirectQueueControls = MutableStateFlow(false)
-
     /** Manual Eco & Battery Saver toggle. */
     val ecoMode = MutableStateFlow(false)
 
     /** System PowerManager Battery Saver active flag synced from BitChordApplication. */
     val systemPowerSaveActive = MutableStateFlow(false)
 
-    /** True when battery saver is on, here or for the whole phone. Blur, motion and blending all stop for it. */
+    /** True when battery saver is on, here or for the whole phone. */
     val effectiveEcoMode = MutableStateFlow(false)
-
-    val effectiveAnimatedLyricsBackdrop = MutableStateFlow(true)
 
     /**
      * Whether the welcome page (YouTube sign-in) has been through. Absent
@@ -137,55 +132,8 @@ object AppSettings {
      */
     val onboardingComplete = MutableStateFlow(false)
 
-    /** Hides the volume slider on the main player, leaving the rest of the layout to reflow. */
-    val hideVolumeBar = MutableStateFlow(false)
-
-    /** Hides the device status bar (clock, battery, notifications) while the main player is open. */
-    val hideStatusBarInPlayer = MutableStateFlow(false)
-
-    /** Hides the "Playing from" / "Played by" caption at the top of the main player. */
-    val hideSongStatus = MutableStateFlow(false)
-
-    /** Hides the lyrics preview strip on the main and mini player screens. */
-    val hideLyricsPreview = MutableStateFlow(false)
-
-    /** Draws the BitChord mark at the top of a shared lyrics card. */
-    val lyricsCardLogo = MutableStateFlow(true)
-
-    val showQueueHistory = MutableStateFlow(false)
-
-    /** Real backdrop-sampled glass (blur, lens refraction) on the floating nav bar, Android 12+ only. */
-    val liquidGlass = MutableStateFlow(false)
-
-    /**
-     * Frosts the glass instead of refracting it, for phones the lens shader is too
-     * much for: the bar's rim, shadow, tint and motion all stay. A Liquid Glass
-     * option, honoured only while [liquidGlass] is on.
-     */
-    val glassPerformance = MutableStateFlow(false)
-
-    /**
-     * Blurs what scrolls under the status bar and the top controls, easing out
-     * just below them, instead of fading it to the page colour. A Liquid Glass
-     * option, honoured only while [liquidGlass] is on. Off by default: it costs
-     * frames. Reduce dynamic blur overrides it.
-     */
-    val progressiveBlur = MutableStateFlow(false)
-
-    /** Blurs unfocused lyric lines, keeping the active line sharp. */
-    val lyricsBlur = MutableStateFlow(true)
-
-    /** Positive values delay synced lyrics; negative values bring them forward. */
-    val lyricsOffsetMs = MutableStateFlow(0)
-
     /** Per-song manual lyrics timing overrides (`videoId -> offsetMs`), capped at 250 entries. */
     val songLyricsOffsets = MutableStateFlow<Map<String, Int>>(emptyMap())
-
-    /** Font size preset in the expanded player lyrics screen. */
-    val lyricsFontSize = MutableStateFlow(LyricsFontSize.DEFAULT)
-
-    /** Horizontal alignment mode in the expanded player lyrics screen. */
-    val lyricsTextAlignment = MutableStateFlow(LyricsTextAlignment.AUTO)
 
     /**
      * Which language the lyrics translate button translates *into*.
@@ -198,84 +146,8 @@ object AppSettings {
      */
     val translationLanguage = MutableStateFlow("")
 
-    /**
-     * Blows the player's cover art out to a full-bleed banner running off the
-     * top of the screen, rather than sitting it in a square card.
-     *
-     * The treatment motion artwork has always had, applied to still sleeves too.
-     * Off restores the card: the sleeve keeps its corners, its shadow and its
-     * shrink-while-paused, and only a clip goes full-bleed. Phones only either
-     * way — see the hero notes in
-     * [NowPlayingScreen][com.music.bitchord.ui.player.NowPlayingScreen].
-     */
-    val fullBleedArtwork = MutableStateFlow(true)
-
-    /**
-     * The album and playlist page's answer to [fullBleedArtwork]: the sleeve
-     * runs edge to edge off the top of the screen and dissolves into the page
-     * colour, instead of sitting framed in the middle. Everything under it —
-     * the page colour, title, credit and buttons — stays as it is. Off by
-     * default, the framed sleeve being the page's own look.
-     */
-    val fullBleedDetailArtwork = MutableStateFlow(false)
-
-    /** Shows the track's total duration at the end of the player scrubber. */
-    val showTotalDuration = MutableStateFlow(false)
-
-    /**
-     * What the main player stands on below the artwork.
-     *
-     * [PlayerTheme.DEFAULT] because that is the look people asked to have back,
-     * and because the alternatives each give something up: see
-     * [ArtworkMesh][com.music.bitchord.ui.player.ArtworkMesh] for what
-     * [PlayerTheme.LEGACY]'s quantiser does to a cover that is nine-tenths black
-     * with a red stripe (a red screen), and
-     * [ArtworkMeshBackdrop][com.music.bitchord.ui.player.ArtworkMeshBackdrop] for
-     * its cost (blobs that drift are a full-screen blur redrawn while they move,
-     * where a mesh is drawn once per track and then composited).
-     */
-    val playerTheme = MutableStateFlow(PlayerTheme.DEFAULT)
-
-    /** Restores the expanded player to the surface the listener left open. */
-    val lastPlayerScreen = MutableStateFlow(LastPlayerScreen.MAIN)
-
-    /**
-     * Time-synced lyrics on the player, lit up as they are sung.
-     *
-     * On by default — it is most of the point of the player screen — but it
-     * reaches third-party lyric databases for every track played, so it stays
-     * a switch, and [lyricsSources] narrows which of them get asked.
-     */
-    val syncedLyrics = MutableStateFlow(true)
-
-    /** The databases [syncedLyrics] may ask. Empty is the same as off. */
-    val lyricsSources = MutableStateFlow(LyricsSource.offered.toSet())
-
-    /**
-     * The order [lyricsSources] are asked in — see [LyricsRepository][com.music.bitchord.data.lyrics.LyricsRepository]:
-     * every enabled source is asked at once, but a higher-priority one still
-     * pending is never preempted by a lower one that happened to answer first.
-     * Reordered from Settings, so this is a full permutation of
-     * [LyricsSource.offered] rather than a subset — enabling and ordering are
-     * independent choices.
-     */
-    val lyricsSourceOrder = MutableStateFlow<List<LyricsSource>>(LyricsSource.offered)
-
-    /** Global preferred provider pinned to the front of lookups, or null for automatic order. */
-    val preferredLyricsProvider = MutableStateFlow<LyricsSource?>(null)
-
     /** Per-song manually chosen lyrics providers (`videoId -> LyricsSource`), persisted in prefs. */
     val songLyricsProviders = MutableStateFlow<Map<String, LyricsSource>>(emptyMap())
-
-    /**
-     * Off, the highest-priority source to answer at all is taken as the
-     * lyrics, word-synced or not. On, a merely line-synced answer is held as
-     * a fallback while the rest of [lyricsSourceOrder] is still checked for a
-     * word-synced one — worth the extra network calls to some, not to others,
-     * which is why it defaults off rather than being how [LyricsRepository]
-     * always behaved.
-     */
-    val prioritizeSyllableSync = MutableStateFlow(false)
 
     /** Disk budget for cached audio. [AudioCache][com.music.bitchord.playback.AudioCache] evicts past it. */
     val audioCacheLimitBytes = MutableStateFlow(DEFAULT_CACHE_LIMIT_BYTES)
@@ -284,9 +156,6 @@ object AppSettings {
 
     val localMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
     val downloadedMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
-    val localMusicViewType = MutableStateFlow(LibraryViewType.LIST)
-    val downloadedMusicViewType = MutableStateFlow(LibraryViewType.LIST)
-    /** Layout used by the Recents shelf on Play; compact tracks are the default. */
     val librarySort = MutableStateFlow(LibrarySort.DEFAULT)
 
     /**
@@ -312,8 +181,6 @@ object AppSettings {
 
     /** How many playlists [pinnedPlaylists] can hold at once. */
     const val MAX_PINNED_PLAYLISTS = 5
-
-
 
     /** The ceiling that applies to a stream started right now. */
     val effectiveAudioQuality: AudioQuality
@@ -350,7 +217,7 @@ object AppSettings {
     /**
      * Re-reads every setting off disk.
      *
-     * The one caller is an import ([Backup][com.music.bitchord.data.stats.Backup]),
+     * The one caller is an import ([Backup][com.music.bitchord.data.Backup]),
      * which writes the whole preference file underneath these flows. Nothing
      * else in the app changes a preference without going through the setter
      * beside it, so nothing else has a reason to ask.
@@ -376,28 +243,12 @@ object AppSettings {
         repeatMode.value = prefs.getInt(KEY_REPEAT_MODE, Player.REPEAT_MODE_OFF)
         ecoMode.value = prefs.getBoolean(KEY_ECO_MODE, false)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
-        lyricsCardLogo.value = prefs.getBoolean(KEY_LYRICS_CARD_LOGO, true)
-        lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
-            .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         songLyricsOffsets.value = readSongLyricsOffsets()
-        lyricsFontSize.value = runCatching {
-            LyricsFontSize.valueOf(prefs.getString(KEY_LYRICS_FONT_SIZE, null) ?: LyricsFontSize.DEFAULT.name)
-        }.getOrDefault(LyricsFontSize.DEFAULT)
-        lyricsTextAlignment.value = runCatching {
-            LyricsTextAlignment.valueOf(prefs.getString(KEY_LYRICS_ALIGNMENT, null) ?: LyricsTextAlignment.AUTO.name)
-        }.getOrDefault(LyricsTextAlignment.AUTO)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
-        lastPlayerScreen.value = runCatching {
-            LastPlayerScreen.valueOf(
-                prefs.getString(KEY_LAST_PLAYER_SCREEN, null) ?: LastPlayerScreen.MAIN.name,
-            )
-        }.getOrDefault(LastPlayerScreen.MAIN)
         songLyricsProviders.value = readSongLyricsProviders()
         audioCacheLimitBytes.value = nearestCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
         downloadedMusicSort.value = readLocalMusicSort(KEY_DOWNLOADED_MUSIC_SORT)
-        localMusicViewType.value = readLibraryViewType(KEY_LOCAL_MUSIC_VIEW_TYPE)
-        downloadedMusicViewType.value = readLibraryViewType(KEY_DOWNLOADED_MUSIC_VIEW_TYPE)
         librarySort.value = prefs.getString(KEY_LIBRARY_SORT, null)
             ?.let { saved -> LibrarySort.entries.firstOrNull { it.name == saved } }
             ?: LibrarySort.DEFAULT
@@ -539,28 +390,12 @@ object AppSettings {
     private fun updateEffectiveEcoSettings() {
         val eco = ecoMode.value || systemPowerSaveActive.value
         effectiveEcoMode.value = eco
-        effectiveAnimatedLyricsBackdrop.value = !eco
     }
 
     fun setOnboardingComplete() {
         onboardingComplete.value = true
         prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETE, true).apply()
     }
-
-    fun setLyricsCardLogo(value: Boolean) {
-        lyricsCardLogo.value = value
-        prefs.edit().putBoolean(KEY_LYRICS_CARD_LOGO, value).apply()
-    }
-
-    fun setLyricsOffsetMs(value: Int) {
-        val normalized = value.coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
-        if (lyricsOffsetMs.value == normalized) return
-        lyricsOffsetMs.value = normalized
-        prefs.edit().putInt(KEY_LYRICS_OFFSET_MS, normalized).apply()
-    }
-
-    fun effectiveLyricsOffsetMs(songId: String?): Int =
-        songId?.let { songLyricsOffsets.value[it] } ?: lyricsOffsetMs.value
 
     fun setSongLyricsOffsetMs(songId: String, offsetMs: Int?) {
         if (songId.isBlank()) return
@@ -604,16 +439,6 @@ object AppSettings {
         }.getOrDefault(emptyMap())
     }
 
-    fun setLyricsFontSize(value: LyricsFontSize) {
-        lyricsFontSize.value = value
-        prefs.edit().putString(KEY_LYRICS_FONT_SIZE, value.name).apply()
-    }
-
-    fun setLyricsTextAlignment(value: LyricsTextAlignment) {
-        lyricsTextAlignment.value = value
-        prefs.edit().putString(KEY_LYRICS_ALIGNMENT, value.name).apply()
-    }
-
     /** Blank restores "follow the app language"; see [translationLanguage]. */
     fun setTranslationLanguage(value: String) {
         translationLanguage.value = value
@@ -623,7 +448,7 @@ object AppSettings {
     fun setSongLyricsProvider(videoId: String, source: LyricsSource?) {
         if (videoId.isBlank()) return
         val next = LinkedHashMap(songLyricsProviders.value)
-        if (source == null || source.hidden) {
+        if (source == null) {
             next.remove(videoId)
         } else {
             // Re-insert so LinkedHashMap keeps most recently picked tracks on eviction.
@@ -648,24 +473,15 @@ object AppSettings {
             if (sep <= 0) return@forEach
             val id = line.substring(0, sep)
             val name = line.substring(sep + 1)
-            val src = LyricsSource.offered.firstOrNull { it.name == name } ?: return@forEach
+            val src = LyricsSource.entries.firstOrNull { it.name == name } ?: return@forEach
             parsed[id] = src
         }
         return parsed
     }
 
-    fun effectiveLyricsPlan(videoId: String?): LyricsLookupPlan = buildEffectiveLyricsPlan(
-        enabledSources = lyricsSources.value,
-        savedOrder = lyricsSourceOrder.value,
-        preferredProvider = preferredLyricsProvider.value,
-        rememberedSongProvider = videoId?.let { songLyricsProviders.value[it] },
-    )
-
-    fun setLastPlayerScreen(value: LastPlayerScreen) {
-        if (lastPlayerScreen.value == value) return
-        lastPlayerScreen.value = value
-        prefs.edit().putString(KEY_LAST_PLAYER_SCREEN, value.name).apply()
-    }
+    /** The order to ask the lyrics providers in for [videoId]: the one picked for that song, then the usual order. */
+    fun lyricsOrder(videoId: String?): List<LyricsSource> =
+        (listOfNotNull(songLyricsProviders.value[videoId.orEmpty()]) + LyricsSource.entries).distinct()
 
     fun setAudioCacheLimitBytes(value: Long) {
         val limit = nearestCacheLimit(value)
@@ -705,16 +521,6 @@ object AppSettings {
         ).apply()
     }
 
-    fun setLocalMusicViewType(value: LibraryViewType) {
-        localMusicViewType.value = value
-        prefs.edit().putString(KEY_LOCAL_MUSIC_VIEW_TYPE, value.name).apply()
-    }
-
-    fun setDownloadedMusicViewType(value: LibraryViewType) {
-        downloadedMusicViewType.value = value
-        prefs.edit().putString(KEY_DOWNLOADED_MUSIC_VIEW_TYPE, value.name).apply()
-    }
-
     fun setLocalMusicFolderUri(value: String) {
         localMusicFolderUri.value = value
         prefs.edit().putString(KEY_LOCAL_MUSIC_FOLDER_URI, value).apply()
@@ -724,11 +530,6 @@ object AppSettings {
         prefs.getString(key, null)
             ?.let { saved -> LocalMusicSort.entries.firstOrNull { it.name == saved } }
             ?: LocalMusicSort.TITLE_ASC
-
-    private fun readLibraryViewType(key: String): LibraryViewType =
-        prefs.getString(key, null)
-            ?.let { saved -> LibraryViewType.entries.firstOrNull { it.name == saved } }
-            ?: LibraryViewType.LIST
 
     /**
      * Pins or unpins [browseId], returning whether it is pinned afterwards.
@@ -854,77 +655,19 @@ object AppSettings {
     private const val KEY_CACHE_LIMIT = "audio_cache_limit_bytes"
     private const val KEY_ECO_MODE = "eco_mode"
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
-    private const val KEY_LYRICS_CARD_LOGO = "lyrics_card_logo"
-    private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_SONG_LYRICS_OFFSETS = "song_lyrics_offsets"
     private const val MAX_SONG_LYRICS_OFFSETS = 250
-    private const val KEY_LYRICS_FONT_SIZE = "lyrics_font_size"
-    private const val KEY_LYRICS_ALIGNMENT = "lyrics_alignment"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
-    private const val KEY_LAST_PLAYER_SCREEN = "last_player_screen"
     private const val KEY_SONG_LYRICS_PROVIDERS = "song_lyrics_providers"
     private const val MAX_SONG_LYRICS_PROVIDERS = 500
     private const val KEY_LOCAL_MUSIC_SORT = "local_music_sort"
     private const val KEY_DOWNLOADED_MUSIC_SORT = "downloaded_music_sort"
     private const val KEY_LIBRARY_SORT = "library_sort"
     private const val KEY_DETAIL_SONG_SORTS = "detail_song_sorts"
-    private const val KEY_LOCAL_MUSIC_VIEW_TYPE = "local_music_view_type"
-    private const val KEY_DOWNLOADED_MUSIC_VIEW_TYPE = "downloaded_music_view_type"
     private const val KEY_LOCAL_MUSIC_FOLDER_URI = "local_music_folder_uri"
     private const val KEY_PINNED_PLAYLISTS = "pinned_playlists"
 
     private const val KEY_LAST_VERSION_CODE = "last_version_code"
-}
-
-/**
- * Resolved lyrics source plan for a single track lookup: which sources may
- * query the network and in what priority order.
- */
-data class LyricsLookupPlan(
-    val sources: Set<LyricsSource>,
-    val order: List<LyricsSource>,
-    val rememberedForSong: LyricsSource?,
-)
-
-/**
- * Computes the effective lookup [LyricsLookupPlan] by normalizing [savedOrder],
- * keeping hidden sources out, elevating an enabled [preferredProvider], and
- * placing a track-specific [rememberedSongProvider] first with automatic fallback
- * to the remaining enabled providers.
- */
-internal fun buildEffectiveLyricsPlan(
-    enabledSources: Set<LyricsSource>,
-    savedOrder: List<LyricsSource>,
-    preferredProvider: LyricsSource?,
-    rememberedSongProvider: LyricsSource?,
-): LyricsLookupPlan {
-    val preferred = preferredProvider?.takeUnless { it.hidden }
-    val remembered = rememberedSongProvider?.takeUnless { it.hidden }
-    val baseOrder = LyricsSource.ordered(savedOrder)
-    val orderWithPreferred = if (preferred != null) {
-        listOf(preferred) + baseOrder.filterNot { it == preferred }
-    } else {
-        baseOrder
-    }
-    val finalOrder = if (remembered != null) {
-        listOf(remembered) + orderWithPreferred.filterNot { it == remembered }
-    } else {
-        orderWithPreferred
-    }
-    val effectiveSources = if (enabledSources.isEmpty()) {
-        emptySet()
-    } else {
-        buildSet {
-            enabledSources.filterNotTo(this) { it.hidden }
-            preferred?.let(::add)
-            remembered?.let(::add)
-        }
-    }
-    return LyricsLookupPlan(
-        sources = effectiveSources,
-        order = finalOrder,
-        rememberedForSong = remembered,
-    )
 }
 
 

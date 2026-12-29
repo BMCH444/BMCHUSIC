@@ -11,7 +11,6 @@ import com.music.bitchord.data.model.ArtistPage
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeFeed
 import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.data.model.KeyedMix
 import com.music.bitchord.data.model.LibraryPage
 import com.music.bitchord.data.model.LibraryState
 import com.music.bitchord.data.model.LikeStatus
@@ -24,7 +23,6 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.SongMenu
 import com.music.bitchord.data.model.UserPlaylist
-import com.music.bitchord.data.model.WatchTarget
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -288,14 +286,6 @@ object YtMusicRepository {
             InnertubeParser.parseHome(Innertube.browse(browseId, params))
         }.also { result -> result.getOrNull()?.let { moodGenreShelfCache.putIfAbsent(key, it) } }
     }
-
-    /** A category card borrows the first real cover from the playlists it opens. */
-    suspend fun moodGenreArtwork(browseId: String, params: String?): Result<String?> =
-        moodGenreShelves(browseId, params).map { shelves ->
-            shelves.asSequence().flatMap { it.items.asSequence() }
-                .mapNotNull(ShelfItem::thumbnailUrl)
-                .firstOrNull()
-        }
 
     /** One page of a search response, with the token for its next page if present. */
     data class SearchPage(
@@ -842,19 +832,6 @@ object YtMusicRepository {
     suspend fun setLibraryStatus(token: String): Result<Unit> =
         call("library:feedback") { Innertube.sendFeedback(token) }
 
-    /**
-     * Saves an album or playlist to the library, or removes it. [playlistId] is
-     * the one the page named — see [LibraryState].
-     */
-    /**
-     * Whether the release at [browseId] is in the library, and the playlist that
-     * saving it acts on — read off the release's own page, since a card that
-     * only knows the browse id has neither. Null where the page offers no save
-     * button (a signed-out response, or a release YouTube marks unsaveable).
-     */
-    suspend fun releaseLibraryState(browseId: String): Result<LibraryState?> =
-        call("library-state:$browseId") { InnertubeParser.parseLibraryState(Innertube.browse(browseId)) }
-
     suspend fun setSaved(playlistId: String, saved: Boolean): Result<Unit> =
         call("library:$playlistId") { Innertube.ratePlaylist(playlistId, saved) }
 
@@ -1002,119 +979,10 @@ object YtMusicRepository {
         }
     }
 
-    /**
-     * The artist's landing page alone — one request. [artistPage] goes on to
-     * page out every song and release, which a Top Picks card has no use for:
-     * it needs the header (photo, Mix and Shuffle) and the first card of each
-     * shelf.
-     */
-    suspend fun artistLanding(browseId: String): Result<ArtistPage> = call("artistLanding:$browseId") {
-        InnertubeParser.parseArtistPage(Innertube.browse(browseId))
-    }
-
-    /**
-     * The queue a watch target starts — a mix, a playlist radio, or an artist's
-     * Mix or Shuffle button. Music videos are dropped, as everywhere a queue is
-     * built for the listener rather than picked by them.
-     */
-    suspend fun watchQueue(target: WatchTarget): Result<List<Song>> = call("watch:${target.playlistId}") {
-        InnertubeParser.parseWatchQueue(
-            Innertube.nextPlaylist(target.playlistId, target.videoId, target.params),
-        ).filterNot { it.isVideo }
-    }
-
-    /**
-     * A playlist's tracks as a watch queue, each one as audio where YouTube
-     * can say what the audio version is. Editorial playlists list mostly
-     * official videos; signed in, `next` pairs each with the song it's a
-     * video of, so the song is taken directly instead of being searched for
-     * when it comes to play. A row with no pair stays the video — the player's
-     * own video-to-audio step still covers it.
-     */
-    suspend fun playlistAsAudio(playlistId: String): Result<List<Song>> = call("watchAudio:$playlistId") {
-        val response = Innertube.nextPlaylist(playlistId)
-        val songs = InnertubeParser.parseWatchQueue(response, preferAudio = true)
-        val (pairs, audioPairs) = InnertubeParser.watchQueuePairs(response)
-        Log.d(TAG, "watchAudio $playlistId rows=${songs.size} pairs=$pairs audioPairs=$audioPairs videosLeft=${songs.count { it.isVideo }}")
-        songs
-    }
-
-    /**
-     * The cards of the signed-in "Mixed for you" page — My Supermix, Discover
-     * Mix, New Release Mix and the numbered My Mixes. Home carries the same
-     * cards as a shelf, but not always on its first page; this is the page
-     * that shelf's More opens, and it answers in one request.
-     */
-    suspend fun mixedForYou(): Result<List<ShelfItem>> = call("mixedForYou") {
-        if (Innertube.cookie == null) return@call emptyList()
-        InnertubeParser.parseTwoRowItemsDeep(Innertube.browse("FEmusic_mixed_for_you"))
-    }
-
-    /**
-     * [mixedForYou], each card beside its English title.
-     *
-     * The page says what kind of mix a card is only in its title ("Discover
-     * Mix", "Chill Mix 2"), and YouTube translates those titles. So the page is
-     * read twice when the app is in another language: once in that language,
-     * to show, and once in English, to sort by — the two matched up by the
-     * mix's playlist id, which is the same in both. In English the one request
-     * serves for both. If the English read fails, or a card is missing from
-     * it, that card's own title stands in.
-     */
-    suspend fun mixedForYouKeyed(): Result<List<KeyedMix>> = call("mixedForYouKeyed") {
-        if (Innertube.cookie == null) return@call emptyList()
-        coroutineScope {
-            val shown = async {
-                InnertubeParser.parseTwoRowItemsDeep(Innertube.browse("FEmusic_mixed_for_you"))
-            }
-            val english = if (Innertube.currentLanguage.startsWith("en")) {
-                null
-            } else {
-                async {
-                    try {
-                        InnertubeParser.parseTwoRowItemsDeep(
-                            Innertube.browse("FEmusic_mixed_for_you", language = "en"),
-                        )
-                    } catch (e: CancellationException) {
-                        throw e
-                    } catch (e: Exception) {
-                        Log.w(TAG, "mixedForYou in English failed; sorting by shown titles: ${e.message}")
-                        null
-                    }
-                }
-            }
-            val items = shown.await()
-            val englishTitles = english?.await().orEmpty()
-                .associate { (it.browseId ?: it.title) to it.title }
-            items.map { KeyedMix(it, englishTitles[it.browseId ?: it.title] ?: it.title) }
-                .also { mixes -> Log.d(TAG, "mixedForYou: ${mixes.joinToString { it.englishTitle }}") }
-        }
-    }
-
-    /**
-     * Listening history for a caller that can live with it being a minute or
-     * two old — Top Picks, built right after Recents fetched the same feed.
-     * Every real fetch refreshes the memo, so nothing reading [history] or
-     * [recentlyPlayed] ever sees a stale copy.
-     */
-    suspend fun recentHistory(): Result<List<Song>> = call("history:recent") {
-        if (Innertube.cookie == null) return@call emptyList()
-        val memo = historyMemo
-        if (memo != null && memo.cookie == Innertube.cookie &&
-            System.currentTimeMillis() - memo.at < HISTORY_MEMO_MS
-        ) {
-            memo.songs
-        } else {
-            fetchHistory()
-        }
-    }
-
     private class HistoryMemo(val cookie: String?, val at: Long, val songs: List<Song>)
 
     @Volatile
     private var historyMemo: HistoryMemo? = null
-
-    private const val HISTORY_MEMO_MS = 120_000L
 
     private suspend fun <T> call(label: String, block: suspend () -> T): Result<T> =
         withContext(Dispatchers.IO) {

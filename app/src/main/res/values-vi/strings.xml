@@ -2,19 +2,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">Đang phát</string>
-    <string name="download_channel_name">Tải xuống</string>
-    <string name="download_channel_description">Các bài hát đang được lưu vào thư mục Nhạc của bạn</string>
     <string name="download_notification_title">Đang tải xuống</string>
-    <string name="download_notification_queued">%1$s · %2$d bài khác đang chờ</string>
     <string name="cancel">Hủy</string>
-    <string name="save">Lưu</string>
     <string name="close">Đóng</string>
     <string name="back">Quay lại</string>
     <string name="settings">Cài đặt</string>
     <string name="search">Tìm kiếm</string>
     <string name="clear_search">Xóa tìm kiếm</string>
     <string name="library">Thư viện</string>
-    <string name="radio">Radio</string>
     <string name="home">Trang chủ</string>
     <string name="play">Phát</string>
     <string name="explore">Khám phá</string>
@@ -26,7 +21,6 @@
     <string name="on_device">Trên thiết bị</string>
     <string name="playlists">Danh sách phát</string>
     <string name="new_playlist">Danh sách phát mới</string>
-    <string name="saved_to_youtube_music">Đã lưu vào YouTube Music</string>
     <string name="sign_in">Đăng nhập</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="signed_in">Đã đăng nhập</string>
@@ -42,49 +36,31 @@
     <string name="download_all">Tải xuống tất cả</string>
     <string name="top_songs">Bài hát hàng đầu</string>
     <string name="suggested">Gợi ý</string>
-    <string name="song_count">%1$d bài hát</string>
     <plurals name="song_count_plural">
         <item quantity="other">%1$d bài hát</item>
     </plurals>
     <plurals name="track_count_plural">
         <item quantity="other">%1$d bản nhạc</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="other">%1$d nghệ sĩ</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="other">%1$d album</item>
-    </plurals>
     <string name="songs">Bài hát</string>
     <string name="artists">Nghệ sĩ</string>
     <string name="albums">Album</string>
-    <string name="no_album_metadata">Không có thông tin album cho các bản nhạc này.</string>
-    <string name="search_empty">Tìm kiếm hàng triệu bài hát trên YouTube Music.</string>
     <string name="recent_searches">Tìm kiếm gần đây</string>
     <string name="clear">Xóa</string>
     <string name="search_hint">Nghệ sĩ, bài hát, lời bài hát và hơn thế nữa</string>
     <string name="recent_search_edit">Chỉnh sửa “%1$s”</string>
     <string name="recent_search_remove">Xóa “%1$s” khỏi tìm kiếm gần đây</string>
     <string name="storage_required_read">Cần quyền bộ nhớ để đọc các tệp âm thanh trên thiết bị</string>
-    <string name="sharing_coming_soon">Tính năng chia sẻ sắp ra mắt</string>
     <string name="already_downloaded">Đã tải xuống</string>
     <plurals name="downloading_song_count">
         <item quantity="other">Đang tải xuống %1$d bài hát</item>
     </plurals>
-    <string name="lossless_audio">Âm thanh Lossless</string>
-    <string name="prefer_lossless">Ưu tiên Lossless</string>
-    <string name="lossless_source_subtitle">FLAC và ALAC trực tiếp từ nguồn gốc</string>
-    <string name="overridden">Đã ghi đè</string>
-    <string name="add_module_source">Thêm nguồn module</string>
     <string name="youtube_premium_audio">Âm thanh YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tôi có Premium: phát Opus chất lượng cao hơn ~256 kbps thay vì 160 kbps tiêu chuẩn</string>
     <string name="now_playing">Đang phát</string>
     <string name="selected">Đã chọn</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="song_cache_cleared">Đã xóa bộ nhớ đệm bài hát</string>
-    <string name="no_dolby_atmos">Thiết bị này không có bảng điều khiển Dolby Atmos</string>
-    <string name="dolby_atmos_open_failed">Không thể mở cài đặt Dolby Atmos</string>
-    <string name="update_available">Có bản cập nhật mới: v%1$s</string>
     <string name="software_update">Cập nhật phần mềm</string>
     <string name="update_available_body">BMCHUSIC %1$s đã sẵn sàng để tải xuống.</string>
     <string name="update_downloading_body">Đang tải xuống BMCHUSIC %1$s…</string>
@@ -97,14 +73,7 @@
     <string name="try_again">Thử lại</string>
     <string name="open_releases_page">Mở trang Bản phát hành</string>
     <string name="whats_new">Có gì mới</string>
-    <string name="log_copied">Đã sao chép nhật ký · %1$d dòng</string>
     <string name="sign_in_youtube_music">Đăng nhập vào YouTube Music</string>
-    <string name="choose_a_channel">Chọn một kênh</string>
-    <string name="channel_session_unavailable">Chưa có phiên nào trên trang này — hãy mở YouTube Music trước</string>
-    <string name="channel_switch_instructions">Chuyển bằng ảnh đại diện, sau đó nhấn Sử dụng kênh này</string>
-    <string name="use_this_channel">Sử dụng kênh này</string>
-    <string name="sign_in_discord">Đăng nhập vào Discord</string>
-    <string name="personalized_recommendations">Nhận các đề xuất dành riêng cho bạn</string>
     <string name="play_next">Phát tiếp theo</string>
     <string name="queue">Hàng đợi</string>
     <string name="checking">Đang kiểm tra…</string>
@@ -119,26 +88,19 @@
     <string name="widget_previous">Trước</string>
     <string name="widget_artwork">Ảnh bìa album</string>
     <string name="widget_nothing_played">Chưa phát bài nào</string>
-    <string name="widget_open_bitchord">Mở BMCHUSIC</string>
     <string name="widget_preview_title">Tên bài hát</string>
     <string name="widget_preview_artist">Nghệ sĩ</string>
     <string name="widget_pill_label">Đang phát 4×1</string>
     <string name="widget_pill_description">Bản nhạc kèm Thích, trộn bài và điều khiển phát trên một hàng.</string>
     <string name="widget_preview_pill">Tên bài hát - Nghệ sĩ</string>
     <string name="download_wifi_only">Chỉ tải xuống qua Wi-Fi</string>
-    <string name="convert_to_audio">Chuyển đổi thành âm thanh</string>
-    <string name="convert_to_video">Chuyển đổi thành video</string>
-    <string name="converting_to_audio">Đang chuyển đổi thành âm thanh…</string>
     <string name="export_data">Xuất dữ liệu</string>
-    <string name="export_data_subtitle">Cài đặt và lịch sử nghe, dưới dạng một tệp JSON</string>
     <string name="import_data">Nhập dữ liệu</string>
-    <string name="import_data_subtitle">Thay thế cài đặt và lịch sử trên thiết bị này</string>
     <string name="import_backup_title">Nhập bản sao lưu?</string>
     <string name="choose_file">Chọn tệp</string>
     <string name="cancel_all">Hủy tất cả</string>
     <string name="language">Ngôn ngữ</string>
     <string name="app_language">Ngôn ngữ ứng dụng</string>
-    <string name="app_language_description">Chọn ngôn ngữ sử dụng trong BMCHUSIC.</string>
     <string name="english">Tiếng Anh</string>
     <string name="arabic">Tiếng Ả Rập</string>
     <string name="spanish">Tiếng Tây Ban Nha</string>
@@ -150,7 +112,6 @@
     <string name="hindi">Tiếng Hindi</string>
     <string name="japanese">Tiếng Nhật</string>
     <string name="russian">Tiếng Nga</string>
-    <string name="chinese">Tiếng Trung (Giản thể)</string>
     <string name="chinese_simplified">Tiếng Trung (Giản thể)</string>
     <string name="chinese_traditional">Tiếng Trung (Phồn thể)</string>
     <string name="hebrew">Tiếng Do Thái</string>
@@ -159,20 +120,12 @@
     <string name="korean">Tiếng Hàn</string>
     <string name="vietnamese">Tiếng Việt</string>
     <string name="show_all">Xem tất cả</string>
-    <string name="grid_view">Lưới</string>
-    <string name="list_view">Danh sách</string>
-    <string name="switch_to_grid_view">Chuyển sang dạng lưới</string>
-    <string name="switch_to_list_view">Chuyển sang dạng danh sách</string>
     <string name="audio_quality">Chất lượng âm thanh</string>
     <string name="appearance">Giao diện</string>
     <string name="storage">Bộ nhớ</string>
     <string name="your_data">Sao lưu và khôi phục</string>
-    <string name="lossless_hq_audio">Âm thanh Lossless / HQ</string>
     <string name="on_wifi">Khi dùng Wi-Fi</string>
     <string name="on_mobile_data">Khi dùng dữ liệu di động</string>
-    <string name="full_screen_cover_art">Ảnh bìa toàn màn hình</string>
-    <string name="synced_lyrics">Lời bài hát đồng bộ</string>
-    <string name="synced_lyrics_subtitle">Làm sáng các từ trên trình phát khi đang được hát</string>
     <string name="song_cache_limit">Giới hạn bộ nhớ đệm bài hát</string>
     <string name="clear_song_cache">Xóa bộ nhớ đệm bài hát</string>
     <string name="low">Thấp</string>
@@ -180,9 +133,6 @@
     <string name="system">Hệ thống</string>
     <string name="light">Sáng</string>
     <string name="dark">Tối</string>
-    <string name="full_screen_cover_art_subtitle">Mở rộng ảnh bìa ra các cạnh của trình phát thay vì khung vuông</string>
-    <string name="miscellaneous_footer">Khi bật, việc đóng ứng dụng khỏi màn hình ứng dụng gần đây cũng sẽ dừng phát nhạc.</string>
-    <string name="beta">Beta</string>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
     <string name="after_this_song">Sau bài hát này</string>
     <string name="clear_name">Xóa tên</string>
@@ -192,7 +142,6 @@
     <string name="create_playlist">Tạo danh sách phát</string>
     <string name="delete">Xóa</string>
     <string name="dislike">Không thích</string>
-    <string name="done">Xong</string>
     <string name="download">Tải xuống</string>
     <string name="downloaded">Đã tải</string>
     <string name="drag_to_reorder">Kéo để sắp xếp lại</string>
@@ -211,10 +160,8 @@
     <string name="starting">Đang bắt đầu</string>
     <string name="start_radio">Phát radio</string>
     <string name="radio_started">Đã bắt đầu radio %1$s</string>
-    <string name="saved_to_bitchord_folder">Đã lưu vào Music/BMCHUSIC</string>
     <string name="nothing_downloading">Không có nội dung đang tải</string>
     <string name="nothing_to_explore">Hiện không có gì để khám phá</string>
-    <string name="no_youtube_music_results">Không có kết quả nào từ YouTube Music</string>
     <string name="library_empty">Chưa có gì trong thư viện của bạn</string>
     <string name="history_sign_in_required">Đăng nhập để xem những gì bạn đã nghe gần đây</string>
     <string name="history_empty">Chưa phát bài nào</string>
@@ -224,7 +171,6 @@
     <string name="no_internet_connection">Không có kết nối internet</string>
     <string name="youtube_request_rejected">YouTube Music đã từ chối yêu cầu. Hãy thử đăng nhập lại.</string>
     <string name="something_went_wrong">Đã xảy ra lỗi</string>
-    <string name="unknown_artist">Nghệ sĩ không xác định</string>
     <plurals name="downloads_failed_count">
         <item quantity="other">Tải xuống · %1$d bài thất bại</item>
     </plurals>
@@ -240,19 +186,12 @@
     <plurals name="all_songs_downloaded">
         <item quantity="other">Đã tải xuống tất cả %1$d bài hát</item>
     </plurals>
-    <string name="your_playlists">Danh sách phát của bạn</string>
     <string name="who_can_see_it">Ai có thể xem</string>
     <string name="about_artist">Về nghệ sĩ</string>
     <string name="about_album">Về album</string>
     <string name="nothing_matches">Không có nội dung nào khớp với “%1$s”</string>
     <string name="close_search">Đóng tìm kiếm</string>
     <string name="less">Thu gọn</string>
-    <string name="song_count_with_minutes">%1$s, %2$d phút</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d phút</string>
-    <plurals name="hour_count">
-        <item quantity="other">%1$d giờ</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="other">%1$d bài hát sẽ phát tiếp theo</item>
     </plurals>
@@ -285,7 +224,6 @@
     <string name="save_name">Lưu tên</string>
     <string name="saved_to_downloads">Đã lưu vào mục Tải xuống</string>
     <string name="saved_to_youtube_music_account">Đã lưu vào tài khoản YouTube Music của bạn</string>
-    <string name="search_this_folder">Tìm kiếm thư mục này</string>
     <string name="search_this_list">Tìm kiếm danh sách này</string>
     <string name="share">Chia sẻ</string>
     <string name="sleep_timer">Hẹn giờ tắt</string>
@@ -293,35 +231,18 @@
     <string name="start_sleep_timer">Bắt đầu hẹn giờ</string>
     <string name="subscribers">%1$s người đăng ký</string>
     <string name="turn_off_timer">Tắt hẹn giờ</string>
-    <string name="undo_dislike">Bỏ không thích</string>
     <plurals name="minute_count">
         <item quantity="other">%1$d phút</item>
     </plurals>
-    <string name="couldnt_draw_picture">Không thể tạo hình ảnh</string>
     <string name="hours_minutes_short">%1$d giờ %2$d phút</string>
-    <string name="lyrics_share_title">Chia sẻ lời bài hát</string>
-    <string name="lyrics_share_description">Những dòng bạn chọn, được bố trí trên một thẻ cùng ảnh bìa.</string>
-    <string name="lyrics_share_story">Chuyển thành story</string>
-    <string name="lyrics_share_story_revert">Chuyển thành thẻ</string>
-    <string name="lyrics_share_video">Video</string>
-    <string name="lyrics_share_image">Hình ảnh</string>
-    <string name="lyrics_share_saving">Đang lưu…</string>
-    <string name="lyrics_share_show_logo">Hiện logo BMCHUSIC</string>
     <string name="minutes_short">%1$d phút</string>
-    <string name="pinned">Đã ghim</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, chủ yếu vào khoảng %1$s.</string>
     <string name="saved_bang">Đã lưu!</string>
-    <string name="share_your_lyrics">Gửi thẻ lời bài hát</string>
-    <string name="your_lyrics_card">Thẻ lời bài hát của bạn</string>
     <string name="all_audio_folders">Tất cả thư mục âm thanh</string>
     <string name="local_music_folder">Thư mục nhạc trên thiết bị</string>
-    <string name="sort_music">Sắp xếp nhạc</string>
     <string name="sort_title_ascending">Theo thứ tự bảng chữ cái (A đến Z)</string>
     <string name="sort_title_descending">Theo thứ tự bảng chữ cái (Z đến A)</string>
     <string name="sort_date_added">Ngày thêm vào (mới nhất trước)</string>
     <string name="sort_date_added_oldest">Ngày thêm vào (cũ nhất trước)</string>
-    <string name="sort_date_added_toggle">Ngày thêm vào</string>
     <string name="sort_date_modified">Ngày sửa đổi (mới nhất trước)</string>
     <string name="sort_default">Thứ tự mặc định</string>
     <string name="sort_track_number">Số thứ tự bài hát</string>
@@ -330,9 +251,7 @@
     <string name="use_all_audio_folders">Dùng tất cả thư mục âm thanh</string>
     <string name="album">album</string>
     <string name="artist">nghệ sĩ</string>
-    <string name="webdav_server_url">URL máy chủ</string>
     <string name="playlist">danh sách phát</string>
-    <string name="playlist_action">Danh sách phát</string>
     <string name="open">Mở</string>
     <string name="open_playlist">Mở danh sách phát</string>
     <string name="pin">Ghim</string>
@@ -343,36 +262,18 @@
     <string name="delete_download">Xóa bản tải xuống</string>
     <string name="delete_playlist_confirmation">Xóa “%1$s”? Nhấn lần nữa để xác nhận.</string>
     <string name="delete_download_confirmation">Xóa “%1$s” khỏi thiết bị này? Nhấn lần nữa để xác nhận.</string>
-    <string name="running">Đang chạy</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">chưa tải</string>
-    <string name="version_cut_fetching">đang tải</string>
-    <string name="version_cut_measuring">đang phân tích</string>
-    <string name="version_cut_aligned">đã khớp</string>
-    <string name="advanced_automix">Automix nâng cao</string>
-    <string name="advanced_automix_subtitle">Trộn nhạc như DJ: giữ nhịp khớp nhau, chuyển bài đúng phách và cắt giữa những bài không hòa hợp. Không xử lý thêm.</string>
-    <string name="import_backup_warning">Thao tác này sẽ thay thế cài đặt và lịch sử nghe trên thiết bị bằng nội dung của tệp sao lưu. Hãy xuất dữ liệu hiện tại trước nếu bạn muốn giữ lại.</string>
     <string name="youtube_music_account">Tài khoản YouTube Music</string>
     <string name="tap_to_sign_in_google">Nhấn để đăng nhập bằng Google</string>
-    <string name="export_succeeded">Đã xuất cài đặt và %1$s</string>
     <string name="export_failed">Xuất dữ liệu thất bại: %1$s</string>
-    <string name="import_succeeded">Đã nhập %1$s từ v%2$s</string>
     <string name="import_failed">Nhập dữ liệu thất bại: %1$s</string>
     <string name="unknown_error">lỗi không xác định</string>
-    <string name="no_listening_history">không có lịch sử nghe</string>
-    <plurals name="listening_month_count">
-        <item quantity="other">%1$d tháng nghe nhạc</item>
-    </plurals>
     <string name="no_local_albums">Chưa có mục nào ở đây thuộc về một album hoặc danh sách phát. Tải xuống toàn bộ album hoặc danh sách phát và nội dung sẽ xuất hiện ở đây.</string>
     <string name="switch_account">Chuyển đổi tài khoản</string>
     <string name="accounts">Tài khoản</string>
-    <string name="profiles">Hồ sơ</string>
     <string name="personal">Cá nhân</string>
     <string name="brand_account">Tài khoản thương hiệu</string>
     <string name="add_account">Thêm tài khoản</string>
     <string name="manage_accounts">Quản lý tài khoản</string>
-    <string name="current_account">Tài khoản hiện tại</string>
-    <string name="current_profile">Hồ sơ hiện tại</string>
     <string name="selected_account">Tài khoản đã chọn</string>
     <string name="choose_profile">Chọn một hồ sơ</string>
     <string name="use_this_profile">Sử dụng hồ sơ này</string>
@@ -380,12 +281,6 @@
     <string name="profile_unavailable">Chưa có hồ sơ đã đăng nhập nào trên trang này.</string>
     <string name="loudness_normalization">Chuẩn hóa âm lượng</string>
     <string name="loudness_normalization_subtitle">Cân bằng âm lượng giữa các bài hát</string>
-    <string name="loudness_target">Âm lượng mục tiêu</string>
-    <string name="loudness_target_subtitle">Nhỏ hơn hợp với tai nghe; lớn hơn hợp với ô tô hoặc loa điện thoại</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="loudness_measuring">Đang đo…</string>
-    <string name="lyrics_debug_logs">Nhật ký gỡ lỗi lời bài hát</string>
-    <string name="lyrics_debug_logs_subtitle">Hiển thị truy vấn API và hoạt động lấy dữ liệu trên bảng lời bài hát</string>
     <string name="shelf_trending_community_playlists">Danh sách phát cộng đồng thịnh hành</string>
     <string name="shelf_featured_playlists_for_you">Danh sách phát đề xuất cho bạn</string>
     <string name="shelf_quick_picks">Lựa chọn nhanh</string>
@@ -399,18 +294,6 @@
     <string name="shelf_new_releases">Bản phát hành mới</string>
     <string name="shelf_top_music_videos">Video âm nhạc hàng đầu</string>
     <string name="shelf_for_you">Dành cho bạn</string>
-    <string name="shelf_energy_boosters">Tiếp thêm năng lượng</string>
-    <string name="shelf_feel_good">Cảm xúc tích cực</string>
-    <string name="shelf_commute">Trên đường đi</string>
-    <string name="shelf_workout">Tập luyện</string>
-    <string name="shelf_focus">Tập trung</string>
-    <string name="shelf_relax">Thư giãn</string>
-    <string name="shelf_sleep">Giấc ngủ</string>
-    <string name="shelf_party">Tiệc tùng</string>
-    <string name="shelf_romance">Lãng mạn</string>
-    <string name="shelf_sad">Tâm trạng buồn</string>
-    <string name="shelf_100_on_repeat">Nghe đi nghe lại</string>
-    <string name="shelf_new_albums_singles">Album &amp; đĩa đơn mới</string>
     <string name="shelf_hits_today">Bản hit hôm nay</string>
     <string name="shelf_artists_on_the_rise">Nghệ sĩ đang lên</string>
     <string name="shelf_top_tunes_right_now">Giai điệu hàng đầu hiện nay</string>
@@ -466,17 +349,10 @@
 
     <string name="thai">Thai</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">Smart audio alignment</string>
 
-    <string name="smart_version_alignment_subtitle">Analyze audio waveforms to match the exact corresponding playback moment</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -486,7 +362,6 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="pipeline_loudness">Loudness</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -506,12 +381,6 @@
     <string name="clear_song_cache_title">Xóa bộ nhớ đệm bài hát?</string>
     <string name="clear_song_cache_warning">Tất cả bài hát trong bộ nhớ đệm sẽ bị xóa và thư mục bài hát trong bộ nhớ đệm sẽ trống. Chúng sẽ được phát trực tuyến lại vào lần phát tiếp theo.</string>
     <string name="local_playlist_subtitle">%1$d bài hát · Trên thiết bị này</string>
-    <string name="recent_album">Album gần đây</string>
-    <string name="recent_ep">EP gần đây</string>
-    <string name="recent_single">Đơn gần đây</string>
-    <string name="spotify_empty_playlists">Không có danh sách phát nào trên tài khoản này</string>
-    <string name="spotify_track_unavailable">Không tìm thấy bài hát đó trên YouTube Music</string>
-    <string name="app_icon">Biểu tượng ứng dụng</string>
     <string name="app_icon_default">Mặc định</string>
     <string name="onboarding_connect_title">Kết nối tài khoản YouTube của bạn</string>
     <string name="onboarding_connect_body">Mang theo thư viện, danh sách phát và mix của bạn.</string>
@@ -526,8 +395,6 @@
     <string name="song_info_unavailable">Không có thông tin</string>
     <string name="song_info_error">Không thể tải một số thông tin.</string>
     <string name="song_info_retry">Thử lại</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">Tệp đã mở</string>
     <string name="folders">Thư mục</string>
     <string name="folder">Thư mục</string>
@@ -535,43 +402,25 @@
     <string name="offline_playlist_empty">Danh sách phát này vẫn trống. Thêm bài hát từ menu của chúng.</string>
     <string name="offline_liked_empty">Các bài hát bạn thích trên thiết bị này sẽ hiện ở đây</string>
     <string name="saved_on_this_device">Đã lưu trên thiết bị này</string>
-    <string name="find_your_mood">Tìm tâm trạng của bạn</string>
     <string name="remove_from_history">Xóa khỏi lịch sử</string>
     <string name="remove_from_history_failed">Không thể xóa khỏi lịch sử</string>
     <string name="find_a_playlist">Tìm danh sách phát</string>
     <string name="no_playlists_match">Không có danh sách phát nào khớp với “%1$s”</string>
-    <plurals name="queue_removed_count">
-        <item quantity="other">Đã xóa %1$d bài hát</item>
-    </plurals>
     <string name="queue_removed_song">Đã xóa %1$s</string>
     <string name="queue_undo_action">Hoàn tác</string>
     <string name="queue_cleared">Đã xóa hàng đợi</string>
-    <string name="queue_selected_count">Đã chọn %1$d</string>
-    <string name="queue_playlist_added">Đã thêm %1$d/%2$d bài hát</string>
-    <string name="queue_playlist_partial">%1$s (%2$d không tương thích, %3$d đã có, %4$d thất bại)</string>
 
     <string name="lyrics">Lời bài hát</string>
     <string name="export_lyrics_video">Xuất video lời bài hát</string>
-    <string name="export_lyrics_video_action">Xuất MP4 9:16</string>
     <string name="lyrics_video_segment_label">Đoạn clip 30 giây</string>
     <string name="lyrics_video_arabic_translation">Bao gồm bản dịch tiếng Ả Rập</string>
     <string name="lyrics_video_translating">Đang dịch lời bài hát sang tiếng Ả Rập…</string>
     <string name="lyrics_video_translation_unavailable">Hiện không có bản dịch tiếng Ả Rập</string>
-    <string name="lyrics_video_already_arabic">Lời bài hát đã ở tiếng Ả Rập</string>
     <string name="lyrics_video_watermark">Hình mờ BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">Kèm âm thanh bài hát đồng bộ</string>
-    <string name="lyrics_video_resolution">Độ phân giải</string>
-    <string name="lyrics_video_fps">Tốc độ khung hình</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">Thiết bị này không hỗ trợ 60 FPS</string>
     <string name="lyrics_video_rendering">Đang kết xuất video lời bài hát…</string>
-    <string name="lyrics_video_missing_lyrics">Không có lời bài hát để xuất video</string>
     <string name="lyrics_video_insufficient_storage">Không đủ dung lượng trống (cần %1$d MB, chỉ còn %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">Âm thanh không khả dụng ngoại tuyến hoặc bị chặn</string>
-    <string name="lyrics_video_export_cancelled">Đã hủy xuất video</string>
     <string name="lyrics_video_export_failed">Không thể xuất video lời bài hát</string>
-    <string name="lyrics_video_reexport">Xuất đoạn khác</string>
     <string name="save_to_device">Lưu vào thiết bị</string>
     <string name="crash_reports">Báo cáo sự cố</string>
     <string name="crash_reports_empty">Không có báo cáo sự cố nào</string>
@@ -584,26 +433,16 @@
     <string name="crash_reports_count">%1$d báo cáo</string>
     <string name="eco_mode">Chế độ Eco &amp; tiết kiệm pin</string>
     <string name="eco_mode_subtitle">Giảm làm mờ nặng, hoạt ảnh chờ và tải trước nền để tiết kiệm pin</string>
-    <string name="pocket_lock">Khóa bỏ túi</string>
-    <string name="pocket_lock_subtitle">Vô hiệu hóa chạm màn hình khi đang nghe</string>
-    <string name="lyrics_video_background">Kiểu nền</string>
     <string name="lyrics_video_bg_cover">Ảnh bìa album</string>
     <string name="lyrics_video_bg_photo">Ảnh tùy chỉnh</string>
-    <string name="lyrics_video_bg_video">Video tùy chỉnh</string>
-    <string name="lyrics_video_bg_color">Màu đơn sắc</string>
-    <string name="lyrics_video_pick_photo">Chọn ảnh</string>
-    <string name="lyrics_video_pick_video">Chọn video</string>
-    <string name="lyrics_video_change_media">Đổi phương tiện</string>
-    <string name="lyrics_video_blur">Độ mờ nền</string>
-    <string name="lyrics_video_dim">Độ tối nền</string>
-    <string name="lyrics_video_aspect_ratio">Tỷ lệ khung hình</string>
-    <string name="lyrics_video_ratio_portrait">9:16 Story</string>
-    <string name="lyrics_video_ratio_square">1:1 Vuông</string>
-    <string name="lyrics_video_font_scale">Cỡ chữ lời</string>
     <string name="lyrics_video_media_load_failed">Không thể tải tệp nền đã chọn</string>
-    <string name="lyrics_video_export_too_short">Bài hát phải dài ít nhất 3 giây để xuất video</string>
-    <string name="lyrics_video_no_media_selected">Hãy chọn ảnh hoặc video trước</string>
     <string name="privacy_private">Riêng tư</string>
     <string name="privacy_unlisted">Không công khai</string>
     <string name="privacy_public">Công khai</string>
+    <string name="export_data_subtitle">Cài đặt của bạn trong một tệp</string>
+    <string name="import_data_subtitle">Thay thế cài đặt trên thiết bị này</string>
+    <string name="import_backup_warning">Cài đặt trên thiết bị này sẽ được thay bằng cài đặt trong tệp. Hãy xuất trước nếu bạn muốn giữ lại.</string>
+    <string name="export_succeeded">Đã xuất cài đặt</string>
+    <string name="import_succeeded">Đã nhập cài đặt</string>
+    <string name="playlist_not_created">Chưa tạo được danh sách phát. Hãy thử lại.</string>
 </resources>

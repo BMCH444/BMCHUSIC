@@ -10,14 +10,6 @@ enum class QueueTier {
     AUTOPLAY,
 }
 
-/** Identity of one occurrence in a live queue, independent of its timeline index. */
-data class QueueEntryIdentity(
-    val mediaId: String,
-    val queueEntryId: String?,
-    /** Zero-based occurrence among entries with the same media and queue-entry ids. */
-    val occurrence: Int,
-)
-
 /**
  * One credited artist, as YouTube Music itself states them.
  *
@@ -452,13 +444,6 @@ data class ShelfItem(
     val isVideo: Boolean = false,
 )
 
-/**
- * A "Mixed for you" card and its English title, which is what says what kind
- * of mix it is whatever language [item] is shown in — see
- * [com.music.bitchord.data.YtMusicRepository.mixedForYouKeyed].
- */
-data class KeyedMix(val item: ShelfItem, val englishTitle: String)
-
 /** How a shelf's items are laid out — the web player's `ShelfLayout`, by the same rules. */
 enum class ShelfLayout {
     /** Square cards in one scrolling row. */
@@ -699,10 +684,6 @@ data class ArtistPage(
     val monthlyListenerCount: String? = null,
     /** The header's subscribe button, when the page carries one. */
     val subscription: SubscriptionState? = null,
-    /** The header's Mix button: the artist's radio, them and the artists around them. */
-    val radio: WatchTarget? = null,
-    /** The header's Shuffle button: the artist's own catalogue, shuffled. */
-    val shuffle: WatchTarget? = null,
 )
 
 /**

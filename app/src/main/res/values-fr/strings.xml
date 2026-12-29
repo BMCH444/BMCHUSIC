@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">Lecture en cours</string>
-    <string name="download_channel_name">Téléchargements</string>
-    <string name="download_channel_description">Chansons enregistrées dans votre dossier Musique</string>
     <string name="download_notification_title">Téléchargement</string>
-    <string name="download_notification_queued">%1$s · %2$d de plus en file d\'attente</string>
     <string name="cancel">Annuler</string>
-    <string name="save">Enregistrer</string>
     <string name="close">Fermer</string>
     <string name="back">Retour</string>
     <string name="settings">Paramètres</string>
     <string name="search">Rechercher</string>
     <string name="clear_search">Effacer la recherche</string>
     <string name="library">Bibliothèque</string>
-    <string name="radio">Radio</string>
     <string name="home">Accueil</string>
     <string name="play">Lecture</string>
     <string name="explore">Explorer</string>
@@ -25,7 +20,6 @@
     <string name="on_device">Sur l\'appareil</string>
     <string name="playlists">Playlists</string>
     <string name="new_playlist">Nouvelle playlist</string>
-    <string name="saved_to_youtube_music">Enregistrée sur YouTube Music</string>
     <string name="sign_in">Se connecter</string>
     <string name="sign_out">Se déconnecter</string>
     <string name="signed_in">Connecté</string>
@@ -39,49 +33,29 @@
     <string name="download_all">Tout télécharger</string>
     <string name="top_songs">Meilleures chansons</string>
     <string name="suggested">Suggestions</string>
-    <string name="song_count">%1$d chanson</string>
     <plurals name="song_count_plural">
         <item quantity="one">%1$d chanson</item>
         <item quantity="other">%1$d chansons</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="one">%1$d artiste</item>
-        <item quantity="other">%1$d artistes</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="one">%1$d album</item>
-        <item quantity="other">%1$d albums</item>
-    </plurals>
     <string name="songs">Chansons</string>
     <string name="artists">Artistes</string>
     <string name="albums">Albums</string>
-    <string name="no_album_metadata">Aucun de ces titres n\'indique son album.</string>
-    <string name="search_empty">Recherchez des millions de chansons sur YouTube Music.</string>
     <string name="recent_searches">Recherches récentes</string>
     <string name="clear">Effacer</string>
     <string name="search_hint">Artistes, chansons, paroles et plus</string>
     <string name="recent_search_edit">Modifier « %1$s »</string>
     <string name="recent_search_remove">Retirer « %1$s » des recherches récentes</string>
     <string name="storage_required_read">L\'autorisation de stockage est requise pour lire les fichiers audio locaux</string>
-    <string name="sharing_coming_soon">Le partage arrive bientôt</string>
     <string name="already_downloaded">Déjà téléchargé</string>
     <plurals name="downloading_song_count">
         <item quantity="one">Téléchargement de %1$d chanson</item>
         <item quantity="other">Téléchargement de %1$d chansons</item>
     </plurals>
-    <string name="lossless_audio">Audio sans perte</string>
-    <string name="prefer_lossless">Préférer le sans perte</string>
-    <string name="lossless_source_subtitle">FLAC et ALAC directement depuis la source</string>
-    <string name="overridden">Remplacé</string>
-    <string name="add_module_source">Ajouter une source de module</string>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">J\'ai Premium : diffuser l\'Opus de meilleure qualité à ~256 kbps au lieu des 160 kbps standard</string>
     <string name="now_playing">Lecture en cours</string>
     <string name="selected">Sélectionné</string>
     <string name="song_cache_cleared">Cache des chansons vidé</string>
-    <string name="no_dolby_atmos">Aucun panneau Dolby Atmos sur cet appareil</string>
-    <string name="dolby_atmos_open_failed">Impossible d\'ouvrir les paramètres Dolby Atmos</string>
-    <string name="update_available">Mise à jour disponible : v%1$s</string>
     <string name="software_update">Mise à jour logicielle</string>
     <string name="update_available_body">BMCHUSIC %1$s est disponible au téléchargement.</string>
     <string name="update_downloading_body">Téléchargement de BMCHUSIC %1$s…</string>
@@ -94,10 +68,7 @@
     <string name="try_again">Réessayer</string>
     <string name="open_releases_page">Ouvrir la page des versions</string>
     <string name="whats_new">Nouveautés</string>
-    <string name="log_copied">Journal copié · %1$d lignes</string>
     <string name="sign_in_youtube_music">Se connecter à YouTube Music</string>
-    <string name="sign_in_discord">Se connecter à Discord</string>
-    <string name="personalized_recommendations">Recevez des recommandations personnalisées</string>
     <string name="play_next">Lire ensuite</string>
     <string name="queue">File d\'attente</string>
     <string name="checking">Vérification…</string>
@@ -112,7 +83,6 @@
     <string name="widget_previous">Précédent</string>
     <string name="widget_artwork">Pochette d\'album</string>
     <string name="widget_nothing_played">Rien n\'a encore été joué</string>
-    <string name="widget_open_bitchord">Ouvrir BMCHUSIC</string>
     <string name="widget_preview_title">Titre de la chanson</string>
     <string name="widget_preview_artist">Artiste</string>
     <string name="widget_pill_label">Lecture en cours 4×1</string>
@@ -120,15 +90,12 @@
     <string name="widget_preview_pill">Titre de la chanson - Artiste</string>
     <string name="download_wifi_only">Télécharger uniquement en Wi-Fi</string>
     <string name="export_data">Exporter les données</string>
-    <string name="export_data_subtitle">Paramètres et historique d\'écoute, en un fichier JSON</string>
     <string name="import_data">Importer des données</string>
-    <string name="import_data_subtitle">Remplace les paramètres et l\'historique sur cet appareil</string>
     <string name="import_backup_title">Importer une sauvegarde ?</string>
     <string name="choose_file">Choisir un fichier</string>
     <string name="cancel_all">Tout annuler</string>
     <string name="language">Langue</string>
     <string name="app_language">Langue de l\'application</string>
-    <string name="app_language_description">Choisissez la langue utilisée par BMCHUSIC.</string>
     <string name="english">Anglais</string>
     <string name="arabic">Arabe</string>
     <string name="spanish">Espagnol</string>
@@ -140,7 +107,6 @@
     <string name="hindi">Hindi</string>
     <string name="japanese">Japonais</string>
     <string name="russian">Russe</string>
-    <string name="chinese">Chinois (simplifié)</string>
     <string name="chinese_simplified">Chinois (simplifié)</string>
     <string name="chinese_traditional">Chinois (traditionnel)</string>
     <string name="hebrew">Hébreu</string>
@@ -149,20 +115,12 @@
     <string name="thai">Thaï</string>
     <string name="korean">Coréen</string>
     <string name="show_all">Tout afficher</string>
-    <string name="grid_view">Grille</string>
-    <string name="list_view">Liste</string>
-    <string name="switch_to_grid_view">Passer à l\'affichage en grille</string>
-    <string name="switch_to_list_view">Passer à l\'affichage en liste</string>
     <string name="audio_quality">Qualité audio</string>
     <string name="appearance">Apparence</string>
     <string name="storage">Stockage</string>
     <string name="your_data">Sauvegarde et restauration</string>
-    <string name="lossless_hq_audio">Audio sans perte / haute qualité</string>
     <string name="on_wifi">En Wi-Fi</string>
     <string name="on_mobile_data">En données mobiles</string>
-    <string name="full_screen_cover_art">Pochette plein écran</string>
-    <string name="synced_lyrics">Paroles synchronisées</string>
-    <string name="synced_lyrics_subtitle">Met en surbrillance les mots au fil de la chanson</string>
     <string name="song_cache_limit">Limite du cache des chansons</string>
     <string name="clear_song_cache">Vider le cache des chansons</string>
     <string name="low">Faible</string>
@@ -170,8 +128,6 @@
     <string name="system">Système</string>
     <string name="light">Clair</string>
     <string name="dark">Sombre</string>
-    <string name="full_screen_cover_art_subtitle">Étend la pochette jusqu\'aux bords du lecteur au lieu d\'un carré</string>
-    <string name="beta">Bêta</string>
     <string name="add_to_queue">Ajouter à la file d\'attente</string>
     <string name="after_this_song">Après cette chanson</string>
     <string name="clear_name">Effacer le nom</string>
@@ -181,7 +137,6 @@
     <string name="create_playlist">Créer une playlist</string>
     <string name="delete">Supprimer</string>
     <string name="dislike">Je n\'aime pas</string>
-    <string name="done">Terminé</string>
     <string name="download">Télécharger</string>
     <string name="downloaded">Téléchargé</string>
     <string name="drag_to_reorder">Glisser pour réorganiser</string>
@@ -198,10 +153,8 @@
     <string name="downloads_finished">Téléchargements · terminés</string>
     <string name="downloading_progress">Téléchargement · %1$d%%</string>
     <string name="starting">Démarrage</string>
-    <string name="saved_to_bitchord_folder">Enregistrée dans Musique/BMCHUSIC</string>
     <string name="nothing_downloading">Aucun téléchargement en cours</string>
     <string name="nothing_to_explore">Rien à explorer pour le moment</string>
-    <string name="no_youtube_music_results">Aucun résultat de YouTube Music</string>
     <string name="library_empty">Votre bibliothèque est encore vide</string>
     <string name="history_sign_in_required">Connectez-vous pour voir ce que vous avez écouté</string>
     <string name="history_empty">Rien n\'a encore été joué</string>
@@ -211,7 +164,6 @@
     <string name="no_internet_connection">Aucune connexion internet</string>
     <string name="youtube_request_rejected">YouTube Music a rejeté la requête. Essayez de vous reconnecter.</string>
     <string name="something_went_wrong">Un problème est survenu</string>
-    <string name="unknown_artist">Artiste inconnu</string>
     <plurals name="downloads_failed_count">
         <item quantity="one">Téléchargements · %1$d échec</item>
         <item quantity="other">Téléchargements · %1$d échecs</item>
@@ -232,20 +184,12 @@
         <item quantity="one">%1$d chanson téléchargée</item>
         <item quantity="other">%1$d chansons téléchargées</item>
     </plurals>
-    <string name="your_playlists">Vos playlists</string>
     <string name="who_can_see_it">Qui peut la voir</string>
     <string name="about_artist">À propos de l\'artiste</string>
     <string name="about_album">À propos de l\'album</string>
     <string name="nothing_matches">Rien ne correspond à « %1$s »</string>
     <string name="close_search">Fermer la recherche</string>
     <string name="less">Moins</string>
-    <string name="song_count_with_minutes">%1$s, %2$d minutes</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d minutes</string>
-    <plurals name="hour_count">
-        <item quantity="one">%1$d heure</item>
-        <item quantity="other">%1$d heures</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="one">%1$d chanson sera lue ensuite</item>
         <item quantity="other">%1$d chansons seront lues ensuite</item>
@@ -281,7 +225,6 @@
     <string name="save_name">Enregistrer le nom</string>
     <string name="saved_to_downloads">Enregistrée dans Téléchargements</string>
     <string name="saved_to_youtube_music_account">Enregistrée sur votre compte YouTube Music</string>
-    <string name="search_this_folder">Rechercher dans ce dossier</string>
     <string name="search_this_list">Rechercher dans cette liste</string>
     <string name="share">Partager</string>
     <string name="sleep_timer">Minuteur de veille</string>
@@ -289,31 +232,15 @@
     <string name="start_sleep_timer">Démarrer le minuteur</string>
     <string name="subscribers">%1$s abonnés</string>
     <string name="turn_off_timer">Désactiver le minuteur</string>
-    <string name="undo_dislike">Annuler « Je n\'aime pas »</string>
     <plurals name="minute_count">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
     </plurals>
-    <string name="couldnt_draw_picture">Impossible de créer l\'image</string>
     <string name="hours_minutes_short">%1$dh %2$dmin</string>
-    <string name="lyrics_share_title">Partager les paroles</string>
-    <string name="lyrics_share_description">Les lignes que vous avez choisies, mises en page sur une carte avec la pochette.</string>
-    <string name="lyrics_share_story">Convertir en story</string>
-    <string name="lyrics_share_story_revert">Convertir en carte</string>
-    <string name="lyrics_share_video">Vidéo</string>
-    <string name="lyrics_share_image">Image</string>
-    <string name="lyrics_share_saving">Enregistrement…</string>
-    <string name="lyrics_share_show_logo">Afficher le logo BMCHUSIC</string>
     <string name="minutes_short">%1$d min</string>
-    <string name="pinned">Épinglé</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, surtout vers %1$s.</string>
     <string name="saved_bang">Enregistré !</string>
-    <string name="share_your_lyrics">Envoyer votre carte de paroles</string>
-    <string name="your_lyrics_card">Votre carte de paroles</string>
     <string name="all_audio_folders">Tous les dossiers audio</string>
     <string name="local_music_folder">Dossier de musique locale</string>
-    <string name="sort_music">Trier la musique</string>
     <string name="sort_title_ascending">Alphabétique (A à Z)</string>
     <string name="sort_title_descending">Alphabétique (Z à A)</string>
     <string name="sort_date_added">Date d\'ajout (plus récent d\'abord)</string>
@@ -321,7 +248,6 @@
     <string name="use_all_audio_folders">Utiliser tous les dossiers audio</string>
     <string name="album">album</string>
     <string name="artist">artiste</string>
-    <string name="webdav_server_url">URL du serveur</string>
     <string name="playlist">playlist</string>
     <string name="open">Ouvrir</string>
     <string name="open_playlist">Ouvrir la playlist</string>
@@ -333,32 +259,15 @@
     <string name="delete_download">Supprimer le téléchargement</string>
     <string name="delete_playlist_confirmation">Supprimer « %1$s » ? Appuyez de nouveau pour confirmer.</string>
     <string name="delete_download_confirmation">Retirer « %1$s » de cet appareil ? Appuyez de nouveau pour confirmer.</string>
-    <string name="running">En cours</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">non récupéré</string>
-    <string name="version_cut_fetching">récupération</string>
-    <string name="version_cut_measuring">analyse</string>
-    <string name="version_cut_aligned">aligné</string>
-    <string name="advanced_automix">Automix avancé</string>
-    <string name="advanced_automix_subtitle">Mixe comme un DJ : garde les temps calés, place chaque changement sur le temps et coupe entre les morceaux qui ne se mélangent pas. Aucun traitement supplémentaire.</string>
-    <string name="import_backup_warning">Cela remplace les paramètres et l\'historique d\'écoute de cet appareil par le contenu du fichier. Exportez d\'abord les données actuelles si vous voulez les conserver.</string>
     <string name="youtube_music_account">Compte YouTube Music</string>
     <string name="tap_to_sign_in_google">Appuyez pour vous connecter avec Google</string>
-    <string name="export_succeeded">Paramètres et %1$s exportés</string>
     <string name="export_failed">Échec de l\'exportation : %1$s</string>
-    <string name="import_succeeded">%1$s importé depuis v%2$s</string>
     <string name="import_failed">Échec de l\'importation : %1$s</string>
     <string name="unknown_error">erreur inconnue</string>
-    <string name="no_listening_history">aucun historique d\'écoute</string>
-    <plurals name="listening_month_count">
-        <item quantity="one">%1$d mois d\'écoute</item>
-        <item quantity="other">%1$d mois d\'écoute</item>
-    </plurals>
     <string name="no_local_albums">Rien ici n\'appartient encore à un album ou à une playlist. Téléchargez un album complet ou une playlist et il apparaîtra ici.</string>
 
     <string name="vietnamese">Vietnamien</string>
 
-    <string name="miscellaneous_footer">Une fois activé, fermer l\'application depuis les applications récentes arrête aussi la musique.</string>
 
     <plurals name="track_count_plural">
         <item quantity="one">%1$d piste</item>
@@ -377,44 +286,27 @@
 
     <string name="card_views_format">%1$s vues</string>
 
-    <string name="channel_session_unavailable">Aucune session ici — ouvrez d\'abord YouTube Music</string>
 
-    <string name="channel_switch_instructions">Changez avec l\'avatar, puis appuyez sur Utiliser cette chaîne</string>
 
-    <string name="choose_a_channel">Choisir une chaîne</string>
 
     <string name="choose_profile">Choisir un profil</string>
 
-    <string name="convert_to_audio">Convertir en audio</string>
-    <string name="convert_to_video">Convertir en vidéo</string>
 
-    <string name="converting_to_audio">Conversion en audio…</string>
 
-    <string name="current_account">Compte actuel</string>
 
-    <string name="current_profile">Profil actuel</string>
 
-    <string name="lyrics_debug_logs">Journaux de débogage des paroles</string>
 
-    <string name="lyrics_debug_logs_subtitle">Affiche les requêtes API en direct dans le panneau des paroles</string>
 
     <string name="manage_accounts">Gérer les comptes</string>
 
     <string name="personal">Personnel</string>
 
-    <string name="playlist_action">Playlist</string>
 
     <string name="loudness_normalization">Normalisation du volume</string>
     <string name="loudness_normalization_subtitle">Ramène chaque titre à la même intensité sonore</string>
-    <string name="loudness_target">Intensité cible</string>
-    <string name="loudness_target_subtitle">Plus bas pour un casque ; plus fort pour la voiture ou le haut-parleur du téléphone</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">Intensité</string>
-    <string name="loudness_measuring">Mesure…</string>
 
     <string name="profile_unavailable">Aucun profil connecté disponible pour le moment.</string>
 
-    <string name="profiles">Profils</string>
 
     <string name="radio_started">Radio %1$s démarrée</string>
 
@@ -422,7 +314,6 @@
 
     <string name="selected_account">Compte sélectionné</string>
 
-    <string name="shelf_100_on_repeat">En boucle</string>
 
     <string name="shelf_artists_on_the_rise">Artistes émergents</string>
 
@@ -430,17 +321,13 @@
 
     <string name="shelf_charts">Classements</string>
 
-    <string name="shelf_commute">Trajet</string>
 
     <string name="shelf_concerts">Concerts</string>
 
-    <string name="shelf_energy_boosters">Plein d\'énergie</string>
 
     <string name="shelf_featured_playlists_for_you">Playlists recommandées pour vous</string>
 
-    <string name="shelf_feel_good">Bonne humeur</string>
 
-    <string name="shelf_focus">Concentration</string>
 
     <string name="shelf_for_you">Pour vous</string>
 
@@ -456,11 +343,9 @@
 
     <string name="shelf_mixed_for_you">Mix pour vous</string>
 
-    <string name="shelf_new_albums_singles">Nouveaux albums &amp; singles</string>
 
     <string name="shelf_new_releases">Nouveautés</string>
 
-    <string name="shelf_party">Fête</string>
 
     <string name="shelf_quick_picks">Sélection rapide</string>
 
@@ -468,11 +353,8 @@
 
     <string name="shelf_recommended_music_videos">Clips recommandés</string>
 
-    <string name="shelf_relax">Détente</string>
 
-    <string name="shelf_romance">Romance</string>
 
-    <string name="shelf_sad">Mélancolie</string>
 
     <string name="shelf_shorts">Shorts</string>
 
@@ -480,7 +362,6 @@
 
     <string name="shelf_single">Single</string>
 
-    <string name="shelf_sleep">Sommeil</string>
 
     <string name="shelf_song_item">Morceau</string>
 
@@ -492,13 +373,11 @@
 
     <string name="shelf_trending_community_playlists">Playlists communautaires tendances</string>
 
-    <string name="shelf_workout">Sport &amp; Fitness</string>
 
     <string name="shelf_youtube_charts">Classements YouTube</string>
 
     <string name="sort_date_added_oldest">Date d\'ajout (plus anciens)</string>
 
-    <string name="sort_date_added_toggle">Date d\'ajout</string>
 
     <string name="sort_default">Ordre par défaut</string>
     <string name="sort_track_number">Numéro de piste</string>
@@ -519,7 +398,6 @@
 
     <string name="unsubscribe">Se désabonner</string>
 
-    <string name="use_this_channel">Utiliser cette chaîne</string>
 
     <string name="use_this_profile">Utiliser ce profil</string>
 
@@ -559,16 +437,9 @@
 
     <string name="auto_unavailable_subtitle">Rouvrez le dossier et réessayez</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">Alignement audio intelligent</string>
-    <string name="smart_version_alignment_subtitle">Analyse les formes d\'onde pour retrouver le moment de lecture exactement correspondant</string>
 
     <string name="translation_language">Langue de traduction</string>
 
-    <string name="translation_language_description">La langue dans laquelle le bouton de traduction traduit les paroles.</string>
 
     <string name="translation_language_app_default">Langue de l\'application</string>
 
@@ -597,12 +468,6 @@
     <string name="clear_song_cache_title">Vider le cache audio ?</string>
     <string name="clear_song_cache_warning">Tous les titres en cache seront supprimés et le dossier des titres en cache sera vidé. Ils seront à nouveau diffusés en streaming à la prochaine lecture.</string>
     <string name="local_playlist_subtitle">%1$d titres · Sur cet appareil</string>
-    <string name="recent_album">Album récent</string>
-    <string name="recent_ep">EP récent</string>
-    <string name="recent_single">Single récent</string>
-    <string name="spotify_empty_playlists">Aucune playlist sur ce compte</string>
-    <string name="spotify_track_unavailable">Impossible de trouver ce titre sur YouTube Music</string>
-    <string name="app_icon">Icône de l\'app</string>
     <string name="app_icon_default">Par défaut</string>
     <string name="onboarding_connect_title">Connectez votre compte YouTube</string>
     <string name="onboarding_connect_body">Retrouvez votre bibliothèque, vos playlists et vos mix.</string>
@@ -617,8 +482,6 @@
     <string name="song_info_unavailable">Non disponible</string>
     <string name="song_info_error">Certaines informations n’ont pas pu être chargées.</string>
     <string name="song_info_retry">Réessayer</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">Fichier ouvert</string>
     <string name="folders">Dossiers</string>
     <string name="folder">Dossier</string>
@@ -626,44 +489,25 @@
     <string name="offline_playlist_empty">Cette playlist est encore vide. Ajoutez-y des titres depuis leur menu.</string>
     <string name="offline_liked_empty">Les titres que vous aimez sur cet appareil apparaissent ici</string>
     <string name="saved_on_this_device">Enregistrée sur cet appareil</string>
-    <string name="find_your_mood">Trouvez votre humeur</string>
     <string name="remove_from_history">Retirer de l\'historique</string>
     <string name="remove_from_history_failed">Impossible de retirer de l\'historique</string>
     <string name="find_a_playlist">Rechercher une playlist</string>
     <string name="no_playlists_match">Aucune playlist ne correspond à « %1$s »</string>
-    <plurals name="queue_removed_count">
-        <item quantity="one">%1$d titre retiré</item>
-        <item quantity="other">%1$d titres retirés</item>
-    </plurals>
     <string name="queue_removed_song">%1$s retiré</string>
     <string name="queue_undo_action">Annuler</string>
     <string name="queue_cleared">File d’attente vidée</string>
-    <string name="queue_selected_count">Sélection : %1$d</string>
-    <string name="queue_playlist_added">%1$d titres sur %2$d ajoutés</string>
-    <string name="queue_playlist_partial">%1$s (%2$d incompatibles, %3$d déjà présents, %4$d en échec)</string>
 
     <string name="lyrics">Paroles</string>
     <string name="export_lyrics_video">Exporter la vidéo de paroles</string>
-    <string name="export_lyrics_video_action">Exporter en MP4 9:16</string>
     <string name="lyrics_video_segment_label">Extrait de 30 s</string>
     <string name="lyrics_video_arabic_translation">Inclure la traduction arabe</string>
     <string name="lyrics_video_translating">Traduction des paroles en arabe…</string>
     <string name="lyrics_video_translation_unavailable">Traduction arabe indisponible actuellement</string>
-    <string name="lyrics_video_already_arabic">Ces paroles sont déjà en arabe</string>
     <string name="lyrics_video_watermark">Filigrane BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">Inclure l\'audio synchronisé</string>
-    <string name="lyrics_video_resolution">Résolution</string>
-    <string name="lyrics_video_fps">Fréquence d\'images</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">60 FPS non pris en charge sur cet appareil</string>
     <string name="lyrics_video_rendering">Rendu de la vidéo de paroles…</string>
-    <string name="lyrics_video_missing_lyrics">Aucune parole disponible pour exporter une vidéo</string>
     <string name="lyrics_video_insufficient_storage">Espace libre insuffisant (%1$d Mo requis, %2$d Mo libres)</string>
     <string name="lyrics_video_audio_unavailable">Audio indisponible hors ligne ou bloqué</string>
-    <string name="lyrics_video_export_cancelled">Exportation vidéo annulée</string>
     <string name="lyrics_video_export_failed">Impossible d\'exporter la vidéo de paroles</string>
-    <string name="lyrics_video_reexport">Exporter un autre extrait</string>
     <string name="save_to_device">Enregistrer sur l\'appareil</string>
     <string name="crash_reports">Rapports de plantage</string>
     <string name="crash_reports_empty">Aucun rapport enregistré</string>
@@ -676,26 +520,16 @@
     <string name="crash_reports_count">%1$d rapports</string>
     <string name="eco_mode">Mode Éco et économie d’énergie</string>
     <string name="eco_mode_subtitle">Réduire le flou lourd, les animations inactives et le préchargement pour préserver la batterie</string>
-    <string name="pocket_lock">Verrouillage poche</string>
-    <string name="pocket_lock_subtitle">Désactiver les appuis à l’écran pendant l’écoute</string>
-    <string name="lyrics_video_background">Style d’arrière-plan</string>
     <string name="lyrics_video_bg_cover">Pochette d’album</string>
     <string name="lyrics_video_bg_photo">Photo personnalisée</string>
-    <string name="lyrics_video_bg_video">Vidéo personnalisée</string>
-    <string name="lyrics_video_bg_color">Couleur unie</string>
-    <string name="lyrics_video_pick_photo">Choisir une photo</string>
-    <string name="lyrics_video_pick_video">Choisir une vidéo</string>
-    <string name="lyrics_video_change_media">Changer le média</string>
-    <string name="lyrics_video_blur">Flou d’arrière-plan</string>
-    <string name="lyrics_video_dim">Assombrissement</string>
-    <string name="lyrics_video_aspect_ratio">Format d’image</string>
-    <string name="lyrics_video_ratio_portrait">9:16 Story</string>
-    <string name="lyrics_video_ratio_square">1:1 Carré</string>
-    <string name="lyrics_video_font_scale">Taille des paroles</string>
     <string name="lyrics_video_media_load_failed">Impossible de charger le média d’arrière-plan sélectionné</string>
-    <string name="lyrics_video_export_too_short">Le titre doit durer au moins 3 secondes pour l’export</string>
-    <string name="lyrics_video_no_media_selected">Choisissez d’abord une photo ou une vidéo</string>
     <string name="privacy_private">Privée</string>
     <string name="privacy_unlisted">Non répertoriée</string>
     <string name="privacy_public">Publique</string>
+    <string name="export_data_subtitle">Vos réglages dans un seul fichier</string>
+    <string name="import_data_subtitle">Remplace les réglages de cet appareil</string>
+    <string name="import_backup_warning">Les réglages de cet appareil seront remplacés par ceux du fichier. Exportez-les d’abord si vous voulez les garder.</string>
+    <string name="export_succeeded">Réglages exportés</string>
+    <string name="import_succeeded">Réglages importés</string>
+    <string name="playlist_not_created">La playlist n’a pas été créée. Réessayez.</string>
 </resources>

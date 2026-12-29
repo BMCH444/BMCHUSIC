@@ -36,7 +36,6 @@ import com.music.bitchord.data.innertube.Innertube
 import com.music.bitchord.data.innertube.AndroidStreamHooks
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.SearchHistory
-import com.music.bitchord.data.stats.ListeningStats
 import com.music.bitchord.download.Downloads
 import androidx.work.Configuration
 import kotlinx.coroutines.CoroutineScope
@@ -146,9 +145,6 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         val recordInit = thread(name = "startup-records") {
             Downloads.init(this)
         }
-        // The device's own listening record: PlaybackService writes it, and the
-        // home feed's Top Picks read it.
-        ListeningStats.init(this)
         // One cache directory can only be opened once per process, and
         // PlaybackService shares this one — so it's opened here, not there.
         AudioCache.init(this)

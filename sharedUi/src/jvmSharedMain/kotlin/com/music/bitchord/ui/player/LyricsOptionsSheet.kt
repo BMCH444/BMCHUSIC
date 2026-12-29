@@ -105,7 +105,7 @@ internal fun LyricsOptionsSheet(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
         )
-        LyricsSource.entries.filterNot { it.hidden }.forEach { source ->
+        LyricsSource.entries.forEach { source ->
             val found = lyrics.providers[source] ?: LyricsProviderState.NOT_FETCHED
             val current = source == lyrics.source
             SheetRow(

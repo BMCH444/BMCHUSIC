@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">Сейчас играет</string>
-    <string name="download_channel_name">Загрузки</string>
-    <string name="download_channel_description">Песни сохраняются в папку «Музыка»</string>
     <string name="download_notification_title">Загрузка</string>
-    <string name="download_notification_queued">%1$s · ещё %2$d в очереди</string>
     <string name="cancel">Отмена</string>
-    <string name="save">Сохранить</string>
     <string name="close">Закрыть</string>
     <string name="back">Назад</string>
     <string name="settings">Настройки</string>
     <string name="search">Поиск</string>
     <string name="clear_search">Очистить поиск</string>
     <string name="library">Библиотека</string>
-    <string name="radio">Радио</string>
     <string name="home">Главная</string>
     <string name="play">Играть</string>
     <string name="explore">Обзор</string>
@@ -25,7 +20,6 @@
     <string name="on_device">На устройстве</string>
     <string name="playlists">Плейлисты</string>
     <string name="new_playlist">Новый плейлист</string>
-    <string name="saved_to_youtube_music">Сохранено в YouTube Music</string>
     <string name="sign_in">Войти</string>
     <string name="sign_out">Выйти</string>
     <string name="signed_in">Вход выполнен</string>
@@ -39,37 +33,21 @@
     <string name="download_all">Загрузить всё</string>
     <string name="top_songs">Топ песен</string>
     <string name="suggested">Рекомендации</string>
-    <string name="song_count">%1$d песня</string>
     <plurals name="song_count_plural">
         <item quantity="one">%1$d песня</item>
         <item quantity="few">%1$d песни</item>
         <item quantity="many">%1$d песен</item>
         <item quantity="other">%1$d песни</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="one">%1$d исполнитель</item>
-        <item quantity="few">%1$d исполнителя</item>
-        <item quantity="many">%1$d исполнителей</item>
-        <item quantity="other">%1$d исполнителя</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="one">%1$d альбом</item>
-        <item quantity="few">%1$d альбома</item>
-        <item quantity="many">%1$d альбомов</item>
-        <item quantity="other">%1$d альбома</item>
-    </plurals>
     <string name="songs">Песни</string>
     <string name="artists">Исполнители</string>
     <string name="albums">Альбомы</string>
-    <string name="no_album_metadata">Ни один из этих треков не указывает свой альбом.</string>
-    <string name="search_empty">Ищите миллионы песен на YouTube Music.</string>
     <string name="recent_searches">Недавние запросы</string>
     <string name="clear">Очистить</string>
     <string name="search_hint">Исполнители, песни, тексты и многое другое</string>
     <string name="recent_search_edit">Изменить «%1$s»</string>
     <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="storage_required_read">Для чтения локальных аудиофайлов нужно разрешение на доступ к хранилищу</string>
-    <string name="sharing_coming_soon">Функция «Поделиться» скоро появится</string>
     <string name="already_downloaded">Уже загружено</string>
     <plurals name="downloading_song_count">
         <item quantity="one">Загрузка %1$d песни</item>
@@ -77,19 +55,11 @@
         <item quantity="many">Загрузка %1$d песен</item>
         <item quantity="other">Загрузка %1$d песни</item>
     </plurals>
-    <string name="lossless_audio">Аудио без потерь</string>
-    <string name="prefer_lossless">Предпочитать без потерь</string>
-    <string name="lossless_source_subtitle">FLAC и ALAC прямо из источника</string>
-    <string name="overridden">Переопределено</string>
-    <string name="add_module_source">Добавить источник-модуль</string>
     <string name="youtube_premium_audio">Звук YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">У меня есть Premium: воспроизводить Opus повышенного качества ~256 кбит/с вместо стандартных 160 кбит/с</string>
     <string name="now_playing">Сейчас играет</string>
     <string name="selected">Выбрано</string>
     <string name="song_cache_cleared">Кэш песен очищен</string>
-    <string name="no_dolby_atmos">На этом устройстве нет панели Dolby Atmos</string>
-    <string name="dolby_atmos_open_failed">Не удалось открыть настройки Dolby Atmos</string>
-    <string name="update_available">Доступно обновление: v%1$s</string>
     <string name="software_update">Обновление ПО</string>
     <string name="update_available_body">BMCHUSIC %1$s доступен для загрузки.</string>
     <string name="update_downloading_body">Загрузка BMCHUSIC %1$s…</string>
@@ -102,10 +72,7 @@
     <string name="try_again">Повторить попытку</string>
     <string name="open_releases_page">Открыть страницу релизов</string>
     <string name="whats_new">Что нового</string>
-    <string name="log_copied">Журнал скопирован · %1$d строк</string>
     <string name="sign_in_youtube_music">Войти в YouTube Music</string>
-    <string name="sign_in_discord">Войти в Discord</string>
-    <string name="personalized_recommendations">Получайте персональные рекомендации</string>
     <string name="play_next">Следующим</string>
     <string name="queue">Очередь</string>
     <string name="checking">Проверка…</string>
@@ -120,7 +87,6 @@
     <string name="widget_previous">Назад</string>
     <string name="widget_artwork">Обложка альбома</string>
     <string name="widget_nothing_played">Пока ничего не воспроизводилось</string>
-    <string name="widget_open_bitchord">Открыть BMCHUSIC</string>
     <string name="widget_preview_title">Название песни</string>
     <string name="widget_preview_artist">Исполнитель</string>
     <string name="widget_pill_label">Сейчас играет 4×1</string>
@@ -128,15 +94,12 @@
     <string name="widget_preview_pill">Название песни - Исполнитель</string>
     <string name="download_wifi_only">Загружать только по Wi-Fi</string>
     <string name="export_data">Экспорт данных</string>
-    <string name="export_data_subtitle">Настройки и история прослушивания в одном файле JSON</string>
     <string name="import_data">Импорт данных</string>
-    <string name="import_data_subtitle">Заменяет настройки и историю на этом устройстве</string>
     <string name="import_backup_title">Импортировать резервную копию?</string>
     <string name="choose_file">Выбрать файл</string>
     <string name="cancel_all">Отменить всё</string>
     <string name="language">Язык</string>
     <string name="app_language">Язык приложения</string>
-    <string name="app_language_description">Выберите язык, используемый в BMCHUSIC.</string>
     <string name="english">Английский</string>
     <string name="arabic">Арабский</string>
     <string name="spanish">Испанский</string>
@@ -148,7 +111,6 @@
     <string name="hindi">Хинди</string>
     <string name="japanese">Японский</string>
     <string name="russian">Русский</string>
-    <string name="chinese">Китайский (упрощённый)</string>
     <string name="chinese_simplified">Китайский (упрощённый)</string>
     <string name="chinese_traditional">Китайский (традиционный)</string>
     <string name="hebrew">Иврит</string>
@@ -157,20 +119,12 @@
     <string name="thai">Тайский</string>
     <string name="korean">Корейский</string>
     <string name="show_all">Показать все</string>
-    <string name="grid_view">Сетка</string>
-    <string name="list_view">Список</string>
-    <string name="switch_to_grid_view">Переключить на сетку</string>
-    <string name="switch_to_list_view">Переключить на список</string>
     <string name="audio_quality">Качество звука</string>
     <string name="appearance">Внешний вид</string>
     <string name="storage">Хранилище</string>
     <string name="your_data">Резервное копирование и восстановление</string>
-    <string name="lossless_hq_audio">Без потерь / HQ-аудио</string>
     <string name="on_wifi">По Wi-Fi</string>
     <string name="on_mobile_data">По мобильным данным</string>
-    <string name="full_screen_cover_art">Обложка на весь экран</string>
-    <string name="synced_lyrics">Синхронизированный текст</string>
-    <string name="synced_lyrics_subtitle">Подсвечивает слова в плеере по мере исполнения</string>
     <string name="song_cache_limit">Лимит кэша песен</string>
     <string name="clear_song_cache">Очистить кэш песен</string>
     <string name="low">Низкое</string>
@@ -178,8 +132,6 @@
     <string name="system">Системная</string>
     <string name="light">Светлая</string>
     <string name="dark">Тёмная</string>
-    <string name="full_screen_cover_art_subtitle">Растягивает обложку до краёв плеера вместо квадратного варианта</string>
-    <string name="beta">Бета</string>
     <string name="add_to_queue">Добавить в очередь</string>
     <string name="after_this_song">После этой песни</string>
     <string name="clear_name">Очистить имя</string>
@@ -189,7 +141,6 @@
     <string name="create_playlist">Создать плейлист</string>
     <string name="delete">Удалить</string>
     <string name="dislike">Не нравится</string>
-    <string name="done">Готово</string>
     <string name="download">Загрузить</string>
     <string name="downloaded">Загружено</string>
     <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
@@ -206,10 +157,8 @@
     <string name="downloads_finished">Загрузки · завершено</string>
     <string name="downloading_progress">Загрузка · %1$d%%</string>
     <string name="starting">Начало</string>
-    <string name="saved_to_bitchord_folder">Сохранено в Музыка/BMCHUSIC</string>
     <string name="nothing_downloading">Ничего не загружается</string>
     <string name="nothing_to_explore">Сейчас нечего смотреть в обзоре</string>
-    <string name="no_youtube_music_results">Нет результатов из YouTube Music</string>
     <string name="library_empty">В библиотеке пока ничего нет</string>
     <string name="history_sign_in_required">Войдите, чтобы увидеть, что вы слушали</string>
     <string name="history_empty">Пока ничего не воспроизводилось</string>
@@ -219,7 +168,6 @@
     <string name="no_internet_connection">Нет подключения к интернету</string>
     <string name="youtube_request_rejected">YouTube Music отклонил запрос. Попробуйте войти снова.</string>
     <string name="something_went_wrong">Что-то пошло не так</string>
-    <string name="unknown_artist">Неизвестный исполнитель</string>
     <plurals name="downloads_failed_count">
         <item quantity="one">Загрузки · %1$d файл не загружен</item>
         <item quantity="few">Загрузки · %1$d файла не загружены</item>
@@ -245,21 +193,12 @@
         <item quantity="few">Загружены все %1$d песни</item>
         <item quantity="many">Загружены все %1$d песен</item>
     </plurals>
-    <string name="your_playlists">Ваши плейлисты</string>
     <string name="who_can_see_it">Кто может это видеть</string>
     <string name="about_artist">Об исполнителе</string>
     <string name="about_album">Об альбоме</string>
     <string name="nothing_matches">Здесь ничего не соответствует запросу «%1$s»</string>
     <string name="close_search">Закрыть поиск</string>
     <string name="less">Меньше</string>
-    <string name="song_count_with_minutes">%1$s, %2$d мин</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d мин</string>
-    <plurals name="hour_count">
-        <item quantity="one">%1$d час</item>
-        <item quantity="few">%1$d часа</item>
-        <item quantity="many">%1$d часов</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="one">%1$d песня будет сыграна следующей</item>
         <item quantity="few">%1$d песни будут сыграны следующими</item>
@@ -298,7 +237,6 @@
     <string name="save_name">Сохранить название</string>
     <string name="saved_to_downloads">Сохранено в Загрузки</string>
     <string name="saved_to_youtube_music_account">Сохранено в вашем аккаунте YouTube Music</string>
-    <string name="search_this_folder">Искать в этой папке</string>
     <string name="search_this_list">Искать в этом списке</string>
     <string name="share">Поделиться</string>
     <string name="sleep_timer">Таймер сна</string>
@@ -306,32 +244,16 @@
     <string name="start_sleep_timer">Запустить таймер</string>
     <string name="subscribers">%1$s подписчиков</string>
     <string name="turn_off_timer">Выключить таймер</string>
-    <string name="undo_dislike">Отменить «не нравится»</string>
     <plurals name="minute_count">
         <item quantity="one">%1$d минута</item>
         <item quantity="few">%1$d минуты</item>
         <item quantity="many">%1$d минут</item>
     </plurals>
-    <string name="couldnt_draw_picture">Не удалось создать изображение</string>
     <string name="hours_minutes_short">%1$dч %2$dм</string>
-    <string name="lyrics_share_title">Поделиться текстом</string>
-    <string name="lyrics_share_description">Выбранные строки на карточке вместе с обложкой.</string>
-    <string name="lyrics_share_story">Преобразовать в сторис</string>
-    <string name="lyrics_share_story_revert">Преобразовать в карточку</string>
-    <string name="lyrics_share_video">Видео</string>
-    <string name="lyrics_share_image">Изображение</string>
-    <string name="lyrics_share_saving">Сохранение…</string>
-    <string name="lyrics_share_show_logo">Показывать логотип BMCHUSIC</string>
     <string name="minutes_short">%1$d мин</string>
-    <string name="pinned">Закреплено</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, в основном около %1$s.</string>
     <string name="saved_bang">Сохранено!</string>
-    <string name="share_your_lyrics">Отправить карточку с текстом</string>
-    <string name="your_lyrics_card">Ваша карточка с текстом</string>
     <string name="all_audio_folders">Все папки с аудио</string>
     <string name="local_music_folder">Папка локальной музыки</string>
-    <string name="sort_music">Сортировка музыки</string>
     <string name="sort_title_ascending">По алфавиту (А — Я)</string>
     <string name="sort_title_descending">По алфавиту (Я — А)</string>
     <string name="sort_date_added">По дате добавления (сначала новые)</string>
@@ -339,7 +261,6 @@
     <string name="use_all_audio_folders">Использовать все папки с аудио</string>
     <string name="album">альбом</string>
     <string name="artist">исполнитель</string>
-    <string name="webdav_server_url">URL сервера</string>
     <string name="playlist">плейлист</string>
     <string name="open">Открыть</string>
     <string name="open_playlist">Открыть плейлист</string>
@@ -351,33 +272,15 @@
     <string name="delete_download">Удалить загрузку</string>
     <string name="delete_playlist_confirmation">Удалить «%1$s»? Нажмите ещё раз для подтверждения.</string>
     <string name="delete_download_confirmation">Удалить «%1$s» с этого устройства? Нажмите ещё раз для подтверждения.</string>
-    <string name="running">Выполняется</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">не загружено</string>
-    <string name="version_cut_fetching">загрузка</string>
-    <string name="version_cut_measuring">анализ</string>
-    <string name="version_cut_aligned">выровнено</string>
-    <string name="advanced_automix">Расширенный автомикс</string>
-    <string name="advanced_automix_subtitle">Сводит как диджей: держит биты синхронно, делает каждый переход в долю и режет между треками, которые не сочетаются. Без дополнительной обработки.</string>
-    <string name="import_backup_warning">Это заменит настройки и историю прослушивания на этом устройстве содержимым файла. Сначала экспортируйте текущие данные, если хотите их сохранить.</string>
     <string name="youtube_music_account">Аккаунт YouTube Music</string>
     <string name="tap_to_sign_in_google">Нажмите, чтобы войти через Google</string>
-    <string name="export_succeeded">Экспортированы настройки и %1$s</string>
     <string name="export_failed">Ошибка экспорта: %1$s</string>
-    <string name="import_succeeded">Импортировано %1$s из v%2$s</string>
     <string name="import_failed">Ошибка импорта: %1$s</string>
     <string name="unknown_error">неизвестная ошибка</string>
-    <string name="no_listening_history">нет истории прослушивания</string>
-    <plurals name="listening_month_count">
-        <item quantity="one">%1$d месяц прослушивания</item>
-        <item quantity="few">%1$d месяца прослушивания</item>
-        <item quantity="many">%1$d месяцев прослушивания</item>
-    </plurals>
     <string name="no_local_albums">Здесь пока ничего нет из альбома или плейлиста. Загрузите полный альбом или плейлист, и он появится здесь.</string>
 
     <string name="vietnamese">Вьетнамский</string>
 
-    <string name="miscellaneous_footer">При включении закрытие приложения из недавних также останавливает воспроизведение музыки.</string>
 
     <plurals name="track_count_plural">
         <item quantity="one">%1$d трек</item>
@@ -398,44 +301,27 @@
 
     <string name="card_views_format">%1$s просмотров</string>
 
-    <string name="channel_session_unavailable">Сессия еще не найдена — сначала откройте YouTube Music</string>
 
-    <string name="channel_switch_instructions">Смените через аватар, затем нажмите \'Использовать этот канал\'</string>
 
-    <string name="choose_a_channel">Выберите канал</string>
 
     <string name="choose_profile">Выберите профиль</string>
 
-    <string name="convert_to_audio">Конвертировать в аудио</string>
-    <string name="convert_to_video">Преобразовать в видео</string>
 
-    <string name="converting_to_audio">Конвертация в аудио…</string>
 
-    <string name="current_account">Текущий аккаунт</string>
 
-    <string name="current_profile">Текущий профиль</string>
 
-    <string name="lyrics_debug_logs">Отладка текстов песен</string>
 
-    <string name="lyrics_debug_logs_subtitle">Показывать запросы API в панели текстов песен</string>
 
     <string name="manage_accounts">Управление аккаунтами</string>
 
     <string name="personal">Личный</string>
 
-    <string name="playlist_action">Плейлист</string>
 
     <string name="loudness_normalization">Нормализация громкости</string>
     <string name="loudness_normalization_subtitle">Выравнивает громкость всех треков</string>
-    <string name="loudness_target">Целевая громкость</string>
-    <string name="loudness_target_subtitle">Тише — для наушников; громче — для машины или динамика телефона</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">Громкость</string>
-    <string name="loudness_measuring">Измерение…</string>
 
     <string name="profile_unavailable">На этой странице еще нет авторизованного профиля.</string>
 
-    <string name="profiles">Профили</string>
 
     <string name="radio_started">Радио %1$s запущено</string>
 
@@ -443,7 +329,6 @@
 
     <string name="selected_account">Выбранный аккаунт</string>
 
-    <string name="shelf_100_on_repeat">На повторе</string>
 
     <string name="shelf_artists_on_the_rise">Набирающие популярность</string>
 
@@ -451,17 +336,13 @@
 
     <string name="shelf_charts">Чарты</string>
 
-    <string name="shelf_commute">В дороге</string>
 
     <string name="shelf_concerts">Концерты</string>
 
-    <string name="shelf_energy_boosters">Заряд энергии</string>
 
     <string name="shelf_featured_playlists_for_you">Рекомендуемые плейлисты</string>
 
-    <string name="shelf_feel_good">Хорошее настроение</string>
 
-    <string name="shelf_focus">Концентрация</string>
 
     <string name="shelf_for_you">Для вас</string>
 
@@ -477,11 +358,9 @@
 
     <string name="shelf_mixed_for_you">Миксы для вас</string>
 
-    <string name="shelf_new_albums_singles">Новые альбомы и синглы</string>
 
     <string name="shelf_new_releases">Новинки</string>
 
-    <string name="shelf_party">Вечеринка</string>
 
     <string name="shelf_quick_picks">Быстрый выбор</string>
 
@@ -489,11 +368,8 @@
 
     <string name="shelf_recommended_music_videos">Рекомендуемые клипы</string>
 
-    <string name="shelf_relax">Релакс</string>
 
-    <string name="shelf_romance">Романтика</string>
 
-    <string name="shelf_sad">Грусть</string>
 
     <string name="shelf_shorts">Shorts</string>
 
@@ -501,7 +377,6 @@
 
     <string name="shelf_single">Сингл</string>
 
-    <string name="shelf_sleep">Сон</string>
 
     <string name="shelf_song_item">Трек</string>
 
@@ -513,13 +388,11 @@
 
     <string name="shelf_trending_community_playlists">Популярные плейлисты сообщества</string>
 
-    <string name="shelf_workout">Тренировка</string>
 
     <string name="shelf_youtube_charts">Чарты YouTube</string>
 
     <string name="sort_date_added_oldest">Дата добавления (сначала старые)</string>
 
-    <string name="sort_date_added_toggle">Дата добавления</string>
 
     <string name="sort_default">По умолчанию</string>
     <string name="sort_track_number">Номер трека</string>
@@ -540,7 +413,6 @@
 
     <string name="unsubscribe">Отписаться</string>
 
-    <string name="use_this_channel">Использовать этот канал</string>
 
     <string name="use_this_profile">Использовать этот профиль</string>
 
@@ -580,16 +452,9 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">Умное выравнивание аудио</string>
-    <string name="smart_version_alignment_subtitle">Анализирует звуковые волны, чтобы найти точно соответствующий момент воспроизведения</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -622,12 +487,6 @@
     <string name="clear_song_cache_title">Очистить кэш треков?</string>
     <string name="clear_song_cache_warning">Все кэшированные треки будут удалены, а папка кэшированных треков опустеет. При следующем воспроизведении они снова будут загружаться потоком.</string>
     <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
-    <string name="recent_album">Недавний альбом</string>
-    <string name="recent_ep">Недавний EP</string>
-    <string name="recent_single">Недавний сингл</string>
-    <string name="spotify_empty_playlists">В этом аккаунте нет плейлистов</string>
-    <string name="spotify_track_unavailable">Не удалось найти этот трек на YouTube Music</string>
-    <string name="app_icon">Значок приложения</string>
     <string name="app_icon_default">По умолчанию</string>
     <string name="onboarding_connect_title">Подключите аккаунт YouTube</string>
     <string name="onboarding_connect_body">Перенесите свою библиотеку, плейлисты и миксы.</string>
@@ -642,8 +501,6 @@
     <string name="song_info_unavailable">Недоступно</string>
     <string name="song_info_error">Не удалось загрузить часть информации.</string>
     <string name="song_info_retry">Повторить</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">Открытый файл</string>
     <string name="folders">Папки</string>
     <string name="folder">Папка</string>
@@ -651,46 +508,25 @@
     <string name="offline_playlist_empty">Этот плейлист пока пуст. Добавляйте треки из их меню.</string>
     <string name="offline_liked_empty">Треки, которые вам понравились на этом устройстве, появятся здесь</string>
     <string name="saved_on_this_device">Сохранено на этом устройстве</string>
-    <string name="find_your_mood">Найдите своё настроение</string>
     <string name="remove_from_history">Удалить из истории</string>
     <string name="remove_from_history_failed">Не удалось удалить из истории</string>
     <string name="find_a_playlist">Найти плейлист</string>
     <string name="no_playlists_match">Нет плейлистов по запросу «%1$s»</string>
-    <plurals name="queue_removed_count">
-        <item quantity="one">Удалён %1$d трек</item>
-        <item quantity="few">Удалено %1$d трека</item>
-        <item quantity="many">Удалено %1$d треков</item>
-        <item quantity="other">Удалено %1$d трека</item>
-    </plurals>
     <string name="queue_removed_song">Удалено: %1$s</string>
     <string name="queue_undo_action">Отменить</string>
     <string name="queue_cleared">Очередь очищена</string>
-    <string name="queue_selected_count">Выбрано: %1$d</string>
-    <string name="queue_playlist_added">Добавлено %1$d из %2$d треков</string>
-    <string name="queue_playlist_partial">%1$s (несовместимых: %2$d, уже есть: %3$d, ошибок: %4$d)</string>
 
     <string name="lyrics">Текст песни</string>
     <string name="export_lyrics_video">Экспорт видео с текстом</string>
-    <string name="export_lyrics_video_action">Экспорт MP4 9:16</string>
     <string name="lyrics_video_segment_label">Фрагмент 30 сек</string>
     <string name="lyrics_video_arabic_translation">Добавить арабский перевод</string>
     <string name="lyrics_video_translating">Перевод текста на арабский…</string>
     <string name="lyrics_video_translation_unavailable">Арабский перевод сейчас недоступен</string>
-    <string name="lyrics_video_already_arabic">Этот текст уже на арабском языке</string>
     <string name="lyrics_video_watermark">Водяной знак BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">Включить звук трека</string>
-    <string name="lyrics_video_resolution">Разрешение</string>
-    <string name="lyrics_video_fps">Частота кадров</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">60 FPS не поддерживается на этом устройстве</string>
     <string name="lyrics_video_rendering">Рендеринг видео с текстом…</string>
-    <string name="lyrics_video_missing_lyrics">Нет текста для экспорта видео</string>
     <string name="lyrics_video_insufficient_storage">Недостаточно памяти (нужно %1$d МБ, свободно %2$d МБ)</string>
     <string name="lyrics_video_audio_unavailable">Звук трека недоступен офлайн или заблокирован</string>
-    <string name="lyrics_video_export_cancelled">Экспорт видео отменён</string>
     <string name="lyrics_video_export_failed">Не удалось экспортировать видео</string>
-    <string name="lyrics_video_reexport">Экспортировать другой клип</string>
     <string name="save_to_device">Сохранить на устройство</string>
     <string name="crash_reports">Отчёты о сбоях</string>
     <string name="crash_reports_empty">Сохранённых отчётов нет</string>
@@ -703,26 +539,16 @@
     <string name="crash_reports_count">Отчётов: %1$d</string>
     <string name="eco_mode">Эко и энергосбережение</string>
     <string name="eco_mode_subtitle">Уменьшает тяжёлое размытие, фоновую предзагрузку и анимации для экономии заряда</string>
-    <string name="pocket_lock">Карманная блокировка</string>
-    <string name="pocket_lock_subtitle">Отключить касания экрана во время прослушивания</string>
-    <string name="lyrics_video_background">Стиль фона</string>
     <string name="lyrics_video_bg_cover">Обложка альбома</string>
     <string name="lyrics_video_bg_photo">Своё фото</string>
-    <string name="lyrics_video_bg_video">Своё видео</string>
-    <string name="lyrics_video_bg_color">Сплошной цвет</string>
-    <string name="lyrics_video_pick_photo">Выбрать фото</string>
-    <string name="lyrics_video_pick_video">Выбрать видео</string>
-    <string name="lyrics_video_change_media">Сменить медиа</string>
-    <string name="lyrics_video_blur">Размытие фона</string>
-    <string name="lyrics_video_dim">Затемнение фона</string>
-    <string name="lyrics_video_aspect_ratio">Соотношение сторон</string>
-    <string name="lyrics_video_ratio_portrait">9:16 История</string>
-    <string name="lyrics_video_ratio_square">1:1 Квадрат</string>
-    <string name="lyrics_video_font_scale">Размер текста</string>
     <string name="lyrics_video_media_load_failed">Не удалось загрузить выбранный фон</string>
-    <string name="lyrics_video_export_too_short">Для экспорта трек должен быть длиннее 3 секунд</string>
-    <string name="lyrics_video_no_media_selected">Сначала выберите фото или видео</string>
     <string name="privacy_private">Закрытый</string>
     <string name="privacy_unlisted">Доступ по ссылке</string>
     <string name="privacy_public">Открытый</string>
+    <string name="export_data_subtitle">Ваши настройки в одном файле</string>
+    <string name="import_data_subtitle">Заменяет настройки на этом устройстве</string>
+    <string name="import_backup_warning">Настройки на этом устройстве будут заменены настройками из файла. Сначала экспортируйте их, если хотите сохранить.</string>
+    <string name="export_succeeded">Настройки экспортированы</string>
+    <string name="import_succeeded">Настройки импортированы</string>
+    <string name="playlist_not_created">Плейлист не создан. Попробуйте ещё раз.</string>
 </resources>

@@ -2,19 +2,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">מתנגן כעת</string>
-    <string name="download_channel_name">הורדות</string>
-    <string name="download_channel_description">שירים שנשמרים בתיקיית המוזיקה שלך</string>
     <string name="download_notification_title">מוריד</string>
-    <string name="download_notification_queued">%1$s · עוד %2$d בתור</string>
     <string name="cancel">ביטול</string>
-    <string name="save">שמירה</string>
     <string name="close">סגירה</string>
     <string name="back">חזרה</string>
     <string name="settings">הגדרות</string>
     <string name="search">חיפוש</string>
     <string name="clear_search">ניקוי חיפוש</string>
     <string name="library">ספרייה</string>
-    <string name="radio">רדיו</string>
     <string name="home">בית</string>
     <string name="play">הפעלה</string>
     <string name="explore">גלה</string>
@@ -26,7 +21,6 @@
     <string name="on_device">במכשיר</string>
     <string name="playlists">פלייליסטים</string>
     <string name="new_playlist">פלייליסט חדש</string>
-    <string name="saved_to_youtube_music">נשמר ל-YouTube Music</string>
     <string name="sign_in">התחברות</string>
     <string name="sign_out">התנתקות</string>
     <string name="signed_in">מחובר</string>
@@ -40,49 +34,29 @@
     <string name="download_all">הורדת הכול</string>
     <string name="top_songs">השירים המובילים</string>
     <string name="suggested">מומלץ</string>
-    <string name="song_count">%1$d שיר</string>
     <plurals name="song_count_plural">
         <item quantity="one">%1$d שיר</item>
         <item quantity="other">%1$d שירים</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="one">%1$d אמן</item>
-        <item quantity="other">%1$d אמנים</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="one">%1$d אלבום</item>
-        <item quantity="other">%1$d אלבומים</item>
-    </plurals>
     <string name="songs">שירים</string>
     <string name="artists">אמנים</string>
     <string name="albums">אלבומים</string>
-    <string name="no_album_metadata">אף אחת מהרצועות האלה לא מציינת מאיזה אלבום היא.</string>
-    <string name="search_empty">חפשו מיליוני שירים ב-YouTube Music.</string>
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="clear">ניקוי</string>
     <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
     <string name="recent_search_edit">עריכת “%1$s”</string>
     <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
     <string name="storage_required_read">נדרש אישור אחסון כדי לקרוא קובצי אודיו מקומיים</string>
-    <string name="sharing_coming_soon">שיתוף יגיע בקרוב</string>
     <string name="already_downloaded">כבר הורד</string>
     <plurals name="downloading_song_count">
         <item quantity="one">מוריד %1$d שיר</item>
         <item quantity="other">מוריד %1$d שירים</item>
     </plurals>
-    <string name="lossless_audio">אודיו Lossless</string>
-    <string name="prefer_lossless">העדפת Lossless</string>
-    <string name="lossless_source_subtitle">FLAC ו-ALAC ישירות מהמקור</string>
-    <string name="overridden">נדרס</string>
-    <string name="add_module_source">הוספת מקור מודול</string>
     <string name="youtube_premium_audio">אודיו של YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">יש לי Premium: הזרמת Opus באיכות גבוהה יותר של ~256 kbps במקום 160 kbps הרגילים</string>
     <string name="now_playing">מתנגן כעת</string>
     <string name="selected">נבחר</string>
     <string name="song_cache_cleared">מטמון השירים נוקה</string>
-    <string name="no_dolby_atmos">אין פאנל Dolby Atmos במכשיר זה</string>
-    <string name="dolby_atmos_open_failed">לא ניתן לפתוח את הגדרות Dolby Atmos</string>
-    <string name="update_available">עדכון זמין: גרסה %1$s</string>
     <string name="software_update">עדכון תוכנה</string>
     <string name="update_available_body">BMCHUSIC %1$s זמין להורדה.</string>
     <string name="update_downloading_body">מוריד את BMCHUSIC %1$s…</string>
@@ -95,10 +69,7 @@
     <string name="try_again">נסה שוב</string>
     <string name="open_releases_page">פתיחת דף הגרסאות</string>
     <string name="whats_new">מה חדש</string>
-    <string name="log_copied">היומן הועתק · %1$d שורות</string>
     <string name="sign_in_youtube_music">התחברות ל-YouTube Music</string>
-    <string name="sign_in_discord">התחברות ל-Discord</string>
-    <string name="personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
     <string name="play_next">נגן הבא</string>
     <string name="queue">תור ההשמעה</string>
     <string name="checking">בודק…</string>
@@ -113,7 +84,6 @@
     <string name="widget_previous">הקודם</string>
     <string name="widget_artwork">עטיפת אלבום</string>
     <string name="widget_nothing_played">עדיין לא הושמע דבר</string>
-    <string name="widget_open_bitchord">פתיחת BMCHUSIC</string>
     <string name="widget_preview_title">שם השיר</string>
     <string name="widget_preview_artist">אמן</string>
     <string name="widget_pill_label">מתנגן כעת 4×1</string>
@@ -121,15 +91,12 @@
     <string name="widget_preview_pill">שם השיר - אמן</string>
     <string name="download_wifi_only">הורדה ב-Wi-Fi בלבד</string>
     <string name="export_data">ייצוא נתונים</string>
-    <string name="export_data_subtitle">הגדרות והיסטוריית האזנה, כקובץ JSON אחד</string>
     <string name="import_data">ייבוא נתונים</string>
-    <string name="import_data_subtitle">מחליף את ההגדרות וההיסטוריה במכשיר זה</string>
     <string name="import_backup_title">לייבא גיבוי?</string>
     <string name="choose_file">בחירת קובץ</string>
     <string name="cancel_all">ביטול הכול</string>
     <string name="language">שפה</string>
     <string name="app_language">שפת האפליקציה</string>
-    <string name="app_language_description">בחירת השפה שבה ישתמש BMCHUSIC.</string>
     <string name="english">אנגלית</string>
     <string name="arabic">ערבית</string>
     <string name="spanish">ספרדית</string>
@@ -141,7 +108,6 @@
     <string name="hindi">הינדי</string>
     <string name="japanese">יפנית</string>
     <string name="russian">רוסית</string>
-    <string name="chinese">סינית (מפושטת)</string>
     <string name="chinese_simplified">סינית (מפושטת)</string>
     <string name="chinese_traditional">סינית (מסורתית)</string>
     <string name="italian">איטלקית</string>
@@ -149,20 +115,12 @@
     <string name="thai">תאית</string>
     <string name="korean">קוריאנית</string>
     <string name="show_all">הצג הכול</string>
-    <string name="grid_view">רשת</string>
-    <string name="list_view">רשימה</string>
-    <string name="switch_to_grid_view">מעבר לתצוגת רשת</string>
-    <string name="switch_to_list_view">מעבר לתצוגת רשימה</string>
     <string name="audio_quality">איכות אודיו</string>
     <string name="appearance">מראה</string>
     <string name="storage">אחסון</string>
     <string name="your_data">גיבוי ושחזור</string>
-    <string name="lossless_hq_audio">אודיו Lossless / HQ</string>
     <string name="on_wifi">ב-Wi-Fi</string>
     <string name="on_mobile_data">בנתונים סלולריים</string>
-    <string name="full_screen_cover_art">עטיפת אלבום במסך מלא</string>
-    <string name="synced_lyrics">מילות שיר מסונכרנות</string>
-    <string name="synced_lyrics_subtitle">מדגיש את המילים בנגן בזמן שהן מושרות</string>
     <string name="song_cache_limit">מגבלת מטמון שירים</string>
     <string name="clear_song_cache">ניקוי מטמון שירים</string>
     <string name="low">נמוך</string>
@@ -170,8 +128,6 @@
     <string name="system">מערכת</string>
     <string name="light">בהיר</string>
     <string name="dark">כהה</string>
-    <string name="full_screen_cover_art_subtitle">מותח את העטיפה עד לקצוות הנגן במקום עטיפה מרובעת</string>
-    <string name="beta">בטא</string>
     <string name="add_to_queue">הוסף לתור</string>
     <string name="after_this_song">אחרי השיר הזה</string>
     <string name="clear_name">נקה שם</string>
@@ -181,7 +137,6 @@
     <string name="create_playlist">צור רשימת השמעה</string>
     <string name="delete">מחק</string>
     <string name="dislike">לא אוהב</string>
-    <string name="done">בוצע</string>
     <string name="download">הורד</string>
     <string name="downloaded">הורד</string>
     <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
@@ -198,10 +153,8 @@
     <string name="downloads_finished">הורדות · הסתיימו</string>
     <string name="downloading_progress">מוריד · %1$d%%</string>
     <string name="starting">מתחיל</string>
-    <string name="saved_to_bitchord_folder">נשמר ב-Music/BMCHUSIC</string>
     <string name="nothing_downloading">שום דבר לא יורד</string>
     <string name="nothing_to_explore">אין מה לחקור כרגע</string>
-    <string name="no_youtube_music_results">אין תוצאות מ-YouTube Music</string>
     <string name="library_empty">שום דבר בספרייה שלך עדיין</string>
     <string name="history_sign_in_required">היכנס כדי לראות למה האזנת</string>
     <string name="history_empty">שום דבר לא הושמע עדיין</string>
@@ -211,17 +164,12 @@
     <string name="no_internet_connection">אין חיבור אינטרנט</string>
     <string name="youtube_request_rejected">YouTube Music דחתה את הבקשה. נסה להתחבר שוב.</string>
     <string name="something_went_wrong">משהו השתבש</string>
-    <string name="unknown_artist">אמן לא ידוע</string>
-    <string name="your_playlists">רשימות ההשמעה שלך</string>
     <string name="who_can_see_it">מי יכול לראות את זה</string>
     <string name="about_artist">אודות האמן</string>
     <string name="about_album">אודות האלבום</string>
     <string name="nothing_matches">שום דבר כאן לא תואם ל-“%1$s”</string>
     <string name="close_search">סגור חיפוש</string>
     <string name="less">פחות</string>
-    <string name="song_count_with_minutes">%1$s, %2$d דקות</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d דקות</string>
     <string name="like">לייק</string>
     <string name="listening_history">היסטוריית האזנה</string>
     <string name="monthly_listeners">%1$s מאזינים חודשיים</string>
@@ -245,7 +193,6 @@
     <string name="save_name">שמור שם</string>
     <string name="saved_to_downloads">נשמר בהורדות</string>
     <string name="saved_to_youtube_music_account">נשמר בחשבון ה-YouTube Music שלך</string>
-    <string name="search_this_folder">חפש בתיקייה זו</string>
     <string name="search_this_list">חפש ברשימה זו</string>
     <string name="share">שתף</string>
     <string name="sleep_timer">טיימר שינה</string>
@@ -253,27 +200,11 @@
     <string name="start_sleep_timer">הפעל טיימר</string>
     <string name="subscribers">%1$s מנויים</string>
     <string name="turn_off_timer">כבה טיימר</string>
-    <string name="undo_dislike">בטל לא אוהב</string>
-    <string name="couldnt_draw_picture">לא ניתן ליצור תמונה</string>
     <string name="hours_minutes_short">%1$dh %2$dm</string>
-    <string name="lyrics_share_title">שיתוף המילים</string>
-    <string name="lyrics_share_description">השורות שבחרת, על כרטיס עם העטיפה.</string>
-    <string name="lyrics_share_story">המר לסטורי</string>
-    <string name="lyrics_share_story_revert">המר לכרטיס</string>
-    <string name="lyrics_share_video">וידאו</string>
-    <string name="lyrics_share_image">תמונה</string>
-    <string name="lyrics_share_saving">שומר…</string>
-    <string name="lyrics_share_show_logo">הצגת הלוגו של BMCHUSIC</string>
     <string name="minutes_short">%1$d דק\'</string>
-    <string name="pinned">נעוץ</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, רובם סביב %1$s.</string>
     <string name="saved_bang">נשמר!</string>
-    <string name="share_your_lyrics">שליחת כרטיס המילים</string>
-    <string name="your_lyrics_card">כרטיס המילים שלך</string>
     <string name="all_audio_folders">כל תיקיות האודיו</string>
     <string name="local_music_folder">תיקיית מוזיקה מקומית</string>
-    <string name="sort_music">מיין מוזיקה</string>
     <string name="sort_title_ascending">אלפביתי (א עד ת)</string>
     <string name="sort_title_descending">אלפביתי (ת עד א)</string>
     <string name="sort_date_added">תאריך הוספה (מהחדש לישן)</string>
@@ -281,7 +212,6 @@
     <string name="use_all_audio_folders">השתמש בכל תיקיות השמע</string>
     <string name="album">אלבום</string>
     <string name="artist">אמן</string>
-    <string name="webdav_server_url">כתובת השרת</string>
     <string name="playlist">רשימת השמעה</string>
     <string name="open">פתח</string>
     <string name="open_playlist">פתח רשימת השמעה</string>
@@ -293,23 +223,11 @@
     <string name="delete_download">מחק הורדה</string>
     <string name="delete_playlist_confirmation">למחוק את “%1$s”? הקש שוב לאישור.</string>
     <string name="delete_download_confirmation">להסיר את “%1$s” מהמכשיר? הקש שוב לאישור.</string>
-    <string name="running">פועל</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">לא הובא</string>
-    <string name="version_cut_fetching">מביא</string>
-    <string name="version_cut_measuring">מנתח</string>
-    <string name="version_cut_aligned">מיושר</string>
-    <string name="advanced_automix">Automix מתקדם</string>
-    <string name="advanced_automix_subtitle">מערבב כמו די-ג׳יי: שומר על הקצב מסונכרן, מבצע כל מעבר על הפעמה וחותך בין שירים שלא מתמזגים. ללא עיבוד נוסף.</string>
-    <string name="import_backup_warning">זה מחליף את ההגדרות והיסטוריית ההאזנה של מכשיר זה בתוכן הקובץ. ייצא את הנתונים הנוכחיים תחילה אם תרצה לשמור אותם.</string>
     <string name="youtube_music_account">חשבון YouTube Music</string>
     <string name="tap_to_sign_in_google">הקש כדי להתחבר עם גוגל</string>
-    <string name="export_succeeded">הגדרות ו-%1$s יוצאו בהצלחה</string>
     <string name="export_failed">הייצוא נכשל: %1$s</string>
-    <string name="import_succeeded">יובאו %1$s מ-v%2$s</string>
     <string name="import_failed">הייבוא נכשל: %1$s</string>
     <string name="unknown_error">שגיאה לא ידועה</string>
-    <string name="no_listening_history">אין היסטוריית האזנה</string>
     <string name="no_local_albums">שום דבר כאן לא שייך עדיין לאלבום או רשימת השמעה. הורד אלבום מלא או רשימת השמעה והם יופיעו כאן.</string>
     <plurals name="downloads_failed_count">
         <item quantity="one">הורדות · %1$d נכשלה</item>
@@ -331,10 +249,6 @@
         <item quantity="one">כל השיר ה-%1$d ירד</item>
         <item quantity="other">כל %1$d השירים ירדו</item>
     </plurals>
-    <plurals name="hour_count">
-        <item quantity="one">שעה %1$d</item>
-        <item quantity="other">%1$d שעות</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="one">שיר %1$d יתנגן בהמשך</item>
         <item quantity="other">%1$d שירים יתנגנו בהמשך</item>
@@ -342,10 +256,6 @@
     <plurals name="songs_added_to_queue">
         <item quantity="one">שיר %1$d נוסף לתור</item>
         <item quantity="other">%1$d שירים נוספו לתור</item>
-    </plurals>
-    <plurals name="queue_removed_count">
-        <item quantity="one">%1$d שיר הוסר</item>
-        <item quantity="other">%1$d שירים הוסרו</item>
     </plurals>
     <plurals name="log_copied_line_count">
         <item quantity="one">יומן הועתק · שורה %1$d</item>
@@ -355,15 +265,10 @@
         <item quantity="one">דקה %1$d</item>
         <item quantity="other">%1$d דקות</item>
     </plurals>
-    <plurals name="listening_month_count">
-        <item quantity="one">חודש %1$d של האזנה</item>
-        <item quantity="other">%1$d חודשי האזנה</item>
-    </plurals>
     <string name="hebrew">עברית</string>
 
     <string name="vietnamese">וייטנאמית</string>
 
-    <string name="miscellaneous_footer">כשמופעל, סגירת האפליקציה ממסך האפליקציות האחרונות תעצור גם את השמעת המוזיקה.</string>
 
     <plurals name="track_count_plural">
         <item quantity="one">רצועה %1$d</item>
@@ -382,44 +287,27 @@
 
     <string name="card_views_format">%1$s צפיות</string>
 
-    <string name="channel_session_unavailable">אין עדיין סשן כאן — פתח תחילה את YouTube Music</string>
 
-    <string name="channel_switch_instructions">החלף באמצעות האווטאר, ואז לחץ על \'השתמש בערוץ זה\'</string>
 
-    <string name="choose_a_channel">בחר ערוץ</string>
 
     <string name="choose_profile">בחר פרופיל</string>
 
-    <string name="convert_to_audio">המר לאודיו</string>
-    <string name="convert_to_video">המרה לווידאו</string>
 
-    <string name="converting_to_audio">ממיר לאודיו…</string>
 
-    <string name="current_account">חשבון נוכחי</string>
 
-    <string name="current_profile">פרופיל נוכחי</string>
 
-    <string name="lyrics_debug_logs">יומני ניפוי שגיאות של מילים</string>
 
-    <string name="lyrics_debug_logs_subtitle">הצג שאילתות API בזמן אמת בלוח המילים</string>
 
     <string name="manage_accounts">נהל חשבונות</string>
 
     <string name="personal">אישי</string>
 
-    <string name="playlist_action">פלייליסט</string>
 
     <string name="loudness_normalization">נרמול עוצמה</string>
     <string name="loudness_normalization_subtitle">מביא כל רצועה לאותה עוצמה נשמעת</string>
-    <string name="loudness_target">עוצמת יעד</string>
-    <string name="loudness_target_subtitle">שקט יותר מתאים לאוזניות; חזק יותר לרכב או לרמקול הטלפון</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">עוצמה</string>
-    <string name="loudness_measuring">מודד…</string>
 
     <string name="profile_unavailable">אין עדיין פרופיל מחובר זמין בדף זה.</string>
 
-    <string name="profiles">פרופילים</string>
 
     <string name="radio_started">רדיו %1$s הופעל</string>
 
@@ -427,7 +315,6 @@
 
     <string name="selected_account">חשבון נבחר</string>
 
-    <string name="shelf_100_on_repeat">בלופ חוזר</string>
 
     <string name="shelf_artists_on_the_rise">אמנים בצמיחה</string>
 
@@ -435,17 +322,13 @@
 
     <string name="shelf_charts">מצעדים</string>
 
-    <string name="shelf_commute">בדרכים</string>
 
     <string name="shelf_concerts">הופעות</string>
 
-    <string name="shelf_energy_boosters">זריקת אנרגיה</string>
 
     <string name="shelf_featured_playlists_for_you">פלייליסטים מומלצים עבורך</string>
 
-    <string name="shelf_feel_good">מצב רוח טוב</string>
 
-    <string name="shelf_focus">ריכוז</string>
 
     <string name="shelf_for_you">עבורך</string>
 
@@ -461,11 +344,9 @@
 
     <string name="shelf_mixed_for_you">מיקסים עבורך</string>
 
-    <string name="shelf_new_albums_singles">אלבומים וסינגלים חדשים</string>
 
     <string name="shelf_new_releases">יציאות חדשות</string>
 
-    <string name="shelf_party">מסיבה</string>
 
     <string name="shelf_quick_picks">בחירות מהירות</string>
 
@@ -473,11 +354,8 @@
 
     <string name="shelf_recommended_music_videos">קליפים מומלצים</string>
 
-    <string name="shelf_relax">רוגע</string>
 
-    <string name="shelf_romance">רומנטיקה</string>
 
-    <string name="shelf_sad">עצוב</string>
 
     <string name="shelf_shorts">Shorts</string>
 
@@ -485,7 +363,6 @@
 
     <string name="shelf_single">סינגל</string>
 
-    <string name="shelf_sleep">שינה</string>
 
     <string name="shelf_song_item">שיר</string>
 
@@ -497,13 +374,11 @@
 
     <string name="shelf_trending_community_playlists">פלייליסטים קהילתיים פופולריים</string>
 
-    <string name="shelf_workout">אימון</string>
 
     <string name="shelf_youtube_charts">מצעדי YouTube</string>
 
     <string name="sort_date_added_oldest">תאריך הוספה (מהישן לחדש)</string>
 
-    <string name="sort_date_added_toggle">תאריך הוספה</string>
 
     <string name="sort_default">סדר ברירת מחדל</string>
     <string name="sort_track_number">מספר רצועה</string>
@@ -524,7 +399,6 @@
 
     <string name="unsubscribe">בטל מנוי</string>
 
-    <string name="use_this_channel">השתמש בערוץ זה</string>
 
     <string name="use_this_profile">השתמש בפרופיל זה</string>
 
@@ -564,16 +438,9 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">יישור אודיו חכם</string>
-    <string name="smart_version_alignment_subtitle">ניתוח צורות הגל כדי למצוא בדיוק את רגע ההשמעה התואם</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -602,12 +469,6 @@
     <string name="clear_song_cache_title">לנקות את מטמון השירים?</string>
     <string name="clear_song_cache_warning">כל השירים במטמון יימחקו ותיקיית השירים במטמון תתרוקן. הם יוזרמו שוב בפעם הבאה שתנגן אותם.</string>
     <string name="local_playlist_subtitle">%1$d שירים · במכשיר זה</string>
-    <string name="recent_album">אלבום אחרון</string>
-    <string name="recent_ep">EP אחרון</string>
-    <string name="recent_single">סינגל אחרון</string>
-    <string name="spotify_empty_playlists">אין פלייליסטים בחשבון זה</string>
-    <string name="spotify_track_unavailable">לא נמצא שיר כזה ב-YouTube Music</string>
-    <string name="app_icon">סמל האפליקציה</string>
     <string name="app_icon_default">ברירת מחדל</string>
     <string name="onboarding_connect_title">חיבור חשבון YouTube</string>
     <string name="onboarding_connect_body">הביאו איתכם את הספרייה, הפלייליסטים והמיקסים.</string>
@@ -622,8 +483,6 @@
     <string name="song_info_unavailable">לא זמין</string>
     <string name="song_info_error">לא ניתן לטעון חלק מהמידע.</string>
     <string name="song_info_retry">ניסיון חוזר</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">קובץ שנפתח</string>
     <string name="folders">תיקיות</string>
     <string name="folder">תיקייה</string>
@@ -631,7 +490,6 @@
     <string name="offline_playlist_empty">הפלייליסט עדיין ריק. אפשר להוסיף שירים מהתפריט שלהם.</string>
     <string name="offline_liked_empty">שירים שאהבת במכשיר הזה יופיעו כאן</string>
     <string name="saved_on_this_device">נשמר במכשיר הזה</string>
-    <string name="find_your_mood">מצא את מצב הרוח שלך</string>
     <string name="remove_from_history">הסרה מההיסטוריה</string>
     <string name="remove_from_history_failed">לא ניתן להסיר מההיסטוריה</string>
     <string name="find_a_playlist">חיפוש פלייליסט</string>
@@ -639,32 +497,18 @@
     <string name="queue_removed_song">הוסר %1$s</string>
     <string name="queue_undo_action">ביטול</string>
     <string name="queue_cleared">התור נוקה</string>
-    <string name="queue_selected_count">%1$d נבחרו</string>
-    <string name="queue_playlist_added">נוספו %1$d מתוך %2$d שירים</string>
-    <string name="queue_playlist_partial">%1$s (%2$d לא תואמים, %3$d כבר קיימים, %4$d נכשלו)</string>
 
     <string name="lyrics">מילות שיר</string>
     <string name="export_lyrics_video">ייצוא וידאו מילים</string>
-    <string name="export_lyrics_video_action">ייצוא MP4 9:16</string>
     <string name="lyrics_video_segment_label">קטע של 30 שניות</string>
     <string name="lyrics_video_arabic_translation">כלול תרגום לערבית</string>
     <string name="lyrics_video_translating">מתרגם מילים לערבית…</string>
     <string name="lyrics_video_translation_unavailable">תרגום לערבית אינו זמין כעת</string>
-    <string name="lyrics_video_already_arabic">מילים אלו כבר בערבית</string>
     <string name="lyrics_video_watermark">סימן מים BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">כלול שמע שיר מסונכרן</string>
-    <string name="lyrics_video_resolution">רזולוציה</string>
-    <string name="lyrics_video_fps">קצב פריימים</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">60 FPS אינו נתמך במכשיר זה</string>
     <string name="lyrics_video_rendering">מעבד וידאו מילים…</string>
-    <string name="lyrics_video_missing_lyrics">אין מילים זמינות לייצוא וידאו</string>
     <string name="lyrics_video_insufficient_storage">אין מספיק שטח פנוי (נדרשים %1$d MB, פנויים %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">שמע השיר אינו זמין במצב לא מקוון או חסום</string>
-    <string name="lyrics_video_export_cancelled">ייצוא הווידאו בוטל</string>
     <string name="lyrics_video_export_failed">לא ניתן לייצא את וידאו המילים</string>
-    <string name="lyrics_video_reexport">ייצא קטע נוסף</string>
     <string name="save_to_device">שמור במכשיר</string>
     <string name="crash_reports">דוחות קריסה</string>
     <string name="crash_reports_empty">אין דוחות קריסה שמורים</string>
@@ -677,26 +521,16 @@
     <string name="crash_reports_count">%1$d דוחות</string>
     <string name="eco_mode">מצב חיסכון ואקו</string>
     <string name="eco_mode_subtitle">הפחת טשטוש כבד, הנפשות רקע וטעינה מוקדמת כדי לחסוך בסוללה</string>
-    <string name="pocket_lock">נעילת כיס</string>
-    <string name="pocket_lock_subtitle">בטל נגיעות מסך בזמן ההאזנה</string>
-    <string name="lyrics_video_background">סגנון רקע</string>
     <string name="lyrics_video_bg_cover">עטיפת אלבום</string>
     <string name="lyrics_video_bg_photo">תמונה מותאמת אישית</string>
-    <string name="lyrics_video_bg_video">וידאו מותאם אישית</string>
-    <string name="lyrics_video_bg_color">צבע אחיד</string>
-    <string name="lyrics_video_pick_photo">בחר תמונה</string>
-    <string name="lyrics_video_pick_video">בחר וידאו</string>
-    <string name="lyrics_video_change_media">החלף מדיה</string>
-    <string name="lyrics_video_blur">טשטוש רקע</string>
-    <string name="lyrics_video_dim">הכהיית רקע</string>
-    <string name="lyrics_video_aspect_ratio">יחס תצוגה</string>
-    <string name="lyrics_video_ratio_portrait">9:16 סטורי</string>
-    <string name="lyrics_video_ratio_square">1:1 ריבוע</string>
-    <string name="lyrics_video_font_scale">גודל מילים</string>
     <string name="lyrics_video_media_load_failed">לא ניתן לטעון את קובץ הרקע שנבחר</string>
-    <string name="lyrics_video_export_too_short">השיר חייב להיות באורך 3 שניות לפחות לייצוא</string>
-    <string name="lyrics_video_no_media_selected">בחר תמונה או וידאו תחילה</string>
     <string name="privacy_private">פרטי</string>
     <string name="privacy_unlisted">לא רשום</string>
     <string name="privacy_public">ציבורי</string>
+    <string name="export_data_subtitle">ההגדרות שלך בקובץ אחד</string>
+    <string name="import_data_subtitle">מחליף את ההגדרות במכשיר הזה</string>
+    <string name="import_backup_warning">ההגדרות במכשיר הזה יוחלפו באלה שבקובץ. ייצאו אותן קודם אם ברצונכם לשמור אותן.</string>
+    <string name="export_succeeded">ההגדרות יוצאו</string>
+    <string name="import_succeeded">ההגדרות יובאו</string>
+    <string name="playlist_not_created">הפלייליסט לא נוצר. נסו שוב.</string>
 </resources>

@@ -53,7 +53,7 @@ import com.music.bitchord.data.model.Account
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.ThemeMode
-import com.music.bitchord.data.stats.Backup
+import com.music.bitchord.data.Backup
 import com.music.bitchord.playback.AudioCache
 import com.music.bitchord.ui.components.SettingsChoice
 import com.music.bitchord.ui.components.SettingsGroup
@@ -366,7 +366,7 @@ private fun BackupGroup() {
         if (target == null) return@rememberLauncherForActivityResult
         scope.launch {
             exported = Backup.exportTo(context, target).fold(
-                onSuccess = { context.getString(R.string.export_succeeded, context.countOfMonths(it)) },
+                onSuccess = { context.getString(R.string.export_succeeded) },
                 onFailure = { context.failure(R.string.export_failed, it) },
             )
         }
@@ -375,7 +375,7 @@ private fun BackupGroup() {
         if (source == null) return@rememberLauncherForActivityResult
         scope.launch {
             imported = Backup.importFrom(context, source).fold(
-                onSuccess = { context.getString(R.string.import_succeeded, context.countOfMonths(it.months), it.from) },
+                onSuccess = { context.getString(R.string.import_succeeded) },
                 onFailure = { context.failure(R.string.import_failed, it) },
             )
         }
@@ -453,9 +453,3 @@ private fun Context.toast(message: Int) = Toast.makeText(this, message, Toast.LE
 private fun Context.failure(message: Int, cause: Throwable): String =
     getString(message, cause.message ?: getString(R.string.unknown_error))
 
-/** "3 months of listening": what a backup is measured in. */
-private fun Context.countOfMonths(months: Int): String = if (months == 0) {
-    getString(R.string.no_listening_history)
-} else {
-    resources.getQuantityString(R.plurals.listening_month_count, months, months)
-}

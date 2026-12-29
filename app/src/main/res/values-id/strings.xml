@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">Sedang diputar</string>
-    <string name="download_channel_name">Unduhan</string>
-    <string name="download_channel_description">Lagu yang sedang disimpan ke folder Musik Anda</string>
     <string name="download_notification_title">Mengunduh</string>
-    <string name="download_notification_queued">%1$s · %2$d lagi dalam antrean</string>
     <string name="cancel">Batal</string>
-    <string name="save">Simpan</string>
     <string name="close">Tutup</string>
     <string name="back">Kembali</string>
     <string name="settings">Pengaturan</string>
     <string name="search">Cari</string>
     <string name="clear_search">Hapus pencarian</string>
     <string name="library">Perpustakaan</string>
-    <string name="radio">Radio</string>
     <string name="home">Beranda</string>
     <string name="play">Putar</string>
     <string name="explore">Jelajahi</string>
@@ -25,7 +20,6 @@
     <string name="on_device">Di Perangkat</string>
     <string name="playlists">Playlist</string>
     <string name="new_playlist">Playlist baru</string>
-    <string name="saved_to_youtube_music">Disimpan ke YouTube Music</string>
     <string name="sign_in">Masuk</string>
     <string name="sign_out">Keluar</string>
     <string name="signed_in">Sudah masuk</string>
@@ -39,45 +33,27 @@
     <string name="download_all">Unduh semua</string>
     <string name="top_songs">Lagu teratas</string>
     <string name="suggested">Disarankan</string>
-    <string name="song_count">%1$d lagu</string>
     <plurals name="song_count_plural">
         <item quantity="other">%1$d lagu</item>
-    </plurals>
-    <plurals name="artist_count">
-        <item quantity="other">%1$d artis</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="other">%1$d album</item>
     </plurals>
     <string name="songs">Lagu</string>
     <string name="artists">Artis</string>
     <string name="albums">Album</string>
-    <string name="no_album_metadata">Tidak ada trek ini yang menunjukkan asal albumnya.</string>
-    <string name="search_empty">Cari jutaan lagu di YouTube Music.</string>
     <string name="recent_searches">Pencarian terbaru</string>
     <string name="clear">Hapus</string>
     <string name="search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
     <string name="recent_search_edit">Edit “%1$s”</string>
     <string name="recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
     <string name="storage_required_read">Izin penyimpanan diperlukan untuk membaca file audio lokal</string>
-    <string name="sharing_coming_soon">Fitur berbagi akan segera hadir</string>
     <string name="already_downloaded">Sudah diunduh</string>
     <plurals name="downloading_song_count">
         <item quantity="other">Mengunduh %1$d lagu</item>
     </plurals>
-    <string name="lossless_audio">Audio lossless</string>
-    <string name="prefer_lossless">Utamakan lossless</string>
-    <string name="lossless_source_subtitle">FLAC dan ALAC langsung dari sumber</string>
-    <string name="overridden">Ditimpa</string>
-    <string name="add_module_source">Tambahkan sumber modul</string>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Saya punya Premium: putar Opus berkualitas lebih tinggi ~256 kbps, bukan 160 kbps standar</string>
     <string name="now_playing">Sedang diputar</string>
     <string name="selected">Dipilih</string>
     <string name="song_cache_cleared">Cache lagu dibersihkan</string>
-    <string name="no_dolby_atmos">Tidak ada panel Dolby Atmos di perangkat ini</string>
-    <string name="dolby_atmos_open_failed">Tidak dapat membuka pengaturan Dolby Atmos</string>
-    <string name="update_available">Pembaruan tersedia: v%1$s</string>
     <string name="software_update">Pembaruan Perangkat Lunak</string>
     <string name="update_available_body">BMCHUSIC %1$s tersedia untuk diunduh.</string>
     <string name="update_downloading_body">Mengunduh BMCHUSIC %1$s…</string>
@@ -90,10 +66,7 @@
     <string name="try_again">Coba Lagi</string>
     <string name="open_releases_page">Buka Halaman Rilis</string>
     <string name="whats_new">Yang baru</string>
-    <string name="log_copied">Log disalin · %1$d baris</string>
     <string name="sign_in_youtube_music">Masuk ke YouTube Music</string>
-    <string name="sign_in_discord">Masuk ke Discord</string>
-    <string name="personalized_recommendations">Dapatkan rekomendasi yang dipersonalisasi</string>
     <string name="play_next">Putar berikutnya</string>
     <string name="queue">Antrean</string>
     <string name="checking">Memeriksa…</string>
@@ -108,7 +81,6 @@
     <string name="widget_previous">Sebelumnya</string>
     <string name="widget_artwork">Sampul album</string>
     <string name="widget_nothing_played">Belum ada yang diputar</string>
-    <string name="widget_open_bitchord">Buka BMCHUSIC</string>
     <string name="widget_preview_title">Judul lagu</string>
     <string name="widget_preview_artist">Artis</string>
     <string name="widget_pill_label">Sedang diputar 4×1</string>
@@ -116,15 +88,12 @@
     <string name="widget_preview_pill">Judul lagu - Artis</string>
     <string name="download_wifi_only">Unduh hanya lewat Wi-Fi</string>
     <string name="export_data">Ekspor data</string>
-    <string name="export_data_subtitle">Pengaturan dan riwayat mendengarkan, sebagai satu file JSON</string>
     <string name="import_data">Impor data</string>
-    <string name="import_data_subtitle">Mengganti pengaturan dan riwayat di perangkat ini</string>
     <string name="import_backup_title">Impor cadangan?</string>
     <string name="choose_file">Pilih file</string>
     <string name="cancel_all">Batalkan semua</string>
     <string name="language">Bahasa</string>
     <string name="app_language">Bahasa aplikasi</string>
-    <string name="app_language_description">Pilih bahasa yang digunakan BMCHUSIC.</string>
     <string name="english">Inggris</string>
     <string name="arabic">Arab</string>
     <string name="spanish">Spanyol</string>
@@ -136,7 +105,6 @@
     <string name="hindi">Hindi</string>
     <string name="japanese">Jepang</string>
     <string name="russian">Rusia</string>
-    <string name="chinese">China (Sederhana)</string>
     <string name="chinese_simplified">China (Sederhana)</string>
     <string name="chinese_traditional">China (Tradisional)</string>
     <string name="hebrew">Ibrani</string>
@@ -145,20 +113,12 @@
     <string name="thai">Thai</string>
     <string name="korean">Korea</string>
     <string name="show_all">Lihat semua</string>
-    <string name="grid_view">Grid</string>
-    <string name="list_view">Daftar</string>
-    <string name="switch_to_grid_view">Beralih ke tampilan grid</string>
-    <string name="switch_to_list_view">Beralih ke tampilan daftar</string>
     <string name="audio_quality">Kualitas audio</string>
     <string name="appearance">Tampilan</string>
     <string name="storage">Penyimpanan</string>
     <string name="your_data">Cadangkan dan Pulihkan</string>
-    <string name="lossless_hq_audio">Audio Lossless / HQ</string>
     <string name="on_wifi">Saat Wi-Fi</string>
     <string name="on_mobile_data">Saat data seluler</string>
-    <string name="full_screen_cover_art">Sampul layar penuh</string>
-    <string name="synced_lyrics">Lirik tersinkron</string>
-    <string name="synced_lyrics_subtitle">Menyorot kata-kata di pemutar saat dinyanyikan</string>
     <string name="song_cache_limit">Batas cache lagu</string>
     <string name="clear_song_cache">Bersihkan cache lagu</string>
     <string name="low">Rendah</string>
@@ -166,8 +126,6 @@
     <string name="system">Sistem</string>
     <string name="light">Terang</string>
     <string name="dark">Gelap</string>
-    <string name="full_screen_cover_art_subtitle">Membuat sampul memenuhi tepi pemutar alih-alih berbentuk persegi</string>
-    <string name="beta">Beta</string>
     <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="after_this_song">Setelah lagu ini</string>
     <string name="clear_name">Hapus nama</string>
@@ -177,7 +135,6 @@
     <string name="create_playlist">Buat playlist</string>
     <string name="delete">Hapus</string>
     <string name="dislike">Tidak suka</string>
-    <string name="done">Selesai</string>
     <string name="download">Unduh</string>
     <string name="downloaded">Diunduh</string>
     <string name="drag_to_reorder">Seret untuk mengatur ulang urutan</string>
@@ -194,10 +151,8 @@
     <string name="downloads_finished">Unduhan · selesai</string>
     <string name="downloading_progress">Mengunduh · %1$d%%</string>
     <string name="starting">Memulai</string>
-    <string name="saved_to_bitchord_folder">Disimpan ke Music/BMCHUSIC</string>
     <string name="nothing_downloading">Tidak ada yang sedang diunduh</string>
     <string name="nothing_to_explore">Belum ada yang bisa dijelajahi saat ini</string>
-    <string name="no_youtube_music_results">Tidak ada hasil dari YouTube Music</string>
     <string name="library_empty">Belum ada apa pun di perpustakaan Anda</string>
     <string name="history_sign_in_required">Masuk untuk melihat apa yang telah Anda dengarkan</string>
     <string name="history_empty">Belum ada yang diputar</string>
@@ -207,7 +162,6 @@
     <string name="no_internet_connection">Tidak ada koneksi internet</string>
     <string name="youtube_request_rejected">YouTube Music menolak permintaan ini. Coba masuk lagi.</string>
     <string name="something_went_wrong">Terjadi kesalahan</string>
-    <string name="unknown_artist">Artis tidak dikenal</string>
     <plurals name="downloads_failed_count">
         <item quantity="other">Unduhan · %1$d gagal</item>
     </plurals>
@@ -223,19 +177,12 @@
     <plurals name="all_songs_downloaded">
         <item quantity="other">Semua %1$d lagu diunduh</item>
     </plurals>
-    <string name="your_playlists">Playlist Anda</string>
     <string name="who_can_see_it">Siapa yang dapat melihatnya</string>
     <string name="about_artist">Tentang artis</string>
     <string name="about_album">Tentang album</string>
     <string name="nothing_matches">Tidak ada yang cocok dengan “%1$s”</string>
     <string name="close_search">Tutup pencarian</string>
     <string name="less">Lebih sedikit</string>
-    <string name="song_count_with_minutes">%1$s, %2$d menit</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d menit</string>
-    <plurals name="hour_count">
-        <item quantity="other">%1$d jam</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="other">%1$d lagu akan diputar berikutnya</item>
     </plurals>
@@ -268,7 +215,6 @@
     <string name="save_name">Simpan nama</string>
     <string name="saved_to_downloads">Disimpan ke Unduhan</string>
     <string name="saved_to_youtube_music_account">Disimpan ke akun YouTube Music Anda</string>
-    <string name="search_this_folder">Cari di folder ini</string>
     <string name="search_this_list">Cari di daftar ini</string>
     <string name="share">Bagikan</string>
     <string name="sleep_timer">Timer tidur</string>
@@ -276,30 +222,14 @@
     <string name="start_sleep_timer">Mulai timer</string>
     <string name="subscribers">%1$s pelanggan</string>
     <string name="turn_off_timer">Matikan timer</string>
-    <string name="undo_dislike">Batalkan tidak suka</string>
     <plurals name="minute_count">
         <item quantity="other">%1$d menit</item>
     </plurals>
-    <string name="couldnt_draw_picture">Tidak dapat membuat gambar</string>
     <string name="hours_minutes_short">%1$dj %2$dm</string>
-    <string name="lyrics_share_title">Bagikan lirik</string>
-    <string name="lyrics_share_description">Baris yang kamu pilih, ditata pada kartu bersama sampul.</string>
-    <string name="lyrics_share_story">Ubah jadi story</string>
-    <string name="lyrics_share_story_revert">Ubah jadi kartu</string>
-    <string name="lyrics_share_video">Video</string>
-    <string name="lyrics_share_image">Gambar</string>
-    <string name="lyrics_share_saving">Menyimpan…</string>
-    <string name="lyrics_share_show_logo">Tampilkan logo BMCHUSIC</string>
     <string name="minutes_short">%1$d mnt</string>
-    <string name="pinned">Disematkan</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around">, biasanya sekitar %1$s.</string>
     <string name="saved_bang">Tersimpan!</string>
-    <string name="share_your_lyrics">Kirim kartu lirikmu</string>
-    <string name="your_lyrics_card">Kartu lirikmu</string>
     <string name="all_audio_folders">Semua folder audio</string>
     <string name="local_music_folder">Folder musik lokal</string>
-    <string name="sort_music">Urutkan musik</string>
     <string name="sort_title_ascending">Alfabet (A ke Z)</string>
     <string name="sort_title_descending">Alfabet (Z ke A)</string>
     <string name="sort_date_added">Tanggal ditambahkan (terbaru dahulu)</string>
@@ -307,7 +237,6 @@
     <string name="use_all_audio_folders">Gunakan semua folder audio</string>
     <string name="album">album</string>
     <string name="artist">artis</string>
-    <string name="webdav_server_url">URL server</string>
     <string name="playlist">playlist</string>
     <string name="open">Buka</string>
     <string name="open_playlist">Buka playlist</string>
@@ -319,31 +248,15 @@
     <string name="delete_download">Hapus unduhan</string>
     <string name="delete_playlist_confirmation">Hapus “%1$s”? Ketuk lagi untuk konfirmasi.</string>
     <string name="delete_download_confirmation">Hapus “%1$s” dari perangkat ini? Ketuk lagi untuk konfirmasi.</string>
-    <string name="running">Berjalan</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">belum diambil</string>
-    <string name="version_cut_fetching">mengambil</string>
-    <string name="version_cut_measuring">menganalisis</string>
-    <string name="version_cut_aligned">selaras</string>
-    <string name="advanced_automix">Automix Lanjutan</string>
-    <string name="advanced_automix_subtitle">Mencampur seperti DJ: menjaga ketukan tetap selaras, melakukan setiap perpindahan tepat di ketukan, dan memotong antar lagu yang tidak cocok. Tanpa pemrosesan tambahan.</string>
-    <string name="import_backup_warning">Ini akan mengganti pengaturan dan riwayat mendengarkan perangkat ini dengan isi file tersebut. Ekspor data saat ini terlebih dahulu jika ingin menyimpannya.</string>
     <string name="youtube_music_account">Akun YouTube Music</string>
     <string name="tap_to_sign_in_google">Ketuk untuk masuk dengan Google</string>
-    <string name="export_succeeded">Berhasil mengekspor pengaturan dan %1$s</string>
     <string name="export_failed">Ekspor gagal: %1$s</string>
-    <string name="import_succeeded">Berhasil mengimpor %1$s dari v%2$s</string>
     <string name="import_failed">Impor gagal: %1$s</string>
     <string name="unknown_error">kesalahan tidak diketahui</string>
-    <string name="no_listening_history">tidak ada riwayat mendengarkan</string>
-    <plurals name="listening_month_count">
-        <item quantity="other">%1$d bulan mendengarkan</item>
-    </plurals>
     <string name="no_local_albums">Belum ada yang termasuk album atau playlist di sini. Unduh album atau playlist lengkap dan akan muncul di sini.</string>
 
     <string name="vietnamese">Vietnam</string>
 
-    <string name="miscellaneous_footer">Jika diaktifkan, menutup aplikasi dari layar aplikasi terbaru juga akan menghentikan pemutaran musik.</string>
 
     <plurals name="track_count_plural">
         <item quantity="other">%1$d lagu</item>
@@ -361,44 +274,27 @@
 
     <string name="card_views_format">%1$s tayangan</string>
 
-    <string name="channel_session_unavailable">Belum ada sesi di sini — buka YouTube Music terlebih dahulu</string>
 
-    <string name="channel_switch_instructions">Beralih dengan avatar, lalu ketuk Gunakan channel ini</string>
 
-    <string name="choose_a_channel">Pilih channel</string>
 
     <string name="choose_profile">Pilih profil</string>
 
-    <string name="convert_to_audio">Konversi ke audio</string>
-    <string name="convert_to_video">Ubah ke video</string>
 
-    <string name="converting_to_audio">Mengonversi ke audio…</string>
 
-    <string name="current_account">Akun saat ini</string>
 
-    <string name="current_profile">Profil saat ini</string>
 
-    <string name="lyrics_debug_logs">Log debug lirik</string>
 
-    <string name="lyrics_debug_logs_subtitle">Tampilkan kueri API langsung di panel lirik</string>
 
     <string name="manage_accounts">Kelola akun</string>
 
     <string name="personal">Pribadi</string>
 
-    <string name="playlist_action">Playlist</string>
 
     <string name="loudness_normalization">Normalisasi kenyaringan</string>
     <string name="loudness_normalization_subtitle">Menyamakan kenyaringan setiap lagu</string>
-    <string name="loudness_target">Target kenyaringan</string>
-    <string name="loudness_target_subtitle">Lebih pelan cocok untuk headphone; lebih keras cocok untuk mobil atau speaker ponsel</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">Kenyaringan</string>
-    <string name="loudness_measuring">Mengukur…</string>
 
     <string name="profile_unavailable">Belum ada profil masuk yang tersedia di halaman ini.</string>
 
-    <string name="profiles">Profil</string>
 
     <string name="radio_started">Radio %1$s dimulai</string>
 
@@ -406,7 +302,6 @@
 
     <string name="selected_account">Akun terpilih</string>
 
-    <string name="shelf_100_on_repeat">Diputar berulang kali</string>
 
     <string name="shelf_artists_on_the_rise">Artis pendatang baru</string>
 
@@ -414,17 +309,13 @@
 
     <string name="shelf_charts">Tangga lagu</string>
 
-    <string name="shelf_commute">Perjalanan</string>
 
     <string name="shelf_concerts">Konser</string>
 
-    <string name="shelf_energy_boosters">Penambah energi</string>
 
     <string name="shelf_featured_playlists_for_you">Playlist pilihan untuk Anda</string>
 
-    <string name="shelf_feel_good">Penuh semangat</string>
 
-    <string name="shelf_focus">Fokus</string>
 
     <string name="shelf_for_you">Untuk Anda</string>
 
@@ -440,11 +331,9 @@
 
     <string name="shelf_mixed_for_you">Campuran untuk Anda</string>
 
-    <string name="shelf_new_albums_singles">Album &amp; single baru</string>
 
     <string name="shelf_new_releases">Rilisan baru</string>
 
-    <string name="shelf_party">Pesta</string>
 
     <string name="shelf_quick_picks">Pilihan cepat</string>
 
@@ -452,11 +341,8 @@
 
     <string name="shelf_recommended_music_videos">Video musik yang direkomendasikan</string>
 
-    <string name="shelf_relax">Santai</string>
 
-    <string name="shelf_romance">Romantis</string>
 
-    <string name="shelf_sad">Galau</string>
 
     <string name="shelf_shorts">Shorts</string>
 
@@ -464,7 +350,6 @@
 
     <string name="shelf_single">Single</string>
 
-    <string name="shelf_sleep">Tidur</string>
 
     <string name="shelf_song_item">Lagu</string>
 
@@ -476,13 +361,11 @@
 
     <string name="shelf_trending_community_playlists">Playlist komunitas populer</string>
 
-    <string name="shelf_workout">Olahraga</string>
 
     <string name="shelf_youtube_charts">Tangga Lagu YouTube</string>
 
     <string name="sort_date_added_oldest">Tanggal ditambahkan (terlama lebih dulu)</string>
 
-    <string name="sort_date_added_toggle">Tanggal ditambahkan</string>
 
     <string name="sort_default">Urutan default</string>
     <string name="sort_track_number">Nomor trek</string>
@@ -503,7 +386,6 @@
 
     <string name="unsubscribe">Berhenti berlangganan</string>
 
-    <string name="use_this_channel">Gunakan channel ini</string>
 
     <string name="use_this_profile">Gunakan profil ini</string>
 
@@ -543,16 +425,9 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">Penyelarasan audio cerdas</string>
-    <string name="smart_version_alignment_subtitle">Menganalisis gelombang audio untuk mencocokkan momen pemutaran yang tepat</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -579,12 +454,6 @@
     <string name="clear_song_cache_title">Hapus cache lagu?</string>
     <string name="clear_song_cache_warning">Semua lagu dalam cache akan dihapus dan folder lagu dalam cache akan dikosongkan. Lagu akan di-streaming lagi saat diputar berikutnya.</string>
     <string name="local_playlist_subtitle">%1$d lagu · Di perangkat ini</string>
-    <string name="recent_album">Album Terbaru</string>
-    <string name="recent_ep">EP Terbaru</string>
-    <string name="recent_single">Single Terbaru</string>
-    <string name="spotify_empty_playlists">Tidak ada playlist di akun ini</string>
-    <string name="spotify_track_unavailable">Lagu itu tidak ditemukan di YouTube Music</string>
-    <string name="app_icon">Ikon aplikasi</string>
     <string name="app_icon_default">Default</string>
     <string name="onboarding_connect_title">Hubungkan akun YouTube Anda</string>
     <string name="onboarding_connect_body">Bawa pustaka, playlist, dan mix Anda.</string>
@@ -599,8 +468,6 @@
     <string name="song_info_unavailable">Tidak tersedia</string>
     <string name="song_info_error">Sebagian informasi tidak dapat dimuat.</string>
     <string name="song_info_retry">Coba lagi</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">File yang dibuka</string>
     <string name="folders">Folder</string>
     <string name="folder">Folder</string>
@@ -608,43 +475,25 @@
     <string name="offline_playlist_empty">Playlist ini masih kosong. Tambahkan lagu dari menunya.</string>
     <string name="offline_liked_empty">Lagu yang kamu sukai di perangkat ini muncul di sini</string>
     <string name="saved_on_this_device">Disimpan di perangkat ini</string>
-    <string name="find_your_mood">Temukan Mood Anda</string>
     <string name="remove_from_history">Hapus dari riwayat</string>
     <string name="remove_from_history_failed">Tidak dapat menghapus dari riwayat</string>
     <string name="find_a_playlist">Cari playlist</string>
     <string name="no_playlists_match">Tidak ada playlist yang cocok dengan “%1$s”</string>
-    <plurals name="queue_removed_count">
-        <item quantity="other">%1$d lagu dihapus</item>
-    </plurals>
     <string name="queue_removed_song">%1$s dihapus</string>
     <string name="queue_undo_action">Urungkan</string>
     <string name="queue_cleared">Antrean dikosongkan</string>
-    <string name="queue_selected_count">%1$d dipilih</string>
-    <string name="queue_playlist_added">%1$d dari %2$d lagu ditambahkan</string>
-    <string name="queue_playlist_partial">%1$s (%2$d tidak kompatibel, %3$d sudah ada, %4$d gagal)</string>
 
     <string name="lyrics">Lirik</string>
     <string name="export_lyrics_video">Ekspor video lirik</string>
-    <string name="export_lyrics_video_action">Ekspor MP4 9:16</string>
     <string name="lyrics_video_segment_label">Klip 30 detik</string>
     <string name="lyrics_video_arabic_translation">Sertakan terjemahan Arab</string>
     <string name="lyrics_video_translating">Menerjemahkan lirik ke bahasa Arab…</string>
     <string name="lyrics_video_translation_unavailable">Terjemahan Arab tidak tersedia saat ini</string>
-    <string name="lyrics_video_already_arabic">Lirik ini sudah berbahasa Arab</string>
     <string name="lyrics_video_watermark">Tanda air BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">Sertakan audio lagu tersinkron</string>
-    <string name="lyrics_video_resolution">Resolusi</string>
-    <string name="lyrics_video_fps">Laju bingkai</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">60 FPS tidak didukung di perangkat ini</string>
     <string name="lyrics_video_rendering">Merender video lirik…</string>
-    <string name="lyrics_video_missing_lyrics">Tidak ada lirik untuk diekspor menjadi video</string>
     <string name="lyrics_video_insufficient_storage">Penyimpanan tidak cukup (butuh %1$d MB, tersisa %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">Audio lagu tidak tersedia offline atau diblokir</string>
-    <string name="lyrics_video_export_cancelled">Ekspor video dibatalkan</string>
     <string name="lyrics_video_export_failed">Gagal mengekspor video lirik</string>
-    <string name="lyrics_video_reexport">Ekspor klip lain</string>
     <string name="save_to_device">Simpan ke perangkat</string>
     <string name="crash_reports">Laporan kerusakan</string>
     <string name="crash_reports_empty">Tidak ada laporan kerusakan tersimpan</string>
@@ -657,26 +506,16 @@
     <string name="crash_reports_count">%1$d laporan</string>
     <string name="eco_mode">Mode Eco &amp; hemat baterai</string>
     <string name="eco_mode_subtitle">Kurangi blur berat, animasi siaga, dan pramuatan latar belakang untuk menghemat baterai</string>
-    <string name="pocket_lock">Kunci saku</string>
-    <string name="pocket_lock_subtitle">Nonaktifkan sentuhan layar saat mendengarkan</string>
-    <string name="lyrics_video_background">Gaya latar belakang</string>
     <string name="lyrics_video_bg_cover">Sampul album</string>
     <string name="lyrics_video_bg_photo">Foto khusus</string>
-    <string name="lyrics_video_bg_video">Video khusus</string>
-    <string name="lyrics_video_bg_color">Warna solid</string>
-    <string name="lyrics_video_pick_photo">Pilih foto</string>
-    <string name="lyrics_video_pick_video">Pilih video</string>
-    <string name="lyrics_video_change_media">Ubah media</string>
-    <string name="lyrics_video_blur">Blur latar belakang</string>
-    <string name="lyrics_video_dim">Redup latar belakang</string>
-    <string name="lyrics_video_aspect_ratio">Rasio aspek</string>
-    <string name="lyrics_video_ratio_portrait">9:16 Story</string>
-    <string name="lyrics_video_ratio_square">1:1 Persegi</string>
-    <string name="lyrics_video_font_scale">Ukuran lirik</string>
     <string name="lyrics_video_media_load_failed">Tidak dapat memuat media latar belakang yang dipilih</string>
-    <string name="lyrics_video_export_too_short">Lagu minimal harus 3 detik untuk diekspor</string>
-    <string name="lyrics_video_no_media_selected">Pilih foto atau video terlebih dahulu</string>
     <string name="privacy_private">Pribadi</string>
     <string name="privacy_unlisted">Tidak publik</string>
     <string name="privacy_public">Publik</string>
+    <string name="export_data_subtitle">Setelan Anda dalam satu berkas</string>
+    <string name="import_data_subtitle">Mengganti setelan di perangkat ini</string>
+    <string name="import_backup_warning">Setelan di perangkat ini akan diganti dengan yang ada di berkas. Ekspor dulu jika ingin menyimpannya.</string>
+    <string name="export_succeeded">Setelan diekspor</string>
+    <string name="import_succeeded">Setelan diimpor</string>
+    <string name="playlist_not_created">Playlist tidak dibuat. Coba lagi.</string>
 </resources>

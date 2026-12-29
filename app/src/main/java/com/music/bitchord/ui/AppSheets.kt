@@ -67,9 +67,10 @@ fun AppSheets(app: AppState) {
             is Sheet.NewPlaylist -> NewPlaylistSheet(
                 onDevice = false,
                 onCreate = { title, privacy ->
-                    val songs = sheet.songs
-                    if (songs.size > 1) viewModel.createPlaylistWithVideoIds(title, privacy, songs.map { it.videoId }, songs)
-                    else viewModel.createPlaylist(title, privacy, songs.firstOrNull())
+                    viewModel.createPlaylist(title, privacy, sheet.songs) { made ->
+                        if (!made) app.notify(R.string.playlist_not_created)
+                        else if (sheet.songs.isNotEmpty()) app.notify(R.string.song_added_to_playlist)
+                    }
                 },
                 onDismiss = dismiss,
             )
@@ -137,7 +138,7 @@ private fun SongMenu(app: AppState, sheet: Sheet.SongMenu, onDismiss: () -> Unit
     val song = sheet.song.withLinks { resolving = it }
     val signedIn by viewModel.signedIn.collectAsStateWithLifecycle()
     val details by viewModel.detailStack.collectAsStateWithLifecycle()
-    LaunchedEffect(song.videoId) { viewModel.loadSongMenu(song.videoId) }
+    LaunchedEffect(song.videoId) { viewModel.loadLikeStatus(song.videoId) }
     // The page the menu was opened on, when it is a playlist this song can be taken out of.
     val page = details.lastOrNull()?.browseId?.takeUnless { sheet.playing || sheet.inQueue }
     val remove: (() -> Unit)? = when {

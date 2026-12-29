@@ -26,18 +26,6 @@ data class YouTubeProfile(
     val isBrandAccount: Boolean = false,
 )
 
-/** Stable selector/swipe order: account insertion order, then profile order. */
-fun flattenedProfiles(accounts: List<GoogleAccountSession>): List<Pair<String, String>> =
-    accounts.flatMap { account -> account.profiles.map { account.accountId to it.profileId } }
-
-fun adjacentProfile(
-    accounts: List<GoogleAccountSession>, accountId: String?, profileId: String?, forward: Boolean,
-): Pair<String, String>? {
-    val items = flattenedProfiles(accounts)
-    val index = items.indexOf(accountId to profileId)
-    return items.getOrNull(index + if (forward) 1 else -1)
-}
-
 internal fun sessionId(cookie: String, dataSyncId: String?): String =
     dataSyncId?.takeIf { it.isNotBlank() } ?: sha256(cookie).take(24)
 

@@ -1,19 +1,14 @@
 <resources>
     <string name="app_name">BMCHUSIC</string>
     <string name="playback_channel_name">กำลังเล่น</string>
-    <string name="download_channel_name">การดาวน์โหลด</string>
-    <string name="download_channel_description">เพลงที่กำลังบันทึกลงในโฟลเดอร์เพลงของคุณ</string>
     <string name="download_notification_title">กำลังดาวน์โหลด</string>
-    <string name="download_notification_queued">%1$s · อีก %2$d รายการในคิว</string>
     <string name="cancel">ยกเลิก</string>
-    <string name="save">บันทึก</string>
     <string name="close">ปิด</string>
     <string name="back">กลับ</string>
     <string name="settings">การตั้งค่า</string>
     <string name="search">ค้นหา</string>
     <string name="clear_search">ล้างการค้นหา</string>
     <string name="library">คลังเพลง</string>
-    <string name="radio">วิทยุ</string>
     <string name="home">หน้าแรก</string>
     <string name="play">เล่น</string>
     <string name="explore">สำรวจ</string>
@@ -25,7 +20,6 @@
     <string name="on_device">ในอุปกรณ์</string>
     <string name="playlists">เพลย์ลิสต์</string>
     <string name="new_playlist">เพลย์ลิสต์ใหม่</string>
-    <string name="saved_to_youtube_music">บันทึกลง YouTube Music แล้ว</string>
     <string name="sign_in">ลงชื่อเข้าใช้</string>
     <string name="sign_out">ออกจากระบบ</string>
     <string name="signed_in">ลงชื่อเข้าใช้แล้ว</string>
@@ -39,49 +33,31 @@
     <string name="download_all">ดาวน์โหลดทั้งหมด</string>
     <string name="top_songs">เพลงยอดนิยม</string>
     <string name="suggested">แนะนำ</string>
-    <string name="song_count">%1$d เพลง</string>
     <plurals name="song_count_plural">
         <item quantity="other">%1$d เพลง</item>
     </plurals>
     <plurals name="track_count_plural">
         <item quantity="other">%1$d แทร็ก</item>
     </plurals>
-    <plurals name="artist_count">
-        <item quantity="other">%1$d ศิลปิน</item>
-    </plurals>
-    <plurals name="album_count">
-        <item quantity="other">%1$d อัลบั้ม</item>
-    </plurals>
     <string name="songs">เพลง</string>
     <string name="artists">ศิลปิน</string>
     <string name="albums">อัลบั้ม</string>
-    <string name="no_album_metadata">ไม่มีแทร็กใดระบุว่ามาจากอัลบั้มไหน</string>
-    <string name="search_empty">ค้นหาเพลงหลายล้านเพลงบน YouTube Music</string>
     <string name="recent_searches">การค้นหาล่าสุด</string>
     <string name="clear">ล้าง</string>
     <string name="search_hint">ศิลปิน เพลง เนื้อเพลง และอื่น ๆ</string>
     <string name="recent_search_edit">แก้ไข “%1$s”</string>
     <string name="recent_search_remove">นำ “%1$s” ออกจากการค้นหาล่าสุด</string>
     <string name="storage_required_read">ต้องได้รับสิทธิ์เข้าถึงพื้นที่จัดเก็บเพื่ออ่านไฟล์เสียงในเครื่อง</string>
-    <string name="sharing_coming_soon">ฟีเจอร์แชร์กำลังจะมาเร็ว ๆ นี้</string>
     <string name="already_downloaded">ดาวน์โหลดไว้แล้ว</string>
     <plurals name="downloading_song_count">
         <item quantity="other">กำลังดาวน์โหลด %1$d เพลง</item>
     </plurals>
-    <string name="lossless_audio">เสียงไม่สูญเสียคุณภาพ</string>
-    <string name="prefer_lossless">เลือกใช้ไฟล์ไม่สูญเสียคุณภาพก่อน</string>
-    <string name="lossless_source_subtitle">FLAC และ ALAC ตรงจากแหล่งที่มา</string>
-    <string name="overridden">ถูกแทนที่</string>
-    <string name="add_module_source">เพิ่มแหล่งข้อมูลโมดูล</string>
     <string name="youtube_premium_audio">เสียง YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">ฉันมี Premium: สตรีม Opus คุณภาพสูงกว่า ~256 kbps แทน 160 kbps มาตรฐาน</string>
     <string name="now_playing">กำลังเล่น</string>
     <string name="selected">เลือกแล้ว</string>
     <string name="select_all">เลือกทั้งหมด</string>
     <string name="song_cache_cleared">ล้างแคชเพลงแล้ว</string>
-    <string name="no_dolby_atmos">อุปกรณ์นี้ไม่มีแผงควบคุม Dolby Atmos</string>
-    <string name="dolby_atmos_open_failed">เปิดการตั้งค่า Dolby Atmos ไม่ได้</string>
-    <string name="update_available">มีอัปเดต: v%1$s</string>
     <string name="software_update">การอัปเดตซอฟต์แวร์</string>
     <string name="update_available_body">BMCHUSIC %1$s พร้อมให้ดาวน์โหลดแล้ว</string>
     <string name="update_downloading_body">กำลังดาวน์โหลด BMCHUSIC %1$s…</string>
@@ -94,14 +70,7 @@
     <string name="try_again">ลองอีกครั้ง</string>
     <string name="open_releases_page">เปิดหน้าเวอร์ชันที่เผยแพร่</string>
     <string name="whats_new">มีอะไรใหม่</string>
-    <string name="log_copied">คัดลอกล็อกแล้ว · %1$d บรรทัด</string>
     <string name="sign_in_youtube_music">ลงชื่อเข้าใช้ YouTube Music</string>
-    <string name="choose_a_channel">เลือกช่อง</string>
-    <string name="channel_session_unavailable">ยังไม่มีเซสชันในหน้านี้ — เปิด YouTube Music ก่อน</string>
-    <string name="channel_switch_instructions">สลับด้วยรูปโปรไฟล์ แล้วแตะใช้ช่องนี้</string>
-    <string name="use_this_channel">ใช้ช่องนี้</string>
-    <string name="sign_in_discord">ลงชื่อเข้าใช้ Discord</string>
-    <string name="personalized_recommendations">รับคำแนะนำที่ปรับให้เหมาะกับคุณ</string>
     <string name="play_next">เล่นต่อไป</string>
     <string name="queue">คิว</string>
     <string name="checking">กำลังตรวจสอบ…</string>
@@ -116,26 +85,19 @@
     <string name="widget_previous">ก่อนหน้า</string>
     <string name="widget_artwork">ปกอัลบั้ม</string>
     <string name="widget_nothing_played">ยังไม่มีการเล่นเพลง</string>
-    <string name="widget_open_bitchord">เปิด BMCHUSIC</string>
     <string name="widget_preview_title">ชื่อเพลง</string>
     <string name="widget_preview_artist">ศิลปิน</string>
     <string name="widget_pill_label">กำลังเล่น 4×1</string>
     <string name="widget_pill_description">เพลงพร้อมปุ่มถูกใจ สุ่มเล่น และปุ่มควบคุมการเล่นในแถวเดียว</string>
     <string name="widget_preview_pill">ชื่อเพลง - ศิลปิน</string>
     <string name="download_wifi_only">ดาวน์โหลดผ่าน Wi-Fi เท่านั้น</string>
-    <string name="convert_to_audio">แปลงเป็นเสียง</string>
-    <string name="convert_to_video">แปลงเป็นวิดีโอ</string>
-    <string name="converting_to_audio">กำลังแปลงเป็นเสียง…</string>
     <string name="export_data">ส่งออกข้อมูล</string>
-    <string name="export_data_subtitle">การตั้งค่าและประวัติการฟัง เป็นไฟล์ JSON เดียว</string>
     <string name="import_data">นำเข้าข้อมูล</string>
-    <string name="import_data_subtitle">แทนที่การตั้งค่าและประวัติในอุปกรณ์นี้</string>
     <string name="import_backup_title">นำเข้าข้อมูลสำรองหรือไม่</string>
     <string name="choose_file">เลือกไฟล์</string>
     <string name="cancel_all">ยกเลิกทั้งหมด</string>
     <string name="language">ภาษา</string>
     <string name="app_language">ภาษาแอป</string>
-    <string name="app_language_description">เลือกภาษาที่ใช้ใน BMCHUSIC</string>
     <string name="english">อังกฤษ</string>
     <string name="arabic">อาหรับ</string>
     <string name="spanish">สเปน</string>
@@ -147,7 +109,6 @@
     <string name="hindi">ฮินดี</string>
     <string name="japanese">ญี่ปุ่น</string>
     <string name="russian">รัสเซีย</string>
-    <string name="chinese">จีน (ตัวย่อ)</string>
     <string name="chinese_simplified">จีน (ตัวย่อ)</string>
     <string name="chinese_traditional">จีน (ตัวเต็ม)</string>
     <string name="hebrew">ฮีบรู</string>
@@ -156,20 +117,12 @@
     <string name="thai">ไทย</string>
     <string name="korean">เกาหลี</string>
     <string name="show_all">แสดงทั้งหมด</string>
-    <string name="grid_view">กริด</string>
-    <string name="list_view">รายการ</string>
-    <string name="switch_to_grid_view">สลับเป็นมุมมองกริด</string>
-    <string name="switch_to_list_view">สลับเป็นมุมมองรายการ</string>
     <string name="audio_quality">คุณภาพเสียง</string>
     <string name="appearance">ลักษณะที่ปรากฏ</string>
     <string name="storage">พื้นที่จัดเก็บ</string>
     <string name="your_data">สำรองและกู้คืนข้อมูล</string>
-    <string name="lossless_hq_audio">เสียงไม่สูญเสียคุณภาพ / คุณภาพสูง</string>
     <string name="on_wifi">เมื่อใช้ Wi-Fi</string>
     <string name="on_mobile_data">เมื่อใช้เน็ตมือถือ</string>
-    <string name="full_screen_cover_art">ปกอัลบั้มเต็มจอ</string>
-    <string name="synced_lyrics">เนื้อเพลงซิงค์</string>
-    <string name="synced_lyrics_subtitle">ไฮไลต์คำร้องบนหน้าเครื่องเล่นตามจังหวะที่ร้อง</string>
     <string name="song_cache_limit">ขีดจำกัดแคชเพลง</string>
     <string name="clear_song_cache">ล้างแคชเพลง</string>
     <string name="low">ต่ำ</string>
@@ -177,8 +130,6 @@
     <string name="system">ระบบ</string>
     <string name="light">สว่าง</string>
     <string name="dark">มืด</string>
-    <string name="full_screen_cover_art_subtitle">ขยายปกอัลบั้มเต็มขอบเครื่องเล่นแทนปกสี่เหลี่ยมจัตุรัส</string>
-    <string name="beta">เบต้า</string>
     <string name="add_to_queue">เพิ่มลงคิว</string>
     <string name="after_this_song">หลังเพลงนี้</string>
     <string name="clear_name">ล้างชื่อ</string>
@@ -188,7 +139,6 @@
     <string name="create_playlist">สร้างเพลย์ลิสต์</string>
     <string name="delete">ลบ</string>
     <string name="dislike">ไม่ชอบ</string>
-    <string name="done">เสร็จสิ้น</string>
     <string name="download">ดาวน์โหลด</string>
     <string name="downloaded">ดาวน์โหลดแล้ว</string>
     <string name="drag_to_reorder">ลากเพื่อจัดลำดับใหม่</string>
@@ -207,10 +157,8 @@
     <string name="starting">กำลังเริ่ม</string>
     <string name="start_radio">เริ่มวิทยุ</string>
     <string name="radio_started">เริ่มวิทยุ %1$s แล้ว</string>
-    <string name="saved_to_bitchord_folder">บันทึกลง Music/BMCHUSIC แล้ว</string>
     <string name="nothing_downloading">ไม่มีการดาวน์โหลด</string>
     <string name="nothing_to_explore">ยังไม่มีอะไรให้สำรวจตอนนี้</string>
-    <string name="no_youtube_music_results">ไม่มีผลลัพธ์จาก YouTube Music</string>
     <string name="library_empty">ยังไม่มีอะไรในคลังเพลงของคุณ</string>
     <string name="history_sign_in_required">ลงชื่อเข้าใช้เพื่อดูสิ่งที่คุณเคยฟัง</string>
     <string name="history_empty">ยังไม่มีการเล่นเพลง</string>
@@ -220,7 +168,6 @@
     <string name="no_internet_connection">ไม่มีการเชื่อมต่ออินเทอร์เน็ต</string>
     <string name="youtube_request_rejected">YouTube Music ปฏิเสธคำขอ ลองลงชื่อเข้าใช้อีกครั้ง</string>
     <string name="something_went_wrong">เกิดข้อผิดพลาดบางอย่าง</string>
-    <string name="unknown_artist">ศิลปินที่ไม่ทราบชื่อ</string>
     <plurals name="downloads_failed_count">
         <item quantity="other">การดาวน์โหลด · ล้มเหลว %1$d รายการ</item>
     </plurals>
@@ -236,19 +183,12 @@
     <plurals name="all_songs_downloaded">
         <item quantity="other">ดาวน์โหลดครบทั้ง %1$d เพลงแล้ว</item>
     </plurals>
-    <string name="your_playlists">เพลย์ลิสต์ของคุณ</string>
     <string name="who_can_see_it">ใครสามารถดูได้บ้าง</string>
     <string name="about_artist">เกี่ยวกับศิลปิน</string>
     <string name="about_album">เกี่ยวกับอัลบั้ม</string>
     <string name="nothing_matches">ไม่มีอะไรตรงกับ “%1$s”</string>
     <string name="close_search">ปิดการค้นหา</string>
     <string name="less">น้อยลง</string>
-    <string name="song_count_with_minutes">%1$s, %2$d นาที</string>
-    <string name="song_count_with_duration">%1$s, %2$s</string>
-    <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d นาที</string>
-    <plurals name="hour_count">
-        <item quantity="other">%1$d ชั่วโมง</item>
-    </plurals>
     <plurals name="songs_will_play_next">
         <item quantity="other">%1$d เพลงจะเล่นต่อไป</item>
     </plurals>
@@ -281,7 +221,6 @@
     <string name="save_name">บันทึกชื่อ</string>
     <string name="saved_to_downloads">บันทึกลงการดาวน์โหลดแล้ว</string>
     <string name="saved_to_youtube_music_account">บันทึกลงบัญชี YouTube Music ของคุณแล้ว</string>
-    <string name="search_this_folder">ค้นหาในโฟลเดอร์นี้</string>
     <string name="search_this_list">ค้นหาในรายการนี้</string>
     <string name="share">แชร์</string>
     <string name="sleep_timer">ตัวจับเวลาปิดเพลง</string>
@@ -289,30 +228,14 @@
     <string name="start_sleep_timer">เริ่มตั้งเวลา</string>
     <string name="subscribers">ผู้ติดตาม %1$s คน</string>
     <string name="turn_off_timer">ปิดตัวจับเวลา</string>
-    <string name="undo_dislike">เลิกกดไม่ชอบ</string>
     <plurals name="minute_count">
         <item quantity="other">%1$d นาที</item>
     </plurals>
-    <string name="couldnt_draw_picture">สร้างภาพไม่สำเร็จ</string>
     <string name="hours_minutes_short">%1$dชม. %2$dนาที</string>
-    <string name="lyrics_share_title">แชร์เนื้อเพลง</string>
-    <string name="lyrics_share_description">บรรทัดที่คุณเลือก เรียงเป็นการ์ดพร้อมปก</string>
-    <string name="lyrics_share_story">แปลงเป็นสตอรี่</string>
-    <string name="lyrics_share_story_revert">แปลงเป็นการ์ด</string>
-    <string name="lyrics_share_video">วิดีโอ</string>
-    <string name="lyrics_share_image">รูปภาพ</string>
-    <string name="lyrics_share_saving">กำลังบันทึก…</string>
-    <string name="lyrics_share_show_logo">แสดงโลโก้ BMCHUSIC</string>
     <string name="minutes_short">%1$d นาที</string>
-    <string name="pinned">ปักหมุดแล้ว</string>
-    <string name="replay_minutes_value">%1$s</string>
-    <string name="replay_mostly_around"> ส่วนใหญ่ในช่วง %1$s</string>
     <string name="saved_bang">บันทึกแล้ว!</string>
-    <string name="share_your_lyrics">ส่งการ์ดเนื้อเพลงของคุณ</string>
-    <string name="your_lyrics_card">การ์ดเนื้อเพลงของคุณ</string>
     <string name="all_audio_folders">โฟลเดอร์เสียงทั้งหมด</string>
     <string name="local_music_folder">โฟลเดอร์เพลงในเครื่อง</string>
-    <string name="sort_music">จัดเรียงเพลง</string>
     <string name="sort_title_ascending">ตามตัวอักษร (ก ถึง ฮ)</string>
     <string name="sort_title_descending">ตามตัวอักษร (ฮ ถึง ก)</string>
     <string name="sort_date_added">วันที่เพิ่ม (ใหม่สุดก่อน)</string>
@@ -320,9 +243,7 @@
     <string name="use_all_audio_folders">ใช้โฟลเดอร์เสียงทั้งหมด</string>
     <string name="album">อัลบั้ม</string>
     <string name="artist">ศิลปิน</string>
-    <string name="webdav_server_url">URL ของเซิร์ฟเวอร์</string>
     <string name="playlist">เพลย์ลิสต์</string>
-    <string name="playlist_action">เพลย์ลิสต์</string>
     <string name="open">เปิด</string>
     <string name="open_playlist">เปิดเพลย์ลิสต์</string>
     <string name="pin">ปักหมุด</string>
@@ -333,36 +254,18 @@
     <string name="delete_download">ลบไฟล์ที่ดาวน์โหลด</string>
     <string name="delete_playlist_confirmation">ลบ “%1$s” หรือไม่ แตะอีกครั้งเพื่อยืนยัน</string>
     <string name="delete_download_confirmation">นำ “%1$s” ออกจากอุปกรณ์นี้หรือไม่ แตะอีกครั้งเพื่อยืนยัน</string>
-    <string name="running">กำลังทำงาน</string>
-    <string name="version_alignment_status">%1$s · %2$s</string>
-    <string name="version_cut_not_fetched">ยังไม่ได้ดึง</string>
-    <string name="version_cut_fetching">กำลังดึง</string>
-    <string name="version_cut_measuring">กำลังวิเคราะห์</string>
-    <string name="version_cut_aligned">จัดตำแหน่งแล้ว</string>
-    <string name="advanced_automix">Automix ขั้นสูง</string>
-    <string name="advanced_automix_subtitle">มิกซ์แบบดีเจ: รักษาจังหวะให้ตรงกัน เปลี่ยนเพลงตรงจังหวะ และตัดข้ามเพลงที่เข้ากันไม่ได้ ไม่มีการประมวลผลเพิ่ม</string>
-    <string name="import_backup_warning">การดำเนินการนี้จะแทนที่การตั้งค่าและประวัติการฟังของอุปกรณ์นี้ด้วยเนื้อหาในไฟล์ ส่งออกข้อมูลปัจจุบันก่อนหากต้องการเก็บไว้</string>
     <string name="youtube_music_account">บัญชี YouTube Music</string>
     <string name="tap_to_sign_in_google">แตะเพื่อลงชื่อเข้าใช้ด้วย Google</string>
-    <string name="export_succeeded">ส่งออกการตั้งค่าและ %1$s แล้ว</string>
     <string name="export_failed">ส่งออกไม่สำเร็จ: %1$s</string>
-    <string name="import_succeeded">นำเข้า %1$s จาก v%2$s แล้ว</string>
     <string name="import_failed">นำเข้าไม่สำเร็จ: %1$s</string>
     <string name="unknown_error">ข้อผิดพลาดที่ไม่ทราบสาเหตุ</string>
-    <string name="no_listening_history">ไม่มีประวัติการฟัง</string>
-    <plurals name="listening_month_count">
-        <item quantity="other">ฟังมาแล้ว %1$d เดือน</item>
-    </plurals>
     <string name="no_local_albums">ยังไม่มีอะไรที่นี่เป็นของอัลบั้มหรือเพลย์ลิสต์ ดาวน์โหลดอัลบั้มหรือเพลย์ลิสต์ทั้งชุดแล้วจะปรากฏที่นี่</string>
     <string name="switch_account">สลับบัญชี</string>
     <string name="accounts">บัญชี</string>
-    <string name="profiles">โปรไฟล์</string>
     <string name="personal">ส่วนตัว</string>
     <string name="brand_account">บัญชีแบรนด์</string>
     <string name="add_account">เพิ่มบัญชี</string>
     <string name="manage_accounts">จัดการบัญชี</string>
-    <string name="current_account">บัญชีปัจจุบัน</string>
-    <string name="current_profile">โปรไฟล์ปัจจุบัน</string>
     <string name="selected_account">บัญชีที่เลือก</string>
     <string name="choose_profile">เลือกโปรไฟล์</string>
     <string name="use_this_profile">ใช้โปรไฟล์นี้</string>
@@ -409,16 +312,9 @@
 
     <string name="unsubscribe">Unsubscribe</string>
 
-    <string name="square_video_thumbnails">Square video thumbnails</string>
-    <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
-    <string name="prefer_music_only">Prefer music-only version</string>
-    <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
-    <string name="smart_version_alignment">จัดตำแหน่งเสียงอัจฉริยะ</string>
-    <string name="smart_version_alignment_subtitle">วิเคราะห์รูปคลื่นเสียงเพื่อหาจุดเล่นที่ตรงกันพอดี</string>
 
     <string name="translation_language">Translation language</string>
 
-    <string name="translation_language_description">The language the translate button turns lyrics into.</string>
 
     <string name="translation_language_app_default">App language</string>
 
@@ -444,7 +340,6 @@
 
     <string name="sort_date_added_oldest">Date added (oldest first)</string>
 
-    <string name="sort_date_added_toggle">Date added</string>
 
     <string name="sort_default">Default order</string>
     <string name="sort_track_number">Track number</string>
@@ -455,19 +350,11 @@
 
     <string name="vietnamese">Vietnamese</string>
 
-    <string name="miscellaneous_footer">When enabled, closing the app from the recent apps screen will also stop music playback.</string>
 
     <string name="loudness_normalization">ปรับระดับความดังให้เท่ากัน</string>
     <string name="loudness_normalization_subtitle">ปรับทุกแทร็กให้ดังเท่ากัน</string>
-    <string name="loudness_target">ความดังเป้าหมาย</string>
-    <string name="loudness_target_subtitle">เบาลงเหมาะกับหูฟัง ดังขึ้นเหมาะกับในรถหรือลำโพงโทรศัพท์</string>
-    <string name="loudness_target_value">%1$s LUFS</string>
-    <string name="pipeline_loudness">ความดัง</string>
-    <string name="loudness_measuring">กำลังวัด…</string>
 
-    <string name="lyrics_debug_logs">Lyrics debug logs</string>
 
-    <string name="lyrics_debug_logs_subtitle">Show live API queries and scraper activity in the lyrics panel</string>
 
     <string name="shelf_trending_community_playlists">Trending community playlists</string>
 
@@ -495,29 +382,17 @@
 
     <string name="shelf_for_you">For you</string>
 
-    <string name="shelf_energy_boosters">Energy boosters</string>
 
-    <string name="shelf_feel_good">Feel good</string>
 
-    <string name="shelf_commute">Commute</string>
 
-    <string name="shelf_workout">Workout</string>
 
-    <string name="shelf_focus">Focus</string>
 
-    <string name="shelf_relax">Relax</string>
 
-    <string name="shelf_sleep">Sleep</string>
 
-    <string name="shelf_party">Party</string>
 
-    <string name="shelf_romance">Romance</string>
 
-    <string name="shelf_sad">Sad</string>
 
-    <string name="shelf_100_on_repeat">100% on repeat</string>
 
-    <string name="shelf_new_albums_singles">New albums &amp; singles</string>
 
     <string name="shelf_hits_today">Hits today</string>
 
@@ -554,12 +429,6 @@
     <string name="clear_song_cache_title">ล้างแคชเพลงใช่ไหม</string>
     <string name="clear_song_cache_warning">เพลงในแคชทั้งหมดจะถูกลบและโฟลเดอร์เพลงในแคชจะว่างเปล่า เพลงจะสตรีมใหม่ในครั้งถัดไปที่เล่น</string>
     <string name="local_playlist_subtitle">%1$d เพลง · ในเครื่องนี้</string>
-    <string name="recent_album">อัลบั้มล่าสุด</string>
-    <string name="recent_ep">อีพีล่าสุด</string>
-    <string name="recent_single">ซิงเกิลล่าสุด</string>
-    <string name="spotify_empty_playlists">ไม่มีเพลย์ลิสต์ในบัญชีนี้</string>
-    <string name="spotify_track_unavailable">หาเพลงนั้นบน YouTube Music ไม่พบ</string>
-    <string name="app_icon">ไอคอนแอป</string>
     <string name="app_icon_default">ค่าเริ่มต้น</string>
     <string name="onboarding_connect_title">เชื่อมต่อบัญชี YouTube ของคุณ</string>
     <string name="onboarding_connect_body">นำคลัง เพลย์ลิสต์ และมิกซ์ของคุณมาด้วย</string>
@@ -574,8 +443,6 @@
     <string name="song_info_unavailable">ไม่มีข้อมูล</string>
     <string name="song_info_error">ไม่สามารถโหลดข้อมูลบางส่วนได้</string>
     <string name="song_info_retry">ลองอีกครั้ง</string>
-    <string name="no_audio_version">No audio version found for this video</string>
-    <string name="no_video_version">No video version found for this song</string>
     <string name="opened_file">ไฟล์ที่เปิด</string>
     <string name="folders">โฟลเดอร์</string>
     <string name="folder">โฟลเดอร์</string>
@@ -583,43 +450,25 @@
     <string name="offline_playlist_empty">เพลย์ลิสต์นี้ยังว่างอยู่ เพิ่มเพลงได้จากเมนูของเพลง</string>
     <string name="offline_liked_empty">เพลงที่คุณถูกใจในอุปกรณ์นี้จะแสดงที่นี่</string>
     <string name="saved_on_this_device">บันทึกไว้ในอุปกรณ์นี้</string>
-    <string name="find_your_mood">ค้นหาอารมณ์ของคุณ</string>
     <string name="remove_from_history">นำออกจากประวัติ</string>
     <string name="remove_from_history_failed">นำออกจากประวัติไม่ได้</string>
     <string name="find_a_playlist">ค้นหาเพลย์ลิสต์</string>
     <string name="no_playlists_match">ไม่มีเพลย์ลิสต์ที่ตรงกับ “%1$s”</string>
-    <plurals name="queue_removed_count">
-        <item quantity="other">นำออก %1$d เพลงแล้ว</item>
-    </plurals>
     <string name="queue_removed_song">นำ %1$s ออกแล้ว</string>
     <string name="queue_undo_action">เลิกทำ</string>
     <string name="queue_cleared">ล้างคิวแล้ว</string>
-    <string name="queue_selected_count">เลือก %1$d รายการ</string>
-    <string name="queue_playlist_added">เพิ่มแล้ว %1$d จาก %2$d เพลง</string>
-    <string name="queue_playlist_partial">%1$s (ใช้ไม่ได้ %2$d, มีอยู่แล้ว %3$d, ล้มเหลว %4$d)</string>
 
     <string name="lyrics">เนื้อเพลง</string>
     <string name="export_lyrics_video">ส่งออกวิดีโอเนื้อเพลง</string>
-    <string name="export_lyrics_video_action">ส่งออก MP4 9:16</string>
     <string name="lyrics_video_segment_label">คลิป 30 วินาที</string>
     <string name="lyrics_video_arabic_translation">รวมคำแปลภาษาอาหรับ</string>
     <string name="lyrics_video_translating">กำลังแปลเนื้อเพลงเป็นภาษาอาหรับ…</string>
     <string name="lyrics_video_translation_unavailable">คำแปลภาษาอาหรับยังไม่พร้อมใช้งาน</string>
-    <string name="lyrics_video_already_arabic">เนื้อเพลงนี้เป็นภาษาอาหรับอยู่แล้ว</string>
     <string name="lyrics_video_watermark">ลายน้ำ BMCHUSIC</string>
-    <string name="lyrics_video_include_audio">รวมเสียงเพลงที่ซิงก์แล้ว</string>
-    <string name="lyrics_video_resolution">ความละเอียด</string>
-    <string name="lyrics_video_fps">อัตราเฟรม</string>
-    <string name="lyrics_video_30fps">30 FPS</string>
-    <string name="lyrics_video_60fps">60 FPS</string>
-    <string name="lyrics_video_60fps_unsupported">อุปกรณ์นี้ไม่รองรับ 60 FPS</string>
     <string name="lyrics_video_rendering">กำลังสร้างวิดีโอเนื้อเพลง…</string>
-    <string name="lyrics_video_missing_lyrics">ไม่มีเนื้อเพลงสำหรับส่งออกวิดีโอ</string>
     <string name="lyrics_video_insufficient_storage">พื้นที่ว่างไม่พอ (ต้องการ %1$d MB เหลือเพียง %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">เสียงเพลงไม่พร้อมใช้งานแบบออฟไลน์หรือถูกบล็อก</string>
-    <string name="lyrics_video_export_cancelled">ยกเลิกการส่งออกวิดีโอแล้ว</string>
     <string name="lyrics_video_export_failed">ไม่สามารถส่งออกวิดีโอเนื้อเพลงได้</string>
-    <string name="lyrics_video_reexport">ส่งออกคลิปอื่น</string>
     <string name="save_to_device">บันทึกลงอุปกรณ์</string>
     <string name="crash_reports">รายงานข้อขัดข้อง</string>
     <string name="crash_reports_empty">ไม่มีรายงานข้อขัดข้องที่บันทึกไว้</string>
@@ -632,26 +481,16 @@
     <string name="crash_reports_count">%1$d รายการ</string>
     <string name="eco_mode">โหมด Eco และประหยัดแบตเตอรี่</string>
     <string name="eco_mode_subtitle">ลดความเบลอสูง แอนิเมชันขณะพัก และการโหลดล่วงหน้าเพื่อประหยัดแบตเตอรี่</string>
-    <string name="pocket_lock">ล็อกกันสัมผัส</string>
-    <string name="pocket_lock_subtitle">ปิดการสัมผัสหน้าจอขณะฟังเพลง</string>
-    <string name="lyrics_video_background">รูปแบบพื้นหลัง</string>
     <string name="lyrics_video_bg_cover">ปกอัลบั้ม</string>
     <string name="lyrics_video_bg_photo">รูปภาพกำหนดเอง</string>
-    <string name="lyrics_video_bg_video">วิดีโอกำหนดเอง</string>
-    <string name="lyrics_video_bg_color">สีทึบ</string>
-    <string name="lyrics_video_pick_photo">เลือกรูปภาพ</string>
-    <string name="lyrics_video_pick_video">เลือกวิดีโอ</string>
-    <string name="lyrics_video_change_media">เปลี่ยนสื่อ</string>
-    <string name="lyrics_video_blur">ความเบลอพื้นหลัง</string>
-    <string name="lyrics_video_dim">ความมืดพื้นหลัง</string>
-    <string name="lyrics_video_aspect_ratio">อัตราส่วนภาพ</string>
-    <string name="lyrics_video_ratio_portrait">9:16 สตอรี่</string>
-    <string name="lyrics_video_ratio_square">1:1 จัตุรัส</string>
-    <string name="lyrics_video_font_scale">ขนาดเนื้อเพลง</string>
     <string name="lyrics_video_media_load_failed">ไม่สามารถโหลดสื่อพื้นหลังที่เลือกได้</string>
-    <string name="lyrics_video_export_too_short">เพลงต้องมีความยาวอย่างน้อย 3 วินาทีเพื่อส่งออก</string>
-    <string name="lyrics_video_no_media_selected">เลือกรูปภาพหรือวิดีโอก่อน</string>
     <string name="privacy_private">ส่วนตัว</string>
     <string name="privacy_unlisted">ไม่เป็นสาธารณะ</string>
     <string name="privacy_public">สาธารณะ</string>
+    <string name="export_data_subtitle">การตั้งค่าของคุณในไฟล์เดียว</string>
+    <string name="import_data_subtitle">แทนที่การตั้งค่าบนอุปกรณ์นี้</string>
+    <string name="import_backup_warning">การตั้งค่าบนอุปกรณ์นี้จะถูกแทนที่ด้วยการตั้งค่าในไฟล์ ส่งออกไว้ก่อนหากต้องการเก็บไว้</string>
+    <string name="export_succeeded">ส่งออกการตั้งค่าแล้ว</string>
+    <string name="import_succeeded">นำเข้าการตั้งค่าแล้ว</string>
+    <string name="playlist_not_created">สร้างเพลย์ลิสต์ไม่สำเร็จ ลองอีกครั้ง</string>
 </resources>

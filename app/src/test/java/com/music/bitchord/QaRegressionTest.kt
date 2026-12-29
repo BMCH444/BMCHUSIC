@@ -1,6 +1,6 @@
 package com.music.bitchord
 
-import com.music.bitchord.data.stats.Backup
+import com.music.bitchord.data.Backup
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

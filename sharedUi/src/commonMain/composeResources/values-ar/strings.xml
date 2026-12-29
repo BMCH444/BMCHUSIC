@@ -22,8 +22,6 @@
     <string name="cast_casting">جارٍ البث</string>
     <string name="cast_connecting">جارٍ الاتصال…</string>
     <string name="cast_row_subtitle">مكبرات صوت Chromecast وGoogle Cast</string>
-    <string name="watch_output">الساعة</string>
-    <string name="watch_output_subtitle">التشغيل عبر مكبر صوت ساعتك أو سماعاتها</string>
     <string name="channel_count">%1$d قناة</string>
     <string name="choose_lyrics_provider">اختر مزود كلمات الأغاني</string>
     <string name="clear">مسح</string>

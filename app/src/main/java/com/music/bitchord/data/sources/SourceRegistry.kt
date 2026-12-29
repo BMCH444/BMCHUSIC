@@ -3,7 +3,6 @@ package com.music.bitchord.data.sources
 import android.content.Context
 import android.content.SharedPreferences
 import android.net.Uri
-import android.util.Log
 import com.music.bitchord.auth.EncryptedPrefs
 import com.music.bitchord.data.TrackLog
 import com.music.bitchord.data.settings.AppSettings
@@ -421,8 +420,7 @@ object SourceRegistry {
      * tracks, and nothing else holds the full catalogue — switching it off
      * doesn't even stop it being played, because a YouTube-queued track whose
      * substitutes all miss still falls back to it. A switch that cannot honour
-     * its own off position is worse than no switch, so it isn't offered one:
-     * see [SourcesScreen][com.music.bitchord.ui.screens.SourcesScreen].
+     * its own off position is worse than no switch, so it isn't offered one.
      */
     fun setEnabled(configId: String, enabled: Boolean) {
         if (!enabled && config(configId)?.kind == SourceKind.YOUTUBE) return

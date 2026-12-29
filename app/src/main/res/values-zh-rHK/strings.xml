@@ -59,14 +59,12 @@
     <string name="search_hint">藝人、歌曲、歌詞等</string>
     <string name="recent_search_edit">編輯“%1$s”</string>
     <string name="recent_search_remove">從最近搜尋中移除“%1$s”</string>
-    <string name="storage_required_save">需要儲存訪問許可權才能儲存歌曲</string>
     <string name="storage_required_read">需要儲存許可權才能讀取本地音訊檔案</string>
     <string name="sharing_coming_soon">分享功能即將推出</string>
     <string name="already_downloaded">已下載</string>
     <plurals name="downloading_song_count">
         <item quantity="other">正在下載 %1$d 首歌曲</item>
     </plurals>
-    <string name="source">來源</string>
     <string name="lossless_audio">無損音訊</string>
     <string name="prefer_lossless">優先使用無損</string>
     <string name="lossless_source_subtitle">直接從來源獲取 FLAC 和 ALAC</string>
@@ -75,15 +73,11 @@
     <string name="remove_source">移除此來源</string>
     <string name="test">測試</string>
     <string name="testing">測試中…</string>
-    <string name="connected">已連線</string>
-    <string name="account_integrations">賬號與整合</string>
     <string name="youtube_premium_audio">YouTube Premium 音訊</string>
     <string name="youtube_premium_audio_subtitle">我有 Premium：串流更高音質的約 256 kbps Opus，而非標準的 160 kbps</string>
     <string name="now_playing">正在播放</string>
     <string name="selected">已選擇</string>
     <string name="song_cache_cleared">歌曲快取已清除</string>
-    <string name="image_cache_cleared">圖片快取已清除</string>
-    <string name="no_equalizer">此裝置沒有系統均衡器</string>
     <string name="no_dolby_atmos">此裝置沒有杜比全景聲面板</string>
     <string name="dolby_atmos_open_failed">無法開啟杜比全景聲設定</string>
     <string name="update_available">有可用更新：v%1$s</string>
@@ -105,8 +99,6 @@
     <string name="personalized_recommendations">獲取個性化推薦</string>
     <string name="play_next">下一首播放</string>
     <string name="queue">播放佇列</string>
-    <string name="source_setup_required">點按以完成設定</string>
-    <string name="source_unreachable">目前無法訪問 · %1$s</string>
     <string name="checking">正在檢查…</string>
     <string name="failed">失敗</string>
     <string name="widget_square_label">正在播放 2×2</string>
@@ -125,11 +117,7 @@
     <string name="widget_pill_label">正在播放 4×1</string>
     <string name="widget_pill_description">單行顯示曲目，以及喜歡、隨機播放和播放控制元件。</string>
     <string name="widget_preview_pill">歌曲標題 - 藝人</string>
-    <string name="download_quality">下載質量</string>
     <string name="download_wifi_only">僅透過 Wi-Fi 下載</string>
-    <string name="spatial_audio">空間音訊</string>
-    <string name="spatial_audio_subtitle">拓寬立體聲音軌，帶來更沉浸的體驗</string>
-    <string name="spatial_audio_atmos_subtitle">此曲目已暫停 — Dolby Atmos 本身就是空間音訊</string>
     <string name="export_data">匯出資料</string>
     <string name="export_data_subtitle">將設定和收聽記錄匯出為一個 JSON 檔案</string>
     <string name="import_data">匯入資料</string>
@@ -165,86 +153,30 @@
     <string name="switch_to_grid_view">切換到網格檢視</string>
     <string name="switch_to_list_view">切換到列表檢視</string>
     <string name="audio_quality">音訊質量</string>
-    <string name="playback">播放</string>
     <string name="appearance">外觀</string>
     <string name="storage">儲存空間</string>
     <string name="your_data">備份與還原</string>
-    <string name="miscellaneous">其他</string>
     <string name="lossless_hq_audio">無損 / 高品質音訊</string>
     <string name="on_wifi">使用 Wi-Fi 時</string>
     <string name="on_mobile_data">使用移動資料時</string>
-    <string name="in_use">使用中</string>
-    <string name="blocking">正在阻止</string>
-    <string name="crossfade">交叉淡入淡出</string>
-    <string name="crossfade_subtitle">將一首曲目漸變過渡到下一首</string>
-    <string name="automix">Automix [測試版]</string>
     <string name="automix_overview">Automix 概覽</string>
-    <string name="skip_silence">跳過靜音</string>
-    <string name="skip_silence_subtitle">裁剪超過一秒的靜音間隙</string>
-    <string name="skip_silence_float_subtitle">32 位浮點輸出時不可用</string>
-    <string name="equalizer">均衡器</string>
-    <string name="equalizer_subtitle">裝置的系統面板</string>
-    <string name="show_nerd_stats">顯示技術統計資訊</string>
-    <string name="show_nerd_stats_subtitle">在播放器上顯示編解碼器、位元率和取樣率</string>
-    <string name="theme">主題</string>
-    <string name="reduce_animation">減少動畫</string>
-    <string name="reduce_animation_subtitle">讓主播放器的漸變保持靜止，而不是流動</string>
-    <string name="reduce_dynamic_blur">減少動態模糊</string>
-    <string name="reduce_dynamic_blur_subtitle">在整個應用中用純色填充替代磨砂玻璃效果</string>
-    <string name="disable_blend_effects">關閉混合效果</string>
-    <string name="disable_blend_effects_subtitle">播放器圖示、文字和深色選單以純白顯示，不再混入封面顏色</string>
     <string name="full_screen_cover_art">全屏封面</string>
     <string name="synced_lyrics">同步歌詞</string>
     <string name="synced_lyrics_subtitle">隨著演唱在播放器上高亮顯示歌詞</string>
-    <string name="lyrics_sources">歌詞來源</string>
     <string name="song_cache_limit">歌曲快取上限</string>
     <string name="clear_song_cache">清除歌曲快取</string>
-    <string name="clear_song_cache_subtitle">釋放已下載音訊佔用的空間</string>
-    <string name="clear_image_cache">清除圖片快取</string>
-    <string name="clear_image_cache_subtitle">釋放專輯封面佔用的空間</string>
-    <string name="play_next_on_swipe">滑動時下一首播放</string>
-    <string name="dont_repeat_songs">本次會話中不重複播放歌曲</string>
-    <string name="stop_music_on_close">從最近任務中關閉時停止音樂</string>
-    <string name="stop_music_on_close_subtitle">從最近任務中划走應用時停止播放</string>
-    <string name="hide_volume_bar">隱藏音量條</string>
-    <string name="hide_volume_bar_subtitle">從主播放器中移除音量滑塊</string>
-    <string name="hide_status_bar_in_player">在播放器中隱藏狀態列</string>
-    <string name="hide_status_bar_in_player_subtitle">主播放器開啟時隱藏時鐘、電量和通知圖示</string>
-    <string name="hide_song_status">隱藏歌曲狀態</string>
-    <string name="hide_song_status_subtitle">隱藏主播放器中的“播放自”或“播放者”文字</string>
     <string name="off">關閉</string>
     <string name="low">低</string>
     <string name="medium">中</string>
     <string name="high">高</string>
-    <string name="standard">標準</string>
     <string name="lossless">無損</string>
     <string name="system">跟隨系統</string>
     <string name="light">淺色</string>
     <string name="dark">深色</string>
     <string name="full_screen_cover_art_subtitle">讓封面延伸至播放器邊緣，而不是顯示為方形</string>
-    <string name="full_screen_detail_cover">全屏專輯/播放清單封面</string>
-    <string name="full_screen_detail_cover_subtitle">讓專輯和播放清單封面延伸至頁面邊緣，而不是顯示為方形</string>
-    <string name="dont_repeat_songs_subtitle">自動播放不會在本次會話中重複推薦已播放或已推薦過的歌曲</string>
-    <string name="download_quality_subtitle">無論何種網路連線，每首曲目均為%1$s</string>
-    <string name="filter_non_music_audio">過濾非音樂音訊</string>
-    <string name="filter_non_music_audio_subtitle">隱藏時長低於 30 秒的片段、WAV 檔案、語音備忘錄、錄音和系統提示音</string>
-    <string name="performance">效能</string>
-    <string name="high_performance_mode">高效能模式</string>
-    <string name="high_performance_subtitle">使用完整動畫和模糊效果，並請求更高的螢幕重新整理率</string>
-    <string name="high_performance_active">已請求 %1$d Hz。Android 可能會在需要時降低此數值。</string>
     <string name="beta">測試版</string>
-    <string name="refresh_rate">重新整理率</string>
-    <string name="high_performance_before_enabling">啟用前</string>
-    <string name="high_performance_battery_warning">請先將 BMCHUSIC 的電量使用設定為“不受限制”。更高的重新整理率會消耗更多電量、CPU 和 GPU 資源，並可能使裝置發熱。</string>
-    <string name="open_battery_settings">開啟電量設定</string>
-    <string name="enable_high_performance_title">要啟用高效能模式嗎？</string>
-    <string name="enable_high_performance_confirmation">僅當 BMCHUSIC 的電量使用設定為“不受限制”時才啟用。裝置發熱或電量不足時，Android 仍可能限制重新整理率。</string>
-    <string name="enable">啟用</string>
-    <string name="not_yet">暫不</string>
     <string name="add_to_queue">新增到播放佇列</string>
     <string name="after_this_song">在這首歌之後</string>
-    <string name="always_on">始終開啟</string>
-    <string name="audio_quality_connection">使用 %1$s 時</string>
     <string name="clear_name">清除名稱</string>
     <string name="copy_log">複製日誌</string>
     <string name="couldnt_find">找不到%1$s</string>
@@ -254,17 +186,14 @@
     <string name="dislike">不喜歡</string>
     <string name="done">完成</string>
     <string name="download">下載</string>
-    <string name="download_quality_dialog_subtitle">適用於儲存在此裝置上的檔案</string>
     <string name="downloaded">已下載</string>
     <string name="drag_to_reorder">拖動以重新排序</string>
-    <string name="enabled">已啟用</string>
     <string name="pause">暫停</string>
     <string name="shuffle_on">隨機播放已開啟</string>
     <string name="shuffle_off">隨機播放已關閉</string>
     <string name="mono">單聲道</string>
     <string name="stereo">立體聲</string>
     <string name="history">歷史記錄</string>
-    <string name="sources">來源</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">移動資料</string>
     <string name="couldnt_load_tracks">無法載入這些曲目</string>
@@ -329,7 +258,6 @@
     </plurals>
     <string name="like">喜歡</string>
     <string name="listening_history">收聽記錄</string>
-    <string name="lyrics_sources_order">系統會按此順序嘗試各個來源。拖動即可調整順序。除非優先使用逐字歌詞，否則會採用第一個找到歌詞的來源。</string>
     <string name="monthly_listeners">%1$s 位月度聽眾</string>
     <string name="no_playlists_yet">還沒有播放列表，使用上方的選項建立一個吧。</string>
     <string name="no_tracks_here">這裡沒有曲目</string>
@@ -340,10 +268,6 @@
     <string name="pause_after_song">這首歌結束後暫停</string>
     <string name="pause_countdown">還有 %1$s 播放將暫停</string>
     <string name="playlist_name">播放列表名稱</string>
-    <string name="prioritize_syllable_lyrics">優先使用逐字歌詞</string>
-    <string name="prioritize_syllable_lyrics_subtitle">即使已找到逐行同步的歌詞，也繼續搜尋逐字歌詞</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · 每首曲目 %2$s</string>
     <string name="queued">已加入佇列</string>
     <string name="remove">移除</string>
     <string name="remove_from_liked">從喜歡的音樂中移除</string>
@@ -353,7 +277,6 @@
     <string name="reorder_failed">無法儲存新的順序</string>
     <string name="playlist_reordered">已儲存播放列表順序</string>
     <string name="save_order">儲存</string>
-    <string name="reset_to_default">恢復預設設定</string>
     <string name="save_name">儲存名稱</string>
     <string name="saved_to_downloads">已儲存到 Downloads</string>
     <string name="saved_to_youtube_music_account">已儲存到你的 YouTube Music 賬號</string>
@@ -363,19 +286,6 @@
     <string name="sleep_timer">睡眠定時器</string>
     <string name="sleep_timer_custom">自訂</string>
     <string name="start_sleep_timer">開始計時</string>
-    <string name="sources_no_lossless">已啟用的來源均無法提供無損音訊。新增自定義模組即可播放可用的無損檔案，而無需轉碼。</string>
-    <string name="sources_order_footer">如果某個來源沒有該曲目或無法訪問，BMCHUSIC 會嘗試下一個來源。排在 YouTube 之前的來源如果返回更好的版本，可以替換其錄音。</string>
-    <string name="sources_order_header">來源，按此順序嘗試</string>
-    <string name="sources_quality_capped">此連線的設定低於高品質，因此串流會被轉碼以符合該限制，下載不受影響。</string>
-    <string name="jiosaavn_mismatch_warning">可能匹配到歌曲的錯誤版本。啟用風險自負。</string>
-    <string name="enable_jiosaavn">啟用 JioSaavn？</string>
-    <string name="enable_anyway">仍然啟用</string>
-    <string name="sources_subtitle">音訊的來源及使用順序</string>
-    <string name="source_matching">來源匹配</string>
-    <string name="upgrade_length_slack">曲目時長容差</string>
-    <string name="upgrade_length_slack_subtitle">替換音訊流允許的最大時長差</string>
-    <string name="upgrade_length_slack_footer">容差越大，接受的來源匹配越多；容差越小則越嚴格。預設為 5 秒。</string>
-    <string name="seconds_short">%1$d 秒</string>
     <string name="subscribers">%1$s 位訂閱者</string>
     <string name="turn_off_timer">關閉定時器</string>
     <string name="undo_dislike">撤銷不喜歡</string>
@@ -407,7 +317,6 @@
     <string name="sort_date_added">新增日期（最新優先）</string>
     <string name="sort_date_modified">修改日期（最新優先）</string>
     <string name="use_all_audio_folders">使用所有音訊資料夾</string>
-    <string name="use_all_audio_folders_subtitle">取消資料夾限制，掃描整個裝置上的音樂</string>
     <string name="album">專輯</string>
     <string name="artist">藝人</string>
     <string name="webdav_server_url">伺服器 URL</string>
@@ -428,23 +337,8 @@
     <string name="version_cut_fetching">獲取中</string>
     <string name="version_cut_measuring">分析中</string>
     <string name="version_cut_aligned">已對齊</string>
-    <string name="automix_enabled_subtitle">根據曲目本身自動把控每次過渡的時機與混合效果。如果手機發熱或播放卡頓，請將其關閉。</string>
-    <string name="automix_disabled_subtitle">自動把控過渡的時機與混合效果，無需手動調節。在效能較弱的裝置上效果可能有所不同。</string>
-    <string name="automix_models_downloading">正在下載 Automix（%1$d MB）… %2$d%%。完成前歌曲會使用一般淡入淡出。</string>
-    <string name="automix_model">Automix 模型</string>
-    <string name="automix_model_missing">尚未下載。開啟 Automix 時會自動下載，也可以現在下載。</string>
-    <string name="automix_model_download">下載 (%1$d MB)</string>
-    <string name="automix_model_ready">已下載，在此裝置上佔用 %1$d MB。</string>
-    <string name="automix_models_failed">無法下載模型。請檢查網路連線後重試。</string>
-    <string name="automix_model_delete_title">刪除 Automix 模型？</string>
-    <string name="automix_model_delete_warning">這將釋放 %1$d MB 並關閉 Automix。再次開啟 Automix 時會重新下載模型。</string>
     <string name="advanced_automix">高階自動混音</string>
     <string name="advanced_automix_subtitle">像 DJ 一樣混音：保持節拍同步，每次切換都踩在拍子上，並在不搭的歌曲之間直接切換。無需額外處理。</string>
-    <string name="no_lyrics_sources_enabled">無。將不會獲取歌詞。</string>
-    <string name="song_cache_large_subtitle">最多在磁碟上保留 %1$s 的已下載音訊，這可能會佔用較多可用空間。</string>
-    <string name="song_cache_limit_subtitle">將已下載的音訊保留在磁碟上，以便即時跳轉和重播</string>
-    <string name="swipe_plays_next">滑動歌曲後將其設為下一首播放</string>
-    <string name="swipe_adds_to_queue">關閉後，滑動會將歌曲新增到播放佇列末尾</string>
     <string name="import_backup_warning">這將用檔案中的內容替換此裝置上的設定和收聽記錄。如果想保留當前資料，請先將其匯出。</string>
     <string name="youtube_music_account">YouTube Music 賬號</string>
     <string name="tap_to_sign_in_google">點按以使用 Google 登入</string>
@@ -467,39 +361,9 @@
         <item quantity="other">%1$d 首曲目</item>
     </plurals>
 
-    <string name="account_profiles_help">Google 賬號可以擁有個人和品牌資料。每個資料都有自己的媒體庫、頂和歷史記錄。</string>
-
     <string name="accounts">賬號</string>
 
     <string name="add_account">新增賬號</string>
-
-    <string name="add_addon">新增外掛</string>
-
-    <string name="add_addon_detail">將 BMCHUSIC 指向你自建或獲取連結的外掛伺服器</string>
-
-    <string name="addon_url_description">貼上外掛網址 — 根目錄或 manifest.json 均可。BMCHUSIC 會讀取其搜尋和流式播放內容，並透過標準 HTTP 請求曲目。</string>
-
-    <string name="automix_mode_balanced">均衡</string>
-
-    <string name="automix_mode_balanced_subtitle">2 個執行緒 · 推薦的平衡方案</string>
-
-    <string name="automix_mode_efficient">省電</string>
-
-    <string name="automix_mode_efficient_subtitle">1 個執行緒 · 發熱和耗電最低 · 分析耗時較長</string>
-
-    <string name="automix_mode_performance">高效能</string>
-
-    <string name="automix_mode_performance_subtitle">4 個執行緒 · 分析最快 · 發熱和耗電較高</string>
-
-    <string name="automix_performance">Automix 效能</string>
-
-    <string name="automix_performance_subtitle">設定後臺分析可使用的 CPU 上限</string>
-
-    <string name="automix_performance_warning">效能越高分析越快，但可能會更耗電並使裝置發熱。</string>
-
-    <string name="blur_unfocused_lyrics">虛化非焦點歌詞</string>
-
-    <string name="blur_unfocused_lyrics_subtitle">突出顯示當前歌詞行</string>
 
     <string name="brand_account">品牌賬號</string>
 
@@ -526,57 +390,18 @@
 
     <string name="current_profile">當前個人資料</string>
 
-    <string name="default_youtube_profile">YouTube Music 預設個人資料</string>
-
-    <string name="dolby_atmos">杜比全景聲 （Dolby Atmos）</string>
-
-    <string name="dolby_atmos_subtitle">如果歌曲有更沉浸的環繞聲版本，則優先播放。</string>
-
-    <string name="dolby_atmos_unavailable">此裝置不支援杜比全景聲，歌曲將以普通版本播放</string>
-
-    <string name="export_compatible_downloads">匯出相容的下載</string>
-    <string name="sync_downloaded_playlists">保持播放清單更新</string>
-    <string name="sync_downloaded_playlists_subtitle">每天檢查兩次，並下載已下載播放清單中新加入的歌曲</string>
-    <string name="download_liked_songs">下載喜歡的歌曲</string>
-    <string name="download_liked_songs_subtitle">下載你喜歡的音樂，以及之後你喜歡的每首歌曲</string>
-    <string name="playlist_sync_ask_title">%1$s 有新歌曲：%2$d</string>
-    <string name="playlist_sync_ask_text">輕觸即可下載</string>
-    <string name="playlist_sync_done_title">已新增至 %1$s：%2$d</string>
-    <string name="playlist_updates_channel">播放清單更新</string>
-
-    <string name="player_theme">播放器主題</string>
-    <string name="player_theme_default">預設</string>
-    <string name="player_theme_legacy">舊版</string>
-    <string name="player_theme_simple">簡潔</string>
-    <string name="player_theme_default_subtitle">封面的色彩向下延伸</string>
-    <string name="player_theme_simple_subtitle">在整個播放器背後顯示模糊的封面</string>
-
-    <string name="player_theme_legacy_subtitle">恢復 v1.5 中播放器背後的流動色塊效果</string>
-
-    <string name="liquid_glass">液態玻璃 （Liquid Glass）</string>
-
-    <string name="liquid_glass_subtitle">浮動導航欄上的折射玻璃效果。僅限 Android 12+；會佔用更多 GPU。</string>
-
-    <string name="liquid_glass_unavailable">需要 Android 12 或更高版本</string>
-
-    <string name="listen_as">以該身份收聽</string>
-
     <string name="lyrics_debug_logs">歌詞除錯日誌</string>
 
     <string name="lyrics_debug_logs_subtitle">在歌詞面板顯示實時 API 查詢與抓取動態</string>
 
     <string name="manage_accounts">管理賬號</string>
 
-    <string name="output_precision">輸出精度</string>
-
     <string name="personal">個人</string>
 
     <string name="playlist_action">播放列表</string>
 
-    <string name="prefer_usb_dac">首選 USB DAC</string>
     <string name="loudness_normalization">響度標準化</string>
     <string name="loudness_normalization_subtitle">將每首曲目調整到相同響度</string>
-    <string name="loudness_off_on_speaker">在手機揚聲器上停用</string>
     <string name="loudness_target">目標響度</string>
     <string name="loudness_target_subtitle">較低適合耳機；較高適合車載或手機揚聲器</string>
     <string name="loudness_target_value">%1$s LUFS</string>
@@ -685,12 +510,6 @@
 
     <string name="sort_songs">排序列</string>
 
-    <string name="source_already_added">已新增為 %1$s</string>
-
-    <string name="source_skipped_by_quality">未在 %1$s 上使用 · 音質已設為 %2$s</string>
-
-    <string name="source_unrecognised">BMCHUSIC 無法識別該連結</string>
-
     <string name="start_radio">開啟電臺</string>
 
     <string name="subscribe">訂閱</string>
@@ -745,101 +564,12 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">Search settings</string>
-
-    <string name="settings_search_empty">No settings match “%1$s”</string>
-
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
     <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">智慧音訊對齊</string>
     <string name="smart_version_alignment_subtitle">分析音訊波形，精確匹配對應的播放時刻</string>
-
-    <string name="equalizer_footer">Shapes the sound inside BMCHUSIC， before it reaches the system.</string>
-
-    <string name="equalizer_dynamic">Dynamic</string>
-
-    <string name="equalizer_manual">Manual</string>
-
-    <string name="equalizer_tone">Tone</string>
-
-    <string name="equalizer_tilt">Tilt</string>
-
-    <string name="equalizer_contour">Contour</string>
-
-    <string name="equalizer_broad">Broad</string>
-
-    <string name="equalizer_focused">Focused</string>
-
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one； down scoops the middle， up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
-
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one； down scoops the middle， up brings it forward. Focused works on narrower stretches， so it changes less around what it moves.</string>
-
-    <string name="equalizer_preset">Preset</string>
-
-    <string name="equalizer_bands">Bands</string>
-
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
-
-    <string name="equalizer_reset">Reset all bands</string>
-
-    <string name="equalizer_balance">Balance</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
-    <string name="equalizer_bitstream_title">當前未執行</string>
-    <string name="equalizer_bitstream_subtitle">此曲目未經解碼直接傳送到輸出</string>
-    <string name="equalizer_bitstream_footer">均衡器作用於解碼後的音訊。此曲目以位元流形式直通，由你的裝置解碼，因此這裡沒有可供處理的取樣。</string>
-
-    <string name="system_equalizer">System equalizer</string>
-
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-
-    <string name="system_equalizer_footer">Runs after BMCHUSIC\'s， on the whole audio session. Using both applies both.</string>
-
-    <string name="eq_preset_flat">Flat</string>
-
-    <string name="eq_preset_acoustic">Acoustic</string>
-
-    <string name="eq_preset_bass_boost">Bass boost</string>
-
-    <string name="eq_preset_bass_cut">Bass cut</string>
-
-    <string name="eq_preset_vocal">Vocal</string>
-
-    <string name="eq_preset_treble_boost">Treble boost</string>
-
-    <string name="eq_preset_treble_cut">Treble cut</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Spoken word</string>
-
-    <string name="eq_preset_electronic">Electronic</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Jazz</string>
-
-    <string name="eq_preset_classical">Classical</string>
-
-    <string name="eq_preset_small_speakers">Small speakers</string>
-
-    <string name="eq_preset_late_night">Late night</string>
-
-    <string name="eq_preset_custom">Custom</string>
 
     <string name="translation_language">Translation language</string>
 
@@ -923,28 +653,9 @@
         <item quantity="other">已新增到 %1$d 個播放列表</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">需要無損輸出 · 請使用支援無損的裝置</string>
-    <string name="source_needs_lossless_bt_codec">需要無損輸出 · 藍芽當前為 %1$s；請使用支援無損的裝置</string>
-    <string name="source_needs_lossless_bt_unknown">需要無損輸出 · 無法識別正在使用的藍芽編解碼器</string>
-    <string name="source_downloads_off">僅限線上播放</string>
-    <string name="lossless_output_permission">檢查藍芽編解碼器</string>
-    <string name="lossless_output_permission_detail">允許“附近的裝置”許可權，LDAC 或 LHDC 耳機即可解鎖僅限無損的外掛</string>
-    <string name="cached_songs">已快取的歌曲</string>
-    <string name="cached_songs_subtitle">歌曲快取中的 YouTube 和 JioSaavn 歌曲</string>
-    <string name="cached_songs_empty">還沒有已快取的歌曲。你從 YouTube 或 JioSaavn 播放的歌曲會顯示在這裡。</string>
-    <string name="cached_song_partial">部分</string>
-    <string name="remove_from_cache">從快取中移除</string>
-    <string name="cached_song_remove">移除</string>
-    <string name="removed_from_cache">已從歌曲快取中移除</string>
-    <string name="show_cache_folder">顯示已快取歌曲資料夾</string>
-    <string name="show_cache_folder_subtitle">在資料庫中新增一個資料夾，列出歌曲快取中儲存的 YouTube 和 JioSaavn 歌曲</string>
-    <string name="song_cache_unlimited">無限制</string>
-    <string name="song_cache_unlimited_subtitle">無上限。快取的音訊會一直增長，直到儲存空間用完。</string>
     <string name="clear_song_cache_title">清除歌曲快取？</string>
     <string name="clear_song_cache_warning">所有已快取的歌曲都將被刪除，已快取歌曲資料夾也會被清空。下次播放時會重新線上播放。</string>
     <string name="local_playlist_subtitle">%1$d 首歌曲 · 本裝置上</string>
-    <string name="lossless_output_permission_denied">附近裝置許可權未開啟</string>
-    <string name="lossless_output_permission_denied_detail">點按以開啟設定並允許「附近裝置」——沒有它就無法讀取你的藍芽編解碼器</string>
     <string name="recent_album">最近的專輯</string>
     <string name="recent_ep">最近的 EP</string>
     <string name="recent_single">最近的單曲</string>
@@ -961,13 +672,8 @@
     <string name="saved_on_this_device">已儲存在這部裝置上</string>
     <string name="search_source_addons">外掛</string>
     <string name="search_addons_none">尚未啟用任何外掛。請在「設定 → 來源」中新增。</string>
-    <string name="direct_source_stream">直接從來源串流</string>
     <string name="app_icon">應用程式圖示</string>
     <string name="app_icon_default">預設</string>
-    <string name="progressive_blur">漸進模糊</string>
-    <string name="glass_performance">提升玻璃效能</string>
-    <string name="show_queue_history">顯示佇列記錄</string>
-    <string name="show_queue_history_subtitle">在佇列中「正在播放」上方顯示最多 25 首已播放的歌曲</string>
     <string name="remove_from_history">從歷史記錄中移除</string>
     <string name="remove_from_history_failed">無法從歷史記錄中移除</string>
     <string name="onboarding_connect_title">連結你的 YouTube 帳號</string>
@@ -984,53 +690,13 @@
     <string name="song_info_error">部分資訊無法載入。</string>
     <string name="song_info_retry">重試</string>
     <string name="find_your_mood">尋找你的心情</string>
-    <string name="font">字型</string>
-    <string name="font_default">預設</string>
-    <string name="font_legacy">舊版</string>
-    <string name="font_default_subtitle">SF Pro Display · Apple Music 字重</string>
-    <string name="font_legacy_subtitle">SF Pro Display · 原始粗字重</string>
-    <string name="font_footer">舊版會恢復應用程式在配合 Apple Music 之前使用的較粗、較緊湊的字型。</string>
-    <string name="bit_perfect_output">位元完美輸出</string>
-    <string name="bit_perfect_bypassed_footer">位元完美輸出已就緒，因此變灰的設定會被略過，也不會要求 Dolby Atmos 版本。中斷 DAC 連線或關閉此模式後，它們會恢復運作。</string>
-    <string name="bit_perfect_sheet_warning">將曲目原樣傳送到 DAC。均衡器、響度標準化、交叉淡入淡出、Automix、播放速度和 BMCHUSIC 的音量都會被略過。</string>
-    <string name="bit_perfect_mode_off_subtitle">音訊會經過 Android 的混音器和 BMCHUSIC 的音效。</string>
-    <string name="bit_perfect_mode_usb_android">USB DAC</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 會以每首曲目本身的取樣率和位元深度開啟 DAC，不進行混音或重新取樣。</string>
-    <string name="bit_perfect_requires_android_14">需要 Android 14 或以上版本</string>
-    <string name="bit_perfect_mode_dap_exclusive">內建 DAC（AAudio 獨佔）</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">適用於內建 DAC 的音樂播放器。以每首曲目本身的取樣率獨佔開啟耳機或線路輸出。並非所有裝置都允許獨佔模式。</string>
-    <string name="bit_perfect_requires_android_8_1">需要 Android 8.1 或以上版本</string>
-    <string name="bit_perfect_mode_usb_direct">USB DAC（直接驅動）</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC 可在任何 Android 版本上直接驅動 DAC，並在 DAC 上設定音量。需要 USB 權限。聲音可能比一般輸出大得多。</string>
-    <string name="dac_volume">DAC 音量</string>
-    <string name="dac_volume_subtitle">在 DAC 本身設定；音樂資料不會被縮放</string>
-    <string name="usb_allow_fixed_volume">允許沒有音量控制的 DAC</string>
-    <string name="usb_allow_fixed_volume_subtitle">否則這類 DAC 會透過一般輸出播放</string>
-    <string name="usb_allow_fixed_volume_confirm_title">以滿刻度播放？</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC 無法設定這類 DAC 的音量，因此會以滿刻度播放，只有 DAC 本身的旋鈕（如果有）才能控制響度。使用靈敏的耳機時，聲音可能大到危險。</string>
-    <string name="convert_for_limited_dac">為低規格 DAC 轉換</string>
-    <string name="convert_for_limited_dac_subtitle">將超出 DAC 上限的曲目轉換為其支援的最高格式。曲目可能需要更久才能開始播放，且相對原始音訊不再是位元完美。</string>
-    <string name="bit_perfect_confirm_title">開啟位元完美輸出？</string>
-    <string name="bit_perfect_confirm_message">DAC 會以滿刻度接收音樂，手機的音量鍵可能會失效。播放前請先調低 DAC 或擴大機的音量。</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d 位元</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d 位元 · DAC 上限，由此曲目的格式轉換而來</string>
-    <string name="bit_perfect_status_inexact">%1$s · 不精確：此音源不是無損 PCM</string>
-    <string name="bit_perfect_status_waiting">正在等待受支援輸出上的無損曲目</string>
-    <string name="bit_perfect_status_unavailable">此曲目無法使用（%1$s）</string>
     <string name="addon_blocked_title">無法播放這首歌</string>
     <string name="addon_blocked_quality">%1$s 下的音訊質量設為%2$s。來自 %3$s 的歌曲僅以無損播放——請在 設定 → 音訊質量 中變更後再播放。</string>
     <string name="download_addon_left_out_title">正在下載（不使用 %1$s）</string>
     <string name="download_addon_not_allowed">%1$s 不允許下載，因此你的歌曲將從其他來源儲存。</string>
     <string name="download_addon_needs_lossless_output">%1$s 僅在連接有線、USB 或 LDAC 等級耳機時提供音樂。在連接此類耳機前，下載會略過它，因此你的歌曲將從其他來源儲存。</string>
-    <string name="source_downloads_on">允許下載</string>
     <string name="find_a_playlist">尋找播放列表</string>
     <string name="no_playlists_match">沒有符合「%1$s」的播放列表</string>
-    <string name="hide_lyrics_preview">隱藏歌詞</string>
-    <string name="hide_lyrics_preview_subtitle">隱藏播放器上的歌詞行</string>
-    <string name="show_total_duration">顯示總時長</string>
-    <string name="show_total_duration_subtitle">顯示歌曲的完整長度，而非剩餘時間</string>
-    <string name="sleep_timer_fade_out">暫停前淡出</string>
-    <string name="sleep_timer_fade_out_subtitle">在最後 30 秒內逐漸降低音量</string>
     <plurals name="queue_removed_count">
         <item quantity="other">已移除 %1$d 首歌曲</item>
     </plurals>
@@ -1040,42 +706,8 @@
     <string name="queue_selected_count">已選擇 %1$d 項</string>
     <string name="queue_playlist_added">已新增 %1$d/%2$d 首歌曲</string>
     <string name="queue_playlist_partial">%1$s（%2$d 首不相容，%3$d 首已存在，%4$d 首失敗）</string>
-    <string name="automix_art_transition">封面轉場</string>
-    <string name="automix_art_transition_subtitle">AutoMix 期間在曲目之間平順轉換封面。</string>
-    <string name="automix_mini_art_transition">迷你播放器封面轉場</string>
-    <string name="automix_mini_art_transition_subtitle">AutoMix 期間在迷你播放器中顯示封面轉場。</string>
-    <string name="show_best_part">精彩片段按鈕</string>
-    <string name="show_best_part_subtitle">封面上的按鈕，可跳到歌曲中最常被重播的部分</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">強調色</string>
-    <string name="accent_default">單色</string>
-    <string name="accent_ruby">BMCHUSIC 寶石紅</string>
-    <string name="accent_crimson">緋紅</string>
-    <string name="accent_violet">紫羅蘭</string>
-    <string name="accent_ocean">深海藍</string>
-    <string name="accent_emerald">翡翠綠</string>
-    <string name="accent_amber">琥珀金</string>
-    <string name="animated_lyrics_backdrop">動態歌詞背景</string>
-    <string name="animated_lyrics_backdrop_subtitle">在全螢幕歌詞後方緩慢流動封面色彩</string>
     <string name="lyrics">歌詞</string>
-    <string name="lyrics_providers">歌詞來源</string>
-    <string name="preferred_lyrics_provider">偏好來源</string>
-    <string name="preferred_lyrics_provider_auto">自動（依優先順序）</string>
-    <string name="preferred_lyrics_provider_subtitle">每次搜尋時將一個來源固定於最前</string>
-    <string name="lyrics_word_synced_badge">逐字同步</string>
-    <string name="lyrics_line_synced_badge">逐行同步</string>
-    <string name="lyrics_plain_badge">純文字</string>
-    <string name="lyrics_provider_status_found">可用</string>
-    <string name="lyrics_provider_status_fetching">檢查中…</string>
-    <string name="lyrics_provider_status_not_found">找不到</string>
-    <string name="lyrics_provider_status_error">錯誤</string>
-    <string name="lyrics_move_up">上移</string>
-    <string name="lyrics_move_down">下移</string>
-    <string name="lyrics_providers_order_footer">將依優先順序嘗試已啟用的來源。若最上層來源無歌詞或失敗，BMCHUSIC 會自動改試下一個已啟用的來源。</string>
-    <string name="lyrics_providers_remembered_songs">個別歌曲已記住的選擇</string>
-    <string name="lyrics_providers_clear_remembered">清除</string>
-    <string name="reset_to_default_priorities">重設為預設優先順序</string>
     <string name="export_lyrics_video">匯出歌詞影片</string>
     <string name="export_lyrics_video_action">匯出 9:16 MP4</string>
     <string name="lyrics_video_segment_label">30 秒片段</string>
@@ -1099,7 +731,6 @@
     <string name="lyrics_video_reexport">匯出其他片段</string>
     <string name="save_to_device">儲存至裝置</string>
     <string name="crash_reports">當機報告</string>
-    <string name="crash_reports_subtitle">檢視應用程式意外停止時儲存的當機記錄</string>
     <string name="crash_reports_empty">沒有已儲存的當機報告</string>
     <string name="crash_reports_empty_subtitle">如果 BMCHUSIC 意外關閉，完整的技術報告將會顯示在這裡。</string>
     <string name="crash_reports_clear">全部清除</string>
@@ -1110,11 +741,7 @@
     <string name="crash_reports_count">%1$d 份報告</string>
     <string name="eco_mode">節能與省電模式</string>
     <string name="eco_mode_subtitle">減少動態模糊、待機動畫與背景預載，以節省電量並避免手機發熱</string>
-    <string name="eco_auto_follow_system">跟隨 Android 省電模式</string>
-    <string name="eco_auto_follow_system_subtitle">在系統省電模式開啟時自動啟用節能最佳化</string>
-    <string name="eco_mode_active_badge">使用中</string>
     <string name="audio_effects">音效與速度</string>
-    <string name="audio_effects_subtitle">播放速度、音調、殘響與 A–B 區段循環</string>
     <string name="audio_effects_reset">重設</string>
     <string name="audio_effect_preset">快速預設</string>
     <string name="preset_normal">標準</string>
@@ -1134,17 +761,6 @@
     <string name="ab_loop_need_b">起點 A 為 %1$s — 點擊設定 B 點以開始循環。</string>
     <string name="ab_loop_active_range">循環區段 %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">USB 位元完美輸出啟用時將略過殘響效果。</string>
-    <string name="show_direct_queue_controls">在播放器顯示隨機與重複按鈕</string>
-    <string name="show_direct_queue_controls_subtitle">直接在播放控制按鈕兩側顯示隨機播放與重複播放按鈕</string>
-    <string name="lyrics_font_size">歌詞文字大小</string>
-    <string name="lyrics_font_small">小</string>
-    <string name="lyrics_font_default">預設</string>
-    <string name="lyrics_font_large">大</string>
-    <string name="lyrics_font_extra_large">特大</string>
-    <string name="lyrics_alignment">歌詞對齊</string>
-    <string name="lyrics_alignment_auto">自動</string>
-    <string name="lyrics_alignment_center">置中</string>
-    <string name="lyrics_providers_remembered_count">已記住 %1$d 首</string>
     <string name="pocket_lock">防誤觸鎖定</string>
     <string name="pocket_lock_subtitle">聆聽時停用螢幕觸控以防止誤觸</string>
     <string name="lyrics_video_background">背景樣式</string>

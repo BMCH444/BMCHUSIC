@@ -28,15 +28,11 @@ import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.ErrorOutline
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Folder
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,8 +57,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.music.bitchord.ui.components.PillSegmentedControl
 import com.music.bitchord.R
 import com.music.bitchord.data.LocalGroup
 import com.music.bitchord.data.LocalGroups
@@ -75,7 +71,6 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.playingRowMatcher
 import com.music.bitchord.data.settings.LibraryViewType
 import com.music.bitchord.data.settings.LocalMusicSort
-import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.DownloadedCollection
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.ui.components.CoverPlaceholder
@@ -92,9 +87,8 @@ import com.music.bitchord.ui.icons.BitChordIcons
 import com.music.bitchord.ui.theme.ArtworkPalette
 
 /**
- * What a device folder — Downloads, Local Music, the song cache, a file
- * server — adds to the release page it is drawn on. See `folder` on
- * [DetailScreen].
+ * What a device folder — Downloads or Local Music — adds to the release page
+ * it is drawn on. See `folder` on [DetailScreen].
  *
  * A folder *is* a release page now: a cover (the placeholder, since a folder
  * has none), its name, Play and Shuffle, then its tracks — the same page an
@@ -126,14 +120,6 @@ class LocalFolder(
     /** An album or artist held — its menu, with the rows it covers in hand. */
     val onGroupLongPress: (LocalGroup) -> Unit,
     val onDelete: ((List<Song>) -> Unit)? = null,
-    /**
-     * Cached songs only: saves tracks to Downloads straight from the song
-     * cache. Set, it puts a download button on every row, Download all in the
-     * header, and Download on the selection.
-     */
-    val onDownload: ((List<Song>) -> Unit)? = null,
-    /** Cached songs only: takes the selection out of the song cache. */
-    val onRemoveFromCache: ((List<Song>) -> Unit)? = null,
     /** Which ways of looking at the tracks this folder offers, in order. */
     val tabs: List<LocalFolderTab> = LocalFolderTab.BASIC,
     /**
@@ -267,7 +253,7 @@ internal fun LazyListScope.localFolderItems(
 ) {
     val tabs = folder.tabs
     item(key = "folder-tabs") {
-        SegmentedControl(
+        PillSegmentedControl(
             options = tabs.map { it.label() },
             selectedIndex = tabs.indexOf(state.tab).coerceAtLeast(0),
             onSelect = { state.tab = tabs[it] },
@@ -355,9 +341,6 @@ internal fun LazyListScope.localFolderItems(
                     onLongPress = { songHold(song) },
                     onMore = { onSongLongPress(song) },
                     onSwipeToQueue = { onSongSwipe(song) },
-                    trailing = folder.onDownload?.let { download ->
-                        { RowDownloadButton(song, palette) { download(listOf(song)) } }
-                    },
                 )
                 if (index < songs.lastIndex) FolderDivider(palette)
             }
@@ -828,24 +811,6 @@ internal fun LocalFolderSelectionBar(
             color = if (dark) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.weight(1f),
         )
-        folder.onDownload?.let { download ->
-            SelectionAction(
-                icon = Icons.Rounded.Download,
-                label = stringResource(R.string.download),
-                color = MaterialTheme.colorScheme.primary,
-                enabled = count > 0,
-                onClick = { download(chosen()) },
-            )
-        }
-        folder.onRemoveFromCache?.let { remove ->
-            SelectionAction(
-                icon = Icons.Rounded.Delete,
-                label = stringResource(R.string.cached_song_remove),
-                color = DESTRUCTIVE,
-                enabled = count > 0,
-                onClick = { remove(chosen()) },
-            )
-        }
         folder.onDelete?.let { delete ->
             SelectionAction(
                 icon = Icons.Rounded.Delete,
@@ -856,68 +821,6 @@ internal fun LocalFolderSelectionBar(
             )
         }
         TextButton(onClick = state::clear) { Text(stringResource(R.string.cancel)) }
-    }
-}
-
-/**
- * A Cached songs row's own download button, showing where that track's download
- * stands: tap to save it, a ring while it is queued or saving (tap again to
- * call it off), a tick once it is in Downloads, and a retry after a failure.
- *
- * Read straight from [Downloads] where it is drawn, as the song menu's download
- * row does, so it moves as the download does without the page reloading.
- */
-@Composable
-private fun RowDownloadButton(song: Song, palette: ArtworkPalette, onDownload: () -> Unit) {
-    val active by Downloads.active.collectAsStateWithLifecycle()
-    val saved by Downloads.saved.collectAsStateWithLifecycle()
-    val state = active[song.videoId]
-    val done = state == null && song.videoId in saved
-    Box(
-        modifier = Modifier
-            .size(36.dp)
-            .clip(CircleShape)
-            .clickable(enabled = !done) {
-                when (state) {
-                    is DownloadState.Queued, is DownloadState.Running -> Downloads.cancel(song.videoId)
-                    else -> onDownload()
-                }
-            },
-        contentAlignment = Alignment.Center,
-    ) {
-        when (state) {
-            is DownloadState.Queued -> CircularProgressIndicator(
-                modifier = Modifier.size(18.dp),
-                strokeWidth = 2.dp,
-                color = palette.accent,
-            )
-            is DownloadState.Running -> if (state.fraction > 0f) {
-                CircularProgressIndicator(
-                    progress = { state.fraction },
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = palette.accent,
-                )
-            } else {
-                CircularProgressIndicator(
-                    modifier = Modifier.size(18.dp),
-                    strokeWidth = 2.dp,
-                    color = palette.accent,
-                )
-            }
-            is DownloadState.Failed -> Icon(
-                Icons.Rounded.ErrorOutline,
-                contentDescription = stringResource(R.string.retry),
-                tint = MaterialTheme.colorScheme.error,
-                modifier = Modifier.size(20.dp),
-            )
-            null -> Icon(
-                if (done) Icons.Rounded.DownloadDone else Icons.Rounded.Download,
-                contentDescription = stringResource(if (done) R.string.downloaded else R.string.download),
-                tint = if (done) palette.accent else palette.onBackgroundVariant,
-                modifier = Modifier.size(20.dp),
-            )
-        }
     }
 }
 

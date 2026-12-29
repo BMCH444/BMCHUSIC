@@ -40,7 +40,6 @@ import com.music.bitchord.data.settings.SearchHistory
 import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.data.stats.ListeningStats
 import com.music.bitchord.download.Downloads
-import com.music.bitchord.download.PlaylistSync
 import androidx.work.Configuration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -56,7 +55,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         if (!BuildConfig.DEBUG) System.setProperty("slf4j.internal.verbosity", "ERROR")
     }
 
-    /** Asked for on first use rather than at launch; see [PlaylistSync.init]. */
+    /** Asked for on first use rather than at launch: only an unfinished download needs it. */
     override val workManagerConfiguration: Configuration
         get() = Configuration.Builder().build()
 
@@ -95,9 +94,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // Compose re-votes the window's frame rate from dispatchDraw on every
         // frame (API 35+), and Samsung's View logs each vote together with a
         // stack walk of its caller: measured on an S22, 8,000 lines in two
-        // minutes, two stack traces built on the main thread per frame. The app
-        // asks for its refresh rate itself (MainActivity.applyPerformanceMode),
-        // so those votes buy nothing — and they kept resetting that request.
+        // minutes, two stack traces built on the main thread per frame.
         ComposeUiFlags.isAdaptiveRefreshRateEnabled = false
         // The per-app language picker, which YouTube Music's `hl` follows.
         // Full tag (zh-Hant / zh-Hans preserved); Innertube maps to hl/gl.
@@ -157,17 +154,15 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // by [Song.toMediaItem], so it has to be open before the restart
         // snapshot below is turned back into queue items.
         OriginalVersion.init(this)
-        // What's already saved to Downloads, and the playlist sync that reads
-        // it. Both parsed on their own thread: [Downloads.init] decodes three
+        // What's already saved to Downloads, parsed on its own thread:
+        // [Downloads.init] decodes three
         // JSON blobs whose size follows the size of someone's download library,
         // and doing that between process start and the first frame is a cost
         // that only grows with use.
         //
-        // Started here rather than in [backgroundInit] because PlaylistSync
-        // reads a setting as well as the record, so it has to follow
-        // [AppSettings.init] above; joined below, so everything after startup —
-        // including the orphan reclamation, which treats the record as its list
-        // of live files — still sees a fully loaded one.
+        // Joined below, so everything after startup — including the orphan
+        // reclamation, which treats the record as its list of live files —
+        // sees a fully loaded one.
         val recordInit = thread(name = "startup-records") {
             Downloads.init(this)
         }
@@ -194,11 +189,6 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             }
         }
         recordInit.join()
-        // Deliberately still on the main thread: init registers a lifecycle
-        // observer, and Android refuses addObserver off it. The join above is
-        // what lets it read a record that is already loaded rather than racing
-        // the decode.
-        PlaylistSync.init(this)
         // Live presence telemetry to upstream BitChord server stays disabled in BMCHUSIC.
         backgroundInit.join()
         // Offline packages no record points at are reclaimed away from the

@@ -66,7 +66,6 @@ import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.download.DownloadState
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.playback.SleepTimer
-import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.thumbnailBorder
 import com.music.bitchord.ui.theme.ArtworkPalette
 import kotlinx.coroutines.delay
@@ -119,7 +118,6 @@ fun SongActionsMenu(
      * Takes this track out of the song cache. Null hides the row — the caller
      * passes one only while the cache actually holds some of it.
      */
-    onRemoveFromCache: (() -> Unit)? = null,
     /**
      * Removes this track from the account's listening history. Null hides the
      * row — the History screen passes one only when the menu is opened there.
@@ -304,14 +302,6 @@ fun SongActionsMenu(
             )
         }
         DownloadRow(song, palette, isOffline, onDownload)
-        onRemoveFromCache?.let {
-            ActionRow(
-                icon = SfIcons.Trash,
-                label = stringResource(R.string.remove_from_cache),
-                accent = palette.accent,
-                onClick = it,
-            )
-        }
         onRemoveFromHistory?.let {
             ActionRow(
                 icon = SfIcons.History,
@@ -615,15 +605,6 @@ private fun SleepTimerPicker(palette: ArtworkPalette, onBack: () -> Unit) {
             selected = custom != null,
             accent = palette.accent,
         ) { pickingCustom = true }
-
-        HorizontalDivider(thickness = 0.5.dp, color = palette.divider)
-        val fadeOut by AppSettings.sleepTimerFadeOut.collectAsStateWithLifecycle()
-        IosMenuRow(
-            label = stringResource(R.string.sleep_timer_fade_out),
-            icon = if (fadeOut) SfIcons.Check else null,
-            onClick = { AppSettings.setSleepTimerFadeOut(!fadeOut) },
-            iconTint = palette.accent,
-        )
 
         if (chosen != null || afterTrack) {
             ActionRow(SfIcons.Close, stringResource(R.string.turn_off_timer), accent = palette.accent) {

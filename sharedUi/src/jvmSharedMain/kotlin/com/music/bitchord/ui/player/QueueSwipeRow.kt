@@ -43,9 +43,7 @@ import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.sharedui.resources.*
-import com.music.bitchord.ui.AppUi
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import kotlinx.coroutines.CancellationException
@@ -95,9 +93,8 @@ internal fun QueueSwipeRow(
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
     // The swipes, offered to TalkBack and Switch Access as actions: with the
     // row's remove button gone, a swipe was the only way to take a song out.
-    val swipeToPlayNext by AppUi.host.swipeToPlayNext.collectAsStateWithLifecycle()
     val removeLabel = stringResource(Res.string.remove_from_queue)
-    val queueLabel = stringResource(if (swipeToPlayNext) Res.string.play_next else Res.string.add_to_queue)
+    val queueLabel = stringResource(Res.string.add_to_queue)
     fun accessibilityAction(label: String, action: QueueSwipeAction) = CustomAccessibilityAction(label) {
         val target = currentTrack
         if (!currentEnabled || !currentCanCommit(target, action)) return@CustomAccessibilityAction false

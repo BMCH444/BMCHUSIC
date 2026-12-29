@@ -62,7 +62,6 @@
     <string name="search_hint">कलाकार, गाने, लिरिक्स और बहुत कुछ</string>
     <string name="recent_search_edit">“%1$s” संपादित करें</string>
     <string name="recent_search_remove">हाल की खोजों से “%1$s” हटाएं</string>
-    <string name="storage_required_save">गाने सेव करने के लिए स्टोरेज एक्सेस ज़रूरी है</string>
     <string name="storage_required_read">लोकल ऑडियो फ़ाइलें पढ़ने के लिए स्टोरेज अनुमति ज़रूरी है</string>
     <string name="sharing_coming_soon">शेयरिंग जल्द आ रही है</string>
     <string name="already_downloaded">पहले से डाउनलोड है</string>
@@ -70,7 +69,6 @@
         <item quantity="one">%1$d गाना डाउनलोड हो रहा है</item>
         <item quantity="other">%1$d गाने डाउनलोड हो रहे हैं</item>
     </plurals>
-    <string name="source">स्रोत</string>
     <string name="lossless_audio">लॉसलेस ऑडियो</string>
     <string name="prefer_lossless">लॉसलेस को प्राथमिकता दें</string>
     <string name="lossless_source_subtitle">सीधे स्रोत से FLAC और ALAC</string>
@@ -79,15 +77,11 @@
     <string name="remove_source">यह स्रोत हटाएं</string>
     <string name="test">जांचें</string>
     <string name="testing">जांच हो रही है…</string>
-    <string name="connected">कनेक्टेड</string>
-    <string name="account_integrations">खाता और एकीकरण</string>
     <string name="youtube_premium_audio">YouTube Premium ऑडियो</string>
     <string name="youtube_premium_audio_subtitle">मेरे पास Premium है: सामान्य 160 kbps के बजाय उच्च गुणवत्ता वाला ~256 kbps Opus स्ट्रीम करें</string>
     <string name="now_playing">अभी चल रहा है</string>
     <string name="selected">चयनित</string>
     <string name="song_cache_cleared">गाना कैश साफ़ किया गया</string>
-    <string name="image_cache_cleared">इमेज कैश साफ़ किया गया</string>
-    <string name="no_equalizer">इस डिवाइस पर कोई सिस्टम इक्वलाइज़र नहीं है</string>
     <string name="no_dolby_atmos">इस डिवाइस पर कोई Dolby Atmos पैनल नहीं है</string>
     <string name="dolby_atmos_open_failed">Dolby Atmos सेटिंग्स नहीं खोली जा सकीं</string>
     <string name="update_available">अपडेट उपलब्ध है: v%1$s</string>
@@ -109,8 +103,6 @@
     <string name="personalized_recommendations">अपने लिए पर्सनलाइज़्ड सुझाव पाएं</string>
     <string name="play_next">आगे चलाएं</string>
     <string name="queue">कतार</string>
-    <string name="source_setup_required">सेटअप पूरा करने के लिए टैप करें</string>
-    <string name="source_unreachable">अभी पहुंचा नहीं जा सकता · %1$s</string>
     <string name="checking">जांच हो रही है…</string>
     <string name="failed">विफल</string>
     <string name="widget_square_label">अभी चल रहा है 2×2</string>
@@ -129,11 +121,7 @@
     <string name="widget_pill_label">अभी चल रहा है 4×1</string>
     <string name="widget_pill_description">ट्रैक के साथ लाइक, शफ़ल और प्लेबैक नियंत्रण, एक ही पंक्ति में।</string>
     <string name="widget_preview_pill">गाने का शीर्षक - कलाकार</string>
-    <string name="download_quality">डाउनलोड क्वालिटी</string>
     <string name="download_wifi_only">केवल Wi-Fi पर डाउनलोड करें</string>
-    <string name="spatial_audio">स्पेशियल ऑडियो</string>
-    <string name="spatial_audio_subtitle">ज़्यादा इमर्सिव अनुभव के लिए स्टीरियो ट्रैक को चौड़ा करता है</string>
-    <string name="spatial_audio_atmos_subtitle">इस ट्रैक के लिए रुका हुआ — Dolby Atmos पहले से ही स्पेशियल है</string>
     <string name="export_data">डेटा एक्सपोर्ट करें</string>
     <string name="export_data_subtitle">सेटिंग्स और सुनने का इतिहास, एक JSON फ़ाइल के रूप में</string>
     <string name="import_data">डेटा इंपोर्ट करें</string>
@@ -169,86 +157,30 @@
     <string name="switch_to_grid_view">ग्रिड व्यू पर स्विच करें</string>
     <string name="switch_to_list_view">लिस्ट व्यू पर स्विच करें</string>
     <string name="audio_quality">ऑडियो क्वालिटी</string>
-    <string name="playback">प्लेबैक</string>
     <string name="appearance">दिखावट</string>
     <string name="storage">स्टोरेज</string>
     <string name="your_data">बैकअप और रीस्टोर</string>
-    <string name="miscellaneous">विविध</string>
     <string name="lossless_hq_audio">लॉसलेस / HQ ऑडियो</string>
     <string name="on_wifi">Wi-Fi पर</string>
     <string name="on_mobile_data">मोबाइल डेटा पर</string>
-    <string name="in_use">उपयोग में</string>
-    <string name="blocking">रोक रहा है</string>
-    <string name="crossfade">क्रॉसफ़ेड</string>
-    <string name="crossfade_subtitle">एक ट्रैक को अगले में मिलाता है</string>
-    <string name="automix">ऑटोमिक्स [BETA]</string>
     <string name="automix_overview">ऑटोमिक्स का अवलोकन</string>
-    <string name="skip_silence">खामोशी छोड़ें</string>
-    <string name="skip_silence_subtitle">एक सेकंड से लंबे गैप को काटता है</string>
-    <string name="skip_silence_float_subtitle">32-बिट फ़्लोट आउटपुट पर उपलब्ध नहीं</string>
-    <string name="equalizer">इक्वलाइज़र</string>
-    <string name="equalizer_subtitle">आपके डिवाइस का सिस्टम पैनल</string>
-    <string name="show_nerd_stats">टेक्निकल आंकड़े दिखाएं</string>
-    <string name="show_nerd_stats_subtitle">प्लेयर पर कोडेक, बिटरेट और सैंपल रेट</string>
-    <string name="theme">थीम</string>
-    <string name="reduce_animation">एनिमेशन कम करें</string>
-    <string name="reduce_animation_subtitle">मुख्य प्लेयर के ग्रेडिएंट को बहने के बजाय स्थिर रखता है</string>
-    <string name="reduce_dynamic_blur">डायनामिक ब्लर कम करें</string>
-    <string name="reduce_dynamic_blur_subtitle">पूरे ऐप में फ्रॉस्टेड ग्लास की जगह ठोस रंग लगाता है</string>
-    <string name="disable_blend_effects">ब्लेंड इफ़ेक्ट बंद करें</string>
-    <string name="disable_blend_effects_subtitle">प्लेयर आइकन, टेक्स्ट और डार्क मेनू को आर्टवर्क के रंग में रंगने के बजाय सादे सफ़ेद में दिखाता है</string>
     <string name="full_screen_cover_art">फ़ुल-स्क्रीन कवर आर्ट</string>
     <string name="synced_lyrics">सिंक किए गए लिरिक्स</string>
     <string name="synced_lyrics_subtitle">गाए जाने के साथ प्लेयर पर शब्दों को हाइलाइट करता है</string>
-    <string name="lyrics_sources">लिरिक्स के स्रोत</string>
     <string name="song_cache_limit">गाना कैश सीमा</string>
     <string name="clear_song_cache">गाना कैश साफ़ करें</string>
-    <string name="clear_song_cache_subtitle">डाउनलोड किए गए ऑडियो द्वारा इस्तेमाल की गई जगह खाली करता है</string>
-    <string name="clear_image_cache">इमेज कैश साफ़ करें</string>
-    <string name="clear_image_cache_subtitle">एल्बम आर्ट द्वारा इस्तेमाल की गई जगह खाली करता है</string>
-    <string name="play_next_on_swipe">स्वाइप करने पर आगे चलाएं</string>
-    <string name="dont_repeat_songs">मौजूदा सेशन में गाने न दोहराएं</string>
-    <string name="stop_music_on_close">हाल के ऐप्स से बंद करने पर संगीत रोकें</string>
-    <string name="stop_music_on_close_subtitle">ऐप को हाल के ऐप्स से हटाने पर प्लेबैक रोक देता है</string>
-    <string name="hide_volume_bar">वॉल्यूम बार छिपाएं</string>
-    <string name="hide_volume_bar_subtitle">मुख्य प्लेयर से वॉल्यूम स्लाइडर हटा देता है</string>
-    <string name="hide_status_bar_in_player">प्लेयर में स्टेटस बार छिपाएं</string>
-    <string name="hide_status_bar_in_player_subtitle">मुख्य प्लेयर खुला रहने पर घड़ी, बैटरी और नोटिफ़िकेशन आइकन छिपा देता है</string>
-    <string name="hide_song_status">गाने का स्टेटस छिपाएँ</string>
-    <string name="hide_song_status_subtitle">मुख्य प्लेयर में “यहाँ से चल रहा है” या “इन्होंने चलाया” टेक्स्ट छिपाता है</string>
     <string name="off">बंद</string>
     <string name="low">कम</string>
     <string name="medium">मध्यम</string>
     <string name="high">ज़्यादा</string>
-    <string name="standard">मानक</string>
     <string name="lossless">लॉसलेस</string>
     <string name="system">सिस्टम</string>
     <string name="light">लाइट</string>
     <string name="dark">डार्क</string>
     <string name="full_screen_cover_art_subtitle">चौकोर स्लीव के बजाय कवर को प्लेयर के किनारों तक ले जाता है</string>
-    <string name="full_screen_detail_cover">फ़ुल-स्क्रीन एल्बम/प्लेलिस्ट कवर</string>
-    <string name="full_screen_detail_cover_subtitle">एल्बम और प्लेलिस्ट कवर को फ़्रेम के बजाय पेज के किनारों तक ले जाता है</string>
-    <string name="dont_repeat_songs_subtitle">ऑटोप्ले इस सेशन में पहले से चलाया या सुझाया गया गाना दोबारा सुझाव नहीं देगा</string>
-    <string name="download_quality_subtitle">%1$s प्रति ट्रैक, कनेक्शन चाहे जो भी हो</string>
-    <string name="filter_non_music_audio">गैर-संगीत ऑडियो फ़िल्टर करें</string>
-    <string name="filter_non_music_audio_subtitle">30 सेकंड से छोटे क्लिप, WAV फ़ाइलें, वॉइस नोट्स, रिकॉर्डिंग और सिस्टम साउंड छिपाता है</string>
-    <string name="performance">परफ़ॉर्मेंस</string>
-    <string name="high_performance_mode">हाई परफ़ॉर्मेंस मोड</string>
-    <string name="high_performance_subtitle">पूरे एनिमेशन और ब्लर का उपयोग करता है, और डिस्प्ले का ज़्यादा रिफ़्रेश रेट मांगता है</string>
-    <string name="high_performance_active">%1$d Hz का अनुरोध किया गया। ज़रूरत पड़ने पर Android इसे कम कर सकता है।</string>
     <string name="beta">बीटा</string>
-    <string name="refresh_rate">रिफ़्रेश रेट</string>
-    <string name="high_performance_before_enabling">चालू करने से पहले</string>
-    <string name="high_performance_battery_warning">पहले BMCHUSIC की बैटरी उपयोग सेटिंग को “अप्रतिबंधित” पर सेट करें। ज़्यादा रिफ़्रेश रेट ज़्यादा बैटरी, CPU और GPU इस्तेमाल करते हैं, और इससे आपका डिवाइस गर्म हो सकता है।</string>
-    <string name="open_battery_settings">बैटरी सेटिंग्स खोलें</string>
-    <string name="enable_high_performance_title">हाई परफ़ॉर्मेंस मोड चालू करें?</string>
-    <string name="enable_high_performance_confirmation">इसे तभी चालू करें जब BMCHUSIC की बैटरी उपयोग सेटिंग “अप्रतिबंधित” पर हो। डिवाइस गर्म होने या पावर कम होने पर Android फिर भी रिफ़्रेश रेट सीमित कर सकता है।</string>
-    <string name="enable">चालू करें</string>
-    <string name="not_yet">अभी नहीं</string>
     <string name="add_to_queue">कतार में जोड़ें</string>
     <string name="after_this_song">इस गाने के बाद</string>
-    <string name="always_on">हमेशा चालू</string>
-    <string name="audio_quality_connection">%1$s पर रहते हुए</string>
     <string name="clear_name">नाम साफ़ करें</string>
     <string name="copy_log">लॉग कॉपी करें</string>
     <string name="couldnt_find">%1$s नहीं मिला</string>
@@ -258,17 +190,14 @@
     <string name="dislike">नापसंद</string>
     <string name="done">हो गया</string>
     <string name="download">डाउनलोड करें</string>
-    <string name="download_quality_dialog_subtitle">इस डिवाइस पर रखी गई फ़ाइलों के लिए</string>
     <string name="downloaded">डाउनलोड किया गया</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
-    <string name="enabled">चालू</string>
     <string name="pause">रोकें</string>
     <string name="shuffle_on">शफ़ल चालू</string>
     <string name="shuffle_off">शफ़ल बंद</string>
     <string name="mono">मोनो</string>
     <string name="stereo">स्टीरियो</string>
     <string name="history">इतिहास</string>
-    <string name="sources">स्रोत</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">मोबाइल डेटा</string>
     <string name="couldnt_load_tracks">ये ट्रैक लोड नहीं हो सके</string>
@@ -342,7 +271,6 @@
     </plurals>
     <string name="like">पसंद</string>
     <string name="listening_history">सुनने का इतिहास</string>
-    <string name="lyrics_sources_order">स्रोत इसी क्रम में आज़माए जाते हैं। क्रम बदलने के लिए खींचें। जब तक सिलेबल लिरिक्स को प्राथमिकता न दी जाए, लिरिक्स वाला पहला स्रोत इस्तेमाल होता है।</string>
     <string name="monthly_listeners">%1$s मासिक श्रोता</string>
     <string name="no_playlists_yet">अभी तक कोई प्लेलिस्ट नहीं है। एक बनाने के लिए ऊपर दी गई पंक्ति का इस्तेमाल करें।</string>
     <string name="no_tracks_here">यहां कोई ट्रैक नहीं है</string>
@@ -353,10 +281,6 @@
     <string name="pause_after_song">यह गाना खत्म होने पर रुक जाएगा</string>
     <string name="pause_countdown">प्लेबैक रुकने में %1$s बाकी</string>
     <string name="playlist_name">प्लेलिस्ट का नाम</string>
-    <string name="prioritize_syllable_lyrics">सिलेबल लिरिक्स को प्राथमिकता दें</string>
-    <string name="prioritize_syllable_lyrics_subtitle">शब्द-दर-शब्द लिरिक्स के लिए लाइन-सिंक मैच के बाद भी खोजना जारी रखें</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · प्रति ट्रैक %2$s</string>
     <string name="queued">कतार में</string>
     <string name="remove">हटाएं</string>
     <string name="remove_from_liked">पसंदीदा संगीत से हटाएं</string>
@@ -366,7 +290,6 @@
     <string name="reorder_failed">नया क्रम सेव नहीं हो सका</string>
     <string name="playlist_reordered">प्लेलिस्ट का क्रम सेव हो गया</string>
     <string name="save_order">सेव करें</string>
-    <string name="reset_to_default">डिफ़ॉल्ट पर रीसेट करें</string>
     <string name="save_name">नाम सेव करें</string>
     <string name="saved_to_downloads">डाउनलोड्स में सेव किया गया</string>
     <string name="saved_to_youtube_music_account">आपके YouTube Music खाते में सेव किया गया</string>
@@ -376,19 +299,6 @@
     <string name="sleep_timer">स्लीप टाइमर</string>
     <string name="sleep_timer_custom">कस्टम</string>
     <string name="start_sleep_timer">टाइमर शुरू करें</string>
-    <string name="sources_no_lossless">कोई भी चालू स्रोत लॉसलेस ऑडियो नहीं दे सकता। बिना ट्रांसकोडिंग के उपलब्ध लॉसलेस फ़ाइलें चलाने के लिए कस्टम मॉड्यूल जोड़ें।</string>
-    <string name="sources_order_footer">अगर किसी स्रोत के पास कोई ट्रैक नहीं है या उस तक पहुंचा नहीं जा सकता, तो BMCHUSIC अगला स्रोत आज़माता है। YouTube से ऊपर के स्रोत बेहतर वर्शन मिलने पर उसकी रिकॉर्डिंग बदल सकते हैं।</string>
-    <string name="sources_order_header">स्रोत, इसी क्रम में आज़माए जाते हैं</string>
-    <string name="sources_quality_capped">यह कनेक्शन हाई क्वालिटी से नीचे सेट है, इसलिए स्ट्रीम को उस सीमा में फिट करने के लिए ट्रांसकोड किया जाता है। डाउनलोड पर कोई असर नहीं पड़ता।</string>
-    <string name="jiosaavn_mismatch_warning">गाने का गलत वर्शन मिल सकता है। अपने जोखिम पर चालू करें।</string>
-    <string name="enable_jiosaavn">JioSaavn चालू करें?</string>
-    <string name="enable_anyway">फिर भी चालू करें</string>
-    <string name="sources_subtitle">ऑडियो कहां से आता है और किस क्रम में इस्तेमाल होता है</string>
-    <string name="source_matching">स्रोत मिलान</string>
-    <string name="upgrade_length_slack">ट्रैक लंबाई की छूट</string>
-    <string name="upgrade_length_slack_subtitle">बदले जाने वाले स्ट्रीम के लिए अवधि का अधिकतम अंतर</string>
-    <string name="upgrade_length_slack_footer">ज़्यादा छूट से ज़्यादा स्रोत मिलान स्वीकार होते हैं; कम छूट ज़्यादा सख़्त है। डिफ़ॉल्ट 5 सेकंड है।</string>
-    <string name="seconds_short">%1$d से.</string>
     <string name="subscribers">%1$s सब्सक्राइबर</string>
     <string name="turn_off_timer">टाइमर बंद करें</string>
     <string name="undo_dislike">नापसंद वापस लें</string>
@@ -421,7 +331,6 @@
     <string name="sort_date_added">जोड़ने की तारीख (नए सबसे पहले)</string>
     <string name="sort_date_modified">बदलाव की तारीख (नए सबसे पहले)</string>
     <string name="use_all_audio_folders">सभी ऑडियो फ़ोल्डर इस्तेमाल करें</string>
-    <string name="use_all_audio_folders_subtitle">फ़ोल्डर की सीमा हटाएं और पूरे डिवाइस में संगीत स्कैन करें</string>
     <string name="album">एल्बम</string>
     <string name="artist">कलाकार</string>
     <string name="webdav_server_url">सर्वर URL</string>
@@ -442,23 +351,8 @@
     <string name="version_cut_fetching">लाया जा रहा है</string>
     <string name="version_cut_measuring">विश्लेषण हो रहा है</string>
     <string name="version_cut_aligned">अलाइन हो गया</string>
-    <string name="automix_enabled_subtitle">ट्रैक्स से खुद हर ट्रांज़िशन का समय और मिश्रण तय करता है। फ़ोन गर्म होने या प्लेबैक अटकने पर इसे बंद कर दें।</string>
-    <string name="automix_disabled_subtitle">बिना स्लाइडर के, ट्रांज़िशन का समय और मिश्रण अपने आप तय करता है। धीमे डिवाइस पर परफ़ॉर्मेंस अलग हो सकती है।</string>
-    <string name="automix_models_downloading">Automix डाउनलोड हो रहा है (%1$d MB)… %2$d%%. पूरा होने तक गाने सामान्य क्रॉसफ़ेड से बदलेंगे।</string>
-    <string name="automix_model">Automix मॉडल</string>
-    <string name="automix_model_missing">डाउनलोड नहीं हुआ। Automix चालू करने पर यह अपने आप आ जाएगा, या अभी डाउनलोड करें।</string>
-    <string name="automix_model_download">डाउनलोड करें (%1$d MB)</string>
-    <string name="automix_model_ready">डाउनलोड हो गया, इस डिवाइस पर %1$d MB ले रहा है।</string>
-    <string name="automix_models_failed">मॉडल डाउनलोड नहीं हो सका। अपना कनेक्शन जांचें और फिर से कोशिश करें।</string>
-    <string name="automix_model_delete_title">Automix मॉडल हटाएं?</string>
-    <string name="automix_model_delete_warning">इससे %1$d MB खाली होंगे और Automix बंद हो जाएगा। Automix फिर से चालू करने पर मॉडल दोबारा डाउनलोड होगा।</string>
     <string name="advanced_automix">एडवांस्ड ऑटोमिक्स</string>
     <string name="advanced_automix_subtitle">DJ की तरह मिक्स करता है: बीट्स को मिलाए रखता है, हर बदलाव बीट पर करता है और जो गाने मेल नहीं खाते उनके बीच कट करता है। कोई अतिरिक्त प्रोसेसिंग नहीं।</string>
-    <string name="no_lyrics_sources_enabled">कोई नहीं। लिरिक्स नहीं लिए जाएंगे।</string>
-    <string name="song_cache_large_subtitle">डिस्क पर %1$s तक डाउनलोड किया गया ऑडियो रखता है। इससे आपकी खाली जगह का एक बड़ा हिस्सा इस्तेमाल हो सकता है।</string>
-    <string name="song_cache_limit_subtitle">तुरंत सीक करने और दोबारा सुनने के लिए डाउनलोड किया गया ऑडियो डिस्क पर रखता है</string>
-    <string name="swipe_plays_next">किसी गाने को स्वाइप करने पर वह आगे चलता है</string>
-    <string name="swipe_adds_to_queue">बंद होने पर, स्वाइप करने से गाना कतार के आखिर में जुड़ जाता है</string>
     <string name="import_backup_warning">इससे इस डिवाइस की सेटिंग्स और सुनने का इतिहास फ़ाइल की सामग्री से बदल जाता है। अगर मौजूदा डेटा रखना चाहते हैं तो पहले उसे एक्सपोर्ट करें।</string>
     <string name="youtube_music_account">YouTube Music खाता</string>
     <string name="tap_to_sign_in_google">Google से साइन इन करने के लिए टैप करें</string>
@@ -483,39 +377,9 @@
         <item quantity="other">%1$d ट्रैक</item>
     </plurals>
 
-    <string name="account_profiles_help">Google खाते में व्यक्तिगत और ब्रांड प्रोफ़ाइल हो सकती हैं। प्रत्येक की अपनी लाइब्रेरी और इतिहास होता है।</string>
-
     <string name="accounts">खाते</string>
 
     <string name="add_account">खाता जोड़ें</string>
-
-    <string name="add_addon">एडऑन जोड़ें</string>
-
-    <string name="add_addon_detail">BMCHUSIC को किसी एडऑन सर्वर से कनेक्ट करें</string>
-
-    <string name="addon_url_description">एडऑन का URL पेस्ट करें — रूट या manifest.json।</string>
-
-    <string name="automix_mode_balanced">संतुलित</string>
-
-    <string name="automix_mode_balanced_subtitle">2 थ्रेड्स · गति और बैटरी का अनुशंसित संतुलन</string>
-
-    <string name="automix_mode_efficient">कुशल</string>
-
-    <string name="automix_mode_efficient_subtitle">1 थ्रेड · न्यूनतम बैटरी और ताप</string>
-
-    <string name="automix_mode_performance">उच्च प्रदर्शन</string>
-
-    <string name="automix_mode_performance_subtitle">4 थ्रेड्स · सबसे तेज़ विश्लेषण · अधिक बैटरी उपयोग</string>
-
-    <string name="automix_performance">Automix प्रदर्शन</string>
-
-    <string name="automix_performance_subtitle">तय करें कि बैकग्राउंड विश्लेषण कितना CPU उपयोग कर सकता है</string>
-
-    <string name="automix_performance_warning">उच्च प्रदर्शन तेजी से विश्लेषण करता है लेकिन अधिक बैटरी की खपत करता है।</string>
-
-    <string name="blur_unfocused_lyrics">अकेंद्रित बोल धुंधले करें</string>
-
-    <string name="blur_unfocused_lyrics_subtitle">वर्तमान पंक्ति पर ध्यान केंद्रित रखता है</string>
 
     <string name="brand_account">ब्रांड खाता</string>
 
@@ -542,57 +406,18 @@
 
     <string name="current_profile">वर्तमान प्रोफ़ाइल</string>
 
-    <string name="default_youtube_profile">YouTube Music डिफ़ॉल्ट प्रोफ़ाइल</string>
-
-    <string name="dolby_atmos">Dolby Atmos</string>
-
-    <string name="dolby_atmos_subtitle">उपलब्ध होने पर अधिक सराउंड और इमर्सिव संस्करण चलाएं।</string>
-
-    <string name="dolby_atmos_unavailable">यह डिवाइस Atmos का समर्थन नहीं करता, गाने सामान्य संस्करण में बजेंगे</string>
-
-    <string name="export_compatible_downloads">संगत डाउनलोड निर्यात करें</string>
-    <string name="sync_downloaded_playlists">प्लेलिस्ट अपडेट रखें</string>
-    <string name="sync_downloaded_playlists_subtitle">दिन में दो बार जाँचता है और डाउनलोड की गई प्लेलिस्ट में जोड़े गए नए गाने डाउनलोड करता है</string>
-    <string name="download_liked_songs">पसंद किए गए गाने डाउनलोड करें</string>
-    <string name="download_liked_songs_subtitle">आपके पसंद किए गए गाने और अब से पसंद किया गया हर गाना डाउनलोड करता है</string>
-    <string name="playlist_sync_ask_title">%1$s में नए गाने: %2$d</string>
-    <string name="playlist_sync_ask_text">डाउनलोड करने के लिए टैप करें</string>
-    <string name="playlist_sync_done_title">%1$s में जोड़े गए: %2$d</string>
-    <string name="playlist_updates_channel">प्लेलिस्ट अपडेट</string>
-
-    <string name="player_theme">प्लेयर थीम</string>
-    <string name="player_theme_default">डिफ़ॉल्ट</string>
-    <string name="player_theme_legacy">पुराना</string>
-    <string name="player_theme_simple">सरल</string>
-    <string name="player_theme_default_subtitle">कवर के रंग उसके नीचे तक फैलते हैं</string>
-    <string name="player_theme_simple_subtitle">पूरे प्लेयर के पीछे धुंधला कवर</string>
-
-    <string name="player_theme_legacy_subtitle">v1.5 से प्लेयर के पीछे बहने वाले रंग लौटाएं</string>
-
-    <string name="liquid_glass">लिक्विड ग्लास</string>
-
-    <string name="liquid_glass_subtitle">नेविगेशन बार पर ग्लास प्रभाव। केवल Android 12+।</string>
-
-    <string name="liquid_glass_unavailable">Android 12 या नए की आवश्यकता है</string>
-
-    <string name="listen_as">इस रूप में सुनें</string>
-
     <string name="lyrics_debug_logs">बोल डीबग लॉग</string>
 
     <string name="lyrics_debug_logs_subtitle">लिरिक्स पैनल में लाइव API क्वेरी दिखाएं</string>
 
     <string name="manage_accounts">खाते प्रबंधित करें</string>
 
-    <string name="output_precision">आउटपुट परिशुद्धता</string>
-
     <string name="personal">व्यक्तिगत</string>
 
     <string name="playlist_action">प्लेलिस्ट</string>
 
-    <string name="prefer_usb_dac">USB DAC को प्राथमिकता दें</string>
     <string name="loudness_normalization">लाउडनेस नॉर्मलाइज़ेशन</string>
     <string name="loudness_normalization_subtitle">हर ट्रैक को एक जैसी लाउडनेस पर लाता है</string>
-    <string name="loudness_off_on_speaker">फ़ोन स्पीकर पर बंद करें</string>
     <string name="loudness_target">लक्ष्य लाउडनेस</string>
     <string name="loudness_target_subtitle">कम हेडफ़ोन के लिए ठीक है; ज़्यादा कार या फ़ोन स्पीकर के लिए</string>
     <string name="loudness_target_value">%1$s LUFS</string>
@@ -701,12 +526,6 @@
 
     <string name="sort_songs">गाने क्रमबद्ध करें</string>
 
-    <string name="source_already_added">पहले से %1$s के रूप में जोड़ा गया</string>
-
-    <string name="source_skipped_by_quality">%1$s पर उपयोग नहीं किया गया · गुणवत्ता %2$s पर सेट है</string>
-
-    <string name="source_unrecognised">BMCHUSIC इस लिंक को पहचान नहीं सका</string>
-
     <string name="start_radio">रेडियो शुरू करें</string>
 
     <string name="subscribe">सदस्यता लें</string>
@@ -761,101 +580,12 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">Search settings</string>
-
-    <string name="settings_search_empty">No settings match “%1$s”</string>
-
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
     <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">स्मार्ट ऑडियो अलाइनमेंट</string>
     <string name="smart_version_alignment_subtitle">ठीक मेल खाने वाला प्लेबैक पल ढूँढने के लिए ऑडियो वेवफ़ॉर्म का विश्लेषण करता है</string>
-
-    <string name="equalizer_footer">Shapes the sound inside BMCHUSIC, before it reaches the system.</string>
-
-    <string name="equalizer_dynamic">Dynamic</string>
-
-    <string name="equalizer_manual">Manual</string>
-
-    <string name="equalizer_tone">Tone</string>
-
-    <string name="equalizer_tilt">Tilt</string>
-
-    <string name="equalizer_contour">Contour</string>
-
-    <string name="equalizer_broad">Broad</string>
-
-    <string name="equalizer_focused">Focused</string>
-
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
-
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
-
-    <string name="equalizer_preset">Preset</string>
-
-    <string name="equalizer_bands">Bands</string>
-
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
-
-    <string name="equalizer_reset">Reset all bands</string>
-
-    <string name="equalizer_balance">Balance</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
-    <string name="equalizer_bitstream_title">अभी चालू नहीं है</string>
-    <string name="equalizer_bitstream_subtitle">यह ट्रैक बिना डीकोड किए आउटपुट पर भेजा जा रहा है</string>
-    <string name="equalizer_bitstream_footer">इक्वलाइज़र डीकोड किए गए ऑडियो पर काम करता है। यह ट्रैक बिटस्ट्रीम के रूप में आपके डिवाइस को डीकोड करने के लिए भेजा जाता है, इसलिए यहाँ फ़िल्टर करने के लिए कोई सैंपल नहीं है।</string>
-
-    <string name="system_equalizer">System equalizer</string>
-
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-
-    <string name="system_equalizer_footer">Runs after BMCHUSIC\'s, on the whole audio session. Using both applies both.</string>
-
-    <string name="eq_preset_flat">Flat</string>
-
-    <string name="eq_preset_acoustic">Acoustic</string>
-
-    <string name="eq_preset_bass_boost">Bass boost</string>
-
-    <string name="eq_preset_bass_cut">Bass cut</string>
-
-    <string name="eq_preset_vocal">Vocal</string>
-
-    <string name="eq_preset_treble_boost">Treble boost</string>
-
-    <string name="eq_preset_treble_cut">Treble cut</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Spoken word</string>
-
-    <string name="eq_preset_electronic">Electronic</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Jazz</string>
-
-    <string name="eq_preset_classical">Classical</string>
-
-    <string name="eq_preset_small_speakers">Small speakers</string>
-
-    <string name="eq_preset_late_night">Late night</string>
-
-    <string name="eq_preset_custom">Custom</string>
 
     <string name="translation_language">Translation language</string>
 
@@ -941,29 +671,9 @@
         <item quantity="other">%1$d प्लेलिस्ट में जोड़ा गया</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">लॉसलेस आउटपुट चाहिए · लॉसलेस सपोर्ट करने वाला डिवाइस इस्तेमाल करें</string>
-    <string name="source_needs_lossless_bt_codec">लॉसलेस आउटपुट चाहिए · Bluetooth %1$s पर है; लॉसलेस सपोर्ट करने वाला डिवाइस इस्तेमाल करें</string>
-    <string name="source_needs_lossless_bt_unknown">लॉसलेस आउटपुट चाहिए · पता नहीं चल रहा कि कौन-सा Bluetooth कोडेक चल रहा है</string>
-    <string name="source_downloads_on">डाउनलोड की अनुमति है</string>
-    <string name="source_downloads_off">सिर्फ़ स्ट्रीमिंग</string>
-    <string name="lossless_output_permission">Bluetooth कोडेक जाँचें</string>
-    <string name="lossless_output_permission_detail">आस-पास के डिवाइस की अनुमति दें ताकि LDAC या LHDC हेडफ़ोन लॉसलेस ऐड-ऑन खोल सकें</string>
-    <string name="cached_songs">कैश किए गए गाने</string>
-    <string name="cached_songs_subtitle">सॉन्ग कैश में YouTube और JioSaavn के गाने</string>
-    <string name="cached_songs_empty">अभी कोई कैश किया गया गाना नहीं है। YouTube या JioSaavn से चलाए गए गाने यहाँ दिखेंगे।</string>
-    <string name="cached_song_partial">आंशिक</string>
-    <string name="remove_from_cache">कैश से हटाएँ</string>
-    <string name="cached_song_remove">हटाएँ</string>
-    <string name="removed_from_cache">गाने के कैश से हटाया गया</string>
-    <string name="show_cache_folder">कैश किए गए गानों का फ़ोल्डर दिखाएँ</string>
-    <string name="show_cache_folder_subtitle">लाइब्रेरी में सॉन्ग कैश में रखे YouTube और JioSaavn गानों का फ़ोल्डर जोड़ता है</string>
-    <string name="song_cache_unlimited">असीमित</string>
-    <string name="song_cache_unlimited_subtitle">कोई सीमा नहीं। कैश ऑडियो स्टोरेज भरने तक बढ़ सकता है।</string>
     <string name="clear_song_cache_title">सॉन्ग कैश साफ़ करें?</string>
     <string name="clear_song_cache_warning">सभी कैश किए गए गाने हटा दिए जाएँगे और कैश किए गए गानों का फ़ोल्डर खाली हो जाएगा। अगली बार चलाने पर वे फिर से स्ट्रीम होंगे।</string>
     <string name="local_playlist_subtitle">%1$d गाने · इस डिवाइस पर</string>
-    <string name="lossless_output_permission_denied">नज़दीकी डिवाइस अनुमति बंद है</string>
-    <string name="lossless_output_permission_denied_detail">सेटिंग्स खोलने और नज़दीकी डिवाइस अनुमति देने के लिए टैप करें — इसके बिना आपका ब्लूटूथ कोडेक नहीं पढ़ा जा सकता</string>
     <string name="recent_album">हाल का एल्बम</string>
     <string name="recent_ep">हाल की EP</string>
     <string name="recent_single">हाल का सिंगल</string>
@@ -973,8 +683,6 @@
     <string name="search_addons_none">कोई ऐडऑन चालू नहीं है। सेटिंग → स्रोत में जाकर एक जोड़ें।</string>
     <string name="app_icon">ऐप आइकन</string>
     <string name="app_icon_default">डिफ़ॉल्ट</string>
-    <string name="show_queue_history">कतार का इतिहास दिखाएँ</string>
-    <string name="show_queue_history_subtitle">कतार में “अभी चल रहा है” के ऊपर पहले चले 25 तक गाने दिखाएँ</string>
     <string name="onboarding_connect_title">अपना YouTube खाता कनेक्ट करें</string>
     <string name="onboarding_connect_body">अपनी लाइब्रेरी, प्लेलिस्ट और मिक्स साथ लाएँ।</string>
     <string name="onboarding_sign_in_google">Google से साइन इन करें</string>
@@ -997,10 +705,7 @@
     <string name="offline_playlist_empty">यह प्लेलिस्ट अभी खाली है। गानों के मेनू से उन्हें जोड़ें।</string>
     <string name="offline_liked_empty">इस डिवाइस पर पसंद किए गए गाने यहाँ दिखेंगे</string>
     <string name="saved_on_this_device">इस डिवाइस पर सेव किया गया</string>
-    <string name="direct_source_stream">स्रोत से सीधी स्ट्रीम</string>
     <string name="find_your_mood">अपना मूड खोजें</string>
-    <string name="progressive_blur">क्रमिक ब्लर</string>
-    <string name="glass_performance">ग्लास के लिए बेहतर परफ़ॉर्मेंस</string>
     <string name="remove_from_history">इतिहास से हटाएँ</string>
     <string name="remove_from_history_failed">इतिहास से नहीं हटाया जा सका</string>
     <string name="addon_blocked_title">यह गाना नहीं चल सकता</string>
@@ -1008,47 +713,8 @@
     <string name="download_addon_left_out_title">%1$s के बिना डाउनलोड हो रहा है</string>
     <string name="download_addon_not_allowed">%1$s डाउनलोड की अनुमति नहीं देता, इसलिए आपके गाने आपके दूसरे सोर्स से सेव हो रहे हैं।</string>
     <string name="download_addon_needs_lossless_output">%1$s सिर्फ़ तभी संगीत देता है जब वायर्ड, USB या LDAC-क्लास हेडफ़ोन जुड़े हों। जब तक कोई न जुड़े, डाउनलोड इसे छोड़ देते हैं, इसलिए आपके गाने आपके दूसरे सोर्स से सेव हो रहे हैं।</string>
-    <string name="font">फ़ॉन्ट</string>
-    <string name="font_default">डिफ़ॉल्ट</string>
-    <string name="font_legacy">पुराना</string>
-    <string name="font_default_subtitle">SF Pro Display · Apple Music जैसा वज़न</string>
-    <string name="font_legacy_subtitle">SF Pro Display · मूल मोटा वज़न</string>
-    <string name="font_footer">पुराना विकल्प वह मोटा और सटा हुआ फ़ॉन्ट वापस लाता है जो ऐप Apple Music से मिलाए जाने से पहले इस्तेमाल करता था।</string>
-    <string name="bit_perfect_output">बिट-परफ़ेक्ट आउटपुट</string>
-    <string name="bit_perfect_bypassed_footer">बिट-परफ़ेक्ट आउटपुट तैयार है, इसलिए धुंधली सेटिंग्स बायपास हैं और Dolby Atmos वर्शन नहीं माँगे जाते। DAC डिस्कनेक्ट होने या मोड बंद होने पर ये फिर से काम करेंगी।</string>
-    <string name="bit_perfect_sheet_warning">ट्रैक को बिना बदलाव DAC पर भेजता है। इक्वलाइज़र, लाउडनेस नॉर्मलाइज़ेशन, क्रॉसफ़ेड, ऑटोमिक्स, प्लेबैक स्पीड और BMCHUSIC का वॉल्यूम बायपास हो जाते हैं।</string>
-    <string name="bit_perfect_mode_off_subtitle">ऑडियो Android के मिक्सर और BMCHUSIC के इफ़ेक्ट से होकर जाता है।</string>
-    <string name="bit_perfect_mode_usb_android">USB DAC</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 हर ट्रैक के अपने रेट और बिट डेप्थ पर DAC खोलता है, बिना मिक्सिंग या रीसैंपलिंग के।</string>
-    <string name="bit_perfect_requires_android_14">Android 14 या उसके बाद का वर्शन चाहिए</string>
-    <string name="bit_perfect_mode_dap_exclusive">बिल्ट-इन DAC (AAudio एक्सक्लूसिव)</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">अपने DAC वाले म्यूज़िक प्लेयर के लिए। हर ट्रैक के अपने रेट पर हेडफ़ोन या लाइन आउटपुट को एक्सक्लूसिव रूप से खोलता है। हर डिवाइस एक्सक्लूसिव मोड नहीं देता।</string>
-    <string name="bit_perfect_requires_android_8_1">Android 8.1 या उसके बाद का वर्शन चाहिए</string>
-    <string name="bit_perfect_mode_usb_direct">USB DAC (डायरेक्ट ड्राइवर)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC किसी भी Android वर्शन पर DAC को खुद चलाता है और वॉल्यूम DAC पर ही सेट करता है। USB अनुमति माँगता है। सामान्य आउटपुट से काफ़ी तेज़ हो सकता है।</string>
-    <string name="dac_volume">DAC वॉल्यूम</string>
-    <string name="dac_volume_subtitle">DAC पर ही सेट होता है; म्यूज़िक को स्केल नहीं किया जाता</string>
-    <string name="usb_allow_fixed_volume">बिना वॉल्यूम कंट्रोल वाले DAC की अनुमति दें</string>
-    <string name="usb_allow_fixed_volume_subtitle">वरना ऐसा DAC सामान्य आउटपुट से चलेगा</string>
-    <string name="usb_allow_fixed_volume_confirm_title">फ़ुल स्केल पर चलाएँ?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC इस तरह के DAC का वॉल्यूम सेट नहीं कर सकता, इसलिए यह फ़ुल स्केल पर चलता है और सिर्फ़ DAC का अपना नॉब, अगर हो, आवाज़ नियंत्रित करता है। संवेदनशील हेडफ़ोन पर यह ख़तरनाक रूप से तेज़ हो सकता है।</string>
-    <string name="convert_for_limited_dac">कम क्षमता वाले DAC के लिए बदलें</string>
-    <string name="convert_for_limited_dac_subtitle">आपके DAC की सीमा से ऊपर के ट्रैक को उसके सबसे ऊँचे फ़ॉर्मैट में बदलता है। ट्रैक शुरू होने में ज़्यादा समय लग सकता है और वे मूल के मुकाबले बिट-परफ़ेक्ट नहीं होंगे।</string>
-    <string name="bit_perfect_confirm_title">बिट-परफ़ेक्ट आउटपुट चालू करें?</string>
-    <string name="bit_perfect_confirm_message">DAC को म्यूज़िक फ़ुल स्केल पर मिलता है, और फ़ोन के वॉल्यूम बटन काम करना बंद कर सकते हैं। चलाने से पहले DAC या एम्पलीफ़ायर की आवाज़ कम कर लें।</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-बिट</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-बिट · DAC की अधिकतम सीमा, इस ट्रैक के फ़ॉर्मैट से बदला गया</string>
-    <string name="bit_perfect_status_inexact">%1$s · सटीक नहीं: यह सोर्स लॉसलेस PCM नहीं है</string>
-    <string name="bit_perfect_status_waiting">समर्थित आउटपुट पर लॉसलेस ट्रैक का इंतज़ार है</string>
-    <string name="bit_perfect_status_unavailable">इस ट्रैक के लिए उपलब्ध नहीं (%1$s)</string>
     <string name="find_a_playlist">प्लेलिस्ट खोजें</string>
     <string name="no_playlists_match">“%1$s” से कोई प्लेलिस्ट मेल नहीं खाती</string>
-    <string name="hide_lyrics_preview">लिरिक्स छिपाएँ</string>
-    <string name="hide_lyrics_preview_subtitle">प्लेयर पर लिरिक्स की लाइन छिपाता है</string>
-    <string name="show_total_duration">कुल अवधि दिखाएँ</string>
-    <string name="show_total_duration_subtitle">बचे हुए समय की जगह गाने की पूरी अवधि दिखाता है</string>
-    <string name="sleep_timer_fade_out">रोकने से पहले आवाज़ धीमी करें</string>
-    <string name="sleep_timer_fade_out_subtitle">आख़िरी 30 सेकंड में आवाज़ धीरे-धीरे कम करता है</string>
     <plurals name="queue_removed_count">
         <item quantity="one">%1$d गाना हटाया गया</item>
         <item quantity="other">%1$d गाने हटाए गए</item>
@@ -1059,42 +725,8 @@
     <string name="queue_selected_count">%1$d चुने गए</string>
     <string name="queue_playlist_added">%2$d में से %1$d गाने जोड़े गए</string>
     <string name="queue_playlist_partial">%1$s (%2$d असंगत, %3$d पहले से मौजूद, %4$d विफल)</string>
-    <string name="automix_art_transition">आर्ट ट्रांज़िशन</string>
-    <string name="automix_art_transition_subtitle">AutoMix के दौरान गानों के बीच कवर आर्ट को सहजता से मिलाता है।</string>
-    <string name="automix_mini_art_transition">मिनी-प्लेयर आर्ट ट्रांज़िशन</string>
-    <string name="automix_mini_art_transition_subtitle">AutoMix के दौरान मिनी-प्लेयर में आर्टवर्क ट्रांज़िशन दिखाता है।</string>
-    <string name="show_best_part">बेस्ट पार्ट बटन</string>
-    <string name="show_best_part_subtitle">आर्टवर्क पर एक बटन जो गाने के उस हिस्से पर ले जाता है जिसे लोग सबसे ज़्यादा दोबारा सुनते हैं</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">एक्सेंट रंग</string>
-    <string name="accent_default">मोनोक्रोम</string>
-    <string name="accent_ruby">BMCHUSIC रूबी</string>
-    <string name="accent_crimson">क्रिमसन</string>
-    <string name="accent_violet">वायलेट</string>
-    <string name="accent_ocean">ओशन</string>
-    <string name="accent_emerald">एमरल्ड</string>
-    <string name="accent_amber">एम्बर</string>
-    <string name="animated_lyrics_backdrop">एनिमेटेड लिरिक्स बैकड्रॉप</string>
-    <string name="animated_lyrics_backdrop_subtitle">फ़ुल-स्क्रीन लिरिक्स के पीछे कवर के रंग धीरे-धीरे प्रवाहित करें</string>
     <string name="lyrics">बोल</string>
-    <string name="lyrics_providers">लिरिक्स प्रदाता</string>
-    <string name="preferred_lyrics_provider">पसंदीदा प्रदाता</string>
-    <string name="preferred_lyrics_provider_auto">स्वचालित (प्राथमिकता क्रम)</string>
-    <string name="preferred_lyrics_provider_subtitle">हर खोज में एक प्रदाता को सबसे ऊपर पिन करें</string>
-    <string name="lyrics_word_synced_badge">शब्द सिंक</string>
-    <string name="lyrics_line_synced_badge">पंक्ति सिंक</string>
-    <string name="lyrics_plain_badge">सादा पाठ</string>
-    <string name="lyrics_provider_status_found">उपलब्ध</string>
-    <string name="lyrics_provider_status_fetching">जाँच हो रही है…</string>
-    <string name="lyrics_provider_status_not_found">नहीं मिला</string>
-    <string name="lyrics_provider_status_error">त्रुटि</string>
-    <string name="lyrics_move_up">ऊपर ले जाएं</string>
-    <string name="lyrics_move_down">नीचे ले जाएं</string>
-    <string name="lyrics_providers_order_footer">सक्षम प्रदाताओं को प्राथमिकता क्रम में आज़माया जाता है। यदि शीर्ष प्रदाता विफल हो जाए तो BMCHUSIC स्वतः अगले पर जाता है।</string>
-    <string name="lyrics_providers_remembered_songs">प्रत्येक गीत की सहेजी गई पसंद</string>
-    <string name="lyrics_providers_clear_remembered">साफ़ करें</string>
-    <string name="reset_to_default_priorities">डिफ़ॉल्ट प्राथमिकताएं रीसेट करें</string>
     <string name="export_lyrics_video">लिरिक्स वीडियो निर्यात करें</string>
     <string name="export_lyrics_video_action">9:16 MP4 निर्यात करें</string>
     <string name="lyrics_video_segment_label">30 सेकंड क्लिप</string>
@@ -1118,7 +750,6 @@
     <string name="lyrics_video_reexport">अन्य क्लिप निर्यात करें</string>
     <string name="save_to_device">डिवाइस में सहेजें</string>
     <string name="crash_reports">क्रैश रिपोर्ट</string>
-    <string name="crash_reports_subtitle">ऐप के अचानक बंद होने पर सहेजे गए क्रैश लॉग देखें</string>
     <string name="crash_reports_empty">कोई क्रैश रिपोर्ट सहेजी नहीं गई</string>
     <string name="crash_reports_empty_subtitle">यदि BMCHUSIC कभी अचानक बंद होता है, तो पूरी तकनीकी रिपोर्ट यहाँ दिखाई देगी।</string>
     <string name="crash_reports_clear">सभी साफ़ करें</string>
@@ -1129,11 +760,7 @@
     <string name="crash_reports_count">%1$d रिपोर्ट</string>
     <string name="eco_mode">इको और बैटरी सेवर</string>
     <string name="eco_mode_subtitle">बैटरी बचाने के लिए भारी ब्लर, निष्क्रिय एनीमेशन और बैकग्राउंड प्रीफ़ेच कम करें</string>
-    <string name="eco_auto_follow_system">Android बैटरी सेवर का पालन करें</string>
-    <string name="eco_auto_follow_system_subtitle">सिस्टम बैटरी सेवर सक्रिय होने पर इको अनुकूलन स्वचालित रूप से चालू करें</string>
-    <string name="eco_mode_active_badge">सक्रिय</string>
     <string name="audio_effects">साउंड इफ़ेक्ट्स</string>
-    <string name="audio_effects_subtitle">प्लेबैक गति, पिच, रीवरब और A–B सेक्शन लूप</string>
     <string name="audio_effects_reset">रीसेट</string>
     <string name="audio_effect_preset">त्वरित प्रीसेट</string>
     <string name="preset_normal">सामान्य</string>
@@ -1153,17 +780,6 @@
     <string name="ab_loop_need_b">शुरुआत A %1$s पर — लूप शुरू करने के लिए B सेट करें पर टैप करें।</string>
     <string name="ab_loop_active_range">लूप %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">USB बिट-परफ़ेक्ट मोड सक्रिय होने पर रीवरब बायपास रहता है।</string>
-    <string name="show_direct_queue_controls">प्लेयर में शफ़ल और रिपीट बटन</string>
-    <string name="show_direct_queue_controls_subtitle">प्लेबैक बटन के ठीक साथ शफ़ल और रिपीट नियंत्रण दिखाएं</string>
-    <string name="lyrics_font_size">लिरिक्स टेक्स्ट आकार</string>
-    <string name="lyrics_font_small">छोटा</string>
-    <string name="lyrics_font_default">डिफ़ॉल्ट</string>
-    <string name="lyrics_font_large">बड़ा</string>
-    <string name="lyrics_font_extra_large">अतिरिक्त बड़ा</string>
-    <string name="lyrics_alignment">लिरिक्स संरेखण</string>
-    <string name="lyrics_alignment_auto">ऑटो</string>
-    <string name="lyrics_alignment_center">केंद्र</string>
-    <string name="lyrics_providers_remembered_count">%1$d सहेजे गए</string>
     <string name="pocket_lock">पॉकेट लॉक</string>
     <string name="pocket_lock_subtitle">सुनते समय स्क्रीन टच अक्षम करें</string>
     <string name="lyrics_video_background">पृष्ठभूमि शैली</string>

@@ -125,27 +125,9 @@ enum class DownloadQuality(
     ),
 }
 
-enum class ThemeMode(val label: String) {
-    SYSTEM("System"), LIGHT("Light"), DARK("Dark"), AMOLED("AMOLED")
+enum class ThemeMode {
+    SYSTEM, LIGHT, DARK
 }
-
-/** Curated accent palette applied across interactive controls, tabs, and highlights. */
-enum class AccentTheme {
-    DEFAULT,
-    RUBY,
-    CRIMSON,
-    VIOLET,
-    OCEAN,
-    EMERALD,
-    AMBER,
-}
-
-/**
- * How the app's SF Pro Display is set. [DEFAULT] draws each weight one cut
- * lighter and spaces it to Apple Music's own screens; [LEGACY] is the cut the
- * app shipped with before that, every weight its own and spaced tight.
- */
-enum class AppFont { DEFAULT, LEGACY }
 
 /**
  * Which of the equaliser's two tabs is driving the sound.
@@ -252,29 +234,6 @@ object AppSettings {
      */
     val wifiOnlyDownloads = MutableStateFlow(true)
 
-    /**
-     * Keep ordinary downloads in Music/BitChord where other music apps can see
-     * them. Off (the default) keeps downloads in this app's private storage.
-     * HLS downloads always stay private because they are a playlist package,
-     * not one portable audio file.
-     */
-    val exportDownloads = MutableStateFlow(false)
-
-    /**
-     * Check the playlists downloaded whole for newly added songs and download
-     * them, in the background. Off by default: it spends data and storage
-     * without being asked each time. See [com.music.bitchord.download.PlaylistSync].
-     */
-    val syncDownloadedPlaylists = MutableStateFlow(false)
-
-    /**
-     * Keep every liked song downloaded: the account's Liked Music is fetched
-     * whole once, then each new like follows it. Off by default for the same
-     * reason as [syncDownloadedPlaylists], which does the work for it — see
-     * [com.music.bitchord.download.PlaylistSync].
-     */
-    val downloadLikedSongs = MutableStateFlow(false)
-
     /** Whether the active network charges for data. `null` while offline. */
     val meteredConnection = MutableStateFlow<Boolean?>(null)
 
@@ -300,11 +259,9 @@ object AppSettings {
     val smartFadeEnabled = MutableStateFlow(false)
     private val _autoMixArtwork = MutableStateFlow(AutoMixArtworkPreferences())
     val autoMixArtwork = _autoMixArtwork.asStateFlow()
-    val sleepTimerFadeOut = MutableStateFlow(true)
 
     /** The CPU budget used by Beat This! and vocal analysis for Automix. */
     val automixPerformanceMode = MutableStateFlow(AutomixPerformanceMode.BALANCED)
-    val skipSilence = MutableStateFlow(false)
 
     /** Requested PCM representation at the Android AudioTrack boundary. */
     val outputPcmMode = MutableStateFlow(OutputPcmMode.PCM_16)
@@ -452,9 +409,7 @@ object AppSettings {
     val playbackPitch = MutableStateFlow(1.0f)
     val reverbAmount = MutableStateFlow(0.0f)
     val audioEffectPreset = MutableStateFlow<AudioEffectPreset?>(AudioEffectPreset.NORMAL)
-    val themeMode = MutableStateFlow(ThemeMode.DARK)
-    val accentTheme = MutableStateFlow(AccentTheme.DEFAULT)
-    val appFont = MutableStateFlow(AppFont.DEFAULT)
+    val themeMode = MutableStateFlow(ThemeMode.SYSTEM)
 
     /** Keep playing similar music once the queue runs out. */
     val autoplay = MutableStateFlow(true)
@@ -477,25 +432,15 @@ object AppSettings {
     /** Show Shuffle and Repeat buttons directly alongside playback buttons in player. */
     val showDirectQueueControls = MutableStateFlow(false)
 
-    /** Freezes the main player's mesh gradient instead of letting it drift/crossfade. */
-    val reduceAnimation = MutableStateFlow(false)
-
     /** Manual Eco & Battery Saver toggle. */
     val ecoMode = MutableStateFlow(false)
-
-    /** Automatically engage Eco optimizations while Android Battery Saver is active. */
-    val ecoFollowSystemBatterySaver = MutableStateFlow(true)
 
     /** System PowerManager Battery Saver active flag synced from BitChordApplication. */
     val systemPowerSaveActive = MutableStateFlow(false)
 
-    /** Derived: true when either manual Eco Mode or system Battery Saver (with auto-follow) is active. */
+    /** True when battery saver is on, here or for the whole phone. Blur, motion and blending all stop for it. */
     val effectiveEcoMode = MutableStateFlow(false)
 
-    /** Derived visual gates combining user preferences with [effectiveEcoMode] without overwriting prefs. */
-    val effectiveReduceAnimation = MutableStateFlow(false)
-    val effectiveReduceDynamicBlur = MutableStateFlow(false)
-    val effectiveDisableBlendEffects = MutableStateFlow(false)
     val effectiveAnimatedLyricsBackdrop = MutableStateFlow(true)
 
     /**
@@ -504,15 +449,6 @@ object AppSettings {
      * get it once too.
      */
     val onboardingComplete = MutableStateFlow(false)
-
-    /** Requests a sustained high-refresh UI. Off keeps Android's automatic policy. */
-    val highPerformanceMode = MutableStateFlow(false)
-
-    /** Preferred UI refresh rate while [highPerformanceMode] is enabled. */
-    val performanceRefreshRate = MutableStateFlow(DEFAULT_PERFORMANCE_REFRESH_RATE)
-
-    /** Stop playback when the app is swiped away from the recent apps screen. */
-    val stopOnTaskRemoved = MutableStateFlow(true)
 
     /** Hides the volume slider on the main player, leaving the rest of the layout to reflow. */
     val hideVolumeBar = MutableStateFlow(false)
@@ -531,41 +467,8 @@ object AppSettings {
 
     val showQueueHistory = MutableStateFlow(false)
 
-    /** Swiping a song row plays it next instead of adding it to the end of the queue. */
-    val swipeToPlayNext = MutableStateFlow(false)
-
-    /** Once a song has been suggested or played this session, AutoPlay won't offer it again. */
-    val dontRepeatSuggestions = MutableStateFlow(false)
-
     /** Music videos play as their audio version — see [com.music.bitchord.playback.MusicOnlyPlayback]. */
     val preferMusicOnly = MutableStateFlow(false)
-
-    /** Home's Recents shelf. */
-    val hideRecents = MutableStateFlow(false)
-
-    /** Music videos come off the Home feed, along with any shelf left with nothing else on it. */
-    val hideHomeVideos = MutableStateFlow(false)
-
-    /** Home's Top Picks for You shelf. */
-    val hideTopPicks = MutableStateFlow(false)
-
-    /** Home's Find Your Mood shelf. Explore's moods are a page the listener opened, so they stay. */
-    val hideHomeMoods = MutableStateFlow(false)
-
-    /** Music videos are square wherever they show — see [com.music.bitchord.ui.components.VideoThumbnails]. */
-    val squareVideoThumbnails = MutableStateFlow(false)
-
-    /** Analyzes audio waveform/envelope to align matching playback moment between versions. */
-    val smartVersionAlignment = MutableStateFlow(true)
-
-    /** Drops haze blur (status bar, mini player, bottom fade, lyrics focus) for a solid-fill look. */
-    val reduceDynamicBlur = MutableStateFlow(false)
-
-    /**
-     * Draws the player's glyphs and text, and the dark menus' rows, in plain white
-     * over what is behind them instead of blending the artwork's colour into them.
-     */
-    val disableBlendEffects = MutableStateFlow(false)
 
     /** Real backdrop-sampled glass (blur, lens refraction) on the floating nav bar, Android 12+ only. */
     val liquidGlass = MutableStateFlow(false)
@@ -587,9 +490,6 @@ object AppSettings {
 
     /** Blurs unfocused lyric lines, keeping the active line sharp. */
     val lyricsBlur = MutableStateFlow(true)
-
-    /** Slowly orbits artwork colours behind the full-screen lyrics sheet. */
-    val animatedLyricsBackdrop = MutableStateFlow(true)
 
     /** Positive values delay synced lyrics; negative values bring them forward. */
     val lyricsOffsetMs = MutableStateFlow(0)
@@ -693,24 +593,10 @@ object AppSettings {
      */
     val prioritizeSyllableSync = MutableStateFlow(false)
 
-    /**
-     * Disk budget for cached audio. [AudioCache][com.music.bitchord.playback.AudioCache] evicts past it.
-     * [UNLIMITED_CACHE_LIMIT_BYTES] means no ceiling of the app's own.
-     */
+    /** Disk budget for cached audio. [AudioCache][com.music.bitchord.playback.AudioCache] evicts past it. */
     val audioCacheLimitBytes = MutableStateFlow(DEFAULT_CACHE_LIMIT_BYTES)
 
-    /**
-     * Whether Library's "On device" shelf carries the Cached songs folder —
-     * the YouTube and JioSaavn tracks the song cache is holding. Off by
-     * default: the cache is an implementation detail most people never need
-     * to look inside.
-     */
-    val showCacheFolder = MutableStateFlow(false)
-
     // ── Library ─────────────────────────────────────────────────────────────
-
-    /** Hides short clips, recorder output and non-music formats from Local Music. */
-    val filterNonMusicAudio = MutableStateFlow(true)
 
     val localMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
     val downloadedMusicSort = MutableStateFlow(LocalMusicSort.TITLE_ASC)
@@ -900,45 +786,15 @@ object AppSettings {
         migrateSingleQuality()
         audioQualityWifi.value = readQuality(KEY_QUALITY_WIFI)
         audioQualityCellular.value = readQuality(KEY_QUALITY_CELLULAR)
-        upgradeLengthSlackSeconds.value = prefs.getInt(
-            KEY_UPGRADE_LENGTH_SLACK_SECONDS,
-            DEFAULT_UPGRADE_LENGTH_SLACK_SECONDS,
-        ).coerceIn(MIN_UPGRADE_LENGTH_SLACK_SECONDS, MAX_UPGRADE_LENGTH_SLACK_SECONDS)
         migrateDownloadQuality()
         downloadQuality.value = readDownloadQuality()
         wifiOnlyDownloads.value = prefs.getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
-        exportDownloads.value = prefs.getBoolean(KEY_EXPORT_DOWNLOADS, false)
-        syncDownloadedPlaylists.value = prefs.getBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, false)
-        downloadLikedSongs.value = prefs.getBoolean(KEY_DOWNLOAD_LIKED_SONGS, false)
-        crossfadeSeconds.value = prefs.getInt(KEY_CROSSFADE, 0)
         smartFadeEnabled.value = prefs.getBoolean(KEY_SMART_FADE, false)
         _autoMixArtwork.value = AutoMixArtworkPreferences(
             artTransition = prefs.getBoolean(KEY_AUTOMIX_ART_TRANSITION, false),
             miniPlayerTransition = prefs.getBoolean(KEY_AUTOMIX_MINI_ART_TRANSITION, false),
         )
-        sleepTimerFadeOut.value = prefs.getBoolean(KEY_SLEEP_TIMER_FADE_OUT, true)
-        automixPerformanceMode.value = runCatching {
-            AutomixPerformanceMode.valueOf(
-                prefs.getString(KEY_AUTOMIX_PERFORMANCE_MODE, null) ?: AutomixPerformanceMode.BALANCED.name,
-            )
-        }.getOrDefault(AutomixPerformanceMode.BALANCED)
-        skipSilence.value = prefs.getBoolean(KEY_SKIP_SILENCE, false)
-        outputPcmMode.value = runCatching {
-            OutputPcmMode.valueOf(
-                prefs.getString(KEY_OUTPUT_PCM_MODE, OutputPcmMode.PCM_16.name)
-                    ?: OutputPcmMode.PCM_16.name,
-            )
-        }.getOrDefault(OutputPcmMode.PCM_16)
-        preferUsbDac.value = prefs.getBoolean(KEY_PREFER_USB_DAC, false)
-        bitPerfectMode.value = runCatching {
-            BitPerfectMode.valueOf(prefs.getString(KEY_BIT_PERFECT_MODE, null) ?: BitPerfectMode.OFF.name)
-        }.getOrDefault(BitPerfectMode.OFF)
-        usbAllowFixedVolume.value = prefs.getBoolean(KEY_USB_ALLOW_FIXED_VOLUME, false)
-        convertForLimitedDac.value = prefs.getBoolean(KEY_CONVERT_FOR_LIMITED_DAC, false)
         loudnessNormalization.value = prefs.getBoolean(KEY_LOUDNESS_NORMALIZATION, true)
-        loudnessOffOnSpeaker.value = prefs.getBoolean(KEY_LOUDNESS_OFF_ON_SPEAKER, true)
-        dolbyAtmos.value = prefs.getBoolean(KEY_DOLBY_ATMOS, true)
-        directSourceStream.value = prefs.getBoolean(KEY_DIRECT_SOURCE_STREAM, false)
         youtubePremiumAudio.value = prefs.getBoolean(KEY_YOUTUBE_PREMIUM_AUDIO, false)
         spatialAudio.value = prefs.getBoolean(KEY_SPATIAL_AUDIO, false)
         equalizerEnabled.value = prefs.getBoolean(KEY_EQ_ENABLED, false)
@@ -955,53 +811,14 @@ object AppSettings {
         playbackPitch.value = prefs.getFloat(KEY_PITCH, 1.0f).coerceIn(MIN_EFFECT_RATE, MAX_EFFECT_RATE)
         reverbAmount.value = prefs.getFloat(KEY_REVERB_AMOUNT, 0.0f).coerceIn(0.0f, 1.0f)
         updateAudioEffectPresetState()
-        themeMode.value = runCatching {
-            ThemeMode.valueOf(prefs.getString(KEY_THEME, null) ?: "DARK")
-        }.getOrDefault(ThemeMode.DARK)
-        accentTheme.value = runCatching {
-            AccentTheme.valueOf(prefs.getString(KEY_ACCENT_THEME, null) ?: AccentTheme.DEFAULT.name)
-        }.getOrDefault(AccentTheme.DEFAULT)
-        appFont.value = runCatching {
-            AppFont.valueOf(prefs.getString(KEY_APP_FONT, null) ?: AppFont.DEFAULT.name)
-        }.getOrDefault(AppFont.DEFAULT)
+        themeMode.value = themeModeOf(prefs.getString(KEY_THEME, null))
         autoplay.value = prefs.getBoolean(KEY_AUTOPLAY, true)
         shuffleEnabled.value = prefs.getBoolean(KEY_SHUFFLE_ENABLED, false)
         repeatMode.value = prefs.getInt(KEY_REPEAT_MODE, Player.REPEAT_MODE_OFF)
-        showNerdStats.value = prefs.getBoolean(KEY_NERD_STATS, false)
-        showBestPart.value = prefs.getBoolean(KEY_BEST_PART, true)
-        showDirectQueueControls.value = prefs.getBoolean(KEY_SHOW_DIRECT_QUEUE_CONTROLS, false)
-        reduceAnimation.value = prefs.getBoolean(KEY_REDUCE_ANIMATION, false)
         ecoMode.value = prefs.getBoolean(KEY_ECO_MODE, false)
-        ecoFollowSystemBatterySaver.value = prefs.getBoolean(KEY_ECO_FOLLOW_SYSTEM, true)
         onboardingComplete.value = prefs.getBoolean(KEY_ONBOARDING_COMPLETE, false)
-        highPerformanceMode.value = prefs.getBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
-        performanceRefreshRate.value = normalizePerformanceRefreshRate(
-            prefs.getInt(KEY_PERFORMANCE_REFRESH_RATE, DEFAULT_PERFORMANCE_REFRESH_RATE),
-        )
-        stopOnTaskRemoved.value = prefs.getBoolean(KEY_STOP_ON_TASK_REMOVED, true)
-        hideVolumeBar.value = prefs.getBoolean(KEY_HIDE_VOLUME_BAR, false)
-        hideStatusBarInPlayer.value = prefs.getBoolean(KEY_HIDE_STATUS_BAR_IN_PLAYER, false)
-        hideSongStatus.value = prefs.getBoolean(KEY_HIDE_SONG_STATUS, false)
-        hideLyricsPreview.value = prefs.getBoolean(KEY_HIDE_LYRICS_PREVIEW, false)
         lyricsCardLogo.value = prefs.getBoolean(KEY_LYRICS_CARD_LOGO, true)
-        showQueueHistory.value = prefs.getBoolean(KEY_SHOW_QUEUE_HISTORY, false)
-        swipeToPlayNext.value = prefs.getBoolean(KEY_SWIPE_TO_PLAY_NEXT, false)
-        dontRepeatSuggestions.value = prefs.getBoolean(KEY_DONT_REPEAT_SUGGESTIONS, false)
-        preferMusicOnly.value = prefs.getBoolean(KEY_PREFER_MUSIC_ONLY, false)
-        hideRecents.value = prefs.getBoolean(KEY_HIDE_RECENTS, false)
-        hideHomeVideos.value = prefs.getBoolean(KEY_HIDE_HOME_VIDEOS, false)
-        hideTopPicks.value = prefs.getBoolean(KEY_HIDE_TOP_PICKS, false)
-        hideHomeMoods.value = prefs.getBoolean(KEY_HIDE_HOME_MOODS, false)
-        squareVideoThumbnails.value = true
         VideoThumbnails.square = true
-        smartVersionAlignment.value = prefs.getBoolean(KEY_SMART_VERSION_ALIGNMENT, true)
-        reduceDynamicBlur.value = prefs.getBoolean(KEY_REDUCE_BLUR, false)
-        disableBlendEffects.value = prefs.getBoolean(KEY_DISABLE_BLEND_EFFECTS, false)
-        liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, false)
-        glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
-        progressiveBlur.value = prefs.getBoolean(KEY_PROGRESSIVE_BLUR, false)
-        lyricsBlur.value = prefs.getBoolean(KEY_LYRICS_BLUR, true)
-        animatedLyricsBackdrop.value = prefs.getBoolean(KEY_ANIMATED_LYRICS_BACKDROP, true)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         songLyricsOffsets.value = readSongLyricsOffsets()
@@ -1012,33 +829,13 @@ object AppSettings {
             LyricsTextAlignment.valueOf(prefs.getString(KEY_LYRICS_ALIGNMENT, null) ?: LyricsTextAlignment.AUTO.name)
         }.getOrDefault(LyricsTextAlignment.AUTO)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
-        if (highPerformanceMode.value) {
-            reduceAnimation.value = false
-            reduceDynamicBlur.value = false
-        }
-        fullBleedArtwork.value = true
-        fullBleedDetailArtwork.value = prefs.getBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, false)
-        showTotalDuration.value = prefs.getBoolean(KEY_SHOW_TOTAL_DURATION, false)
-        // The old legacy mesh switch answers until a theme has been picked.
-        playerTheme.value = runCatching {
-            PlayerTheme.valueOf(prefs.getString(KEY_PLAYER_THEME, null).orEmpty())
-        }.getOrElse {
-            if (prefs.getBoolean(KEY_LEGACY_MESH_GRADIENT, false)) PlayerTheme.LEGACY else PlayerTheme.DEFAULT
-        }
         lastPlayerScreen.value = runCatching {
             LastPlayerScreen.valueOf(
                 prefs.getString(KEY_LAST_PLAYER_SCREEN, null) ?: LastPlayerScreen.MAIN.name,
             )
         }.getOrDefault(LastPlayerScreen.MAIN)
-        syncedLyrics.value = prefs.getBoolean(KEY_SYNCED_LYRICS, true)
-        lyricsSources.value = readLyricsSources()
-        lyricsSourceOrder.value = readLyricsSourceOrder()
-        preferredLyricsProvider.value = readPreferredLyricsProvider()
         songLyricsProviders.value = readSongLyricsProviders()
-        prioritizeSyllableSync.value = prefs.getBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, false)
-        audioCacheLimitBytes.value = clampCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
-        showCacheFolder.value = prefs.getBoolean(KEY_SHOW_CACHE_FOLDER, false)
-        filterNonMusicAudio.value = prefs.getBoolean(KEY_FILTER_NON_MUSIC_AUDIO, true)
+        audioCacheLimitBytes.value = nearestCacheLimit(prefs.getLong(KEY_CACHE_LIMIT, DEFAULT_CACHE_LIMIT_BYTES))
         localMusicSort.value = readLocalMusicSort(KEY_LOCAL_MUSIC_SORT)
         downloadedMusicSort.value = readLocalMusicSort(KEY_DOWNLOADED_MUSIC_SORT)
         localMusicViewType.value = readLibraryViewType(KEY_LOCAL_MUSIC_VIEW_TYPE)
@@ -1173,15 +970,6 @@ object AppSettings {
         prefs.edit().putString(KEY_QUALITY_CELLULAR, value.name).apply()
     }
 
-    fun setUpgradeLengthSlackSeconds(value: Int) {
-        val normalized = value.coerceIn(
-            MIN_UPGRADE_LENGTH_SLACK_SECONDS,
-            MAX_UPGRADE_LENGTH_SLACK_SECONDS,
-        )
-        upgradeLengthSlackSeconds.value = normalized
-        prefs.edit().putInt(KEY_UPGRADE_LENGTH_SLACK_SECONDS, normalized).apply()
-    }
-
     fun setDownloadQuality(value: DownloadQuality) {
         downloadQuality.value = value
         prefs.edit().putString(KEY_QUALITY_DOWNLOAD, value.name).apply()
@@ -1190,11 +978,6 @@ object AppSettings {
     fun setWifiOnlyDownloads(value: Boolean) {
         wifiOnlyDownloads.value = value
         prefs.edit().putBoolean(KEY_WIFI_ONLY_DOWNLOADS, value).apply()
-    }
-
-    fun setCrossfadeSeconds(value: Int) {
-        crossfadeSeconds.value = value
-        prefs.edit().putInt(KEY_CROSSFADE, value).apply()
     }
 
     fun setSmartFadeEnabled(value: Boolean) {
@@ -1233,31 +1016,6 @@ object AppSettings {
     // off/on round trip cannot revive the artwork on a renderer just mounting.
     private fun artworkCutoff(previous: Long): Long =
         maxOf(previous, AutoMixVisualFeed.state.value?.generation ?: 0L)
-
-    fun setSleepTimerFadeOut(value: Boolean) {
-        sleepTimerFadeOut.value = value
-        prefs.edit().putBoolean(KEY_SLEEP_TIMER_FADE_OUT, value).apply()
-    }
-
-    fun setAutomixPerformanceMode(value: AutomixPerformanceMode) {
-        automixPerformanceMode.value = value
-        prefs.edit().putString(KEY_AUTOMIX_PERFORMANCE_MODE, value.name).apply()
-    }
-
-    fun setSkipSilence(value: Boolean) {
-        skipSilence.value = value
-        prefs.edit().putBoolean(KEY_SKIP_SILENCE, value).apply()
-    }
-
-    fun setDolbyAtmos(value: Boolean) {
-        dolbyAtmos.value = value
-        prefs.edit().putBoolean(KEY_DOLBY_ATMOS, value).apply()
-    }
-
-    fun setDirectSourceStream(value: Boolean) {
-        directSourceStream.value = value
-        prefs.edit().putBoolean(KEY_DIRECT_SOURCE_STREAM, value).apply()
-    }
 
     fun setYoutubePremiumAudio(value: Boolean) {
         youtubePremiumAudio.value = value
@@ -1386,38 +1144,15 @@ object AppSettings {
         )
     }
 
-    fun setShowNerdStats(value: Boolean) {
-        showNerdStats.value = value
-        prefs.edit().putBoolean(KEY_NERD_STATS, value).apply()
-    }
-
-    fun setShowBestPart(value: Boolean) {
-        showBestPart.value = value
-        prefs.edit().putBoolean(KEY_BEST_PART, value).apply()
+    /** An earlier version's pure-black theme reads as the dark one. */
+    internal fun themeModeOf(stored: String?): ThemeMode = when (stored) {
+        "AMOLED" -> ThemeMode.DARK
+        else -> ThemeMode.entries.firstOrNull { it.name == stored } ?: ThemeMode.SYSTEM
     }
 
     fun setThemeMode(value: ThemeMode) {
         themeMode.value = value
         prefs.edit().putString(KEY_THEME, value.name).apply()
-    }
-
-    fun setAccentTheme(value: AccentTheme) {
-        accentTheme.value = value
-        prefs.edit().putString(KEY_ACCENT_THEME, value.name).apply()
-    }
-
-    fun setAppFont(value: AppFont) {
-        appFont.value = value
-        prefs.edit().putString(KEY_APP_FONT, value.name).apply()
-    }
-
-    fun setReduceAnimation(value: Boolean) {
-        reduceAnimation.value = value
-        if (value) highPerformanceMode.value = false
-        updateEffectiveEcoSettings()
-        val editor = prefs.edit().putBoolean(KEY_REDUCE_ANIMATION, value)
-        if (value) editor.putBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
-        editor.apply()
     }
 
     fun setEcoMode(value: Boolean) {
@@ -1426,40 +1161,16 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_ECO_MODE, value).apply()
     }
 
-    fun setEcoFollowSystemBatterySaver(value: Boolean) {
-        ecoFollowSystemBatterySaver.value = value
-        updateEffectiveEcoSettings()
-        prefs.edit().putBoolean(KEY_ECO_FOLLOW_SYSTEM, value).apply()
-    }
-
     fun setSystemPowerSaveActive(value: Boolean) {
         if (systemPowerSaveActive.value == value) return
         systemPowerSaveActive.value = value
         updateEffectiveEcoSettings()
     }
 
-    fun setShowDirectQueueControls(value: Boolean) {
-        showDirectQueueControls.value = value
-        prefs.edit().putBoolean(KEY_SHOW_DIRECT_QUEUE_CONTROLS, value).apply()
-    }
-
-    internal fun computeEffectiveEco(
-        manualEco: Boolean,
-        followSystem: Boolean,
-        systemPowerSave: Boolean,
-    ): Boolean = manualEco || (followSystem && systemPowerSave)
-
     private fun updateEffectiveEcoSettings() {
-        val eco = computeEffectiveEco(
-            manualEco = ecoMode.value,
-            followSystem = ecoFollowSystemBatterySaver.value,
-            systemPowerSave = systemPowerSaveActive.value,
-        )
+        val eco = ecoMode.value || systemPowerSaveActive.value
         effectiveEcoMode.value = eco
-        effectiveReduceAnimation.value = reduceAnimation.value || eco
-        effectiveReduceDynamicBlur.value = reduceDynamicBlur.value || eco
-        effectiveDisableBlendEffects.value = disableBlendEffects.value || eco
-        effectiveAnimatedLyricsBackdrop.value = animatedLyricsBackdrop.value && !eco
+        effectiveAnimatedLyricsBackdrop.value = !eco
     }
 
     fun setOnboardingComplete() {
@@ -1467,147 +1178,9 @@ object AppSettings {
         prefs.edit().putBoolean(KEY_ONBOARDING_COMPLETE, true).apply()
     }
 
-    fun setStopOnTaskRemoved(value: Boolean) {
-        stopOnTaskRemoved.value = value
-        prefs.edit().putBoolean(KEY_STOP_ON_TASK_REMOVED, value).apply()
-    }
-
-    fun setHideVolumeBar(value: Boolean) {
-        hideVolumeBar.value = value
-        prefs.edit().putBoolean(KEY_HIDE_VOLUME_BAR, value).apply()
-    }
-
-    fun setHideStatusBarInPlayer(value: Boolean) {
-        hideStatusBarInPlayer.value = value
-        prefs.edit().putBoolean(KEY_HIDE_STATUS_BAR_IN_PLAYER, value).apply()
-    }
-
-    fun setHideSongStatus(value: Boolean) {
-        hideSongStatus.value = value
-        prefs.edit().putBoolean(KEY_HIDE_SONG_STATUS, value).apply()
-    }
-
-    fun setHideLyricsPreview(value: Boolean) {
-        hideLyricsPreview.value = value
-        prefs.edit().putBoolean(KEY_HIDE_LYRICS_PREVIEW, value).apply()
-    }
-
     fun setLyricsCardLogo(value: Boolean) {
         lyricsCardLogo.value = value
         prefs.edit().putBoolean(KEY_LYRICS_CARD_LOGO, value).apply()
-    }
-
-    fun setShowQueueHistory(value: Boolean) {
-        showQueueHistory.value = value
-        prefs.edit().putBoolean(KEY_SHOW_QUEUE_HISTORY, value).apply()
-    }
-
-    fun setSwipeToPlayNext(value: Boolean) {
-        swipeToPlayNext.value = value
-        prefs.edit().putBoolean(KEY_SWIPE_TO_PLAY_NEXT, value).apply()
-    }
-
-    fun setDontRepeatSuggestions(value: Boolean) {
-        dontRepeatSuggestions.value = value
-        prefs.edit().putBoolean(KEY_DONT_REPEAT_SUGGESTIONS, value).apply()
-    }
-
-    fun setPreferMusicOnly(value: Boolean) {
-        preferMusicOnly.value = value
-        prefs.edit().putBoolean(KEY_PREFER_MUSIC_ONLY, value).apply()
-    }
-
-    fun setHideRecents(value: Boolean) {
-        hideRecents.value = value
-        prefs.edit().putBoolean(KEY_HIDE_RECENTS, value).apply()
-    }
-
-    fun setHideHomeVideos(value: Boolean) {
-        hideHomeVideos.value = value
-        prefs.edit().putBoolean(KEY_HIDE_HOME_VIDEOS, value).apply()
-    }
-
-    fun setHideTopPicks(value: Boolean) {
-        hideTopPicks.value = value
-        prefs.edit().putBoolean(KEY_HIDE_TOP_PICKS, value).apply()
-    }
-
-    fun setHideHomeMoods(value: Boolean) {
-        hideHomeMoods.value = value
-        prefs.edit().putBoolean(KEY_HIDE_HOME_MOODS, value).apply()
-    }
-
-    fun setSquareVideoThumbnails(value: Boolean) {
-        squareVideoThumbnails.value = true
-        VideoThumbnails.square = true
-        prefs.edit().putBoolean(KEY_SQUARE_VIDEO_THUMBNAILS, true).apply()
-    }
-
-    fun setSmartVersionAlignment(value: Boolean) {
-        smartVersionAlignment.value = value
-        prefs.edit().putBoolean(KEY_SMART_VERSION_ALIGNMENT, value).apply()
-    }
-
-    fun setDisableBlendEffects(value: Boolean) {
-        disableBlendEffects.value = value
-        updateEffectiveEcoSettings()
-        prefs.edit().putBoolean(KEY_DISABLE_BLEND_EFFECTS, value).apply()
-    }
-
-    fun setReduceDynamicBlur(value: Boolean) {
-        reduceDynamicBlur.value = value
-        if (value) highPerformanceMode.value = false
-        updateEffectiveEcoSettings()
-        val editor = prefs.edit().putBoolean(KEY_REDUCE_BLUR, value)
-        if (value) editor.putBoolean(KEY_HIGH_PERFORMANCE_MODE, false)
-        editor.apply()
-    }
-
-    fun setLiquidGlass(value: Boolean) {
-        liquidGlass.value = value
-        prefs.edit().putBoolean(KEY_LIQUID_GLASS, value).apply()
-    }
-
-    fun setGlassPerformance(value: Boolean) {
-        glassPerformance.value = value
-        prefs.edit().putBoolean(KEY_GLASS_PERFORMANCE, value).apply()
-    }
-
-    fun setProgressiveBlur(value: Boolean) {
-        progressiveBlur.value = value
-        prefs.edit().putBoolean(KEY_PROGRESSIVE_BLUR, value).apply()
-    }
-
-    fun setHighPerformanceMode(value: Boolean) {
-        highPerformanceMode.value = value
-        if (value) {
-            reduceAnimation.value = false
-            reduceDynamicBlur.value = false
-        }
-        updateEffectiveEcoSettings()
-        val editor = prefs.edit().putBoolean(KEY_HIGH_PERFORMANCE_MODE, value)
-        if (value) {
-            editor.putBoolean(KEY_REDUCE_ANIMATION, false)
-            editor.putBoolean(KEY_REDUCE_BLUR, false)
-        }
-        editor.apply()
-    }
-
-    fun setPerformanceRefreshRate(value: Int) {
-        val normalized = normalizePerformanceRefreshRate(value)
-        performanceRefreshRate.value = normalized
-        prefs.edit().putInt(KEY_PERFORMANCE_REFRESH_RATE, normalized).apply()
-    }
-
-    fun setLyricsBlur(value: Boolean) {
-        lyricsBlur.value = value
-        prefs.edit().putBoolean(KEY_LYRICS_BLUR, value).apply()
-    }
-
-    fun setAnimatedLyricsBackdrop(value: Boolean) {
-        animatedLyricsBackdrop.value = value
-        updateEffectiveEcoSettings()
-        prefs.edit().putBoolean(KEY_ANIMATED_LYRICS_BACKDROP, value).apply()
     }
 
     fun setLyricsOffsetMs(value: Int) {
@@ -1678,112 +1251,6 @@ object AppSettings {
         prefs.edit().putString(KEY_TRANSLATION_LANGUAGE, value).apply()
     }
 
-    fun setSyncedLyrics(value: Boolean) {
-        syncedLyrics.value = value
-        prefs.edit().putBoolean(KEY_SYNCED_LYRICS, value).apply()
-    }
-
-    fun setLyricsSources(value: Set<LyricsSource>) {
-        lyricsSources.value = value
-        prefs.edit()
-            .putString(KEY_LYRICS_SOURCES, value.joinToString(",") { it.name })
-            // Everything that was on the list this choice was made from, so a
-            // later build can tell a source the user turned off from one they
-            // have never been shown. See [readLyricsSources].
-            .putString(KEY_LYRICS_SOURCES_SEEN, LyricsSource.offered.joinToString(",") { it.name })
-            .apply()
-    }
-
-    /**
-     * Stored as a joined list of names rather than a string set: a name that
-     * no longer exists — a source dropped in a later build — has to fall out
-     * quietly, and the default when nothing has been saved is "all of them",
-     * which a missing key and an empty set would otherwise be unable to tell
-     * apart.
-     *
-     * A source *added* by an upgrade is enabled rather than left out. Absence
-     * from a saved list is a decision only about the sources that list was
-     * chosen from; a new one was never on it, so its absence says nothing, and
-     * treating it as "off" would ship a source nobody could discover without
-     * first going and looking for it. [KEY_LYRICS_SOURCES_SEEN] is what makes
-     * the two cases distinguishable — before it existed, [LEGACY_SOURCES]
-     * stands in as the list of everything there was to have an opinion about.
-     */
-    private fun readLyricsSources(): Set<LyricsSource> {
-        val stored = prefs.getString(KEY_LYRICS_SOURCES, null)
-            ?: return LyricsSource.offered.toSet()
-        val chosen = stored.split(",").toSources()
-        val seen = prefs.getString(KEY_LYRICS_SOURCES_SEEN, null)
-            ?.split(",")?.toSources()
-            ?: LEGACY_SOURCES
-        return (chosen + LyricsSource.entries.filter { it !in seen }).filterNot { it.hidden }.toSet()
-    }
-
-    private fun List<String>.toSources(): Set<LyricsSource> =
-        mapNotNull { name -> LyricsSource.entries.firstOrNull { it.name == name } }.toSet()
-
-    /**
-     * The sources that existed before [KEY_LYRICS_SOURCES_SEEN] was written.
-     * Fixed forever: it describes what an old build could have saved, so it
-     * does not grow when [LyricsSource] does.
-     */
-    private val LEGACY_SOURCES = setOf(
-        LyricsSource.LYRICS_PLUS,
-        LyricsSource.BETTER_LYRICS,
-        LyricsSource.SIMP_MUSIC,
-        LyricsSource.KUGOU,
-        LyricsSource.LRCLIB,
-        LyricsSource.GENIUS,
-    )
-
-    fun setLyricsSourceOrder(value: List<LyricsSource>) {
-        lyricsSourceOrder.value = value
-        prefs.edit().putString(KEY_LYRICS_SOURCE_ORDER, value.joinToString(",") { it.name }).apply()
-    }
-
-    /**
-     * A named source dropped from the stored order — an upgrade removed or
-     * hid it since it was saved — falls out on read; one added since slots in
-     * after its declared neighbour (see [LyricsSource.ordered]), so a fresh
-     * install and an upgraded one agree on where a new source lands until the
-     * user says otherwise.
-     */
-    private fun readLyricsSourceOrder(): List<LyricsSource> {
-        val stored = prefs.getString(KEY_LYRICS_SOURCE_ORDER, null)
-            ?: return LyricsSource.offered
-        val saved = stored.split(",")
-            .mapNotNull { name -> LyricsSource.entries.firstOrNull { it.name == name } }
-        return LyricsSource.ordered(saved)
-    }
-
-    fun setPrioritizeSyllableSync(value: Boolean) {
-        prioritizeSyllableSync.value = value
-        prefs.edit().putBoolean(KEY_PRIORITIZE_SYLLABLE_SYNC, value).apply()
-    }
-
-    fun setPreferredLyricsProvider(value: LyricsSource?) {
-        val chosen = value?.takeUnless { it.hidden }
-        preferredLyricsProvider.value = chosen
-        prefs.edit().apply {
-            if (chosen == null) remove(KEY_PREFERRED_LYRICS_PROVIDER)
-            else putString(KEY_PREFERRED_LYRICS_PROVIDER, chosen.name)
-        }.apply()
-        if (chosen != null) {
-            if (chosen !in lyricsSources.value) {
-                setLyricsSources(lyricsSources.value + chosen)
-            }
-            val currentOrder = lyricsSourceOrder.value
-            if (currentOrder.firstOrNull() != chosen) {
-                setLyricsSourceOrder(listOf(chosen) + currentOrder.filterNot { it == chosen })
-            }
-        }
-    }
-
-    private fun readPreferredLyricsProvider(): LyricsSource? {
-        val raw = prefs.getString(KEY_PREFERRED_LYRICS_PROVIDER, null) ?: return null
-        return LyricsSource.offered.firstOrNull { it.name == raw }
-    }
-
     fun setSongLyricsProvider(videoId: String, source: LyricsSource?) {
         if (videoId.isBlank()) return
         val next = LinkedHashMap(songLyricsProviders.value)
@@ -1801,11 +1268,6 @@ object AppSettings {
         songLyricsProviders.value = next
         val serialized = next.entries.joinToString("\n") { (id, src) -> "$id=${src.name}" }
         prefs.edit().putString(KEY_SONG_LYRICS_PROVIDERS, serialized).apply()
-    }
-
-    fun clearSongLyricsProviders() {
-        songLyricsProviders.value = emptyMap()
-        prefs.edit().remove(KEY_SONG_LYRICS_PROVIDERS).apply()
     }
 
     private fun readSongLyricsProviders(): Map<String, LyricsSource> {
@@ -1830,115 +1292,25 @@ object AppSettings {
         rememberedSongProvider = videoId?.let { songLyricsProviders.value[it] },
     )
 
-    /**
-     * Puts the source list, its order, [preferredLyricsProvider], and
-     * [prioritizeSyllableSync] back the way a fresh install finds them.
-     */
-    fun resetLyricsSourceSettings() {
-        setLyricsSources(LyricsSource.offered.toSet())
-        setLyricsSourceOrder(LyricsSource.offered)
-        setPreferredLyricsProvider(null)
-        setPrioritizeSyllableSync(false)
-    }
-
-    fun setFullBleedArtwork(value: Boolean) {
-        fullBleedArtwork.value = true
-        prefs.edit().putBoolean(KEY_FULL_BLEED_ARTWORK, true).apply()
-    }
-
-    fun setFullBleedDetailArtwork(value: Boolean) {
-        fullBleedDetailArtwork.value = value
-        prefs.edit().putBoolean(KEY_FULL_BLEED_DETAIL_ARTWORK, value).apply()
-    }
-
-    fun setShowTotalDuration(value: Boolean) {
-        showTotalDuration.value = value
-        prefs.edit().putBoolean(KEY_SHOW_TOTAL_DURATION, value).apply()
-    }
-
-    fun setPlayerTheme(value: PlayerTheme) {
-        playerTheme.value = value
-        prefs.edit().putString(KEY_PLAYER_THEME, value.name).apply()
-    }
-
     fun setLastPlayerScreen(value: LastPlayerScreen) {
         if (lastPlayerScreen.value == value) return
         lastPlayerScreen.value = value
         prefs.edit().putString(KEY_LAST_PLAYER_SCREEN, value.name).apply()
     }
 
-    /**
-     * Clamped to [MIN_CACHE_LIMIT_BYTES]..[MAX_CACHE_LIMIT_BYTES].
-     * Anything past [MAX_CACHE_LIMIT_BYTES] is [UNLIMITED_CACHE_LIMIT_BYTES].
-     */
     fun setAudioCacheLimitBytes(value: Long) {
-        val clamped = clampCacheLimit(value)
-        audioCacheLimitBytes.value = clamped
-        prefs.edit().putLong(KEY_CACHE_LIMIT, clamped).apply()
+        val limit = nearestCacheLimit(value)
+        audioCacheLimitBytes.value = limit
+        prefs.edit().putLong(KEY_CACHE_LIMIT, limit).apply()
     }
 
-    internal fun clampCacheLimit(value: Long): Long =
-        if (value > MAX_CACHE_LIMIT_BYTES) UNLIMITED_CACHE_LIMIT_BYTES
-        else value.coerceAtLeast(MIN_CACHE_LIMIT_BYTES)
-
-    fun setShowCacheFolder(value: Boolean) {
-        showCacheFolder.value = value
-        prefs.edit().putBoolean(KEY_SHOW_CACHE_FOLDER, value).apply()
-    }
-
-    fun setOutputPcmMode(value: OutputPcmMode) {
-        outputPcmMode.value = value
-        prefs.edit().putString(KEY_OUTPUT_PCM_MODE, value.name).apply()
-    }
-
-    fun setPreferUsbDac(value: Boolean) {
-        preferUsbDac.value = value
-        prefs.edit().putBoolean(KEY_PREFER_USB_DAC, value).apply()
-    }
-
-    fun setBitPerfectMode(value: BitPerfectMode) {
-        bitPerfectMode.value = value
-        prefs.edit().putString(KEY_BIT_PERFECT_MODE, value.name).apply()
-    }
-
-    fun setUsbAllowFixedVolume(value: Boolean) {
-        usbAllowFixedVolume.value = value
-        prefs.edit().putBoolean(KEY_USB_ALLOW_FIXED_VOLUME, value).apply()
-    }
-
-    fun setConvertForLimitedDac(value: Boolean) {
-        convertForLimitedDac.value = value
-        prefs.edit().putBoolean(KEY_CONVERT_FOR_LIMITED_DAC, value).apply()
-    }
-
-    fun setLoudnessOffOnSpeaker(value: Boolean) {
-        loudnessOffOnSpeaker.value = value
-        prefs.edit().putBoolean(KEY_LOUDNESS_OFF_ON_SPEAKER, value).apply()
-    }
+    /** The smallest of [CACHE_LIMITS_MB] that still holds [value]; the largest for anything past them all. */
+    internal fun nearestCacheLimit(value: Long): Long =
+        CACHE_LIMITS_MB.map { it * 1024L * 1024 }.let { limits -> limits.firstOrNull { it >= value } ?: limits.last() }
 
     fun setLoudnessNormalization(value: Boolean) {
         loudnessNormalization.value = value
         prefs.edit().putBoolean(KEY_LOUDNESS_NORMALIZATION, value).apply()
-    }
-
-    fun setExportDownloads(value: Boolean) {
-        exportDownloads.value = value
-        prefs.edit().putBoolean(KEY_EXPORT_DOWNLOADS, value).apply()
-    }
-
-    fun setSyncDownloadedPlaylists(value: Boolean) {
-        syncDownloadedPlaylists.value = value
-        prefs.edit().putBoolean(KEY_SYNC_DOWNLOADED_PLAYLISTS, value).apply()
-    }
-
-    fun setDownloadLikedSongs(value: Boolean) {
-        downloadLikedSongs.value = value
-        prefs.edit().putBoolean(KEY_DOWNLOAD_LIKED_SONGS, value).apply()
-    }
-
-    fun setFilterNonMusicAudio(value: Boolean) {
-        filterNonMusicAudio.value = value
-        prefs.edit().putBoolean(KEY_FILTER_NON_MUSIC_AUDIO, value).apply()
     }
 
     fun setLocalMusicSort(value: LocalMusicSort) {
@@ -2093,50 +1465,24 @@ object AppSettings {
         KEY_ONBOARDING_COMPLETE,
     )
 
-    const val MIN_CACHE_LIMIT_BYTES = 64L * 1024 * 1024
+    /** The song cache sizes on offer. */
+    val CACHE_LIMITS_MB = listOf(512, 1024, 3072, 10240)
     const val DEFAULT_CACHE_LIMIT_BYTES = 512L * 1024 * 1024
-    const val MAX_CACHE_LIMIT_BYTES = 10L * 1024 * 1024 * 1024
-
-    /** The cache limit with no ceiling: only free storage bounds it. */
-    const val UNLIMITED_CACHE_LIMIT_BYTES = Long.MAX_VALUE
 
     const val MIN_LYRICS_OFFSET_MS = -5_000
     const val MAX_LYRICS_OFFSET_MS = 5_000
 
     const val DEFAULT_UPGRADE_LENGTH_SLACK_SECONDS = 5
-    const val MIN_UPGRADE_LENGTH_SLACK_SECONDS = 0
-    const val MAX_UPGRADE_LENGTH_SLACK_SECONDS = 10
-
-    private const val DEFAULT_PERFORMANCE_REFRESH_RATE = 120
-
-    private fun normalizePerformanceRefreshRate(value: Int): Int =
-        value.takeIf { it in 50..240 } ?: DEFAULT_PERFORMANCE_REFRESH_RATE
 
     private const val KEY_QUALITY_LEGACY = "audio_quality"
     private const val KEY_QUALITY_WIFI = "audio_quality_wifi"
     private const val KEY_QUALITY_CELLULAR = "audio_quality_cellular"
-    private const val KEY_UPGRADE_LENGTH_SLACK_SECONDS = "upgrade_length_slack_seconds"
     private const val KEY_QUALITY_DOWNLOAD = "audio_quality_download"
     private const val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
-    private const val KEY_EXPORT_DOWNLOADS = "export_downloads"
-    private const val KEY_SYNC_DOWNLOADED_PLAYLISTS = "sync_downloaded_playlists"
-    private const val KEY_DOWNLOAD_LIKED_SONGS = "download_liked_songs"
-    private const val KEY_CROSSFADE = "crossfade_seconds"
     private const val KEY_SMART_FADE = "smart_fade_enabled"
     private const val KEY_AUTOMIX_ART_TRANSITION = "automix_art_transition"
     private const val KEY_AUTOMIX_MINI_ART_TRANSITION = "automix_mini_art_transition"
-    private const val KEY_SLEEP_TIMER_FADE_OUT = "sleep_timer_fade_out"
-    private const val KEY_AUTOMIX_PERFORMANCE_MODE = "automix_performance_mode"
-    private const val KEY_SKIP_SILENCE = "skip_silence"
-    private const val KEY_OUTPUT_PCM_MODE = "output_pcm_mode"
-    private const val KEY_PREFER_USB_DAC = "prefer_usb_dac"
-    private const val KEY_BIT_PERFECT_MODE = "bit_perfect_mode"
-    private const val KEY_USB_ALLOW_FIXED_VOLUME = "usb_allow_fixed_volume"
-    private const val KEY_CONVERT_FOR_LIMITED_DAC = "convert_for_limited_dac"
     private const val KEY_LOUDNESS_NORMALIZATION = "loudness_normalization"
-    private const val KEY_LOUDNESS_OFF_ON_SPEAKER = "loudness_off_on_speaker"
-    private const val KEY_DOLBY_ATMOS = "dolby_atmos"
-    private const val KEY_DIRECT_SOURCE_STREAM = "direct_source_stream"
     private const val KEY_YOUTUBE_PREMIUM_AUDIO = "youtube_premium_audio"
     private const val KEY_SPATIAL_AUDIO = "spatial_audio"
     private const val KEY_EQ_ENABLED = "equalizer_enabled"
@@ -2152,66 +1498,22 @@ object AppSettings {
     private const val MIN_EFFECT_RATE = 0.5f
     private const val MAX_EFFECT_RATE = 2.0f
     private const val KEY_THEME = "theme_mode"
-    private const val KEY_ACCENT_THEME = "accent_theme"
-    private const val KEY_APP_FONT = "app_font"
     private const val KEY_AUTOPLAY = "autoplay"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"
     private const val KEY_REPEAT_MODE = "repeat_mode"
-    private const val KEY_NERD_STATS = "show_nerd_stats"
-    private const val KEY_BEST_PART = "show_best_part"
     private const val KEY_CACHE_LIMIT = "audio_cache_limit_bytes"
-    private const val KEY_REDUCE_ANIMATION = "reduce_animation"
     private const val KEY_ECO_MODE = "eco_mode"
-    private const val KEY_ECO_FOLLOW_SYSTEM = "eco_follow_system_battery_saver"
-    private const val KEY_SHOW_DIRECT_QUEUE_CONTROLS = "show_direct_queue_controls"
     private const val KEY_ONBOARDING_COMPLETE = "onboarding_complete"
-    private const val KEY_HIGH_PERFORMANCE_MODE = "high_performance_mode"
-    private const val KEY_PERFORMANCE_REFRESH_RATE = "performance_refresh_rate"
-    private const val KEY_STOP_ON_TASK_REMOVED = "stop_on_task_removed"
-    private const val KEY_HIDE_VOLUME_BAR = "hide_volume_bar"
-    private const val KEY_HIDE_STATUS_BAR_IN_PLAYER = "hide_status_bar_in_player"
-    private const val KEY_HIDE_SONG_STATUS = "hide_song_status"
-    private const val KEY_HIDE_LYRICS_PREVIEW = "hide_lyrics_preview"
     private const val KEY_LYRICS_CARD_LOGO = "lyrics_card_logo"
-    private const val KEY_SHOW_QUEUE_HISTORY = "show_queue_history"
-    private const val KEY_SWIPE_TO_PLAY_NEXT = "swipe_to_play_next"
-    private const val KEY_DONT_REPEAT_SUGGESTIONS = "dont_repeat_suggestions"
-    private const val KEY_PREFER_MUSIC_ONLY = "prefer_music_only"
-    private const val KEY_HIDE_RECENTS = "hide_recents"
-    private const val KEY_HIDE_HOME_VIDEOS = "hide_home_videos"
-    private const val KEY_HIDE_TOP_PICKS = "hide_top_picks"
-    private const val KEY_HIDE_HOME_MOODS = "hide_home_moods"
-    private const val KEY_SQUARE_VIDEO_THUMBNAILS = "square_video_thumbnails"
-    private const val KEY_SMART_VERSION_ALIGNMENT = "smart_version_alignment"
-    private const val KEY_REDUCE_BLUR = "reduce_dynamic_blur"
-    private const val KEY_DISABLE_BLEND_EFFECTS = "disable_blend_effects"
-    private const val KEY_LIQUID_GLASS = "liquid_glass"
-    private const val KEY_GLASS_PERFORMANCE = "glass_performance"
-    private const val KEY_PROGRESSIVE_BLUR = "progressive_blur"
-    private const val KEY_LYRICS_BLUR = "lyrics_blur"
-    private const val KEY_ANIMATED_LYRICS_BACKDROP = "animated_lyrics_backdrop"
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_SONG_LYRICS_OFFSETS = "song_lyrics_offsets"
     private const val MAX_SONG_LYRICS_OFFSETS = 250
     private const val KEY_LYRICS_FONT_SIZE = "lyrics_font_size"
     private const val KEY_LYRICS_ALIGNMENT = "lyrics_alignment"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
-    private const val KEY_FULL_BLEED_ARTWORK = "full_bleed_artwork"
-    private const val KEY_FULL_BLEED_DETAIL_ARTWORK = "full_bleed_detail_artwork"
-    private const val KEY_SHOW_TOTAL_DURATION = "show_total_duration"
-    private const val KEY_PLAYER_THEME = "player_theme"
-    private const val KEY_LEGACY_MESH_GRADIENT = "legacy_mesh_gradient"
     private const val KEY_LAST_PLAYER_SCREEN = "last_player_screen"
-    private const val KEY_SYNCED_LYRICS = "synced_lyrics"
-    private const val KEY_LYRICS_SOURCES = "lyrics_sources"
-    private const val KEY_LYRICS_SOURCES_SEEN = "lyrics_sources_seen"
-    private const val KEY_LYRICS_SOURCE_ORDER = "lyrics_source_order"
-    private const val KEY_PREFERRED_LYRICS_PROVIDER = "preferred_lyrics_provider"
     private const val KEY_SONG_LYRICS_PROVIDERS = "song_lyrics_providers"
     private const val MAX_SONG_LYRICS_PROVIDERS = 500
-    private const val KEY_PRIORITIZE_SYLLABLE_SYNC = "prioritize_syllable_sync"
-    private const val KEY_FILTER_NON_MUSIC_AUDIO = "filter_non_music_audio"
-    private const val KEY_SHOW_CACHE_FOLDER = "show_cache_folder"
     private const val KEY_LOCAL_MUSIC_SORT = "local_music_sort"
     private const val KEY_DOWNLOADED_MUSIC_SORT = "downloaded_music_sort"
     private const val KEY_LIBRARY_SORT = "library_sort"

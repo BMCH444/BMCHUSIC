@@ -77,7 +77,6 @@ import androidx.compose.ui.util.lerp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.backdrop.backdrops.SnapshotBackdrop
-import com.music.bitchord.ui.theme.LocalAmoledTheme
 import dev.chrisbanes.haze.HazeState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -119,16 +118,6 @@ private val PlainDarkMenu = DarkMenu.copy(
     secondaryLabel = Color.White.copy(alpha = 0.70f),
 )
 
-private val AmoledMenu = DarkMenu.copy(
-    fill = Color(0xFF0A0A0C),
-    rim = Color.White.copy(alpha = 0.12f),
-)
-
-private val PlainAmoledMenu = PlainDarkMenu.copy(
-    fill = Color(0xFF0A0A0C),
-    rim = Color.White.copy(alpha = 0.12f),
-)
-
 private val LightMenu = IosMenuColors(
     dark = false,
     fill = Color(0xFFF6F6F7),
@@ -142,12 +131,9 @@ private val LightMenu = IosMenuColors(
 /** The panel colours for the theme in force. */
 @Composable
 fun iosMenuColors(): IosMenuColors {
-    val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
-    val amoled = LocalAmoledTheme.current
+    val plain by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     return when {
         MaterialTheme.colorScheme.background.luminance() >= 0.5f -> LightMenu
-        amoled && plain -> PlainAmoledMenu
-        amoled -> AmoledMenu
         plain -> PlainDarkMenu
         else -> DarkMenu
     }
@@ -187,8 +173,8 @@ fun Modifier.iosMenuPanel(
     /** False where the caller casts [iosMenuShadow] itself, apart from the panel. */
     castsShadow: Boolean = true,
 ): Modifier {
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
+    val plain by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val blurs = translucent && !reduceDynamicBlur
     val backdropFrost = blurs && backdrop != null && isGlassSupported()
     val hazeFrost = blurs && !backdropFrost && hazeState != null
@@ -459,7 +445,7 @@ fun <T : Any> IosMenuPopover(
     val open = item != null
 
     val context = LocalContext.current
-    val appReduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val appReduceAnimation by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val systemAnimationsOff = remember(context) {
         runCatching {
             Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
@@ -482,7 +468,7 @@ fun <T : Any> IosMenuPopover(
                 withFrameNanos { }
                 withFrameNanos { }
                 (backdrop as? SnapshotBackdrop)?.takeIf {
-                    isGlassSupported() && !AppSettings.reduceDynamicBlur.value
+                    isGlassSupported() && !AppSettings.effectiveEcoMode.value
                 }?.let { still ->
                     withTimeoutOrNull(STILL_WAIT_MS) { snapshotFlow { still.hasStill }.first { it } }
                 }
@@ -507,7 +493,7 @@ fun <T : Any> IosMenuPopover(
     PlayerBackHandler(enabled = open, onBack = onDismiss)
 
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
+    val plain by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val scrim = Color.Black.copy(alpha = if (dark) 0.30f else 0.14f)
     val insets = WindowInsets.safeDrawing
     var overlayOffset by remember { mutableStateOf(Offset.Zero) }

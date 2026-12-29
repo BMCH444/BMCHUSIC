@@ -3,8 +3,6 @@ package com.music.bitchord.ui.navigation
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateListOf
 import com.music.bitchord.data.model.HomeShelf
-import com.music.bitchord.ui.screens.SettingsCategory
-import com.music.bitchord.ui.screens.SettingsChoiceKind
 
 /**
  * A page pushed over the tabs: Settings and every page under it, and the
@@ -17,9 +15,6 @@ import com.music.bitchord.ui.screens.SettingsChoiceKind
  */
 sealed interface AppRoute {
     data object Settings : AppRoute
-    data object Account : AppRoute
-    data object Sources : AppRoute
-    data object Equalizer : AppRoute
     data object History : AppRoute
     data object Downloads : AppRoute
 
@@ -36,20 +31,8 @@ sealed interface AppRoute {
     /** Find Your Mood's Show all: every mood and activity, as a grid. */
     data object Moods : AppRoute
 
-    /** One category of Settings, opened from its row on the main Settings page. */
-    data class SettingsSection(val category: SettingsCategory) : AppRoute
-
-    /** Dedicated Lyrics Providers configuration and priority management page. */
-    data object LyricsProviders : AppRoute
-
     /** Saved local uncaught crash logs viewer. */
     data object CrashReports : AppRoute
-
-    /** A Settings choice with more options than its row can show, as a page. */
-    data class SettingsChoice(val choice: SettingsChoiceKind) : AppRoute
-
-    /** The Equalizer's list of preset curves. */
-    data object EqualizerPresets : AppRoute
 }
 
 /**

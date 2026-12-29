@@ -212,18 +212,6 @@ class V14FeaturesAndRegressionTest {
     // ── Eco Mode & Audio Effect Presets ───────────────────────────────────────
 
     @Test
-    fun `computeEffectiveEco activates on manual Eco or when following active system battery saver`() {
-        assertFalse(AppSettings.computeEffectiveEco(manualEco = false, followSystem = false, systemPowerSave = false))
-        assertFalse(AppSettings.computeEffectiveEco(manualEco = false, followSystem = false, systemPowerSave = true))
-        assertFalse(AppSettings.computeEffectiveEco(manualEco = false, followSystem = true, systemPowerSave = false))
-        assertTrue(AppSettings.computeEffectiveEco(manualEco = false, followSystem = true, systemPowerSave = true))
-        assertTrue(AppSettings.computeEffectiveEco(manualEco = true, followSystem = false, systemPowerSave = false))
-        assertTrue(AppSettings.computeEffectiveEco(manualEco = true, followSystem = true, systemPowerSave = false))
-        assertTrue(AppSettings.computeEffectiveEco(manualEco = true, followSystem = false, systemPowerSave = true))
-        assertTrue(AppSettings.computeEffectiveEco(manualEco = true, followSystem = true, systemPowerSave = true))
-    }
-
-    @Test
     fun `matchingAudioEffectPreset resolves all presets and returns null for custom settings`() {
         AudioEffectPreset.entries.forEach { preset ->
             assertEquals(

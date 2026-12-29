@@ -65,14 +65,12 @@
     <string name="search_hint">Nghệ sĩ, bài hát, lời bài hát và hơn thế nữa</string>
     <string name="recent_search_edit">Chỉnh sửa “%1$s”</string>
     <string name="recent_search_remove">Xóa “%1$s” khỏi tìm kiếm gần đây</string>
-    <string name="storage_required_save">Cần quyền truy cập bộ nhớ để lưu bài hát</string>
     <string name="storage_required_read">Cần quyền bộ nhớ để đọc các tệp âm thanh trên thiết bị</string>
     <string name="sharing_coming_soon">Tính năng chia sẻ sắp ra mắt</string>
     <string name="already_downloaded">Đã tải xuống</string>
     <plurals name="downloading_song_count">
         <item quantity="other">Đang tải xuống %1$d bài hát</item>
     </plurals>
-    <string name="source">Nguồn nhạc</string>
     <string name="lossless_audio">Âm thanh Lossless</string>
     <string name="prefer_lossless">Ưu tiên Lossless</string>
     <string name="lossless_source_subtitle">FLAC và ALAC trực tiếp từ nguồn gốc</string>
@@ -81,16 +79,12 @@
     <string name="remove_source">Xóa nguồn này</string>
     <string name="test">Kiểm tra</string>
     <string name="testing">Đang kiểm tra…</string>
-    <string name="connected">Đã kết nối</string>
-    <string name="account_integrations">Tài khoản &amp; tích hợp</string>
     <string name="youtube_premium_audio">Âm thanh YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tôi có Premium: phát Opus chất lượng cao hơn ~256 kbps thay vì 160 kbps tiêu chuẩn</string>
     <string name="now_playing">Đang phát</string>
     <string name="selected">Đã chọn</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="song_cache_cleared">Đã xóa bộ nhớ đệm bài hát</string>
-    <string name="image_cache_cleared">Đã xóa bộ nhớ đệm hình ảnh</string>
-    <string name="no_equalizer">Thiết bị này không có bộ chỉnh âm hệ thống</string>
     <string name="no_dolby_atmos">Thiết bị này không có bảng điều khiển Dolby Atmos</string>
     <string name="dolby_atmos_open_failed">Không thể mở cài đặt Dolby Atmos</string>
     <string name="update_available">Có bản cập nhật mới: v%1$s</string>
@@ -116,11 +110,6 @@
     <string name="personalized_recommendations">Nhận các đề xuất dành riêng cho bạn</string>
     <string name="play_next">Phát tiếp theo</string>
     <string name="queue">Hàng đợi</string>
-    <string name="source_unrecognised">BMCHUSIC không nhận dạng được liên kết đó</string>
-    <string name="source_already_added">Đã được thêm dưới tên %1$s</string>
-    <string name="source_setup_required">Nhấn để hoàn tất thiết lập</string>
-    <string name="source_skipped_by_quality">Không dùng trên %1$s · chất lượng được đặt thành %2$s</string>
-    <string name="source_unreachable">Hiện không thể truy cập · %1$s</string>
     <string name="checking">Đang kiểm tra…</string>
     <string name="failed">Thất bại</string>
     <string name="widget_square_label">Đang phát 2×2</string>
@@ -139,19 +128,12 @@
     <string name="widget_pill_label">Đang phát 4×1</string>
     <string name="widget_pill_description">Bản nhạc kèm Thích, trộn bài và điều khiển phát trên một hàng.</string>
     <string name="widget_preview_pill">Tên bài hát - Nghệ sĩ</string>
-    <string name="download_quality">Chất lượng tải xuống</string>
     <string name="download_wifi_only">Chỉ tải xuống qua Wi-Fi</string>
     <string name="convert_to_audio">Chuyển đổi thành âm thanh</string>
     <string name="convert_to_video">Chuyển đổi thành video</string>
     <string name="converting_to_audio">Đang chuyển đổi thành âm thanh…</string>
     <string name="revert_to_original">Khôi phục về bản gốc</string>
     <string name="upgrade_quality">Nâng cấp chất lượng</string>
-    <string name="dolby_atmos">Dolby Atmos</string>
-    <string name="dolby_atmos_subtitle">Phát phiên bản âm thanh vòm sống động hơn khi có sẵn.</string>
-    <string name="dolby_atmos_unavailable">Thiết bị này không hỗ trợ Atmos, các bài hát sẽ phát ở phiên bản thông thường</string>
-    <string name="spatial_audio">Âm thanh không gian</string>
-    <string name="spatial_audio_subtitle">Mở rộng âm trường stereo cho cảm giác đắm chìm hơn</string>
-    <string name="spatial_audio_atmos_subtitle">Tạm dừng ở bản nhạc này — Dolby Atmos vốn đã có âm thanh không gian</string>
     <string name="export_data">Xuất dữ liệu</string>
     <string name="export_data_subtitle">Cài đặt và lịch sử nghe, dưới dạng một tệp JSON</string>
     <string name="import_data">Nhập dữ liệu</string>
@@ -187,108 +169,31 @@
     <string name="switch_to_grid_view">Chuyển sang dạng lưới</string>
     <string name="switch_to_list_view">Chuyển sang dạng danh sách</string>
     <string name="audio_quality">Chất lượng âm thanh</string>
-    <string name="playback">Phát nhạc</string>
     <string name="appearance">Giao diện</string>
     <string name="storage">Bộ nhớ</string>
     <string name="your_data">Sao lưu và khôi phục</string>
-    <string name="miscellaneous">Khác</string>
     <string name="lossless_hq_audio">Âm thanh Lossless / HQ</string>
     <string name="on_wifi">Khi dùng Wi-Fi</string>
     <string name="on_mobile_data">Khi dùng dữ liệu di động</string>
-    <string name="in_use">Đang dùng</string>
-    <string name="blocking">Đang chặn</string>
-    <string name="crossfade">Chuyển bài mượt (Crossfade)</string>
-    <string name="crossfade_subtitle">Hòa quyện bài hát hiện tại vào bài tiếp theo</string>
-    <string name="automix">Automix [BETA]</string>
     <string name="automix_overview">Tổng quan Automix</string>
-    <string name="automix_performance">Hiệu năng Automix</string>
-    <string name="automix_performance_subtitle">Đặt mức sử dụng CPU cho phân tích nền</string>
-    <string name="automix_performance_warning">Hiệu năng cao hơn phân tích nhanh hơn, nhưng có thể tốn pin hơn và làm máy ấm lên.</string>
-    <string name="automix_mode_efficient">Tiết kiệm</string>
-    <string name="automix_mode_efficient_subtitle">1 luồng · ít nóng và tốn ít pin nhất · phân tích có thể lâu hơn</string>
-    <string name="automix_mode_balanced">Cân bằng</string>
-    <string name="automix_mode_balanced_subtitle">2 luồng · mức cân bằng khuyên dùng giữa tốc độ, nhiệt độ và pin</string>
-    <string name="automix_mode_performance">Hiệu năng cao</string>
-    <string name="automix_mode_performance_subtitle">4 luồng · phân tích nhanh nhất · tỏa nhiệt và tốn pin hơn</string>
-    <string name="skip_silence">Bỏ qua đoạn im lặng</string>
-    <string name="skip_silence_subtitle">Cắt bớt các khoảng lặng dài hơn 1 giây</string>
-    <string name="skip_silence_float_subtitle">Không khả dụng với đầu ra float 32-bit</string>
-    <string name="equalizer">Bộ chỉnh âm</string>
-    <string name="equalizer_subtitle">Bảng điều khiển hệ thống của thiết bị</string>
-    <string name="show_nerd_stats">Thống kê chi tiết</string>
-    <string name="show_nerd_stats_subtitle">Codec, tốc độ bit và tần số lấy mẫu trên trình phát</string>
-    <string name="theme">Giao diện</string>
-    <string name="reduce_animation">Giảm hiệu ứng chuyển động</string>
-    <string name="reduce_animation_subtitle">Cố định dải màu của trình phát thay vì chuyển động</string>
-    <string name="reduce_dynamic_blur">Giảm độ mờ động</string>
-    <string name="reduce_dynamic_blur_subtitle">Dùng màu nền đặc thay cho hiệu ứng kính mờ trong toàn bộ ứng dụng</string>
-    <string name="disable_blend_effects">Tắt hiệu ứng hòa màu</string>
-    <string name="disable_blend_effects_subtitle">Hiển thị biểu tượng, chữ và menu tối của trình phát bằng màu trắng thay vì nhuộm theo ảnh bìa</string>
-    <string name="liquid_glass">Kính lỏng (Liquid Glass)</string>
-    <string name="liquid_glass_subtitle">Hiệu ứng kính khúc xạ trên thanh điều hướng nổi. Chỉ dành cho Android 12+; sử dụng nhiều GPU hơn.</string>
-    <string name="liquid_glass_unavailable">Yêu cầu Android 12 trở lên</string>
     <string name="full_screen_cover_art">Ảnh bìa toàn màn hình</string>
-    <string name="player_theme">Giao diện trình phát</string>
-    <string name="player_theme_default">Mặc định</string>
-    <string name="player_theme_legacy">Cổ điển</string>
-    <string name="player_theme_simple">Đơn giản</string>
-    <string name="player_theme_default_subtitle">Màu của ảnh bìa kéo dài xuống bên dưới</string>
-    <string name="player_theme_simple_subtitle">Ảnh bìa làm mờ phía sau toàn bộ trình phát</string>
-    <string name="player_theme_legacy_subtitle">Mang lại các đốm màu chuyển động phía sau trình phát từ phiên bản 1.5</string>
     <string name="synced_lyrics">Lời bài hát đồng bộ</string>
     <string name="synced_lyrics_subtitle">Làm sáng các từ trên trình phát khi đang được hát</string>
-    <string name="lyrics_sources">Nguồn lời bài hát</string>
     <string name="song_cache_limit">Giới hạn bộ nhớ đệm bài hát</string>
     <string name="clear_song_cache">Xóa bộ nhớ đệm bài hát</string>
-    <string name="clear_song_cache_subtitle">Giải phóng dung lượng do âm thanh đã tải sử dụng</string>
-    <string name="clear_image_cache">Xóa bộ nhớ đệm hình ảnh</string>
-    <string name="clear_image_cache_subtitle">Giải phóng dung lượng do ảnh bìa album sử dụng</string>
-    <string name="play_next_on_swipe">Phát tiếp khi vuốt</string>
-    <string name="dont_repeat_songs">Không lặp lại bài hát trong phiên hiện tại</string>
-    <string name="stop_music_on_close">Dừng nhạc khi đóng khỏi ứng dụng gần đây</string>
-    <string name="stop_music_on_close_subtitle">Dừng phát nhạc khi vuốt đóng khỏi danh sách ứng dụng gần đây</string>
-    <string name="hide_volume_bar">Ẩn thanh âm lượng</string>
-    <string name="hide_volume_bar_subtitle">Bỏ thanh trượt âm lượng khỏi trình phát chính</string>
-    <string name="hide_status_bar_in_player">Ẩn thanh trạng thái trong trình phát</string>
-    <string name="hide_status_bar_in_player_subtitle">Ẩn đồng hồ, pin và biểu tượng thông báo khi trình phát chính đang mở</string>
-    <string name="hide_song_status">Ẩn trạng thái bài hát</string>
-    <string name="hide_song_status_subtitle">Ẩn dòng “Phát từ” hoặc “Được phát bởi” trong trình phát chính</string>
     <string name="off">Tắt</string>
     <string name="low">Thấp</string>
     <string name="medium">Trung bình</string>
     <string name="high">Cao</string>
-    <string name="standard">Tiêu chuẩn</string>
     <string name="lossless">Lossless</string>
     <string name="system">Hệ thống</string>
     <string name="light">Sáng</string>
     <string name="dark">Tối</string>
     <string name="full_screen_cover_art_subtitle">Mở rộng ảnh bìa ra các cạnh của trình phát thay vì khung vuông</string>
-    <string name="full_screen_detail_cover">Ảnh bìa album/danh sách phát toàn màn hình</string>
-    <string name="full_screen_detail_cover_subtitle">Mở rộng ảnh bìa album và danh sách phát ra các cạnh trang thay vì khung</string>
     <string name="miscellaneous_footer">Khi bật, việc đóng ứng dụng khỏi màn hình ứng dụng gần đây cũng sẽ dừng phát nhạc.</string>
-    <string name="dont_repeat_songs_subtitle">Tự động phát sẽ không gợi ý bài hát đã phát hoặc đã được gợi ý trong phiên này</string>
-    <string name="download_quality_subtitle">%1$s mỗi bài, bất kể loại kết nối</string>
-    <string name="filter_non_music_audio">Lọc âm thanh không phải nhạc</string>
-    <string name="filter_non_music_audio_subtitle">Ẩn các đoạn âm thanh dưới 30 giây, tệp WAV, ghi âm giọng nói, bản thu âm và âm thanh hệ thống</string>
-    <string name="performance">Hiệu năng</string>
-    <string name="high_performance_mode">Chế độ hiệu năng cao</string>
-    <string name="high_performance_subtitle">Sử dụng đầy đủ hiệu ứng chuyển động và làm mờ, đồng thời yêu cầu tần số quét màn hình cao hơn</string>
-    <string name="high_performance_active">Đã yêu cầu %1$d Hz. Android có thể giảm tần số khi cần.</string>
     <string name="beta">Beta</string>
-    <string name="refresh_rate">Tần số quét</string>
-    <string name="high_performance_before_enabling">Trước khi bật</string>
-    <string name="high_performance_battery_warning">Trước tiên hãy đặt mức sử dụng pin của BMCHUSIC thành Không hạn chế. Tần số quét cao hơn sử dụng nhiều pin, CPU và GPU hơn, đồng thời có thể làm thiết bị ấm lên.</string>
-    <string name="open_battery_settings">Mở cài đặt pin</string>
-    <string name="enable_high_performance_title">Bật chế độ hiệu năng cao?</string>
-    <string name="enable_high_performance_confirmation">Chỉ bật nếu mức sử dụng pin của BMCHUSIC được đặt thành Không hạn chế. Android vẫn có thể giới hạn tần số quét khi thiết bị nóng hoặc pin yếu.</string>
-    <string name="enable">Bật</string>
-    <string name="not_yet">Chưa bật</string>
-    <string name="add_addon">Thêm tiện ích mở rộng</string>
-    <string name="add_addon_detail">Trỏ BMCHUSIC tới máy chủ tiện ích bạn tự lưu trữ hoặc được chia sẻ liên kết</string>
     <string name="add_to_queue">Thêm vào hàng đợi</string>
     <string name="after_this_song">Sau bài hát này</string>
-    <string name="always_on">Luôn bật</string>
-    <string name="audio_quality_connection">Khi kết nối %1$s</string>
     <string name="clear_name">Xóa tên</string>
     <string name="copy_log">Sao chép nhật ký</string>
     <string name="couldnt_find">Không thể tìm thấy %1$s</string>
@@ -298,17 +203,14 @@
     <string name="dislike">Không thích</string>
     <string name="done">Xong</string>
     <string name="download">Tải xuống</string>
-    <string name="download_quality_dialog_subtitle">Dành cho các tệp được lưu trên thiết bị này</string>
     <string name="downloaded">Đã tải</string>
     <string name="drag_to_reorder">Kéo để sắp xếp lại</string>
-    <string name="enabled">Đã bật</string>
     <string name="pause">Tạm dừng</string>
     <string name="shuffle_on">Bật trộn bài</string>
     <string name="shuffle_off">Tắt trộn bài</string>
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">Lịch sử</string>
-    <string name="sources">Nguồn nhạc</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Dữ liệu di động</string>
     <string name="couldnt_load_tracks">Không thể tải các bài hát này</string>
@@ -375,8 +277,6 @@
     </plurals>
     <string name="like">Thích</string>
     <string name="listening_history">Lịch sử nghe</string>
-    <string name="lyrics_sources_order">Các nguồn được thử theo thứ tự này. Kéo để sắp xếp lại. Nguồn đầu tiên có lời sẽ được sử dụng, trừ khi ưu tiên lời đồng bộ từng từ.</string>
-    <string name="addon_url_description">Dán URL của tiện ích mở rộng — đường dẫn gốc hoặc manifest.json. BMCHUSIC sẽ đọc các mục có thể tìm kiếm và phát, sau đó yêu cầu bản nhạc qua giao thức HTTP tiêu chuẩn.</string>
     <string name="monthly_listeners">%1$s người nghe hàng tháng</string>
     <string name="no_playlists_yet">Chưa có danh sách phát nào. Dùng hàng bên trên để tạo danh sách phát.</string>
     <string name="no_tracks_here">Không có bản nhạc nào ở đây</string>
@@ -387,10 +287,6 @@
     <string name="pause_after_song">Sẽ tạm dừng khi hết bài hát này</string>
     <string name="pause_countdown">%1$s cho đến khi tạm dừng phát</string>
     <string name="playlist_name">Tên danh sách phát</string>
-    <string name="prioritize_syllable_lyrics">Ưu tiên lời đồng bộ từng từ</string>
-    <string name="prioritize_syllable_lyrics_subtitle">Tiếp tục tìm kiếm thay vì dừng lại ở lời đồng bộ từng dòng để tìm lời bài hát đồng bộ từng từ</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s mỗi bài</string>
     <string name="queued">Đã thêm vào hàng đợi</string>
     <string name="remove">Xóa</string>
     <string name="remove_from_liked">Xóa khỏi Nhạc đã thích</string>
@@ -400,7 +296,6 @@
     <string name="reorder_failed">Không thể lưu thứ tự mới</string>
     <string name="playlist_reordered">Đã lưu thứ tự danh sách phát</string>
     <string name="save_order">Lưu</string>
-    <string name="reset_to_default">Đặt lại về mặc định</string>
     <string name="save_name">Lưu tên</string>
     <string name="saved_to_downloads">Đã lưu vào mục Tải xuống</string>
     <string name="saved_to_youtube_music_account">Đã lưu vào tài khoản YouTube Music của bạn</string>
@@ -410,16 +305,6 @@
     <string name="sleep_timer">Hẹn giờ tắt</string>
     <string name="sleep_timer_custom">Tùy chỉnh</string>
     <string name="start_sleep_timer">Bắt đầu hẹn giờ</string>
-    <string name="sources_no_lossless">Không có nguồn nào được bật có thể cung cấp âm thanh Lossless. Hãy thêm tiện ích mở rộng để phát các tệp Lossless mà không cần chuyển mã.</string>
-    <string name="sources_order_footer">Nếu một nguồn không có bản nhạc hoặc không thể kết nối, BMCHUSIC sẽ thử nguồn tiếp theo. Các nguồn nằm trên YouTube có thể thay thế bản ghi âm của YouTube khi tìm được phiên bản tốt hơn.</string>
-    <string name="sources_order_header">Các nguồn nhạc, được thử theo thứ tự này</string>
-    <string name="sources_quality_capped">Kết nối này được đặt dưới chất lượng Cao, vì vậy luồng phát sẽ được chuyển mã để phù hợp giới hạn đó. Việc tải xuống không bị ảnh hưởng.</string>
-    <string name="sources_subtitle">Nguồn cung cấp âm thanh và thứ tự ưu tiên</string>
-    <string name="source_matching">Khớp nguồn</string>
-    <string name="upgrade_length_slack">Dung sai độ dài bản nhạc</string>
-    <string name="upgrade_length_slack_subtitle">Chênh lệch thời lượng tối đa cho phép của luồng thay thế</string>
-    <string name="upgrade_length_slack_footer">Dung sai lớn hơn chấp nhận nhiều kết quả khớp hơn; dung sai nhỏ hơn sẽ chặt chẽ hơn. Mặc định là 5 giây.</string>
-    <string name="seconds_short">%1$d giây</string>
     <string name="subscribers">%1$s người đăng ký</string>
     <string name="turn_off_timer">Tắt hẹn giờ</string>
     <string name="undo_dislike">Bỏ không thích</string>
@@ -457,7 +342,6 @@
     <string name="sort_library">Sắp xếp</string>
     <string name="sort_songs">Sắp xếp bài hát</string>
     <string name="use_all_audio_folders">Dùng tất cả thư mục âm thanh</string>
-    <string name="use_all_audio_folders_subtitle">Bỏ giới hạn thư mục và quét nhạc trên toàn bộ thiết bị</string>
     <string name="album">album</string>
     <string name="artist">nghệ sĩ</string>
     <string name="webdav_server_url">URL máy chủ</string>
@@ -479,23 +363,8 @@
     <string name="version_cut_fetching">đang tải</string>
     <string name="version_cut_measuring">đang phân tích</string>
     <string name="version_cut_aligned">đã khớp</string>
-    <string name="automix_enabled_subtitle">Tự động căn thời gian và hòa âm từng đoạn chuyển bài dựa trên bản nhạc. Tắt đi nếu điện thoại nóng lên hoặc nhạc bị giật lag.</string>
-    <string name="automix_disabled_subtitle">Tự động căn thời gian và hòa âm đoạn chuyển bài mà không cần thanh trượt. Hiệu năng có thể khác nhau trên các thiết bị yếu hơn.</string>
-    <string name="automix_models_downloading">Đang tải Automix (%1$d MB)… %2$d%%. Cho đến khi xong, bài hát chuyển bằng crossfade thông thường.</string>
-    <string name="automix_model">Mô hình Automix</string>
-    <string name="automix_model_missing">Chưa tải xuống. Automix sẽ tải khi bạn bật, hoặc tải ngay bây giờ.</string>
-    <string name="automix_model_download">Tải xuống (%1$d MB)</string>
-    <string name="automix_model_ready">Đã tải xuống, dùng %1$d MB trên thiết bị này.</string>
-    <string name="automix_models_failed">Không thể tải mô hình. Hãy kiểm tra kết nối và thử lại.</string>
-    <string name="automix_model_delete_title">Xóa mô hình Automix?</string>
-    <string name="automix_model_delete_warning">Thao tác này giải phóng %1$d MB và tắt Automix. Bật lại Automix sẽ tải lại mô hình.</string>
     <string name="advanced_automix">Automix nâng cao</string>
     <string name="advanced_automix_subtitle">Trộn nhạc như DJ: giữ nhịp khớp nhau, chuyển bài đúng phách và cắt giữa những bài không hòa hợp. Không xử lý thêm.</string>
-    <string name="no_lyrics_sources_enabled">Không có. Sẽ không tải lời bài hát.</string>
-    <string name="song_cache_large_subtitle">Lưu tối đa %1$s âm thanh đã tải trên ổ đĩa. Tùy chọn này có thể chiếm dung lượng đáng kể trong bộ nhớ trống của bạn.</string>
-    <string name="song_cache_limit_subtitle">Lưu trữ âm thanh đã tải trên đĩa để tua nhanh và phát lại tức thì</string>
-    <string name="swipe_plays_next">Vuốt bài hát để phát tiếp theo</string>
-    <string name="swipe_adds_to_queue">Khi tắt, vuốt sẽ thêm bài hát vào cuối hàng đợi</string>
     <string name="import_backup_warning">Thao tác này sẽ thay thế cài đặt và lịch sử nghe trên thiết bị bằng nội dung của tệp sao lưu. Hãy xuất dữ liệu hiện tại trước nếu bạn muốn giữ lại.</string>
     <string name="youtube_music_account">Tài khoản YouTube Music</string>
     <string name="tap_to_sign_in_google">Nhấn để đăng nhập bằng Google</string>
@@ -519,35 +388,18 @@
     <string name="current_account">Tài khoản hiện tại</string>
     <string name="current_profile">Hồ sơ hiện tại</string>
     <string name="selected_account">Tài khoản đã chọn</string>
-    <string name="listen_as">Nghe dưới danh nghĩa</string>
-    <string name="default_youtube_profile">Hồ sơ mặc định của YouTube Music</string>
-    <string name="account_profiles_help">Một tài khoản Google có thể có hồ sơ Cá nhân và Thương hiệu. Mỗi hồ sơ có thư viện, lượt thích và lịch sử riêng.</string>
     <string name="choose_profile">Chọn một hồ sơ</string>
     <string name="use_this_profile">Sử dụng hồ sơ này</string>
     <string name="switch_profile_hint">Chuyển đổi bằng ảnh đại diện, sau đó sử dụng hồ sơ này.</string>
     <string name="profile_unavailable">Chưa có hồ sơ đã đăng nhập nào trên trang này.</string>
-    <string name="export_compatible_downloads">Xuất bản tải xuống tương thích</string>
-    <string name="sync_downloaded_playlists">Luôn cập nhật danh sách phát</string>
-    <string name="sync_downloaded_playlists_subtitle">Kiểm tra hai lần mỗi ngày và tải các bài hát mới trong danh sách phát đã tải</string>
-    <string name="download_liked_songs">Tải xuống bài hát đã thích</string>
-    <string name="download_liked_songs_subtitle">Tải xuống nhạc đã thích và mọi bài hát bạn thích từ giờ trở đi</string>
-    <string name="playlist_sync_ask_title">Bài hát mới trong %1$s: %2$d</string>
-    <string name="playlist_sync_ask_text">Nhấn để tải xuống</string>
-    <string name="playlist_sync_done_title">Đã thêm vào %1$s: %2$d</string>
-    <string name="playlist_updates_channel">Cập nhật danh sách phát</string>
-    <string name="output_precision">Độ chính xác đầu ra</string>
-    <string name="prefer_usb_dac">Ưu tiên DAC USB</string>
     <string name="loudness_normalization">Chuẩn hóa âm lượng</string>
     <string name="loudness_normalization_subtitle">Cân bằng âm lượng giữa các bài hát</string>
-    <string name="loudness_off_on_speaker">Tắt trên loa điện thoại</string>
     <string name="loudness_target">Âm lượng mục tiêu</string>
     <string name="loudness_target_subtitle">Nhỏ hơn hợp với tai nghe; lớn hơn hợp với ô tô hoặc loa điện thoại</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="loudness_measuring">Đang đo…</string>
     <string name="loudness_gain_db">%1$s dB</string>
     <string name="loudness_lufs">%1$s LUFS</string>
-    <string name="blur_unfocused_lyrics">Làm mờ lời không tập trung</string>
-    <string name="blur_unfocused_lyrics_subtitle">Tập trung vào câu hát hiện tại</string>
     <string name="lyrics_debug_logs">Nhật ký gỡ lỗi lời bài hát</string>
     <string name="lyrics_debug_logs_subtitle">Hiển thị truy vấn API và hoạt động lấy dữ liệu trên bảng lời bài hát</string>
     <string name="shelf_trending_community_playlists">Danh sách phát cộng đồng thịnh hành</string>
@@ -628,18 +480,8 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">Search settings</string>
-
-    <string name="settings_search_empty">No settings match “%1$s”</string>
-
     <string name="thai">Thai</string>
 
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
@@ -648,85 +490,6 @@
 
     <string name="smart_version_alignment_subtitle">Analyze audio waveforms to match the exact corresponding playback moment</string>
 
-    <string name="equalizer_footer">Shapes the sound inside BMCHUSIC, before it reaches the system.</string>
-
-    <string name="equalizer_dynamic">Dynamic</string>
-
-    <string name="equalizer_manual">Manual</string>
-
-    <string name="equalizer_tone">Tone</string>
-
-    <string name="equalizer_tilt">Tilt</string>
-
-    <string name="equalizer_contour">Contour</string>
-
-    <string name="equalizer_broad">Broad</string>
-
-    <string name="equalizer_focused">Focused</string>
-
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
-
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
-
-    <string name="equalizer_preset">Preset</string>
-
-    <string name="equalizer_bands">Bands</string>
-
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
-
-    <string name="equalizer_reset">Reset all bands</string>
-
-    <string name="equalizer_balance">Balance</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
-    <string name="equalizer_bitstream_title">Hiện không hoạt động</string>
-    <string name="equalizer_bitstream_subtitle">Bản nhạc này được gửi tới đầu ra mà không giải mã</string>
-    <string name="equalizer_bitstream_footer">Bộ chỉnh âm chỉ hoạt động trên âm thanh đã giải mã. Bản nhạc này được truyền thẳng dưới dạng bitstream để thiết bị của bạn tự giải mã, nên ở đây không có mẫu âm thanh nào để lọc.</string>
-
-    <string name="system_equalizer">System equalizer</string>
-
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-
-    <string name="system_equalizer_footer">Runs after BMCHUSIC\'s, on the whole audio session. Using both applies both.</string>
-
-    <string name="eq_preset_flat">Flat</string>
-
-    <string name="eq_preset_acoustic">Acoustic</string>
-
-    <string name="eq_preset_bass_boost">Bass boost</string>
-
-    <string name="eq_preset_bass_cut">Bass cut</string>
-
-    <string name="eq_preset_vocal">Vocal</string>
-
-    <string name="eq_preset_treble_boost">Treble boost</string>
-
-    <string name="eq_preset_treble_cut">Treble cut</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Spoken word</string>
-
-    <string name="eq_preset_electronic">Electronic</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Jazz</string>
-
-    <string name="eq_preset_classical">Classical</string>
-
-    <string name="eq_preset_small_speakers">Small speakers</string>
-
-    <string name="eq_preset_late_night">Late night</string>
-
-    <string name="eq_preset_custom">Custom</string>
-
     <string name="translation_language">Translation language</string>
 
     <string name="translation_language_description">The language the translate button turns lyrics into.</string>
@@ -734,10 +497,6 @@
     <string name="translation_language_app_default">App language</string>
 
     <string name="translation_language_subtitle">Follows the app language</string>
-
-    <string name="jiosaavn_mismatch_warning">Có thể khớp nhầm phiên bản bài hát. Hãy tự chịu rủi ro khi bật.</string>
-    <string name="enable_jiosaavn">Bật JioSaavn?</string>
-    <string name="enable_anyway">Vẫn bật</string>
 
     <string name="search_languages">Search languages</string>
 
@@ -822,29 +581,9 @@
         <item quantity="other">Đã thêm vào %1$d danh sách phát</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">Cần đầu ra lossless · hãy dùng thiết bị hỗ trợ lossless</string>
-    <string name="source_needs_lossless_bt_codec">Cần đầu ra lossless · Bluetooth đang dùng %1$s; hãy dùng thiết bị hỗ trợ lossless</string>
-    <string name="source_needs_lossless_bt_unknown">Cần đầu ra lossless · không xác định được codec Bluetooth đang dùng</string>
-    <string name="source_downloads_on">Cho phép tải xuống</string>
-    <string name="source_downloads_off">Chỉ phát trực tuyến</string>
-    <string name="lossless_output_permission">Kiểm tra codec Bluetooth</string>
-    <string name="lossless_output_permission_detail">Cho phép Thiết bị lân cận để tai nghe LDAC hoặc LHDC mở khóa addon lossless</string>
-    <string name="cached_songs">Bài hát đã lưu bộ nhớ đệm</string>
-    <string name="cached_songs_subtitle">Bài hát từ YouTube và JioSaavn trong bộ nhớ đệm</string>
-    <string name="cached_songs_empty">Chưa có bài hát nào trong bộ nhớ đệm. Bài hát bạn phát từ YouTube hoặc JioSaavn sẽ hiện ở đây.</string>
-    <string name="cached_song_partial">Một phần</string>
-    <string name="remove_from_cache">Xóa khỏi bộ nhớ đệm</string>
-    <string name="cached_song_remove">Xóa</string>
-    <string name="removed_from_cache">Đã xóa khỏi bộ nhớ đệm bài hát</string>
-    <string name="show_cache_folder">Hiện thư mục bài hát trong bộ nhớ đệm</string>
-    <string name="show_cache_folder_subtitle">Thêm vào Thư viện một thư mục chứa các bài hát YouTube và JioSaavn được lưu trong bộ nhớ đệm</string>
-    <string name="song_cache_unlimited">Không giới hạn</string>
-    <string name="song_cache_unlimited_subtitle">Không giới hạn. Âm thanh trong bộ nhớ đệm có thể tăng cho đến khi đầy bộ nhớ.</string>
     <string name="clear_song_cache_title">Xóa bộ nhớ đệm bài hát?</string>
     <string name="clear_song_cache_warning">Tất cả bài hát trong bộ nhớ đệm sẽ bị xóa và thư mục bài hát trong bộ nhớ đệm sẽ trống. Chúng sẽ được phát trực tuyến lại vào lần phát tiếp theo.</string>
     <string name="local_playlist_subtitle">%1$d bài hát · Trên thiết bị này</string>
-    <string name="lossless_output_permission_denied">Quyền thiết bị gần đang tắt</string>
-    <string name="lossless_output_permission_denied_detail">Nhấn để mở Cài đặt và cho phép Thiết bị gần — thiếu quyền này chúng tôi không đọc được bộ giải mã Bluetooth của bạn</string>
     <string name="recent_album">Album gần đây</string>
     <string name="recent_ep">EP gần đây</string>
     <string name="recent_single">Đơn gần đây</string>
@@ -854,8 +593,6 @@
     <string name="search_addons_none">Chưa bật addon nào. Hãy thêm một addon trong Cài đặt → Nguồn.</string>
     <string name="app_icon">Biểu tượng ứng dụng</string>
     <string name="app_icon_default">Mặc định</string>
-    <string name="show_queue_history">Hiện lịch sử hàng đợi</string>
-    <string name="show_queue_history_subtitle">Hiện tối đa 25 bài đã phát phía trên “Đang phát” trong hàng đợi</string>
     <string name="onboarding_connect_title">Kết nối tài khoản YouTube của bạn</string>
     <string name="onboarding_connect_body">Mang theo thư viện, danh sách phát và mix của bạn.</string>
     <string name="onboarding_sign_in_google">Đăng nhập bằng Google</string>
@@ -878,10 +615,7 @@
     <string name="offline_playlist_empty">Danh sách phát này vẫn trống. Thêm bài hát từ menu của chúng.</string>
     <string name="offline_liked_empty">Các bài hát bạn thích trên thiết bị này sẽ hiện ở đây</string>
     <string name="saved_on_this_device">Đã lưu trên thiết bị này</string>
-    <string name="direct_source_stream">Phát trực tiếp từ nguồn</string>
     <string name="find_your_mood">Tìm tâm trạng của bạn</string>
-    <string name="progressive_blur">Làm mờ dần</string>
-    <string name="glass_performance">Hiệu năng kính tốt hơn</string>
     <string name="remove_from_history">Xóa khỏi lịch sử</string>
     <string name="remove_from_history_failed">Không thể xóa khỏi lịch sử</string>
     <string name="addon_blocked_title">Không thể phát bài hát này</string>
@@ -889,47 +623,8 @@
     <string name="download_addon_left_out_title">Đang tải xuống không dùng %1$s</string>
     <string name="download_addon_not_allowed">%1$s không cho phép tải xuống, nên bài hát của bạn được lưu từ các nguồn khác.</string>
     <string name="download_addon_needs_lossless_output">%1$s chỉ phát nhạc khi có tai nghe có dây, USB hoặc chuẩn LDAC được kết nối. Lượt tải xuống sẽ bỏ qua nó cho đến khi có tai nghe như vậy, nên bài hát của bạn được lưu từ các nguồn khác.</string>
-    <string name="font">Phông chữ</string>
-    <string name="font_default">Mặc định</string>
-    <string name="font_legacy">Cổ điển</string>
-    <string name="font_default_subtitle">SF Pro Display · Độ đậm của Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display · Độ đậm dày ban đầu</string>
-    <string name="font_footer">Cổ điển mang lại kiểu chữ dày và khít hơn mà ứng dụng từng dùng trước khi được đồng bộ với Apple Music.</string>
-    <string name="bit_perfect_output">Đầu ra bit-perfect</string>
-    <string name="bit_perfect_bypassed_footer">Đầu ra bit-perfect đã sẵn sàng nên các cài đặt bị làm mờ sẽ được bỏ qua và các phiên bản Dolby Atmos không được yêu cầu. Chúng hoạt động lại khi ngắt kết nối DAC hoặc tắt chế độ này.</string>
-    <string name="bit_perfect_sheet_warning">Gửi bản nhạc đến DAC mà không thay đổi. Bộ chỉnh âm, chuẩn hóa âm lượng, chuyển bài mượt, Automix, tốc độ phát và âm lượng của BMCHUSIC được bỏ qua.</string>
-    <string name="bit_perfect_mode_off_subtitle">Âm thanh đi qua bộ trộn của Android và các hiệu ứng của BMCHUSIC.</string>
-    <string name="bit_perfect_mode_usb_android">DAC USB</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 mở DAC ở tần số và độ sâu bit của từng bản nhạc, không trộn và không lấy mẫu lại.</string>
-    <string name="bit_perfect_requires_android_14">Yêu cầu Android 14 trở lên</string>
-    <string name="bit_perfect_mode_dap_exclusive">DAC tích hợp (AAudio độc quyền)</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">Dành cho máy nghe nhạc có DAC riêng. Mở đầu ra tai nghe hoặc line độc quyền ở tần số của từng bản nhạc. Không phải thiết bị nào cũng cho phép chế độ độc quyền.</string>
-    <string name="bit_perfect_requires_android_8_1">Yêu cầu Android 8.1 trở lên</string>
-    <string name="bit_perfect_mode_usb_direct">DAC USB (trình điều khiển trực tiếp)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC tự điều khiển DAC trên mọi phiên bản Android và đặt âm lượng ngay trên DAC. Cần quyền USB. Có thể to hơn nhiều so với đầu ra thông thường.</string>
-    <string name="dac_volume">Âm lượng DAC</string>
-    <string name="dac_volume_subtitle">Đặt trên chính DAC; nhạc không bị co giãn mức tín hiệu</string>
-    <string name="usb_allow_fixed_volume">Cho phép DAC không có điều khiển âm lượng</string>
-    <string name="usb_allow_fixed_volume_subtitle">Nếu không, DAC như vậy sẽ phát qua đầu ra thông thường</string>
-    <string name="usb_allow_fixed_volume_confirm_title">Phát ở mức tối đa?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC không thể đặt âm lượng cho loại DAC này, nên nó phát ở mức tối đa và chỉ núm vặn của chính DAC, nếu có, mới điều chỉnh độ to. Âm thanh có thể to đến mức nguy hiểm với tai nghe nhạy.</string>
-    <string name="convert_for_limited_dac">Chuyển đổi cho DAC cấu hình thấp</string>
-    <string name="convert_for_limited_dac_subtitle">Chuyển đổi các bản nhạc vượt giới hạn của DAC sang định dạng cao nhất của nó. Bản nhạc có thể mất nhiều thời gian hơn để bắt đầu và sẽ không bit-perfect so với bản gốc.</string>
-    <string name="bit_perfect_confirm_title">Bật đầu ra bit-perfect?</string>
-    <string name="bit_perfect_confirm_message">DAC nhận nhạc ở mức tối đa và các nút âm lượng của điện thoại có thể ngừng hoạt động. Hãy giảm âm lượng DAC hoặc bộ khuếch đại trước khi phát.</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-bit</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · mức tối đa của DAC, đã chuyển đổi từ định dạng của bản nhạc này</string>
-    <string name="bit_perfect_status_inexact">%1$s · không chính xác: nguồn này không phải PCM lossless</string>
-    <string name="bit_perfect_status_waiting">Đang chờ bản nhạc lossless trên đầu ra được hỗ trợ</string>
-    <string name="bit_perfect_status_unavailable">Không khả dụng cho bản nhạc này (%1$s)</string>
     <string name="find_a_playlist">Tìm danh sách phát</string>
     <string name="no_playlists_match">Không có danh sách phát nào khớp với “%1$s”</string>
-    <string name="hide_lyrics_preview">Ẩn lời bài hát</string>
-    <string name="hide_lyrics_preview_subtitle">Ẩn dòng lời bài hát trên trình phát</string>
-    <string name="show_total_duration">Hiện tổng thời lượng</string>
-    <string name="show_total_duration_subtitle">Hiện toàn bộ thời lượng bài hát thay vì thời gian còn lại</string>
-    <string name="sleep_timer_fade_out">Giảm dần âm lượng trước khi tạm dừng</string>
-    <string name="sleep_timer_fade_out_subtitle">Giảm âm lượng từ từ trong 30 giây cuối</string>
     <plurals name="queue_removed_count">
         <item quantity="other">Đã xóa %1$d bài hát</item>
     </plurals>
@@ -939,42 +634,8 @@
     <string name="queue_selected_count">Đã chọn %1$d</string>
     <string name="queue_playlist_added">Đã thêm %1$d/%2$d bài hát</string>
     <string name="queue_playlist_partial">%1$s (%2$d không tương thích, %3$d đã có, %4$d thất bại)</string>
-    <string name="automix_art_transition">Chuyển ảnh bìa</string>
-    <string name="automix_art_transition_subtitle">Chuyển mượt ảnh bìa giữa các bài khi dùng AutoMix.</string>
-    <string name="automix_mini_art_transition">Chuyển ảnh bìa trên trình phát mini</string>
-    <string name="automix_mini_art_transition_subtitle">Hiển thị hiệu ứng chuyển ảnh bìa trên trình phát mini khi dùng AutoMix.</string>
-    <string name="show_best_part">Nút Đoạn hay nhất</string>
-    <string name="show_best_part_subtitle">Nút trên ảnh bìa để nhảy tới đoạn được nghe lại nhiều nhất của bài hát</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">Màu nhấn</string>
-    <string name="accent_default">Đơn sắc</string>
-    <string name="accent_ruby">BMCHUSIC Ruby</string>
-    <string name="accent_crimson">Đỏ thẫm</string>
-    <string name="accent_violet">Tím</string>
-    <string name="accent_ocean">Đại dương</string>
-    <string name="accent_emerald">Ngọc lục bảo</string>
-    <string name="accent_amber">Hổ phách</string>
-    <string name="animated_lyrics_backdrop">Nền lời bài hát chuyển động</string>
-    <string name="animated_lyrics_backdrop_subtitle">Chuyển nhẹ các màu bìa đĩa phía sau màn hình lời bài hát toàn trang</string>
     <string name="lyrics">Lời bài hát</string>
-    <string name="lyrics_providers">Nguồn lời bài hát</string>
-    <string name="preferred_lyrics_provider">Nguồn ưu tiên</string>
-    <string name="preferred_lyrics_provider_auto">Tự động (theo thứ tự ưu tiên)</string>
-    <string name="preferred_lyrics_provider_subtitle">Ghim một nguồn lên đầu mỗi lần tìm kiếm</string>
-    <string name="lyrics_word_synced_badge">Theo từng từ</string>
-    <string name="lyrics_line_synced_badge">Theo dòng</string>
-    <string name="lyrics_plain_badge">Văn bản thuần</string>
-    <string name="lyrics_provider_status_found">Khả dụng</string>
-    <string name="lyrics_provider_status_fetching">Đang kiểm tra…</string>
-    <string name="lyrics_provider_status_not_found">Không tìm thấy</string>
-    <string name="lyrics_provider_status_error">Lỗi</string>
-    <string name="lyrics_move_up">Di chuyển lên</string>
-    <string name="lyrics_move_down">Di chuyển xuống</string>
-    <string name="lyrics_providers_order_footer">Các nguồn đã bật sẽ được thử theo thứ tự ưu tiên. Nếu nguồn đầu lỗi hoặc không có lời, BMCHUSIC sẽ tự động chuyển sang nguồn kế tiếp.</string>
-    <string name="lyrics_providers_remembered_songs">Lựa chọn đã lưu theo bài hát</string>
-    <string name="lyrics_providers_clear_remembered">Xóa</string>
-    <string name="reset_to_default_priorities">Khôi phục thứ tự mặc định</string>
     <string name="export_lyrics_video">Xuất video lời bài hát</string>
     <string name="export_lyrics_video_action">Xuất MP4 9:16</string>
     <string name="lyrics_video_segment_label">Đoạn clip 30 giây</string>
@@ -998,7 +659,6 @@
     <string name="lyrics_video_reexport">Xuất đoạn khác</string>
     <string name="save_to_device">Lưu vào thiết bị</string>
     <string name="crash_reports">Báo cáo sự cố</string>
-    <string name="crash_reports_subtitle">Xem nhật ký sự cố đã lưu khi ứng dụng dừng đột ngột</string>
     <string name="crash_reports_empty">Không có báo cáo sự cố nào</string>
     <string name="crash_reports_empty_subtitle">Nếu BMCHUSIC đóng đột ngột, báo cáo kỹ thuật đầy đủ sẽ xuất hiện tại đây.</string>
     <string name="crash_reports_clear">Xóa tất cả</string>
@@ -1009,11 +669,7 @@
     <string name="crash_reports_count">%1$d báo cáo</string>
     <string name="eco_mode">Chế độ Eco &amp; tiết kiệm pin</string>
     <string name="eco_mode_subtitle">Giảm làm mờ nặng, hoạt ảnh chờ và tải trước nền để tiết kiệm pin</string>
-    <string name="eco_auto_follow_system">Theo Trình tiết kiệm pin Android</string>
-    <string name="eco_auto_follow_system_subtitle">Tự bật tối ưu Eco khi trình tiết kiệm pin hệ thống đang hoạt động</string>
-    <string name="eco_mode_active_badge">Đang bật</string>
     <string name="audio_effects">Hiệu ứng âm thanh</string>
-    <string name="audio_effects_subtitle">Tốc độ, cao độ, vang &amp; lặp đoạn A–B</string>
     <string name="audio_effects_reset">Đặt lại</string>
     <string name="audio_effect_preset">Mẫu nhanh</string>
     <string name="preset_normal">Bình thường</string>
@@ -1033,17 +689,6 @@
     <string name="ab_loop_need_b">Bắt đầu A tại %1$s — chạm Đặt B để bắt đầu lặp.</string>
     <string name="ab_loop_active_range">Đang lặp %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">Hiệu ứng vang được bỏ qua khi bật chế độ USB bit-perfect.</string>
-    <string name="show_direct_queue_controls">Nút Trộn &amp; Lặp lại trong trình phát</string>
-    <string name="show_direct_queue_controls_subtitle">Hiển thị Trộn bài và Lặp lại ngay bên cạnh các nút điều khiển phát</string>
-    <string name="lyrics_font_size">Cỡ chữ lời bài hát</string>
-    <string name="lyrics_font_small">Nhỏ</string>
-    <string name="lyrics_font_default">Mặc định</string>
-    <string name="lyrics_font_large">Lớn</string>
-    <string name="lyrics_font_extra_large">Rất lớn</string>
-    <string name="lyrics_alignment">Căn chỉnh lời bài hát</string>
-    <string name="lyrics_alignment_auto">Tự động</string>
-    <string name="lyrics_alignment_center">Căn giữa</string>
-    <string name="lyrics_providers_remembered_count">Đã nhớ %1$d</string>
     <string name="pocket_lock">Khóa bỏ túi</string>
     <string name="pocket_lock_subtitle">Vô hiệu hóa chạm màn hình khi đang nghe</string>
     <string name="lyrics_video_background">Kiểu nền</string>

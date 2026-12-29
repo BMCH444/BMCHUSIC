@@ -34,13 +34,11 @@ internal object DownloadTestRoute {
         val filesRoot = context.filesDir.canonicalFile
         if (!source.path.startsWith(filesRoot.path + File.separator) || !source.isFile) return null
         val extension = config.getProperty("extension") ?: return null
-        val mimeType = config.getProperty("mimeType") ?: return null
         val chunkDelayMs = config.getProperty("chunkDelayMs")?.toLongOrNull()?.coerceAtLeast(0L) ?: 0L
         val total = source.length()
         if (total <= 0L) return null
         return Downloads.Route(
             extension = extension,
-            mimeType = mimeType,
             describe = "deterministic fixture, $total bytes",
             taggable = false,
             write = { sink, onProgress ->

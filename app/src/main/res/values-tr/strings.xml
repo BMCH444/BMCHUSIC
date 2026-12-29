@@ -66,7 +66,6 @@
     <string name="search_hint">Sanatçılar, Şarkılar, Sözler ve Daha Fazlası</string>
     <string name="recent_search_edit">“%1$s” öğesini düzenle</string>
     <string name="recent_search_remove">“%1$s” öğesini son aramalardan kaldır</string>
-    <string name="storage_required_save">Şarkıları kaydetmek için depolama erişimi gerekiyor</string>
     <string name="storage_required_read">Yerel ses dosyalarını okumak için depolama izni gerekiyor</string>
     <string name="sharing_coming_soon">Paylaşım yakında geliyor</string>
     <string name="already_downloaded">Zaten indirildi</string>
@@ -74,7 +73,6 @@
         <item quantity="one">%1$d şarkı indiriliyor</item>
         <item quantity="other">%1$d şarkı indiriliyor</item>
     </plurals>
-    <string name="source">Kaynaklar</string>
     <string name="lossless_audio">Kayıpsız ses</string>
     <string name="prefer_lossless">Kayıpsızı tercih et</string>
     <string name="lossless_source_subtitle">Doğrudan kaynaktan FLAC ve ALAC</string>
@@ -83,16 +81,12 @@
     <string name="remove_source">Bu kaynağı kaldır</string>
     <string name="test">Test et</string>
     <string name="testing">Test ediliyor…</string>
-    <string name="connected">Bağlandı</string>
-    <string name="account_integrations">Hesap ve entegrasyonlar</string>
     <string name="youtube_premium_audio">YouTube Premium sesi</string>
     <string name="youtube_premium_audio_subtitle">Premium\'um var: standart 160 kbps yerine daha yüksek kaliteli ~256 kbps Opus akışı</string>
     <string name="now_playing">Şu an çalıyor</string>
     <string name="selected">Seçildi</string>
     <string name="select_all">Tümünü seç</string>
     <string name="song_cache_cleared">Şarkı önbelleği temizlendi</string>
-    <string name="image_cache_cleared">Resim önbelleği temizlendi</string>
-    <string name="no_equalizer">Bu cihazda sistem ekolayzırı yok</string>
     <string name="no_dolby_atmos">Bu cihazda Dolby Atmos paneli yok</string>
     <string name="dolby_atmos_open_failed">Dolby Atmos ayarları açılamadı</string>
     <string name="update_available">Güncelleme mevcut: v%1$s</string>
@@ -118,8 +112,6 @@
     <string name="personalized_recommendations">Size özel öneriler alın</string>
     <string name="play_next">Sonra çal</string>
     <string name="queue">Sıra</string>
-    <string name="source_setup_required">Kurulumu tamamlamak için dokun</string>
-    <string name="source_unreachable">Şu anda ulaşılamıyor · %1$s</string>
     <string name="checking">Kontrol ediliyor…</string>
     <string name="failed">Başarısız</string>
     <string name="widget_square_label">Şu an çalıyor 2×2</string>
@@ -138,15 +130,11 @@
     <string name="widget_pill_label">Şu an çalıyor 4×1</string>
     <string name="widget_pill_description">Beğen, karışık çalma ve çalma kontrolleriyle parça, tek satırda.</string>
     <string name="widget_preview_pill">Şarkı adı - Sanatçı</string>
-    <string name="download_quality">İndirme kalitesi</string>
     <string name="download_wifi_only">Yalnızca Wi-Fi üzerinden indir</string>
     <string name="convert_to_audio">Sese dönüştür</string>
     <string name="convert_to_video">Videoya dönüştür</string>
     <string name="converting_to_audio">Sese dönüştürülüyor…</string>
     <string name="revert_to_original">Orijinaline geri dön</string>
-    <string name="spatial_audio">Uzamsal ses</string>
-    <string name="spatial_audio_subtitle">Daha sürükleyici bir dinleme için stereo parçaları genişletir</string>
-    <string name="spatial_audio_atmos_subtitle">Bu parça için duraklatıldı — Dolby Atmos zaten uzamsal</string>
     <string name="export_data">Verileri dışa aktar</string>
     <string name="export_data_subtitle">Ayarlar ve dinleme geçmişi, tek bir JSON dosyası olarak</string>
     <string name="import_data">Verileri içe aktar</string>
@@ -182,98 +170,30 @@
     <string name="switch_to_grid_view">Izgara görünümüne geç</string>
     <string name="switch_to_list_view">Liste görünümüne geç</string>
     <string name="audio_quality">Ses kalitesi</string>
-    <string name="playback">Oynatma</string>
     <string name="appearance">Görünüm</string>
     <string name="storage">Depolama</string>
     <string name="your_data">Yedekleme ve Geri Yükleme</string>
-    <string name="miscellaneous">Diğer</string>
     <string name="lossless_hq_audio">Kayıpsız / Yüksek Kaliteli Ses</string>
     <string name="on_wifi">Wi-Fi\'de</string>
     <string name="on_mobile_data">Mobil veride</string>
-    <string name="in_use">Kullanımda</string>
-    <string name="blocking">Engelliyor</string>
-    <string name="crossfade">Çapraz geçiş</string>
-    <string name="crossfade_subtitle">Bir parçayı diğerine karıştırır</string>
-    <string name="automix">Automix [BETA]</string>
     <string name="automix_overview">Automix genel bakışı</string>
-    <string name="automix_performance">Automix performansı</string>
-    <string name="automix_performance_subtitle">Arka plan analizinin ne kadar CPU kullanabileceğini ayarlar</string>
-    <string name="automix_performance_warning">Daha yüksek performans, parçaları daha hızlı analiz eder ancak daha fazla pil kullanabilir ve telefonu ısıtabilir.</string>
-    <string name="automix_mode_efficient">Verimli</string>
-    <string name="automix_mode_efficient_subtitle">1 iş parçacığı · en düşük ısı ve pil kullanımı · analiz daha uzun sürebilir</string>
-    <string name="automix_mode_balanced">Dengeli</string>
-    <string name="automix_mode_balanced_subtitle">2 iş parçacığı · hız, ısı ve pil arasında önerilen denge</string>
-    <string name="automix_mode_performance">Performans</string>
-    <string name="automix_mode_performance_subtitle">4 iş parçacığı · en hızlı analiz · daha yüksek ısı ve pil kullanımı</string>
-    <string name="skip_silence">Sessizliği atla</string>
-    <string name="skip_silence_subtitle">Bir saniyeden uzun boşlukları kırp</string>
-    <string name="skip_silence_float_subtitle">32 bit float çıkışta kullanılamaz</string>
-    <string name="equalizer">Ekolayzır</string>
-    <string name="equalizer_subtitle">Cihazınızın sistem paneli</string>
-    <string name="show_nerd_stats">Meraklılar için istatistikleri göster</string>
-    <string name="show_nerd_stats_subtitle">Oynatıcıda codec, bit hızı ve örnekleme oranı</string>
-    <string name="theme">Tema</string>
-    <string name="reduce_animation">Animasyonu azalt</string>
-    <string name="reduce_animation_subtitle">Ana oynatıcının gradyanını kaymak yerine dondurur</string>
-    <string name="reduce_dynamic_blur">Dinamik bulanıklığı azalt</string>
-    <string name="reduce_dynamic_blur_subtitle">Uygulama genelinde buzlu camı düz dolgularla değiştirir</string>
-    <string name="disable_blend_effects">Karışım efektlerini kapat</string>
-    <string name="disable_blend_effects_subtitle">Oynatıcı simgelerini, metni ve koyu menüleri kapak rengiyle boyamak yerine düz beyaz gösterir</string>
-    <string name="liquid_glass">Liquid Glass</string>
-    <string name="liquid_glass_subtitle">Yüzen gezinme çubuğunda gerçek kırılan cam. Yalnızca Android 12+; daha fazla GPU kullanır.</string>
-    <string name="liquid_glass_unavailable">Android 12 veya daha yenisini gerektirir</string>
     <string name="full_screen_cover_art">Tam ekran kapak resmi</string>
     <string name="synced_lyrics">Senkronize sözler</string>
     <string name="synced_lyrics_subtitle">Söylenirken oynatıcıdaki kelimeleri aydınlatır</string>
-    <string name="lyrics_sources">Söz kaynakları</string>
     <string name="song_cache_limit">Şarkı önbelleği sınırı</string>
     <string name="clear_song_cache">Şarkı önbelleğini temizle</string>
-    <string name="clear_song_cache_subtitle">İndirilen sesin kullandığı alanı boşaltır</string>
-    <string name="clear_image_cache">Resim önbelleğini temizle</string>
-    <string name="clear_image_cache_subtitle">Albüm kapaklarının kullandığı alanı boşaltır</string>
-    <string name="play_next_on_swipe">Kaydırmada sonra çal</string>
-    <string name="dont_repeat_songs">Mevcut oturumda şarkıları tekrar etme</string>
-    <string name="stop_music_on_close">Son kullanılanlardan kapatınca müziği durdur</string>
-    <string name="stop_music_on_close_subtitle">Uygulama son kullanılanlardan kaydırılarak kapatıldığında çalmayı durdurur</string>
-    <string name="hide_volume_bar">Ses çubuğunu gizle</string>
-    <string name="hide_volume_bar_subtitle">Ses kaydırıcısını ana oynatıcıdan kaldırır</string>
-    <string name="hide_status_bar_in_player">Oynatıcıda durum çubuğunu gizle</string>
-    <string name="hide_status_bar_in_player_subtitle">Ana oynatıcı açıkken saat, pil ve bildirim simgelerini gizler</string>
-    <string name="hide_song_status">Şarkı durumunu gizle</string>
-    <string name="hide_song_status_subtitle">Ana oynatıcıdaki “Şuradan çalınıyor” veya “Çalan” yazısını gizler</string>
     <string name="off">Kapalı</string>
     <string name="low">Düşük</string>
     <string name="medium">Orta</string>
     <string name="high">Yüksek</string>
-    <string name="standard">Standart</string>
     <string name="lossless">Kayıpsız</string>
     <string name="system">Sistem</string>
     <string name="light">Açık</string>
     <string name="dark">Koyu</string>
     <string name="full_screen_cover_art_subtitle">Kapağı kare bir kılıf yerine oynatıcının kenarlarına kadar uzatır</string>
-    <string name="full_screen_detail_cover">Tam ekran albüm/çalma listesi kapağı</string>
-    <string name="full_screen_detail_cover_subtitle">Albüm ve çalma listesi kapaklarını çerçeve yerine sayfanın kenarlarına kadar uzatır</string>
-    <string name="dont_repeat_songs_subtitle">AutoPlay bu oturumda zaten çalınmış veya önerilmiş bir şarkıyı önermez</string>
-    <string name="download_quality_subtitle">Bağlantı ne olursa olsun parça başına %1$s</string>
-    <string name="filter_non_music_audio">Müzik olmayan sesleri filtrele</string>
-    <string name="filter_non_music_audio_subtitle">30 saniyeden kısa klipleri, WAV dosyalarını, sesli notları, kayıtları ve sistem seslerini gizler</string>
-    <string name="performance">Performans</string>
-    <string name="high_performance_mode">Yüksek performans modu</string>
-    <string name="high_performance_subtitle">Tam animasyonlar ve bulanıklık kullanır ve daha yüksek bir ekran yenileme hızı ister</string>
-    <string name="high_performance_active">%1$d Hz istendi. Android gerektiğinde bunu düşürebilir.</string>
     <string name="beta">Beta</string>
-    <string name="refresh_rate">Yenileme hızı</string>
-    <string name="high_performance_before_enabling">Etkinleştirmeden önce</string>
-    <string name="high_performance_battery_warning">Önce BMCHUSIC\'un pil kullanımını Sınırsız olarak ayarlayın. Daha yüksek yenileme hızları daha fazla pil, CPU ve GPU kullanır ve cihazınızı ısıtabilir.</string>
-    <string name="open_battery_settings">Pil ayarlarını aç</string>
-    <string name="enable_high_performance_title">Yüksek performans modu etkinleştirilsin mi?</string>
-    <string name="enable_high_performance_confirmation">Yalnızca BMCHUSIC\'un pil kullanımı Sınırsız olarak ayarlıysa etkinleştirin. Cihaz ısındığında veya pil azaldığında Android yine de yenileme hızını sınırlayabilir.</string>
-    <string name="enable">Etkinleştir</string>
-    <string name="not_yet">Henüz değil</string>
     <string name="add_to_queue">Sıraya ekle</string>
     <string name="after_this_song">Bu şarkıdan sonra</string>
-    <string name="always_on">Her zaman açık</string>
-    <string name="audio_quality_connection">%1$s bağlantısındayken</string>
     <string name="clear_name">Adı temizle</string>
     <string name="copy_log">Günlüğü kopyala</string>
     <string name="couldnt_find">%1$s bulunamadı</string>
@@ -283,17 +203,14 @@
     <string name="dislike">Beğenme</string>
     <string name="done">Tamam</string>
     <string name="download">İndir</string>
-    <string name="download_quality_dialog_subtitle">Bu cihazda tutulan dosyalar için</string>
     <string name="downloaded">İndirildi</string>
     <string name="drag_to_reorder">Yeniden sıralamak için sürükleyin</string>
-    <string name="enabled">Etkin</string>
     <string name="pause">Duraklat</string>
     <string name="shuffle_on">Karışık çalma açık</string>
     <string name="shuffle_off">Karışık çalma kapalı</string>
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">Geçmiş</string>
-    <string name="sources">Kaynaklar</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Mobil veri</string>
     <string name="couldnt_load_tracks">Bu parçalar yüklenemedi</string>
@@ -369,7 +286,6 @@
     </plurals>
     <string name="like">Beğen</string>
     <string name="listening_history">Dinleme geçmişi</string>
-    <string name="lyrics_sources_order">Kaynaklar bu sırayla denenir. Yeniden sıralamak için sürükleyin. Heceli sözler önceliklendirilmedikçe sözleri olan ilk kaynak kazanır.</string>
     <string name="monthly_listeners">%1$s aylık dinleyici</string>
     <string name="no_playlists_yet">Henüz çalma listesi yok. Bir tane oluşturmak için yukarıdaki satırı kullan.</string>
     <string name="no_tracks_here">Burada parça yok</string>
@@ -380,10 +296,6 @@
     <string name="pause_after_song">Bu şarkı bitince duraklatılıyor</string>
     <string name="pause_countdown">Çalma duraklatılana kadar %1$s</string>
     <string name="playlist_name">Çalma listesi adı</string>
-    <string name="prioritize_syllable_lyrics">Heceli sözlere öncelik ver</string>
-    <string name="prioritize_syllable_lyrics_subtitle">Kelime kelime sözler için satır senkronlu bir eşleşmeyi geçtikten sonra aramaya devam et</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · parça başına %2$s</string>
     <string name="queued">Sırada</string>
     <string name="remove">Kaldır</string>
     <string name="remove_from_liked">Beğenilen Müzikten kaldır</string>
@@ -393,7 +305,6 @@
     <string name="reorder_failed">Yeni sıralama kaydedilemedi</string>
     <string name="playlist_reordered">Çalma listesi sıralaması kaydedildi</string>
     <string name="save_order">Kaydet</string>
-    <string name="reset_to_default">Varsayılana sıfırla</string>
     <string name="save_name">Adı kaydet</string>
     <string name="saved_to_downloads">İndirilenlere kaydedildi</string>
     <string name="saved_to_youtube_music_account">YouTube Music hesabına kaydedildi</string>
@@ -403,19 +314,6 @@
     <string name="sleep_timer">Uyku zamanlayıcısı</string>
     <string name="sleep_timer_custom">Özel</string>
     <string name="start_sleep_timer">Zamanlayıcıyı başlat</string>
-    <string name="sources_no_lossless">Etkin hiçbir kaynak kayıpsız ses sağlayamıyor. Yeniden kodlama yapmadan mevcut kayıpsız dosyaları çalmak için özel bir modül ekleyin.</string>
-    <string name="sources_order_footer">Bir kaynakta parça yoksa veya ulaşılamıyorsa BMCHUSIC bir sonrakini dener. YouTube üzerindeki kaynaklar daha iyi bir sürüm döndürdüklerinde onun kaydının yerini alabilir.</string>
-    <string name="sources_order_header">Kaynaklar, bu sırayla denenir</string>
-    <string name="sources_quality_capped">Bu bağlantı Yüksek kalitenin altına ayarlandığından, akışlar bu sınıra uyacak şekilde yeniden kodlanır. İndirmeler etkilenmez.</string>
-    <string name="jiosaavn_mismatch_warning">Bir şarkının yanlış sürümünü eşleştirebilir. Riski sana ait olmak üzere etkinleştir.</string>
-    <string name="enable_jiosaavn">JioSaavn etkinleştirilsin mi?</string>
-    <string name="enable_anyway">Yine de etkinleştir</string>
-    <string name="sources_subtitle">Sesin nereden geldiği ve kullanılan sıra</string>
-    <string name="source_matching">Kaynak eşleştirme</string>
-    <string name="upgrade_length_slack">Parça süresi toleransı</string>
-    <string name="upgrade_length_slack_subtitle">Yedek akış için izin verilen en fazla süre farkı</string>
-    <string name="upgrade_length_slack_footer">Daha büyük tolerans daha fazla kaynak eşleşmesi kabul eder; daha küçük tolerans daha katıdır. Varsayılan 5 saniyedir.</string>
-    <string name="seconds_short">%1$d sn</string>
     <string name="subscribers">%1$s abone</string>
     <string name="turn_off_timer">Zamanlayıcıyı kapat</string>
     <string name="undo_dislike">Beğenmemeyi geri al</string>
@@ -448,7 +346,6 @@
     <string name="sort_date_added">Eklenme tarihi (önce en yeni)</string>
     <string name="sort_date_modified">Değiştirilme tarihi (önce en yeni)</string>
     <string name="use_all_audio_folders">Tüm ses klasörlerini kullan</string>
-    <string name="use_all_audio_folders_subtitle">Klasör sınırını kaldırır ve tüm cihazda müzik tarar</string>
     <string name="album">albüm</string>
     <string name="artist">sanatçı</string>
     <string name="webdav_server_url">Sunucu URL\'si</string>
@@ -470,23 +367,8 @@
     <string name="version_cut_fetching">getiriliyor</string>
     <string name="version_cut_measuring">analiz ediliyor</string>
     <string name="version_cut_aligned">hizalandı</string>
-    <string name="automix_enabled_subtitle">Her geçişin zamanlamasını ve karışımını parçaların kendisinden yapar. Telefon ısınırsa veya çalma takılırsa kapat.</string>
-    <string name="automix_disabled_subtitle">Geçişlerin zamanlamasını ve karışımını kaydırıcı olmadan otomatik olarak yapar. Performans daha yavaş cihazlarda değişebilir.</string>
-    <string name="automix_models_downloading">Automix indiriliyor (%1$d MB)… %2$d%%. Bitene kadar şarkılar normal geçişle değişir.</string>
-    <string name="automix_model">Automix modeli</string>
-    <string name="automix_model_missing">İndirilmedi. Automix açıldığında indirir ya da şimdi indirin.</string>
-    <string name="automix_model_download">İndir (%1$d MB)</string>
-    <string name="automix_model_ready">İndirildi, bu cihazda %1$d MB kullanıyor.</string>
-    <string name="automix_models_failed">Model indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.</string>
-    <string name="automix_model_delete_title">Automix modeli silinsin mi?</string>
-    <string name="automix_model_delete_warning">Bu işlem %1$d MB yer açar ve Automix\'i kapatır. Automix yeniden açıldığında model tekrar indirilir.</string>
     <string name="advanced_automix">Gelişmiş Automix</string>
     <string name="advanced_automix_subtitle">Bir DJ gibi miksler: ritimleri senkron tutar, her geçişi vuruşta yapar ve uyuşmayan şarkılar arasında keser. Ek işlem yok.</string>
-    <string name="no_lyrics_sources_enabled">Yok. Sözler alınmayacak.</string>
-    <string name="song_cache_large_subtitle">Diskte %1$s\'a kadar indirilen sesi tutar. Bu, boş alanının önemli bir kısmını kaplayabilir.</string>
-    <string name="song_cache_limit_subtitle">Anında atlama ve tekrar dinleme için indirilen sesi diskte tutar</string>
-    <string name="swipe_plays_next">Bir şarkıyı kaydırmak onu sonraki olarak çalar</string>
-    <string name="swipe_adds_to_queue">Kapalıyken kaydırmak şarkıyı sıranın sonuna ekler</string>
     <string name="import_backup_warning">Bu, dosyanın içeriğiyle bu cihazın ayarlarını ve dinleme geçmişini değiştirir. Korumak istiyorsan önce mevcut verileri dışa aktar.</string>
     <string name="youtube_music_account">YouTube Music hesabı</string>
     <string name="tap_to_sign_in_google">Google ile giriş yapmak için dokun</string>
@@ -511,9 +393,6 @@
     <string name="current_account">Mevcut hesap</string>
     <string name="current_profile">Mevcut profil</string>
     <string name="selected_account">Seçili hesap</string>
-    <string name="listen_as">Şu şekilde dinle</string>
-    <string name="default_youtube_profile">YouTube Music varsayılan profili</string>
-    <string name="account_profiles_help">Bir Google hesabının Kişisel ve Marka profilleri olabilir. Her birinin kendi kitaplığı, beğenileri ve geçmişi vardır.</string>
     <string name="choose_profile">Bir profil seç</string>
     <string name="use_this_profile">Bu profili kullan</string>
     <string name="switch_profile_hint">Avatarı kullanarak değiştir, sonra bu profili kullan.</string>
@@ -523,57 +402,18 @@
 
     <string name="miscellaneous_footer">Etkinleştirildiğinde, uygulamayı son kullanılanlar ekranından kapatmak müzik çalmayı da durdurur.</string>
 
-    <string name="add_addon">Eklenti ekle</string>
-
-    <string name="add_addon_detail">BMCHUSIC\'u barındırdığınız veya bağlantısını aldığınız bir eklenti sunucusuna yönlendirin</string>
-
-    <string name="addon_url_description">Eklentinin URL\'sini yapıştırın — kök dizin veya manifest.json. BMCHUSIC arama ve oynatma yeteneklerini okur.</string>
-
-    <string name="blur_unfocused_lyrics">Odaklanmamış şarkı sözlerini bulanıklaştır</string>
-
-    <string name="blur_unfocused_lyrics_subtitle">Geçerli satırı vurgular</string>
-
     <string name="card_plays_format">%1$s oynatma</string>
 
     <string name="card_songs_format">%1$s şarkı</string>
 
     <string name="card_views_format">%1$s görüntüleme</string>
 
-    <string name="dolby_atmos">Dolby Atmos</string>
-
-    <string name="dolby_atmos_subtitle">Varsa parçanın daha etkileyici surround versiyonunu oynatır.</string>
-
-    <string name="dolby_atmos_unavailable">Bu cihaz Atmos\'u desteklemiyor, parçalar normal versiyonda çalınacak</string>
-
-    <string name="export_compatible_downloads">Uyumlu indirmeleri dışa aktar</string>
-    <string name="sync_downloaded_playlists">Çalma listelerini güncel tut</string>
-    <string name="sync_downloaded_playlists_subtitle">Günde iki kez kontrol eder ve indirilen çalma listelerine eklenen yeni şarkıları indirir</string>
-    <string name="download_liked_songs">Beğenilen şarkıları indir</string>
-    <string name="download_liked_songs_subtitle">Beğendiğin müzikleri ve bundan sonra beğendiğin her şarkıyı indirir</string>
-    <string name="playlist_sync_ask_title">%1$s içinde yeni şarkılar: %2$d</string>
-    <string name="playlist_sync_ask_text">İndirmek için dokunun</string>
-    <string name="playlist_sync_done_title">%1$s listesine eklendi: %2$d</string>
-    <string name="playlist_updates_channel">Çalma listesi güncellemeleri</string>
-
-    <string name="player_theme">Oynatıcı teması</string>
-    <string name="player_theme_default">Varsayılan</string>
-    <string name="player_theme_legacy">Eski</string>
-    <string name="player_theme_simple">Sade</string>
-    <string name="player_theme_default_subtitle">Kapağın renkleri altında devam eder</string>
-    <string name="player_theme_simple_subtitle">Tüm oynatıcının arkasında bulanık kapak</string>
-
-    <string name="player_theme_legacy_subtitle">v1.5\'teki oynatıcı arkasındaki akıcı renk geçişlerini geri getirir</string>
-
     <string name="lyrics_debug_logs">Şarkı sözü hata ayıklama günlükleri</string>
 
     <string name="lyrics_debug_logs_subtitle">Şarkı sözü panelinde canlı API sorgularını ve kazıyıcı etkinliğini gösterir</string>
 
-    <string name="output_precision">Çıkış hassasiyeti</string>
-
-    <string name="prefer_usb_dac">USB DAC tercih et</string>
     <string name="loudness_normalization">Ses yüksekliği normalleştirme</string>
     <string name="loudness_normalization_subtitle">Her parçayı aynı ses yüksekliğine getirir</string>
-    <string name="loudness_off_on_speaker">Telefon hoparlöründe kapat</string>
     <string name="loudness_target">Hedef ses yüksekliği</string>
     <string name="loudness_target_subtitle">Daha düşük kulaklığa, daha yüksek araba veya telefon hoparlörüne uygundur</string>
     <string name="loudness_target_value">%1$s LUFS</string>
@@ -665,15 +505,9 @@
 
     <string name="sort_library">Sırala</string>
 
-    <string name="source_unrecognised">BMCHUSIC bu bağlantıyı tanıyamadı</string>
-
-    <string name="source_skipped_by_quality">%1$s üzerinde kullanılmıyor · kalite %2$s olarak ayarlandı</string>
-
     <string name="subscribe">Abone ol</string>
 
     <string name="sort_date_added_oldest">Eklenme tarihi (en eski önce)</string>
-
-    <string name="source_already_added">Zaten %1$s olarak eklendi</string>
 
     <string name="sort_songs">Şarkıları sırala</string>
 
@@ -720,101 +554,12 @@
 
     <string name="auto_unavailable_subtitle">Klasörü yeniden açıp tekrar deneyin</string>
 
-    <string name="settings_search_hint">Ayarlarda ara</string>
-
-    <string name="settings_search_empty">“%1$s” ile eşleşen ayar yok</string>
-
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
     <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">Akıllı ses hizalama</string>
     <string name="smart_version_alignment_subtitle">Tam karşılık gelen çalma anını bulmak için ses dalga biçimlerini analiz eder</string>
-
-    <string name="equalizer_footer">BMCHUSIC içindeki sesi, sisteme ulaşmadan önce şekillendirir.</string>
-
-    <string name="equalizer_dynamic">Dinamik</string>
-
-    <string name="equalizer_manual">Manuel</string>
-
-    <string name="equalizer_tone">Ton</string>
-
-    <string name="equalizer_tilt">Eğim</string>
-
-    <string name="equalizer_contour">Kontur</string>
-
-    <string name="equalizer_broad">Geniş</string>
-
-    <string name="equalizer_focused">Odaklı</string>
-
-    <string name="equalizer_broad_footer">Daha sıcak bir ses için sola, daha parlak bir ses için sağa sürükleyin; aşağı orta frekansları kısar, yukarı öne çıkarır. Geniş mod, spektrumun geniş aralıklarını aynı anda kaydırır.</string>
-
-    <string name="equalizer_focused_footer">Daha sıcak bir ses için sola, daha parlak bir ses için sağa sürükleyin; aşağı orta frekansları kısar, yukarı öne çıkarır. Odaklı mod daha dar aralıklarda çalışır, bu yüzden dokunduğu bölgenin çevresini daha az etkiler.</string>
-
-    <string name="equalizer_preset">Ön ayar</string>
-
-    <string name="equalizer_bands">Bantlar</string>
-
-    <string name="equalizer_bands_footer">Bir bandı oynattığınızda ön ayar devre dışı kalır ve eğri size özel olur.</string>
-
-    <string name="equalizer_reset">Tüm bantları sıfırla</string>
-
-    <string name="equalizer_balance">Denge</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Diğer kulağı kısarak sesi bir kulağa doğru kaydırır.</string>
-    <string name="equalizer_bitstream_title">Şu anda çalışmıyor</string>
-    <string name="equalizer_bitstream_subtitle">Bu parça çıkışa çözülmeden gönderiliyor</string>
-    <string name="equalizer_bitstream_footer">Ekolayzır çözülmüş ses üzerinde çalışır. Bu parça, cihazının çözmesi için bitstream olarak aktarılıyor; bu yüzden burada filtrelenecek örnek yok.</string>
-
-    <string name="system_equalizer">Sistem ekolayzırı</string>
-
-    <string name="system_equalizer_subtitle">Cihazınızın kendi paneli</string>
-
-    <string name="system_equalizer_footer">BMCHUSIC\'unkinden sonra, tüm ses oturumunda çalışır. İkisini birden kullanmak ikisini de uygular.</string>
-
-    <string name="eq_preset_flat">Düz</string>
-
-    <string name="eq_preset_acoustic">Akustik</string>
-
-    <string name="eq_preset_bass_boost">Bas artırma</string>
-
-    <string name="eq_preset_bass_cut">Bas kısma</string>
-
-    <string name="eq_preset_vocal">Vokal</string>
-
-    <string name="eq_preset_treble_boost">Tiz artırma</string>
-
-    <string name="eq_preset_treble_cut">Tiz kısma</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Konuşma</string>
-
-    <string name="eq_preset_electronic">Elektronik</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Caz</string>
-
-    <string name="eq_preset_classical">Klasik</string>
-
-    <string name="eq_preset_small_speakers">Küçük hoparlörler</string>
-
-    <string name="eq_preset_late_night">Gece dinlemesi</string>
-
-    <string name="eq_preset_custom">Özel</string>
 
     <string name="translation_language">Çeviri dili</string>
 
@@ -900,29 +645,9 @@
         <item quantity="other">%1$d çalma listesine eklendi</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">Kayıpsız çıkış gerekir · kayıpsız sesi destekleyen bir cihaz kullanın</string>
-    <string name="source_needs_lossless_bt_codec">Kayıpsız çıkış gerekir · Bluetooth %1$s kullanıyor; kayıpsız sesi destekleyen bir cihaz kullanın</string>
-    <string name="source_needs_lossless_bt_unknown">Kayıpsız çıkış gerekir · hangi Bluetooth kodeğinin kullanıldığı anlaşılamıyor</string>
-    <string name="source_downloads_on">İndirmeye izin veriliyor</string>
-    <string name="source_downloads_off">Yalnızca akış</string>
-    <string name="lossless_output_permission">Bluetooth kodeğini kontrol et</string>
-    <string name="lossless_output_permission_detail">LDAC veya LHDC kulaklıkların kayıpsız eklentileri açabilmesi için Yakındaki cihazlar iznini verin</string>
-    <string name="cached_songs">Önbellekteki şarkılar</string>
-    <string name="cached_songs_subtitle">Şarkı önbelleğindeki YouTube ve JioSaavn şarkıları</string>
-    <string name="cached_songs_empty">Henüz önbellekte şarkı yok. YouTube veya JioSaavn üzerinden çaldığın şarkılar burada görünecek.</string>
-    <string name="cached_song_partial">Kısmi</string>
-    <string name="remove_from_cache">Önbellekten kaldır</string>
-    <string name="cached_song_remove">Kaldır</string>
-    <string name="removed_from_cache">Şarkı önbelleğinden kaldırıldı</string>
-    <string name="show_cache_folder">Önbellekteki şarkılar klasörünü göster</string>
-    <string name="show_cache_folder_subtitle">Kitaplığa, önbellekte tutulan YouTube ve JioSaavn şarkılarını içeren bir klasör ekler</string>
-    <string name="song_cache_unlimited">Sınırsız</string>
-    <string name="song_cache_unlimited_subtitle">Sınır yok. Önbellekteki ses, depolama alanı dolana kadar büyüyebilir.</string>
     <string name="clear_song_cache_title">Şarkı önbelleği temizlensin mi?</string>
     <string name="clear_song_cache_warning">Önbellekteki tüm şarkılar silinecek ve önbellekteki şarkılar klasörü boşaltılacak. Bir sonraki çalışta yeniden akışla oynatılacaklar.</string>
     <string name="local_playlist_subtitle">%1$d şarkı · Bu cihazda</string>
-    <string name="lossless_output_permission_denied">Yakındaki cihazlar izni kapalı</string>
-    <string name="lossless_output_permission_denied_detail">Ayarlar’ı açmak ve Yakındaki cihazlara izin vermek için dokunun — olmadan Bluetooth kodunuzu okuyamayız</string>
     <string name="recent_album">Son albüm</string>
     <string name="recent_ep">Son EP</string>
     <string name="recent_single">Son single</string>
@@ -941,8 +666,6 @@
     <string name="search_addons_none">Etkin eklenti yok. Ayarlar → Kaynaklar bölümünden bir tane ekleyin.</string>
     <string name="app_icon">Uygulama simgesi</string>
     <string name="app_icon_default">Varsayılan</string>
-    <string name="show_queue_history">Sıra geçmişini göster</string>
-    <string name="show_queue_history_subtitle">Sırada “Şimdi çalıyor” öğesinin üstünde daha önce çalınan en fazla 25 şarkıyı gösterir</string>
     <string name="onboarding_connect_title">YouTube hesabınızı bağlayın</string>
     <string name="onboarding_connect_body">Kitaplığınızı, çalma listelerinizi ve mikslerinizi yanınızda taşıyın.</string>
     <string name="onboarding_sign_in_google">Google ile giriş yap</string>
@@ -956,10 +679,7 @@
     <string name="offline_playlist_empty">Bu çalma listesi henüz boş. Şarkıları menülerinden ekleyin.</string>
     <string name="offline_liked_empty">Bu cihazda beğendiğin şarkılar burada görünür</string>
     <string name="saved_on_this_device">Bu cihaza kaydedildi</string>
-    <string name="direct_source_stream">Doğrudan kaynak akışı</string>
     <string name="find_your_mood">Ruh Halini Bul</string>
-    <string name="progressive_blur">Kademeli bulanıklık</string>
-    <string name="glass_performance">Cam için daha iyi performans</string>
     <string name="remove_from_history">Geçmişten kaldır</string>
     <string name="remove_from_history_failed">Geçmişten kaldırılamadı</string>
     <string name="addon_blocked_title">Bu şarkı çalınamıyor</string>
@@ -967,47 +687,8 @@
     <string name="download_addon_left_out_title">%1$s olmadan indiriliyor</string>
     <string name="download_addon_not_allowed">%1$s indirmeye izin vermiyor, bu yüzden şarkılarınız diğer kaynaklarınızdan kaydediliyor.</string>
     <string name="download_addon_needs_lossless_output">%1$s yalnızca kablolu, USB veya LDAC sınıfı kulaklık bağlıyken müzik sunar. Biri bağlanana kadar indirmeler onu atlar, bu yüzden şarkılarınız diğer kaynaklarınızdan kaydediliyor.</string>
-    <string name="font">Yazı tipi</string>
-    <string name="font_default">Varsayılan</string>
-    <string name="font_legacy">Eski</string>
-    <string name="font_default_subtitle">SF Pro Display · Apple Music ağırlıkları</string>
-    <string name="font_legacy_subtitle">SF Pro Display · Orijinal kalın ağırlıklar</string>
-    <string name="font_footer">Eski, uygulamanın Apple Music\'e uyarlanmadan önce kullandığı daha kalın ve sıkı yazı tipini geri getirir.</string>
-    <string name="bit_perfect_output">Bit-perfect çıkış</string>
-    <string name="bit_perfect_bypassed_footer">Bit-perfect çıkış hazır, bu nedenle soluk ayarlar atlanır ve Dolby Atmos sürümleri istenmez. DAC çıkarıldığında veya mod kapatıldığında yeniden çalışırlar.</string>
-    <string name="bit_perfect_sheet_warning">Parçayı DAC\'a değiştirmeden gönderir. Ekolayzır, ses yüksekliği normalleştirme, çapraz geçiş, Automix, çalma hızı ve BMCHUSIC\'un ses düzeyi atlanır.</string>
-    <string name="bit_perfect_mode_off_subtitle">Ses, Android\'in mikseri ve BMCHUSIC\'un efektlerinden geçer.</string>
-    <string name="bit_perfect_mode_usb_android">USB DAC</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14, DAC\'ı her parçanın kendi hızında ve bit derinliğinde, miksleme veya yeniden örnekleme olmadan açar.</string>
-    <string name="bit_perfect_requires_android_14">Android 14 veya üstü gerekir</string>
-    <string name="bit_perfect_mode_dap_exclusive">Dahili DAC (AAudio özel)</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">Kendi DAC\'ı olan müzik çalarlar için. Kulaklık veya hat çıkışını her parçanın kendi hızında özel olarak açar. Her cihaz özel moda izin vermez.</string>
-    <string name="bit_perfect_requires_android_8_1">Android 8.1 veya üstü gerekir</string>
-    <string name="bit_perfect_mode_usb_direct">USB DAC (doğrudan sürücü)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC, DAC\'ı her Android sürümünde kendisi yönetir ve ses düzeyini DAC üzerinde ayarlar. USB izni ister. Normal çıkıştan çok daha yüksek ses verebilir.</string>
-    <string name="dac_volume">DAC ses düzeyi</string>
-    <string name="dac_volume_subtitle">DAC\'ın kendisinde ayarlanır; müzik ölçeklenmez</string>
-    <string name="usb_allow_fixed_volume">Ses kontrolü olmayan DAC\'lara izin ver</string>
-    <string name="usb_allow_fixed_volume_subtitle">Aksi takdirde böyle bir DAC normal çıkıştan çalar</string>
-    <string name="usb_allow_fixed_volume_confirm_title">Tam ölçekte çalınsın mı?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC bu tür bir DAC\'ın ses düzeyini ayarlayamaz, bu yüzden tam ölçekte çalar ve yalnızca varsa DAC\'ın kendi düğmesi ses düzeyini denetler. Hassas kulaklıklarla tehlikeli derecede yüksek olabilir.</string>
-    <string name="convert_for_limited_dac">Düşük özellikli DAC\'lar için dönüştür</string>
-    <string name="convert_for_limited_dac_subtitle">DAC\'ınızın sınırını aşan parçaları en yüksek biçimine dönüştürür. Parçaların başlaması daha uzun sürebilir ve özgün kayda göre bit-perfect olmaz.</string>
-    <string name="bit_perfect_confirm_title">Bit-perfect çıkış açılsın mı?</string>
-    <string name="bit_perfect_confirm_message">DAC müziği tam ölçekte alır ve telefonun ses düğmeleri çalışmayabilir. Çalmadan önce DAC\'ın veya amfinin sesini kısın.</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d bit</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d bit · DAC üst sınırı, bu parçanın biçiminden dönüştürüldü</string>
-    <string name="bit_perfect_status_inexact">%1$s · tam değil: bu kaynak kayıpsız PCM değil</string>
-    <string name="bit_perfect_status_waiting">Desteklenen bir çıkışta kayıpsız parça bekleniyor</string>
-    <string name="bit_perfect_status_unavailable">Bu parça için kullanılamıyor (%1$s)</string>
     <string name="find_a_playlist">Çalma listesi bul</string>
     <string name="no_playlists_match">“%1$s” ile eşleşen çalma listesi yok</string>
-    <string name="hide_lyrics_preview">Şarkı sözlerini gizle</string>
-    <string name="hide_lyrics_preview_subtitle">Oynatıcıdaki şarkı sözü satırını gizler</string>
-    <string name="show_total_duration">Toplam süreyi göster</string>
-    <string name="show_total_duration_subtitle">Kalan süre yerine şarkının tam uzunluğunu gösterir</string>
-    <string name="sleep_timer_fade_out">Duraklatmadan önce sesi azalt</string>
-    <string name="sleep_timer_fade_out_subtitle">Son 30 saniyede sesi yavaş yavaş kısar</string>
     <plurals name="queue_removed_count">
         <item quantity="one">%1$d şarkı kaldırıldı</item>
         <item quantity="other">%1$d şarkı kaldırıldı</item>
@@ -1018,42 +699,8 @@
     <string name="queue_selected_count">%1$d seçildi</string>
     <string name="queue_playlist_added">%2$d şarkıdan %1$d tanesi eklendi</string>
     <string name="queue_playlist_partial">%1$s (%2$d uyumsuz, %3$d zaten var, %4$d başarısız)</string>
-    <string name="automix_art_transition">Kapak geçişi</string>
-    <string name="automix_art_transition_subtitle">AutoMix sırasında parçalar arasında kapakları yumuşakça geçiştirir.</string>
-    <string name="automix_mini_art_transition">Mini oynatıcı kapak geçişi</string>
-    <string name="automix_mini_art_transition_subtitle">AutoMix sırasında mini oynatıcıda kapak geçişlerini gösterir.</string>
-    <string name="show_best_part">En İyi Kısım düğmesi</string>
-    <string name="show_best_part_subtitle">Kapak üzerinde, şarkının en çok tekrar dinlenen kısmına atlayan bir düğme</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">Vurgu rengi</string>
-    <string name="accent_default">Tek renk</string>
-    <string name="accent_ruby">BMCHUSIC Yakut</string>
-    <string name="accent_crimson">Kızıl</string>
-    <string name="accent_violet">Menekşe</string>
-    <string name="accent_ocean">Okyanus</string>
-    <string name="accent_emerald">Zümrüt</string>
-    <string name="accent_amber">Kehribar</string>
-    <string name="animated_lyrics_backdrop">Hareketli söz arka planı</string>
-    <string name="animated_lyrics_backdrop_subtitle">Tam ekran şarkı sözlerinin arkasında kapak renklerini yavaşça kaydırır</string>
     <string name="lyrics">Şarkı sözleri</string>
-    <string name="lyrics_providers">Şarkı sözü sağlayıcıları</string>
-    <string name="preferred_lyrics_provider">Tercih edilen sağlayıcı</string>
-    <string name="preferred_lyrics_provider_auto">Otomatik (öncelik sırası)</string>
-    <string name="preferred_lyrics_provider_subtitle">Her aramada bir sağlayıcıyı en başa sabitleyin</string>
-    <string name="lyrics_word_synced_badge">Kelime senkronu</string>
-    <string name="lyrics_line_synced_badge">Satır senkronu</string>
-    <string name="lyrics_plain_badge">Düz metin</string>
-    <string name="lyrics_provider_status_found">Kullanılabilir</string>
-    <string name="lyrics_provider_status_fetching">Kontrol ediliyor…</string>
-    <string name="lyrics_provider_status_not_found">Bulunamadı</string>
-    <string name="lyrics_provider_status_error">Hata</string>
-    <string name="lyrics_move_up">Yukarı taşı</string>
-    <string name="lyrics_move_down">Aşağı taşı</string>
-    <string name="lyrics_providers_order_footer">Etkin sağlayıcılar öncelik sırasına göre denenir. İlk sağlayıcı başarısız olursa BMCHUSIC otomatik olarak sonrakine geçer.</string>
-    <string name="lyrics_providers_remembered_songs">Şarkı başına hatırlanan seçimler</string>
-    <string name="lyrics_providers_clear_remembered">Temizle</string>
-    <string name="reset_to_default_priorities">Varsayılan önceliklere sıfırla</string>
     <string name="export_lyrics_video">Şarkı sözü videosu dışa aktar</string>
     <string name="export_lyrics_video_action">9:16 MP4 dışa aktar</string>
     <string name="lyrics_video_segment_label">30 sn klip bölümü</string>
@@ -1077,7 +724,6 @@
     <string name="lyrics_video_reexport">Başka bir klip dışa aktar</string>
     <string name="save_to_device">Cihaza kaydet</string>
     <string name="crash_reports">Çökme raporları</string>
-    <string name="crash_reports_subtitle">Uygulama beklenmedik şekilde durduğunda kaydedilen günlükleri görüntüle</string>
     <string name="crash_reports_empty">Kayıtlı çökme raporu yok</string>
     <string name="crash_reports_empty_subtitle">BMCHUSIC beklenmedik şekilde kapanırsa tam teknik rapor burada görünür.</string>
     <string name="crash_reports_clear">Tümünü temizle</string>
@@ -1088,11 +734,7 @@
     <string name="crash_reports_count">%1$d rapor</string>
     <string name="eco_mode">Eko ve pil tasarrufu</string>
     <string name="eco_mode_subtitle">Pil tasarrufu sağlamak için yoğun bulanıklığı, boşta animasyonları ve ön yüklemeyi azaltır</string>
-    <string name="eco_auto_follow_system">Android Pil Tasarrufu’nu izle</string>
-    <string name="eco_auto_follow_system_subtitle">Sistem pil tasarrufu etkinken Eko iyileştirmelerini otomatik aç</string>
-    <string name="eco_mode_active_badge">Etkin</string>
     <string name="audio_effects">Ses Efektleri</string>
-    <string name="audio_effects_subtitle">Çalma hızı, perde, yankı ve A–B bölüm döngüsü</string>
     <string name="audio_effects_reset">Sıfırla</string>
     <string name="audio_effect_preset">Hızlı ön ayar</string>
     <string name="preset_normal">Normal</string>
@@ -1112,17 +754,6 @@
     <string name="ab_loop_need_b">Başlangıç A: %1$s — döngü için B Ayarla’ya dokunun.</string>
     <string name="ab_loop_active_range">Döngü %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">USB bit-perfect modu etkinken yankı devre dışı bırakılır.</string>
-    <string name="show_direct_queue_controls">Oynatıcıda karıştır ve tekrarla</string>
-    <string name="show_direct_queue_controls_subtitle">Karıştır ve Tekrarla düğmelerini doğrudan oynatma kontrollerinin yanında göster</string>
-    <string name="lyrics_font_size">Şarkı sözü metin boyutu</string>
-    <string name="lyrics_font_small">Küçük</string>
-    <string name="lyrics_font_default">Varsayılan</string>
-    <string name="lyrics_font_large">Büyük</string>
-    <string name="lyrics_font_extra_large">Çok büyük</string>
-    <string name="lyrics_alignment">Şarkı sözü hizalaması</string>
-    <string name="lyrics_alignment_auto">Otomatik</string>
-    <string name="lyrics_alignment_center">Orta</string>
-    <string name="lyrics_providers_remembered_count">%1$d hatırlandı</string>
     <string name="pocket_lock">Cep kilidi</string>
     <string name="pocket_lock_subtitle">Dinlerken ekran dokunuşlarını devre dışı bırak</string>
     <string name="lyrics_video_background">Arka plan stili</string>

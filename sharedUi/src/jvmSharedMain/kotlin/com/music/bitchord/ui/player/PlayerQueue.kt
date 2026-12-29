@@ -106,7 +106,6 @@ import com.music.bitchord.data.model.QueueEntryIdentity
 import com.music.bitchord.data.model.QueueTier
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.playback.autoplaySectionStart
-import com.music.bitchord.ui.AppUi
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeSource
 import kotlin.math.abs
@@ -381,7 +380,6 @@ internal fun InlineQueue(
     )
     val showHistory by PlayerSettings.showQueueHistory.collectAsStateWithLifecycle()
     val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
-    val swipeToPlayNext by AppUi.host.swipeToPlayNext.collectAsStateWithLifecycle()
     val tracks = remember(queue, currentIndex, showHistory) { splitQueue(queue, currentIndex, showHistory) }
     // A host that hands in no selection gets no Select button; this one just stays inactive.
     val selectionState = selection ?: remember { QueueSelectionState() }
@@ -408,7 +406,7 @@ internal fun InlineQueue(
     }
     val canCommitSwipe: (QueueTrack, QueueSwipeAction) -> Boolean = { original, action ->
         val live = resolveSwipeTrack(original)
-        val destination = if (swipeToPlayNext) tracks.user.firstOrNull() else tracks.user.lastOrNull()
+        val destination = tracks.user.lastOrNull()
         swipesEnabled && live != null &&
             (action == QueueSwipeAction.REMOVE || (onSwipeToQueue != null &&
                 live.key != destination?.key))
@@ -422,14 +420,13 @@ internal fun InlineQueue(
                     true
                 }
                 QueueSwipeAction.QUEUE -> {
-                    val moveToHead = swipeToPlayNext
                     if (onSwipeToQueue?.invoke(live.timelineIndex, live.song) == true) {
                         // Native acknowledgement can precede the UI snapshot.
                         // A same-key manual row stays hidden until arrival is real.
                         withTimeoutOrNull(2_000) {
                             snapshotFlow {
                                 val rows = latestTracks.user
-                                val destination = if (moveToHead) rows.firstOrNull() else rows.lastOrNull()
+                                val destination = rows.lastOrNull()
                                 destination != null && destination.sameEntryAs(live)
                             }.first { it }
                         } == true

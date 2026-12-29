@@ -52,9 +52,8 @@
         android:maxSdkVersion="32" />
 
     <!--
-      Only for API 28 and below. From 29 the app writes to the shared Music
-      folder through MediaStore, which grants access to the rows it created and
-      needs no permission at all — and this one stops being grantable there.
+      Only for API 28 and below, and never asked for: it lets the app delete the
+      copies an earlier version saved in the shared Music folder.
     -->
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -308,14 +307,9 @@
             android:foregroundServiceType="dataSync"
             tools:node="merge" />
 
-        <!-- The tap on a "new songs in this playlist" notification. See PlaylistSync. -->
-        <receiver
-            android:name=".download.PlaylistSyncApproval"
-            android:exported="false" />
-
         <!--
-          WorkManager comes up on first use instead of at every launch, since the
-          one thing using it is a setting that is off by default.
+          WorkManager comes up on first use instead of at every launch: only an
+          unfinished download needs it.
         -->
         <provider
             android:name="androidx.startup.InitializationProvider"

@@ -76,6 +76,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.bitchord.ui.components.PillSegmentedControl
 import com.music.bitchord.R
 import com.music.bitchord.data.lyrics.LyricsTranslation
 import com.music.bitchord.data.settings.AppSettings
@@ -84,7 +85,6 @@ import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.rememberIsForeground
 import com.music.bitchord.ui.share.ShareAction
-import com.music.bitchord.ui.screens.SegmentedControl
 import dev.chrisbanes.haze.HazeState
 import java.io.File
 import java.util.Locale
@@ -446,7 +446,7 @@ internal fun BmchLyricsVideoSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.75f),
                 )
-                SegmentedControl(
+                PillSegmentedControl(
                     options = listOf(
                         stringResource(R.string.lyrics_video_bg_cover),
                         stringResource(R.string.lyrics_video_bg_photo),
@@ -642,7 +642,7 @@ internal fun BmchLyricsVideoSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.75f),
                 )
-                SegmentedControl(
+                PillSegmentedControl(
                     options = listOf(
                         stringResource(R.string.lyrics_video_ratio_portrait),
                         stringResource(R.string.lyrics_video_ratio_square),
@@ -657,7 +657,7 @@ internal fun BmchLyricsVideoSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.75f),
                 )
-                SegmentedControl(
+                PillSegmentedControl(
                     options = LyricsVideoResolution.entries.map { it.label },
                     selectedIndex = LyricsVideoResolution.entries.indexOf(resolution),
                     enabled = !exporting,
@@ -673,7 +673,7 @@ internal fun BmchLyricsVideoSheet(
                     style = MaterialTheme.typography.labelMedium,
                     color = Color.White.copy(alpha = 0.75f),
                 )
-                SegmentedControl(
+                PillSegmentedControl(
                     options = listOf(
                         stringResource(R.string.lyrics_video_30fps),
                         stringResource(R.string.lyrics_video_60fps),

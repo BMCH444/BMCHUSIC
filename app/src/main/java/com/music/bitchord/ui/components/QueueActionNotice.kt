@@ -45,7 +45,7 @@ fun QueueActionNoticeHost(
     onAction: (() -> Unit)? = null,
     hazeState: HazeState? = null,
 ) {
-    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
 
     AnimatedContent(
         targetState = notice,

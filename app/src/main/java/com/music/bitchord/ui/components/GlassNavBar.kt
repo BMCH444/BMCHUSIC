@@ -63,9 +63,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AccentTheme
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.ui.theme.LocalAccentTheme
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBar
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarDefaults
 import com.music.bitchord.ui.components.floatingtabbar.FloatingTabBarScrollConnection
@@ -125,8 +123,7 @@ fun GlassNavBar(
     // lambda, which the tab bar sees as a changed argument and recomposes on.
     val pillShape = remember { RoundedCornerShape(percent = 50) }
     val contentColor = glassContentColor()
-    val accent = LocalAccentTheme.current
-    val selectedColor = if (accent == AccentTheme.DEFAULT) contentColor else MaterialTheme.colorScheme.primary
+    val selectedColor = contentColor
     val unselectedColor = contentColor.copy(alpha = 0.65f)
     val haptics = rememberHaptics()
 
@@ -319,15 +316,10 @@ private fun GlassNowPlaying(
     progress: () -> Float = { 0f },
 ) {
     val haptics = rememberHaptics()
-    val accent = LocalAccentTheme.current
     val progressTrack = contentColor.copy(alpha = 0.12f)
-    val progressBar = if (accent == AccentTheme.DEFAULT) {
-        contentColor.copy(alpha = 0.72f)
-    } else {
-        MaterialTheme.colorScheme.primary.copy(alpha = 0.88f)
-    }
+    val progressBar = contentColor.copy(alpha = 0.72f)
     val pressSource = remember { MutableInteractionSource() }
-    val reduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val reduceAnimation by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val nextMotion = rememberPlayerSkipMotion(active = animationsActive, reduceMotion = reduceAnimation)
     val playPauseMotion = rememberPlayerPlayPauseMotion(
         isPlaying = isPlaying,

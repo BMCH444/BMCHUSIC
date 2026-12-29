@@ -63,7 +63,6 @@
     <string name="search_hint">Artyści, Piosenki, Teksty i więcej</string>
     <string name="recent_search_edit">Edytuj “%1$s”</string>
     <string name="recent_search_remove">Usuń “%1$s” z ostatnich wyszukiwań</string>
-    <string name="storage_required_save">Wymagany dostęp do pamięci, aby zapisać piosenki</string>
     <string name="storage_required_read">Wymagane uprawnienia do odczytu plików audio na urządzeniu</string>
     <string name="sharing_coming_soon">Udostępnianie już wkrótce</string>
     <string name="already_downloaded">Już pobrane</string>
@@ -71,7 +70,6 @@
         <item quantity="one">Pobieranie %1$d piosenki</item>
         <item quantity="other">Pobieranie %1$d piosenek</item>
     </plurals>
-    <string name="source">Źródła</string>
     <string name="lossless_audio">Bezstratna jakość dźwięku</string>
     <string name="prefer_lossless">Preferuj bezstratną jakość dźwięku</string>
     <string name="lossless_source_subtitle">FLAC i ALAC prosto ze źródła</string>
@@ -80,15 +78,11 @@
     <string name="remove_source">Usuń to źródło</string>
     <string name="test">Test</string>
     <string name="testing">Testowanie…</string>
-    <string name="connected">Połączono</string>
-    <string name="account_integrations">Konto i integracje</string>
     <string name="youtube_premium_audio">Dźwięk YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Mam Premium: odtwarzaj Opus wyższej jakości ~256 kb/s zamiast standardowych 160 kb/s</string>
     <string name="now_playing">Teraz odtwarzane</string>
     <string name="selected">Wybrano</string>
     <string name="song_cache_cleared">Piosenki w pamięci podręcznej zostały usunięte</string>
-    <string name="image_cache_cleared">Obrazy w pamięci podręcznej zostały usunięte</string>
-    <string name="no_equalizer">Brak systemowego equalizera na tym urządzeniu</string>
     <string name="no_dolby_atmos">Brak panelu Dolby Atmos na tym urządzeniu</string>
     <string name="dolby_atmos_open_failed">Nie można było otworzyć ustawień Dolby Atmos</string>
     <string name="update_available">Dostępna aktualizacja: v%1$s</string>
@@ -110,8 +104,6 @@
     <string name="personalized_recommendations">Otrzymuj spersonalizowane rekomendacje</string>
     <string name="play_next">Odtwarzaj dalej</string>
     <string name="queue">Kolejka</string>
-    <string name="source_setup_required">Dotknij, aby zakończyć konfigurację</string>
-    <string name="source_unreachable">Nie można się teraz połączyć · %1$s</string>
     <string name="checking">Sprawdzanie…</string>
     <string name="failed">Błąd</string>
     <string name="widget_square_label">Now playing 2×2</string>
@@ -130,11 +122,7 @@
     <string name="widget_pill_label">Now playing 4×1</string>
     <string name="widget_pill_description">Utwór z polubieniem, losowaniem i kontrolkami odtwarzania w jednym wierszu.</string>
     <string name="widget_preview_pill">Tytuł utworu - Artysta</string>
-    <string name="download_quality">Jakość pobierania</string>
     <string name="download_wifi_only">Pobieraj tylko przez Wi-Fi</string>
-    <string name="spatial_audio">Dźwięk przestrzenny</string>
-    <string name="spatial_audio_subtitle">Większa immersja dzięki poszerzeniu utworów stereo</string>
-    <string name="spatial_audio_atmos_subtitle">Wstrzymane dla tego utworu – Dolby Atmos już jest przestrzenny</string>
     <string name="export_data">Wyeksportuj dane</string>
     <string name="export_data_subtitle">Ustawienia i historia słuchania jako jeden plik JSON</string>
     <string name="import_data">Importuj dane</string>
@@ -165,86 +153,30 @@
     <string name="korean">Koreański</string>
     <string name="show_all">Pokaż wszystkie</string>
     <string name="audio_quality">Jakość audio</string>
-    <string name="playback">Odtwarzanie</string>
     <string name="appearance">Wygląd</string>
     <string name="storage">Pamięć masowa</string>
     <string name="your_data">Kopia zapasowa i przywracanie</string>
-    <string name="miscellaneous">Różne</string>
     <string name="lossless_hq_audio">Lossless / HQ Audio</string>
     <string name="on_wifi">Na Wi-Fi</string>
     <string name="on_mobile_data">Na danych komórkowych</string>
-    <string name="in_use">W użyciu</string>
-    <string name="blocking">Blokowanie</string>
-    <string name="crossfade">Crossfade</string>
-    <string name="crossfade_subtitle">Płynne przejścia między utworami</string>
-    <string name="automix">Automix [BETA]</string>
     <string name="automix_overview">Przegląd Automix</string>
-    <string name="skip_silence">Pomiń ciszę</string>
-    <string name="skip_silence_subtitle">Przycinanie przerw dłuższych niż sekunda</string>
-    <string name="skip_silence_float_subtitle">Niedostępne przy 32-bitowym wyjściu float</string>
-    <string name="equalizer">Equalizer</string>
-    <string name="equalizer_subtitle">Panel systemowy Twojego urządzenia</string>
-    <string name="show_nerd_stats">Pokaż statystyki dla nerdów</string>
-    <string name="show_nerd_stats_subtitle">Kodek, bitrate i sample rate na odtwarzaczu</string>
-    <string name="theme">Motyw</string>
-    <string name="reduce_animation">Zmniejsz animację</string>
-    <string name="reduce_animation_subtitle">Zatrzymuje gradient głównego odtwarzacza zamiast dryfowania</string>
-    <string name="reduce_dynamic_blur">Zmniejsz rozmycie dynamiczne</string>
-    <string name="reduce_dynamic_blur_subtitle">Zastępuje matowe szkło jednolitymi wypełnieniami w całej aplikacji</string>
-    <string name="disable_blend_effects">Wyłącz efekty mieszania</string>
-    <string name="disable_blend_effects_subtitle">Pokazuje ikony, tekst i ciemne menu odtwarzacza w czystej bieli zamiast barwić je kolorem okładki</string>
     <string name="full_screen_cover_art">Pełnoekranowa okładka</string>
     <string name="synced_lyrics">Zsynchronizowany tekst</string>
     <string name="synced_lyrics_subtitle">Podświetla słowa na odtwarzaczu w miarę ich śpiewania</string>
-    <string name="lyrics_sources">Źródła tekstów</string>
     <string name="song_cache_limit">Limit pamięci podręcznej utworów</string>
     <string name="clear_song_cache">Wyczyść pamięć podręczną utworów</string>
-    <string name="clear_song_cache_subtitle">Zwalnia miejsce zajmowane przez pobrane pliki audio</string>
-    <string name="clear_image_cache">Wyczyść pamięć podręczną obrazów</string>
-    <string name="clear_image_cache_subtitle">Zwalnia miejsce zajmowane przez okładki albumów</string>
-    <string name="play_next_on_swipe">Graj następny po przesunięciu</string>
-    <string name="dont_repeat_songs">Nie powtarzaj utworów w bieżącej sesji</string>
-    <string name="stop_music_on_close">Zatrzymaj muzykę po wyjściu z ostatnich</string>
-    <string name="stop_music_on_close_subtitle">Zatrzymuje odtwarzanie po usunięciu z listy ostatnich aplikacji</string>
-    <string name="hide_volume_bar">Ukryj pasek głośności</string>
-    <string name="hide_volume_bar_subtitle">Usuwa suwak głośności z głównego odtwarzacza</string>
-    <string name="hide_status_bar_in_player">Ukryj pasek stanu w odtwarzaczu</string>
-    <string name="hide_status_bar_in_player_subtitle">Ukrywa zegar, baterię i ikony powiadomień, gdy główny odtwarzacz jest otwarty</string>
-    <string name="hide_song_status">Ukryj status utworu</string>
-    <string name="hide_song_status_subtitle">Ukrywa tekst „Odtwarzane z” lub „Odtwarzane przez” w głównym odtwarzaczu</string>
     <string name="off">Wyłączone</string>
     <string name="low">Niskie</string>
     <string name="medium">Średnie</string>
     <string name="high">Wysokie</string>
-    <string name="standard">Standard</string>
     <string name="lossless">Lossless</string>
     <string name="system">System</string>
     <string name="light">Jasny</string>
     <string name="dark">Ciemny</string>
     <string name="full_screen_cover_art_subtitle">Wyświetla okładkę na całym ekranie odtwarzacza zamiast kwadratowej okładki</string>
-    <string name="full_screen_detail_cover">Pełnoekranowa okładka albumu/playlisty</string>
-    <string name="full_screen_detail_cover_subtitle">Wyświetla okładki albumów i playlist do krawędzi strony zamiast w ramce</string>
-    <string name="dont_repeat_songs_subtitle">AutoPlay nie zaproponuje utworu, który został już odtworzony lub zaproponowany w tej sesji</string>
-    <string name="download_quality_subtitle">%1$s na utwór, niezależnie od połączenia</string>
-    <string name="filter_non_music_audio">Filtruj dźwięk inny niż muzyka</string>
-    <string name="filter_non_music_audio_subtitle">Ukrywa klipy krótsze niż 30 sekund, pliki WAV, notatki głosowe, nagrania i dźwięki systemowe</string>
-    <string name="performance">Wydajność</string>
-    <string name="high_performance_mode">Tryb wysokiej wydajności</string>
-    <string name="high_performance_subtitle">Używa pełnych animacji i rozmycia oraz żąda wyższej częstotliwości odświeżania ekranu</string>
-    <string name="high_performance_active">Zażądano %1$d Hz. Android może ją obniżyć, jeśli to konieczne.</string>
     <string name="beta">Beta</string>
-    <string name="refresh_rate">Częstotliwość odświeżania</string>
-    <string name="high_performance_before_enabling">Przed włączeniem</string>
-    <string name="high_performance_battery_warning">Najpierw ustaw użycie baterii przez BMCHUSIC na Bez ograniczeń. Wyższe częstotliwości odświeżania zużywają więcej baterii, procesora i układu graficznego oraz mogą nagrzewać urządzenie.</string>
-    <string name="open_battery_settings">Otwórz ustawienia baterii</string>
-    <string name="enable_high_performance_title">Włączyć tryb wysokiej wydajności?</string>
-    <string name="enable_high_performance_confirmation">Włącz tylko wtedy, gdy użycie baterii przez BMCHUSIC jest ustawione na Bez ograniczeń. Android nadal może ograniczyć częstotliwość odświeżania, gdy urządzenie jest gorące lub ma mało energii.</string>
-    <string name="enable">Włącz</string>
-    <string name="not_yet">Jeszcze nie</string>
     <string name="add_to_queue">Dodaj do kolejki</string>
     <string name="after_this_song">Po tej piosence</string>
-    <string name="always_on">Zawsze włączone</string>
-    <string name="audio_quality_connection">Gdy połączono przez %1$s</string>
     <string name="clear_name">Wyczyść nazwę</string>
     <string name="copy_log">Kopiuj log</string>
     <string name="couldnt_find">Nie znaleziono %1$s</string>
@@ -254,17 +186,14 @@
     <string name="dislike">Nie lubię</string>
     <string name="done">Gotowe</string>
     <string name="download">Pobierz</string>
-    <string name="download_quality_dialog_subtitle">Dla plików trzymanych na tym urządzeniu</string>
     <string name="downloaded">Pobrane</string>
     <string name="drag_to_reorder">Przeciągnij, aby zmienić kolejność</string>
-    <string name="enabled">Włączone</string>
     <string name="pause">Wstrzymaj</string>
     <string name="shuffle_on">Losowanie włączone</string>
     <string name="shuffle_off">Losowanie wyłączone</string>
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">Historia</string>
-    <string name="sources">Źródła</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">Dane komórkowe</string>
     <string name="couldnt_load_tracks">Nie można załadować tych utworów</string>
@@ -302,7 +231,6 @@
     <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d minut</string>
     <string name="like">Lubię</string>
     <string name="listening_history">Historia odtwarzania</string>
-    <string name="lyrics_sources_order">Źródła są sprawdzane w tej kolejności. Przeciągnij, aby zmienić ich kolejność. Pierwsze źródło z tekstami wygrywa, chyba że preferowane są teksty zsynchronizowane do sylab.</string>
     <string name="monthly_listeners">%1$s słuchaczy miesięcznie</string>
     <string name="no_playlists_yet">Brak playlist. Użyj rzędu powyżej, by jedną stworzyć.</string>
     <string name="no_tracks_here">Nie ma tu utworów</string>
@@ -313,10 +241,6 @@
     <string name="pause_after_song">Wstrzymanie po zakończeniu tego utworu</string>
     <string name="pause_countdown">%1$s do wstrzymania odtwarzania</string>
     <string name="playlist_name">Nazwa playlisty</string>
-    <string name="prioritize_syllable_lyrics">Preferuj teksty po sylabach</string>
-    <string name="prioritize_syllable_lyrics_subtitle">Kontynuuj wyszukiwanie w poszukiwaniu tekstów słowo po słowie</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s na utwór</string>
     <string name="queued">W kolejce</string>
     <string name="remove">Usuń</string>
     <string name="remove_from_liked">Usuń z Polubionych Utworów</string>
@@ -326,7 +250,6 @@
     <string name="reorder_failed">Nie udało się zapisać nowej kolejności</string>
     <string name="playlist_reordered">Zapisano kolejność playlisty</string>
     <string name="save_order">Zapisz</string>
-    <string name="reset_to_default">Przywróć domyślne</string>
     <string name="save_name">Zapisz nazwę</string>
     <string name="saved_to_downloads">Zapisano w Pobranych</string>
     <string name="saved_to_youtube_music_account">Zapisano na twoim koncie YouTube Music</string>
@@ -336,19 +259,6 @@
     <string name="sleep_timer">Wyłącznik czasowy</string>
     <string name="sleep_timer_custom">Własny</string>
     <string name="start_sleep_timer">Uruchom minutnik</string>
-    <string name="sources_no_lossless">Żadne włączone źródło nie może dostarczyć bezstratnego dźwięku. Dodaj moduł niestandardowy, aby odtwarzać dostępne pliki bezstratne bez transkodowania.</string>
-    <string name="sources_order_footer">Jeśli źródło nie ma utworu lub jest niedostępne, BMCHUSIC próbuje następne. Źródła przed YouTube mogą je zastąpić, gdy znajdą lepszą wersję.</string>
-    <string name="sources_order_header">Źródła, sprawdzane w tej kolejności</string>
-    <string name="sources_quality_capped">To połączenie jest ustawione poniżej Wysokiej jakości, więc strumienie są transkodowane. Pobierania pozostają nienaruszone.</string>
-    <string name="jiosaavn_mismatch_warning">Może dopasować złą wersję utworu. Włączasz na własne ryzyko.</string>
-    <string name="enable_jiosaavn">Włączyć JioSaavn?</string>
-    <string name="enable_anyway">Włącz mimo to</string>
-    <string name="sources_subtitle">Skąd pochodzi dźwięk i używana kolejność</string>
-    <string name="source_matching">Dopasowanie źródeł</string>
-    <string name="upgrade_length_slack">Tolerancja długości utworu</string>
-    <string name="upgrade_length_slack_subtitle">Maksymalna dozwolona różnica długości dla strumienia zastępczego</string>
-    <string name="upgrade_length_slack_footer">Większa tolerancja akceptuje więcej dopasowań ze źródeł; mniejsza jest bardziej rygorystyczna. Domyślnie 5 sekundy.</string>
-    <string name="seconds_short">%1$d s</string>
     <string name="subscribers">%1$s subskrybentów</string>
     <string name="turn_off_timer">Wyłącz minutnik</string>
     <string name="undo_dislike">Cofnij Nie lubię</string>
@@ -377,7 +287,6 @@
     <string name="sort_date_added">Data dodania (najnowsze na początku)</string>
     <string name="sort_date_modified">Data modyfikacji (najnowsze na początku)</string>
     <string name="use_all_audio_folders">Użyj wszystkich folderów audio</string>
-    <string name="use_all_audio_folders_subtitle">Usunięcie limitu folderów i skanowanie muzyki na całym urządzeniu</string>
     <string name="album">album</string>
     <string name="artist">artysta</string>
     <string name="webdav_server_url">Adres URL serwera</string>
@@ -398,23 +307,8 @@
     <string name="version_cut_fetching">pobieranie</string>
     <string name="version_cut_measuring">analiza</string>
     <string name="version_cut_aligned">wyrównano</string>
-    <string name="automix_enabled_subtitle">Dostosowuje czas i miesza przejścia każdego z utworów. Wyłącz, jeżeli urządzenie się grzeje lub muzyka przycina.</string>
-    <string name="automix_disabled_subtitle">Dostosowuje czas i miesza przejścia automatycznie, bez suwaka. Wydajność może różnić się na wolniejszych urządzeniach.</string>
-    <string name="automix_models_downloading">Pobieranie Automix (%1$d MB)… %2$d%%. Do końca utwory przechodzą zwykłym przenikaniem.</string>
-    <string name="automix_model">Model Automix</string>
-    <string name="automix_model_missing">Nie pobrano. Automix pobierze go po włączeniu albo pobierz go teraz.</string>
-    <string name="automix_model_download">Pobierz (%1$d MB)</string>
-    <string name="automix_model_ready">Pobrano, zajmuje %1$d MB na tym urządzeniu.</string>
-    <string name="automix_models_failed">Nie udało się pobrać modelu. Sprawdź połączenie i spróbuj ponownie.</string>
-    <string name="automix_model_delete_title">Usunąć model Automix?</string>
-    <string name="automix_model_delete_warning">Zwolni to %1$d MB i wyłączy Automix. Ponowne włączenie Automix pobierze model jeszcze raz.</string>
     <string name="advanced_automix">Zaawansowany Automix</string>
     <string name="advanced_automix_subtitle">Miksuje jak DJ: utrzymuje zgrane bity, każdą zmianę robi w rytm i tnie między utworami, które do siebie nie pasują. Bez dodatkowego przetwarzania.</string>
-    <string name="no_lyrics_sources_enabled">Brak. Teksty nie zostaną pobrane.</string>
-    <string name="song_cache_large_subtitle">Zachowuje maksymalnie %1$s pobranego dźwięku na dysku. To może zająć znaczną część wolnego miejsca.</string>
-    <string name="song_cache_limit_subtitle">Trzyma pobrany dźwięk na dysku do natychmiastowego przeglądania i odtwarzania</string>
-    <string name="swipe_plays_next">Przeciągnięcie utworu doda do odtworzenia na następnym miejscu</string>
-    <string name="swipe_adds_to_queue">Jeżeli jest wyłączone, przeciągnięcie powoduje dodanie go na sam koniec kolejki</string>
     <string name="import_backup_warning">To zamieni te dane z danymi na tym urządzeniu. Wyeksportuj istniejące, jeżeli nie chcesz ich stracić.</string>
     <string name="youtube_music_account">Konto YouTube Music</string>
     <string name="tap_to_sign_in_google">Stuknij, aby zalogować się z kontem Google</string>
@@ -508,39 +402,9 @@
         <item quantity="other">%1$d utworów</item>
     </plurals>
 
-    <string name="account_profiles_help">Konto Google może mieć profile osobiste i marki, każdy z własną biblioteką i historią.</string>
-
     <string name="accounts">Konta</string>
 
     <string name="add_account">Dodaj konto</string>
-
-    <string name="add_addon">Dodaj wtyczkę</string>
-
-    <string name="add_addon_detail">Wskaż serwer wtyczki, który hostujesz lub do którego masz link</string>
-
-    <string name="addon_url_description">Wklej adres URL wtyczki — katalog główny lub manifest.json.</string>
-
-    <string name="automix_mode_balanced">Zrównoważony</string>
-
-    <string name="automix_mode_balanced_subtitle">2 wątki · zalecana równowaga szybkości i baterii</string>
-
-    <string name="automix_mode_efficient">Oszczędny</string>
-
-    <string name="automix_mode_efficient_subtitle">1 wątek · najmniejsze zużycie baterii · dłuższa analiza</string>
-
-    <string name="automix_mode_performance">Wydajność</string>
-
-    <string name="automix_mode_performance_subtitle">4 wątki · najszybsza analiza · większe zużycie baterii</string>
-
-    <string name="automix_performance">Wydajność Automix</string>
-
-    <string name="automix_performance_subtitle">Określa, ile procesora może używać analiza w tle</string>
-
-    <string name="automix_performance_warning">Wyższa wydajność szybciej analizuje utwory, ale zużywa więcej baterii.</string>
-
-    <string name="blur_unfocused_lyrics">Rozmywaj nieaktywne wersy</string>
-
-    <string name="blur_unfocused_lyrics_subtitle">Utrzymuje skupienie na bieżącej linii</string>
 
     <string name="brand_account">Konto marki</string>
 
@@ -567,57 +431,18 @@
 
     <string name="current_profile">Bieżący profil</string>
 
-    <string name="default_youtube_profile">Domyślny profil YouTube Music</string>
-
-    <string name="dolby_atmos">Dolby Atmos</string>
-
-    <string name="dolby_atmos_subtitle">Odtwarza bardziej wciągający dźwięk przestrzenny, jeśli jest dostępny.</string>
-
-    <string name="dolby_atmos_unavailable">To urządzenie nie obsługuje Atmos, utwory będą odtwarzane w wersji standardowej</string>
-
-    <string name="export_compatible_downloads">Eksportuj zgodne pobrane pliki</string>
-    <string name="sync_downloaded_playlists">Aktualizuj playlisty</string>
-    <string name="sync_downloaded_playlists_subtitle">Sprawdza dwa razy dziennie i pobiera utwory dodane do pobranych playlist</string>
-    <string name="download_liked_songs">Pobieraj polubione utwory</string>
-    <string name="download_liked_songs_subtitle">Pobiera Twoje polubione utwory i każdy utwór, który polubisz od teraz</string>
-    <string name="playlist_sync_ask_title">Nowe utwory w %1$s: %2$d</string>
-    <string name="playlist_sync_ask_text">Dotknij, aby pobrać</string>
-    <string name="playlist_sync_done_title">Dodano do %1$s: %2$d</string>
-    <string name="playlist_updates_channel">Aktualizacje playlist</string>
-
-    <string name="player_theme">Motyw odtwarzacza</string>
-    <string name="player_theme_default">Domyślny</string>
-    <string name="player_theme_legacy">Klasyczny</string>
-    <string name="player_theme_simple">Prosty</string>
-    <string name="player_theme_default_subtitle">Kolory okładki ciągną się pod nią</string>
-    <string name="player_theme_simple_subtitle">Rozmyta okładka za całym odtwarzaczem</string>
-
-    <string name="player_theme_legacy_subtitle">Przywraca płynne plamy kolorów z wersji v1.5</string>
-
-    <string name="liquid_glass">Płynne szkło</string>
-
-    <string name="liquid_glass_subtitle">Efekt szkła na pasku nawigacyjnym. Tylko Android 12+.</string>
-
-    <string name="liquid_glass_unavailable">Wymaga systemu Android 12 lub nowszego</string>
-
-    <string name="listen_as">Słuchaj jako</string>
-
     <string name="lyrics_debug_logs">Dzienniki debugowania tekstu</string>
 
     <string name="lyrics_debug_logs_subtitle">Pokaż zapytania API na żywo w panelu tekstów</string>
 
     <string name="manage_accounts">Zarządzaj kontami</string>
 
-    <string name="output_precision">Precyzja wyjścia</string>
-
     <string name="personal">Osobisty</string>
 
     <string name="playlist_action">Playlista</string>
 
-    <string name="prefer_usb_dac">Preferuj USB DAC</string>
     <string name="loudness_normalization">Normalizacja głośności</string>
     <string name="loudness_normalization_subtitle">Wyrównuje głośność wszystkich utworów</string>
-    <string name="loudness_off_on_speaker">Wyłącz na głośniku telefonu</string>
     <string name="loudness_target">Docelowa głośność</string>
     <string name="loudness_target_subtitle">Ciszej pasuje do słuchawek; głośniej do samochodu lub głośnika telefonu</string>
     <string name="loudness_target_value">%1$s LUFS</string>
@@ -726,12 +551,6 @@
 
     <string name="sort_songs">Sortuj utwory</string>
 
-    <string name="source_already_added">Już dodano jako %1$s</string>
-
-    <string name="source_skipped_by_quality">Nie używane na %1$s · jakość ustawiona na %2$s</string>
-
-    <string name="source_unrecognised">BMCHUSIC nie rozpoznał tego linku</string>
-
     <string name="start_radio">Uruchom radio</string>
 
     <string name="subscribe">Subskrybuj</string>
@@ -786,16 +605,6 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">Search settings</string>
-
-    <string name="settings_search_empty">No settings match “%1$s”</string>
-
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
@@ -803,85 +612,6 @@
     <string name="smart_version_alignment">Inteligentne dopasowanie dźwięku</string>
 
     <string name="smart_version_alignment_subtitle">Analizuje ścieżkę dźwiękową, by idealnie zgrać moment utworu (np. omijając intro w wideo)</string>
-
-    <string name="equalizer_footer">Shapes the sound inside BMCHUSIC, before it reaches the system.</string>
-
-    <string name="equalizer_dynamic">Dynamic</string>
-
-    <string name="equalizer_manual">Manual</string>
-
-    <string name="equalizer_tone">Tone</string>
-
-    <string name="equalizer_tilt">Tilt</string>
-
-    <string name="equalizer_contour">Contour</string>
-
-    <string name="equalizer_broad">Broad</string>
-
-    <string name="equalizer_focused">Focused</string>
-
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
-
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
-
-    <string name="equalizer_preset">Preset</string>
-
-    <string name="equalizer_bands">Bands</string>
-
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
-
-    <string name="equalizer_reset">Reset all bands</string>
-
-    <string name="equalizer_balance">Balance</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
-    <string name="equalizer_bitstream_title">Teraz nieaktywny</string>
-    <string name="equalizer_bitstream_subtitle">Ten utwór trafia na wyjście bez dekodowania</string>
-    <string name="equalizer_bitstream_footer">Korektor działa na zdekodowanym dźwięku. Ten utwór jest przekazywany jako bitstream do zdekodowania przez twoje urządzenie, więc nie ma tu próbek do filtrowania.</string>
-
-    <string name="system_equalizer">System equalizer</string>
-
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-
-    <string name="system_equalizer_footer">Runs after BMCHUSIC\'s, on the whole audio session. Using both applies both.</string>
-
-    <string name="eq_preset_flat">Flat</string>
-
-    <string name="eq_preset_acoustic">Acoustic</string>
-
-    <string name="eq_preset_bass_boost">Bass boost</string>
-
-    <string name="eq_preset_bass_cut">Bass cut</string>
-
-    <string name="eq_preset_vocal">Vocal</string>
-
-    <string name="eq_preset_treble_boost">Treble boost</string>
-
-    <string name="eq_preset_treble_cut">Treble cut</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Spoken word</string>
-
-    <string name="eq_preset_electronic">Electronic</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Jazz</string>
-
-    <string name="eq_preset_classical">Classical</string>
-
-    <string name="eq_preset_small_speakers">Small speakers</string>
-
-    <string name="eq_preset_late_night">Late night</string>
-
-    <string name="eq_preset_custom">Custom</string>
 
     <string name="translation_language">Translation language</string>
 
@@ -967,29 +697,9 @@
         <item quantity="other">Dodano do %1$d playlist</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">Wymaga wyjścia bezstratnego · użyj urządzenia obsługującego dźwięk bezstratny</string>
-    <string name="source_needs_lossless_bt_codec">Wymaga wyjścia bezstratnego · Bluetooth używa %1$s; użyj urządzenia obsługującego dźwięk bezstratny</string>
-    <string name="source_needs_lossless_bt_unknown">Wymaga wyjścia bezstratnego · nie można ustalić, jaki kodek Bluetooth jest używany</string>
-    <string name="source_downloads_on">Pobieranie dozwolone</string>
-    <string name="source_downloads_off">Tylko streaming</string>
-    <string name="lossless_output_permission">Sprawdź kodek Bluetooth</string>
-    <string name="lossless_output_permission_detail">Zezwól na Urządzenia w pobliżu, by słuchawki LDAC lub LHDC odblokowały dodatki bezstratne</string>
-    <string name="cached_songs">Utwory w pamięci podręcznej</string>
-    <string name="cached_songs_subtitle">Utwory z YouTube i JioSaavn w pamięci podręcznej utworów</string>
-    <string name="cached_songs_empty">Brak utworów w pamięci podręcznej. Utwory odtwarzane z YouTube lub JioSaavn pojawią się tutaj.</string>
-    <string name="cached_song_partial">Częściowo</string>
-    <string name="remove_from_cache">Usuń z pamięci podręcznej</string>
-    <string name="cached_song_remove">Usuń</string>
-    <string name="removed_from_cache">Usunięto z pamięci podręcznej utworów</string>
-    <string name="show_cache_folder">Pokaż folder utworów w pamięci podręcznej</string>
-    <string name="show_cache_folder_subtitle">Dodaje do Biblioteki folder z utworami z YouTube i JioSaavn przechowywanymi w pamięci podręcznej</string>
-    <string name="song_cache_unlimited">Bez limitu</string>
-    <string name="song_cache_unlimited_subtitle">Bez limitu. Dźwięk w pamięci podręcznej może rosnąć, aż zapełni się pamięć.</string>
     <string name="clear_song_cache_title">Wyczyścić pamięć podręczną utworów?</string>
     <string name="clear_song_cache_warning">Wszystkie utwory z pamięci podręcznej zostaną usunięte, a folder utworów w pamięci podręcznej zostanie opróżniony. Przy następnym odtworzeniu zostaną ponownie przesłane strumieniowo.</string>
     <string name="local_playlist_subtitle">%1$d utworów · Na tym urządzeniu</string>
-    <string name="lossless_output_permission_denied">Uprawnienie Urządzenia w pobliżu jest wyłączone</string>
-    <string name="lossless_output_permission_denied_detail">Dotknij, aby otworzyć ustawienia i zezwolić na Urządzenia w pobliżu — bez tego nie odczytamy Twojego kodeka Bluetooth</string>
     <string name="recent_album">Ostatni album</string>
     <string name="recent_ep">Ostatnia EP</string>
     <string name="recent_single">Ostatni singiel</string>
@@ -999,8 +709,6 @@
     <string name="search_addons_none">Brak włączonych dodatków. Dodaj jeden w Ustawienia → Źródła.</string>
     <string name="app_icon">Ikona aplikacji</string>
     <string name="app_icon_default">Domyślna</string>
-    <string name="show_queue_history">Pokaż historię kolejki</string>
-    <string name="show_queue_history_subtitle">Pokazuje do 25 wcześniej odtworzonych utworów nad pozycją „Teraz odtwarzane” w kolejce</string>
     <string name="onboarding_connect_title">Połącz swoje konto YouTube</string>
     <string name="onboarding_connect_body">Zabierz ze sobą bibliotekę, playlisty i miksy.</string>
     <string name="onboarding_sign_in_google">Zaloguj się przez Google</string>
@@ -1023,10 +731,7 @@
     <string name="offline_playlist_empty">Ta playlista jest jeszcze pusta. Dodaj utwory z ich menu.</string>
     <string name="offline_liked_empty">Utwory polubione na tym urządzeniu pojawią się tutaj</string>
     <string name="saved_on_this_device">Zapisano na tym urządzeniu</string>
-    <string name="direct_source_stream">Bezpośredni strumień ze źródła</string>
     <string name="find_your_mood">Znajdź swój nastrój</string>
-    <string name="progressive_blur">Stopniowe rozmycie</string>
-    <string name="glass_performance">Lepsza wydajność szkła</string>
     <string name="remove_from_history">Usuń z historii</string>
     <string name="remove_from_history_failed">Nie udało się usunąć z historii</string>
     <string name="addon_blocked_title">Nie można odtworzyć tego utworu</string>
@@ -1034,47 +739,8 @@
     <string name="download_addon_left_out_title">Pobieranie bez %1$s</string>
     <string name="download_addon_not_allowed">%1$s nie pozwala na pobieranie, więc utwory są zapisywane z innych źródeł.</string>
     <string name="download_addon_needs_lossless_output">%1$s udostępnia muzykę tylko przy podłączonych słuchawkach przewodowych, USB lub klasy LDAC. Pobieranie je pomija, dopóki takich nie podłączysz, więc utwory są zapisywane z innych źródeł.</string>
-    <string name="font">Czcionka</string>
-    <string name="font_default">Domyślna</string>
-    <string name="font_legacy">Klasyczna</string>
-    <string name="font_default_subtitle">SF Pro Display · Grubości z Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display · Oryginalne grube odmiany</string>
-    <string name="font_footer">Klasyczna przywraca grubszą i ciaśniejszą czcionkę, której aplikacja używała przed dopasowaniem do Apple Music.</string>
-    <string name="bit_perfect_output">Wyjście bit-perfect</string>
-    <string name="bit_perfect_bypassed_footer">Wyjście bit-perfect jest gotowe, więc wyszarzone ustawienia są pomijane, a wersje Dolby Atmos nie są pobierane. Zadziałają ponownie po odłączeniu DAC lub wyłączeniu trybu.</string>
-    <string name="bit_perfect_sheet_warning">Wysyła utwór do DAC bez zmian. Equalizer, normalizacja głośności, crossfade, Automix, szybkość odtwarzania i głośność BMCHUSIC są pomijane.</string>
-    <string name="bit_perfect_mode_off_subtitle">Dźwięk przechodzi przez mikser Androida i efekty BMCHUSIC.</string>
-    <string name="bit_perfect_mode_usb_android">DAC USB</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 otwiera DAC z częstotliwością i głębią bitową każdego utworu, bez miksowania i resamplingu.</string>
-    <string name="bit_perfect_requires_android_14">Wymaga Androida 14 lub nowszego</string>
-    <string name="bit_perfect_mode_dap_exclusive">Wbudowany DAC (AAudio na wyłączność)</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">Do odtwarzaczy muzyki z własnym DAC. Otwiera wyjście słuchawkowe lub liniowe na wyłączność z częstotliwością każdego utworu. Nie każde urządzenie udostępnia tryb wyłączny.</string>
-    <string name="bit_perfect_requires_android_8_1">Wymaga Androida 8.1 lub nowszego</string>
-    <string name="bit_perfect_mode_usb_direct">DAC USB (sterownik bezpośredni)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC sam obsługuje DAC, w każdej wersji Androida, i ustawia głośność na DAC. Prosi o uprawnienia USB. Może grać znacznie głośniej niż zwykłe wyjście.</string>
-    <string name="dac_volume">Głośność DAC</string>
-    <string name="dac_volume_subtitle">Ustawiana na samym DAC; muzyka nie jest skalowana</string>
-    <string name="usb_allow_fixed_volume">Zezwalaj na DAC bez regulacji głośności</string>
-    <string name="usb_allow_fixed_volume_subtitle">W przeciwnym razie taki DAC gra przez zwykłe wyjście</string>
-    <string name="usb_allow_fixed_volume_confirm_title">Odtwarzać w pełnej skali?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC nie może ustawić głośności tego typu DAC, więc gra on w pełnej skali, a głośność reguluje tylko jego własne pokrętło, jeśli je ma. Na czułych słuchawkach może to być niebezpiecznie głośne.</string>
-    <string name="convert_for_limited_dac">Konwertuj dla słabszych DAC</string>
-    <string name="convert_for_limited_dac_subtitle">Konwertuje utwory powyżej limitu Twojego DAC do jego najwyższego formatu. Utwory mogą uruchamiać się dłużej i nie będą bit-perfect względem oryginału.</string>
-    <string name="bit_perfect_confirm_title">Włączyć wyjście bit-perfect?</string>
-    <string name="bit_perfect_confirm_message">DAC otrzymuje muzykę w pełnej skali, a przyciski głośności telefonu mogą przestać działać. Przed odtwarzaniem ścisz DAC lub wzmacniacz.</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d bitów</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d bitów · maksimum DAC, przekonwertowano z formatu tego utworu</string>
-    <string name="bit_perfect_status_inexact">%1$s · niedokładne: to źródło nie jest bezstratnym PCM</string>
-    <string name="bit_perfect_status_waiting">Oczekiwanie na bezstratny utwór na obsługiwanym wyjściu</string>
-    <string name="bit_perfect_status_unavailable">Niedostępne dla tego utworu (%1$s)</string>
     <string name="find_a_playlist">Znajdź playlistę</string>
     <string name="no_playlists_match">Brak playlist pasujących do „%1$s”</string>
-    <string name="hide_lyrics_preview">Ukryj tekst</string>
-    <string name="hide_lyrics_preview_subtitle">Ukrywa wiersz tekstu w odtwarzaczu</string>
-    <string name="show_total_duration">Pokazuj całkowity czas</string>
-    <string name="show_total_duration_subtitle">Pokazuje pełną długość utworu zamiast pozostałego czasu</string>
-    <string name="sleep_timer_fade_out">Wyciszanie przed pauzą</string>
-    <string name="sleep_timer_fade_out_subtitle">Stopniowo ścisza dźwięk przez ostatnie 30 sekund</string>
     <plurals name="queue_removed_count">
         <item quantity="one">Usunięto %1$d utwór</item>
         <item quantity="few">Usunięto %1$d utwory</item>
@@ -1087,42 +753,8 @@
     <string name="queue_selected_count">Wybrano: %1$d</string>
     <string name="queue_playlist_added">Dodano %1$d z %2$d utworów</string>
     <string name="queue_playlist_partial">%1$s (niezgodne: %2$d, już dodane: %3$d, błędy: %4$d)</string>
-    <string name="automix_art_transition">Przejście okładek</string>
-    <string name="automix_art_transition_subtitle">Płynnie przenika okładki między utworami podczas AutoMix.</string>
-    <string name="automix_mini_art_transition">Przejście okładek w miniodtwarzaczu</string>
-    <string name="automix_mini_art_transition_subtitle">Pokazuje przejścia okładek w miniodtwarzaczu podczas AutoMix.</string>
-    <string name="show_best_part">Przycisk Najlepszy fragment</string>
-    <string name="show_best_part_subtitle">Przycisk na okładce, który przeskakuje do najczęściej odtwarzanego fragmentu utworu</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">Kolor akcentu</string>
-    <string name="accent_default">Monochromatyczny</string>
-    <string name="accent_ruby">BMCHUSIC Rubin</string>
-    <string name="accent_crimson">Karmazyn</string>
-    <string name="accent_violet">Fiolet</string>
-    <string name="accent_ocean">Ocean</string>
-    <string name="accent_emerald">Szmaragd</string>
-    <string name="accent_amber">Bursztyn</string>
-    <string name="animated_lyrics_backdrop">Animowane tło tekstu</string>
-    <string name="animated_lyrics_backdrop_subtitle">Delikatnie przesuwa kolory okładki pod pełnoekranowym tekstem</string>
     <string name="lyrics">Tekst</string>
-    <string name="lyrics_providers">Dostawcy tekstów</string>
-    <string name="preferred_lyrics_provider">Preferowany dostawca</string>
-    <string name="preferred_lyrics_provider_auto">Automatycznie (kolejność priorytetów)</string>
-    <string name="preferred_lyrics_provider_subtitle">Przypnij jednego dostawcę na początku wyszukiwania</string>
-    <string name="lyrics_word_synced_badge">Słowo po słowie</string>
-    <string name="lyrics_line_synced_badge">Linia po linii</string>
-    <string name="lyrics_plain_badge">Zwykły tekst</string>
-    <string name="lyrics_provider_status_found">Dostępny</string>
-    <string name="lyrics_provider_status_fetching">Sprawdzanie…</string>
-    <string name="lyrics_provider_status_not_found">Nie znaleziono</string>
-    <string name="lyrics_provider_status_error">Błąd</string>
-    <string name="lyrics_move_up">Przesuń w górę</string>
-    <string name="lyrics_move_down">Przesuń w dół</string>
-    <string name="lyrics_providers_order_footer">Włączeni dostawcy są sprawdzani według priorytetu. W razie błędu BMCHUSIC automatycznie przechodzi do kolejnego.</string>
-    <string name="lyrics_providers_remembered_songs">Zapamiętane wybory utworów</string>
-    <string name="lyrics_providers_clear_remembered">Wyczyść</string>
-    <string name="reset_to_default_priorities">Przywróć domyślne priorytety</string>
     <string name="export_lyrics_video">Eksportuj wideo z tekstem</string>
     <string name="export_lyrics_video_action">Eksportuj MP4 9:16</string>
     <string name="lyrics_video_segment_label">Fragment 30 s</string>
@@ -1146,7 +778,6 @@
     <string name="lyrics_video_reexport">Eksportuj inny fragment</string>
     <string name="save_to_device">Zapisz na urządzeniu</string>
     <string name="crash_reports">Raporty awarii</string>
-    <string name="crash_reports_subtitle">Wyświetl zapisane dzienniki błędów po nieoczekiwanym zatrzymaniu aplikacji</string>
     <string name="crash_reports_empty">Brak zapisanych raportów</string>
     <string name="crash_reports_empty_subtitle">Jeśli BMCHUSIC zamknie się nieoczekiwanie, pełny raport techniczny pojawi się tutaj.</string>
     <string name="crash_reports_clear">Wyczyść wszystko</string>
@@ -1157,11 +788,7 @@
     <string name="crash_reports_count">%1$d raportów</string>
     <string name="eco_mode">Tryb Eco i oszczędzania baterii</string>
     <string name="eco_mode_subtitle">Zmniejsz mocne rozmycie, animacje spoczynku i wstępne buforowanie, aby oszczędzać baterię</string>
-    <string name="eco_auto_follow_system">Podążaj za oszczędzaniem baterii Androida</string>
-    <string name="eco_auto_follow_system_subtitle">Włącz optymalizacje Eco automatycznie, gdy działa systemowe oszczędzanie baterii</string>
-    <string name="eco_mode_active_badge">Aktywny</string>
     <string name="audio_effects">Efekty dźwiękowe</string>
-    <string name="audio_effects_subtitle">Prędkość odtwarzania, tonacja, pogłos i pętla A–B</string>
     <string name="audio_effects_reset">Resetuj</string>
     <string name="audio_effect_preset">Szybkie ustawienie</string>
     <string name="preset_normal">Normalny</string>
@@ -1181,17 +808,6 @@
     <string name="ab_loop_need_b">Początek A w %1$s — stuknij Ustaw B, aby włączyć pętlę.</string>
     <string name="ab_loop_active_range">Pętla %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">Pogłos jest pomijany, gdy aktywny jest tryb USB bit-perfect.</string>
-    <string name="show_direct_queue_controls">Przyciski Losowo i Powtarzaj</string>
-    <string name="show_direct_queue_controls_subtitle">Pokaż przyciski Losowo i Powtarzaj bezpośrednio obok sterowania odtwarzaniem</string>
-    <string name="lyrics_font_size">Rozmiar tekstu napisów</string>
-    <string name="lyrics_font_small">Mały</string>
-    <string name="lyrics_font_default">Domyślny</string>
-    <string name="lyrics_font_large">Duży</string>
-    <string name="lyrics_font_extra_large">Bardzo duży</string>
-    <string name="lyrics_alignment">Wyrównanie tekstu</string>
-    <string name="lyrics_alignment_auto">Automatyczne</string>
-    <string name="lyrics_alignment_center">Wyśrodkowane</string>
-    <string name="lyrics_providers_remembered_count">%1$d zapamiętanych</string>
     <string name="pocket_lock">Blokada kieszeniowa</string>
     <string name="pocket_lock_subtitle">Zablokuj dotyk ekranu podczas słuchania</string>
     <string name="lyrics_video_background">Styl tła</string>

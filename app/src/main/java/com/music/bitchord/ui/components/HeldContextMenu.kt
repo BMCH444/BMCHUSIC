@@ -108,14 +108,14 @@ fun <T : Any> HeldContextMenu(
     val open = requested != null
 
     val context = LocalContext.current
-    val appReduceAnimation by AppSettings.reduceAnimation.collectAsStateWithLifecycle()
+    val appReduceAnimation by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val systemAnimationsOff = remember(context) {
         runCatching {
             Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) == 0f
         }.getOrDefault(false)
     }
     val reduceMotion = appReduceAnimation || systemAnimationsOff
-    val reduceDynamicBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
+    val reduceDynamicBlur by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
 
     val progress = remember { Animatable(0f) }
     LaunchedEffect(open) {
@@ -146,7 +146,7 @@ fun <T : Any> HeldContextMenu(
     }
 
     val dark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-    val plain by AppSettings.disableBlendEffects.collectAsStateWithLifecycle()
+    val plain by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     // Plain white or black at half strength, so the blur shows through as
     // frost rather than the surface greys reading as a flat slab over it. With
     // no blur behind there is nothing for that to frost, so the plate firms up

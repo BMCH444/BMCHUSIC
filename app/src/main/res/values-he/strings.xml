@@ -63,7 +63,6 @@
     <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
     <string name="recent_search_edit">עריכת “%1$s”</string>
     <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
-    <string name="storage_required_save">נדרשת גישה לאחסון כדי לשמור שירים</string>
     <string name="storage_required_read">נדרש אישור אחסון כדי לקרוא קובצי אודיו מקומיים</string>
     <string name="sharing_coming_soon">שיתוף יגיע בקרוב</string>
     <string name="already_downloaded">כבר הורד</string>
@@ -71,7 +70,6 @@
         <item quantity="one">מוריד %1$d שיר</item>
         <item quantity="other">מוריד %1$d שירים</item>
     </plurals>
-    <string name="source">מקורות</string>
     <string name="lossless_audio">אודיו Lossless</string>
     <string name="prefer_lossless">העדפת Lossless</string>
     <string name="lossless_source_subtitle">FLAC ו-ALAC ישירות מהמקור</string>
@@ -80,15 +78,11 @@
     <string name="remove_source">הסרת מקור זה</string>
     <string name="test">בדיקה</string>
     <string name="testing">בודק…</string>
-    <string name="connected">מחובר</string>
-    <string name="account_integrations">חשבון &amp; אינטגרציות</string>
     <string name="youtube_premium_audio">אודיו של YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">יש לי Premium: הזרמת Opus באיכות גבוהה יותר של ~256 kbps במקום 160 kbps הרגילים</string>
     <string name="now_playing">מתנגן כעת</string>
     <string name="selected">נבחר</string>
     <string name="song_cache_cleared">מטמון השירים נוקה</string>
-    <string name="image_cache_cleared">מטמון התמונות נוקה</string>
-    <string name="no_equalizer">אין אקולייזר מערכת במכשיר זה</string>
     <string name="no_dolby_atmos">אין פאנל Dolby Atmos במכשיר זה</string>
     <string name="dolby_atmos_open_failed">לא ניתן לפתוח את הגדרות Dolby Atmos</string>
     <string name="update_available">עדכון זמין: גרסה %1$s</string>
@@ -110,8 +104,6 @@
     <string name="personalized_recommendations">קבל המלצות מותאמות אישית עבורך</string>
     <string name="play_next">נגן הבא</string>
     <string name="queue">תור ההשמעה</string>
-    <string name="source_setup_required">הקש כדי לסיים את ההגדרה</string>
-    <string name="source_unreachable">לא ניתן להתחבר כרגע · %1$s</string>
     <string name="checking">בודק…</string>
     <string name="failed">נכשל</string>
     <string name="widget_square_label">מתנגן כעת 2×2</string>
@@ -130,11 +122,7 @@
     <string name="widget_pill_label">מתנגן כעת 4×1</string>
     <string name="widget_pill_description">הרצועה עם לייק, ערבוב ופקדי הפעלה, בשורה אחת.</string>
     <string name="widget_preview_pill">שם השיר - אמן</string>
-    <string name="download_quality">איכות הורדה</string>
     <string name="download_wifi_only">הורדה ב-Wi-Fi בלבד</string>
-    <string name="spatial_audio">אודיו מרחבי</string>
-    <string name="spatial_audio_subtitle">מרחיב רצועות סטריאו לתחושה סוחפת יותר</string>
-    <string name="spatial_audio_atmos_subtitle">מושהה עבור הרצועה הזו — Dolby Atmos כבר מרחבי</string>
     <string name="export_data">ייצוא נתונים</string>
     <string name="export_data_subtitle">הגדרות והיסטוריית האזנה, כקובץ JSON אחד</string>
     <string name="import_data">ייבוא נתונים</string>
@@ -169,86 +157,30 @@
     <string name="switch_to_grid_view">מעבר לתצוגת רשת</string>
     <string name="switch_to_list_view">מעבר לתצוגת רשימה</string>
     <string name="audio_quality">איכות אודיו</string>
-    <string name="playback">השמעה</string>
     <string name="appearance">מראה</string>
     <string name="storage">אחסון</string>
     <string name="your_data">גיבוי ושחזור</string>
-    <string name="miscellaneous">שונות</string>
     <string name="lossless_hq_audio">אודיו Lossless / HQ</string>
     <string name="on_wifi">ב-Wi-Fi</string>
     <string name="on_mobile_data">בנתונים סלולריים</string>
-    <string name="in_use">בשימוש</string>
-    <string name="blocking">חוסם</string>
-    <string name="crossfade">Crossfade</string>
-    <string name="crossfade_subtitle">ממזג רצועה אחת לתוך הבאה</string>
-    <string name="automix">Automix [BETA]</string>
     <string name="automix_overview">סקירה כללית של Automix</string>
-    <string name="skip_silence">דילוג על שקט</string>
-    <string name="skip_silence_subtitle">קיצוץ הפסקות ארוכות משנייה</string>
-    <string name="skip_silence_float_subtitle">לא זמין בפלט float של 32 סיביות</string>
-    <string name="equalizer">אקולייזר</string>
-    <string name="equalizer_subtitle">פאנל המערכת של המכשיר שלך</string>
-    <string name="show_nerd_stats">הצגת נתונים לחנונים</string>
-    <string name="show_nerd_stats_subtitle">קודק, קצב סיביות ותדר דגימה בנגן</string>
-    <string name="theme">ערכת נושא</string>
-    <string name="reduce_animation">הפחתת אנימציה</string>
-    <string name="reduce_animation_subtitle">מקפיא את הגרדיאנט של הנגן הראשי במקום לתת לו לנוע</string>
-    <string name="reduce_dynamic_blur">הפחתת טשטוש דינמי</string>
-    <string name="reduce_dynamic_blur_subtitle">מחליף אפקט זכוכית מטושטשת במילוי אחיד בכל האפליקציה</string>
-    <string name="disable_blend_effects">השבתת אפקטי מיזוג</string>
-    <string name="disable_blend_effects_subtitle">מציג את סמלי הנגן, הטקסט והתפריטים הכהים בלבן רגיל במקום לצבוע אותם בצבעי העטיפה</string>
     <string name="full_screen_cover_art">עטיפת אלבום במסך מלא</string>
     <string name="synced_lyrics">מילות שיר מסונכרנות</string>
     <string name="synced_lyrics_subtitle">מדגיש את המילים בנגן בזמן שהן מושרות</string>
-    <string name="lyrics_sources">מקורות מילות שיר</string>
     <string name="song_cache_limit">מגבלת מטמון שירים</string>
     <string name="clear_song_cache">ניקוי מטמון שירים</string>
-    <string name="clear_song_cache_subtitle">משחרר שטח שתפוס על ידי אודיו שהורד</string>
-    <string name="clear_image_cache">ניקוי מטמון תמונות</string>
-    <string name="clear_image_cache_subtitle">משחרר שטח שתפוס על ידי עטיפות אלבומים</string>
-    <string name="play_next_on_swipe">נגן הבא בהחלקה</string>
-    <string name="dont_repeat_songs">מניעת חזרה על שירים באותה הפעלה</string>
-    <string name="stop_music_on_close">עצירת מוזיקה בסגירה מהאפליקציות האחרונות</string>
-    <string name="stop_music_on_close_subtitle">עוצר את ההשמעה כשמחליקים את האפליקציה החוצה ממסך האפליקציות האחרונות</string>
-    <string name="hide_volume_bar">הסתרת סרגל עוצמת הקול</string>
-    <string name="hide_volume_bar_subtitle">מסיר את מחוון עוצמת הקול מהנגן הראשי</string>
-    <string name="hide_status_bar_in_player">הסתרת שורת המצב בנגן</string>
-    <string name="hide_status_bar_in_player_subtitle">מסתיר את השעון, הסוללה וסמלי ההתראות כשהנגן הראשי פתוח</string>
-    <string name="hide_song_status">הסתרת סטטוס השיר</string>
-    <string name="hide_song_status_subtitle">מסתיר את הטקסט „מושמע מתוך” או „הושמע על ידי” בנגן הראשי</string>
     <string name="off">כבוי</string>
     <string name="low">נמוך</string>
     <string name="medium">בינוני</string>
     <string name="high">גבוה</string>
-    <string name="standard">סטנדרטי</string>
     <string name="lossless">Lossless</string>
     <string name="system">מערכת</string>
     <string name="light">בהיר</string>
     <string name="dark">כהה</string>
     <string name="full_screen_cover_art_subtitle">מותח את העטיפה עד לקצוות הנגן במקום עטיפה מרובעת</string>
-    <string name="full_screen_detail_cover">עטיפת אלבום/פלייליסט במסך מלא</string>
-    <string name="full_screen_detail_cover_subtitle">מותח את עטיפות האלבומים והפלייליסטים עד לקצוות העמוד במקום עטיפה ממוסגרת</string>
-    <string name="dont_repeat_songs_subtitle">ההשמעה האוטומטית לא תציע שיר שכבר הושמע או הוצע בהפעלה הנוכחית</string>
-    <string name="download_quality_subtitle">%1$s לרצועה, ללא קשר לחיבור</string>
-    <string name="filter_non_music_audio">סנן שמע שאינו מוזיקה</string>
-    <string name="filter_non_music_audio_subtitle">מסתיר קטעים קצרים מ-30 שניות, קבצי WAV, הודעות קוליות, הקלטות וצלילי מערכת</string>
-    <string name="performance">ביצועים</string>
-    <string name="high_performance_mode">מצב ביצועים גבוהים</string>
-    <string name="high_performance_subtitle">משתמש באנימציות מלאות וטשטוש, ומבקש קצב רענון מסך גבוה יותר</string>
-    <string name="high_performance_active">%1$d הרץ התבקש. מערכת אנדרואיד עשויה להפחית זאת במידת הצורך.</string>
     <string name="beta">בטא</string>
-    <string name="refresh_rate">קצב רענון</string>
-    <string name="high_performance_before_enabling">לפני ההפעלה</string>
-    <string name="high_performance_battery_warning">תחילה הגדר את השימוש בסוללה של BMCHUSIC ללא הגבלה. קצבי רענון גבוהים צורכים יותר סוללה, מעבד ומאיץ גרפי, ועשויים לחמם את המכשיר.</string>
-    <string name="open_battery_settings">פתח הגדרות סוללה</string>
-    <string name="enable_high_performance_title">להפעיל מצב ביצועים גבוהים?</string>
-    <string name="enable_high_performance_confirmation">הפעל רק אם השימוש בסוללה של BMCHUSIC מוגדר ללא הגבלה. אנדרואיד עדיין יכולה להגביל את קצב הרענון כשהמכשיר חם או כשהסוללה חלשה.</string>
-    <string name="enable">הפעל</string>
-    <string name="not_yet">עדיין לא</string>
     <string name="add_to_queue">הוסף לתור</string>
     <string name="after_this_song">אחרי השיר הזה</string>
-    <string name="always_on">מופעל תמיד</string>
-    <string name="audio_quality_connection">בעת חיבור ל-%1$s</string>
     <string name="clear_name">נקה שם</string>
     <string name="copy_log">העתק יומן</string>
     <string name="couldnt_find">לא מצאנו את %1$s</string>
@@ -258,17 +190,14 @@
     <string name="dislike">לא אוהב</string>
     <string name="done">בוצע</string>
     <string name="download">הורד</string>
-    <string name="download_quality_dialog_subtitle">עבור קבצים השמורים במכשיר זה</string>
     <string name="downloaded">הורד</string>
     <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
-    <string name="enabled">מופעל</string>
     <string name="pause">השהה</string>
     <string name="shuffle_on">ערבוב מופעל</string>
     <string name="shuffle_off">ערבוב כבוי</string>
     <string name="mono">מונו</string>
     <string name="stereo">סטריאו</string>
     <string name="history">היסטוריה</string>
-    <string name="sources">מקורות</string>
     <string name="wifi">Wi-Fi</string>
     <string name="mobile_data">נתונים סלולריים</string>
     <string name="couldnt_load_tracks">לא ניתן היה לטעון רצועות אלו</string>
@@ -306,7 +235,6 @@
     <string name="song_count_with_hours_minutes">%1$s, %2$s %3$d דקות</string>
     <string name="like">לייק</string>
     <string name="listening_history">היסטוריית האזנה</string>
-    <string name="lyrics_sources_order">המקורות נבדקים בסדר זה. גרור כדי לשנות סדר. המקור הראשון עם מילים מנצח, אלא אם ניתנת עדיפות למילים לפי הברות.</string>
     <string name="monthly_listeners">%1$s מאזינים חודשיים</string>
     <string name="no_playlists_yet">עדיין אין רשימות השמעה. השתמש בשורה למעלה כדי ליצור אחת.</string>
     <string name="no_tracks_here">אין כאן רצועות</string>
@@ -317,10 +245,6 @@
     <string name="pause_after_song">מושהה כששיר זה יסתיים</string>
     <string name="pause_countdown">%1$s עד להשהיית ההפעלה</string>
     <string name="playlist_name">שם רשימת ההשמעה</string>
-    <string name="prioritize_syllable_lyrics">תעדוף מילים לפי הברות</string>
-    <string name="prioritize_syllable_lyrics_subtitle">המשך לחפש מעבר להתאמה של שורה למילים מילה במילה</string>
-    <string name="quality_hourly">%1$s · %2$s</string>
-    <string name="quality_per_track">%1$s · %2$s לרצועה</string>
     <string name="queued">בתור</string>
     <string name="remove">הסר</string>
     <string name="remove_from_liked">הסר ממוזיקה שאהבתי</string>
@@ -330,7 +254,6 @@
     <string name="reorder_failed">לא ניתן לשמור את הסדר החדש</string>
     <string name="playlist_reordered">סדר הפלייליסט נשמר</string>
     <string name="save_order">שמור</string>
-    <string name="reset_to_default">אפס לברירת מחדל</string>
     <string name="save_name">שמור שם</string>
     <string name="saved_to_downloads">נשמר בהורדות</string>
     <string name="saved_to_youtube_music_account">נשמר בחשבון ה-YouTube Music שלך</string>
@@ -340,19 +263,6 @@
     <string name="sleep_timer">טיימר שינה</string>
     <string name="sleep_timer_custom">מותאם אישית</string>
     <string name="start_sleep_timer">הפעל טיימר</string>
-    <string name="sources_no_lossless">שום מקור מופעל אינו יכול לספק שמע ללא אובדן נתונים. הוסף מודול מותאם אישית כדי להפעיל קבצים זמינים ללא אובדן נתונים ללא המרה.</string>
-    <string name="sources_order_footer">אם למקור אין רצועה, BMCHUSIC מנסה את הבא. מקורות מעל YouTube יכולים להחליפו כשהם מוצאים גרסה טובה יותר.</string>
-    <string name="sources_order_header">מקורות, נוסו בסדר זה</string>
-    <string name="sources_quality_capped">חיבור זה מוגדר מתחת לאיכות גבוהה, ולכן השידורים מומרים כדי להתאים למגבלה. הורדות אינן מושפעות.</string>
-    <string name="jiosaavn_mismatch_warning">עלול להתאים גרסה שגויה של שיר. ההפעלה על אחריותכם.</string>
-    <string name="enable_jiosaavn">להפעיל את JioSaavn?</string>
-    <string name="enable_anyway">להפעיל בכל זאת</string>
-    <string name="sources_subtitle">מאיפה מגיע האודיו והסדר שבו נעשה שימוש</string>
-    <string name="source_matching">התאמת מקורות</string>
-    <string name="upgrade_length_slack">סבילות אורך רצועה</string>
-    <string name="upgrade_length_slack_subtitle">הפרש המשך המרבי המותר לזרם חלופי</string>
-    <string name="upgrade_length_slack_footer">סבילות גדולה יותר מקבלת יותר התאמות ממקורות; סבילות קטנה יותר מחמירה יותר. ברירת המחדל היא 5 שניות.</string>
-    <string name="seconds_short">%1$d שנ׳</string>
     <string name="subscribers">%1$s מנויים</string>
     <string name="turn_off_timer">כבה טיימר</string>
     <string name="undo_dislike">בטל לא אוהב</string>
@@ -381,7 +291,6 @@
     <string name="sort_date_added">תאריך הוספה (מהחדש לישן)</string>
     <string name="sort_date_modified">תאריך שינוי (מהחדש לישן)</string>
     <string name="use_all_audio_folders">השתמש בכל תיקיות השמע</string>
-    <string name="use_all_audio_folders_subtitle">מבטל את מגבלת התיקייה וסורק מוזיקה בכל המכשיר</string>
     <string name="album">אלבום</string>
     <string name="artist">אמן</string>
     <string name="webdav_server_url">כתובת השרת</string>
@@ -402,23 +311,8 @@
     <string name="version_cut_fetching">מביא</string>
     <string name="version_cut_measuring">מנתח</string>
     <string name="version_cut_aligned">מיושר</string>
-    <string name="automix_enabled_subtitle">מתזמן ומשלב כל מעבר מהרצועות עצמן. כבה זאת אם הטלפון מתחמם או ההפעלה מגמגמת.</string>
-    <string name="automix_disabled_subtitle">מתזמן ומשלב מעברים באופן אוטומטי, ללא מחוון. הביצועים עשויים להשתנות במכשירים איטיים.</string>
-    <string name="automix_models_downloading">מוריד את Automix (%1$d MB)… %2$d%%. עד הסיום השירים יתחלפו במעבר רגיל.</string>
-    <string name="automix_model">מודל Automix</string>
-    <string name="automix_model_missing">לא הורד. Automix יוריד אותו כשתפעיל אותו, או הורד אותו עכשיו.</string>
-    <string name="automix_model_download">הורדה (%1$d MB)</string>
-    <string name="automix_model_ready">הורד, תופס %1$d MB במכשיר הזה.</string>
-    <string name="automix_models_failed">לא ניתן היה להוריד את המודל. בדוק את החיבור ונסה שוב.</string>
-    <string name="automix_model_delete_title">למחוק את מודל Automix?</string>
-    <string name="automix_model_delete_warning">פעולה זו תפנה %1$d MB ותכבה את Automix. הפעלה מחדש של Automix תוריד את המודל שוב.</string>
     <string name="advanced_automix">Automix מתקדם</string>
     <string name="advanced_automix_subtitle">מערבב כמו די-ג׳יי: שומר על הקצב מסונכרן, מבצע כל מעבר על הפעמה וחותך בין שירים שלא מתמזגים. ללא עיבוד נוסף.</string>
-    <string name="no_lyrics_sources_enabled">אין. מילים לא יורדו.</string>
-    <string name="song_cache_large_subtitle">שומר עד %1$s של שמע שהורד בכונן. זה יכול לתפוס נתח משמעותי מהמקום הפנוי שלך.</string>
-    <string name="song_cache_limit_subtitle">שומר שמע שהורד בכונן לחיפוש מיידי ולהשמעות חוזרות</string>
-    <string name="swipe_plays_next">החלקה של שיר מנגנת אותו בהמשך</string>
-    <string name="swipe_adds_to_queue">כאשר מושבת, החלקה מוסיפה את השיר לסוף התור</string>
     <string name="import_backup_warning">זה מחליף את ההגדרות והיסטוריית ההאזנה של מכשיר זה בתוכן הקובץ. ייצא את הנתונים הנוכחיים תחילה אם תרצה לשמור אותם.</string>
     <string name="youtube_music_account">חשבון YouTube Music</string>
     <string name="tap_to_sign_in_google">הקש כדי להתחבר עם גוגל</string>
@@ -488,39 +382,9 @@
         <item quantity="other">%1$d רצועות</item>
     </plurals>
 
-    <string name="account_profiles_help">לחשבון Google יכולים להיות פרופילים אישיים ועסקיים, לכל אחד ספרייה והיסטוריה משלו.</string>
-
     <string name="accounts">חשבונות</string>
 
     <string name="add_account">הוסף חשבון</string>
-
-    <string name="add_addon">הוסף תוסף</string>
-
-    <string name="add_addon_detail">חבר את BMCHUSIC לשרת תוספים</string>
-
-    <string name="addon_url_description">הדבק את כתובת ה-URL של התוסף — תיקיית שורש או manifest.json.</string>
-
-    <string name="automix_mode_balanced">מאוזן</string>
-
-    <string name="automix_mode_balanced_subtitle">2 תהליכונים · איזון מומלץ בין מהירות לסוללה</string>
-
-    <string name="automix_mode_efficient">חסכוני</string>
-
-    <string name="automix_mode_efficient_subtitle">תהליכון 1 · צריכת סוללה וחימום מינימליים</string>
-
-    <string name="automix_mode_performance">ביצועים</string>
-
-    <string name="automix_mode_performance_subtitle">4 תהליכונים · ניתוח מהיר ביותר · שימוש מוגבר בסוללה</string>
-
-    <string name="automix_performance">ביצועי Automix</string>
-
-    <string name="automix_performance_subtitle">מגדיר כמה מעבד הניתוח ברקע יכול לצרוך</string>
-
-    <string name="automix_performance_warning">ביצועים גבוהים מנתחים מהר יותר, אך צורכים יותר סוללה.</string>
-
-    <string name="blur_unfocused_lyrics">טשטש מילים שאינן בפוקוס</string>
-
-    <string name="blur_unfocused_lyrics_subtitle">שומר על המיקוד בשורה הנוכחית</string>
 
     <string name="brand_account">חשבון מותג</string>
 
@@ -547,57 +411,18 @@
 
     <string name="current_profile">פרופיל נוכחי</string>
 
-    <string name="default_youtube_profile">פרופיל ברירת מחדל של YouTube Music</string>
-
-    <string name="dolby_atmos">Dolby Atmos</string>
-
-    <string name="dolby_atmos_subtitle">משמיע גרסה מרחבית עשירה יותר כאשר זמינה.</string>
-
-    <string name="dolby_atmos_unavailable">מכשיר זה אינו תומך ב-Atmos, שירים ינוגנו בגרסה רגילה</string>
-
-    <string name="export_compatible_downloads">ייצא הורדות תואמות</string>
-    <string name="sync_downloaded_playlists">שמירה על רשימות השמעה מעודכנות</string>
-    <string name="sync_downloaded_playlists_subtitle">בדיקה פעמיים ביום והורדה של שירים חדשים ברשימות ההשמעה שהורדת</string>
-    <string name="download_liked_songs">הורדת שירים שאהבת</string>
-    <string name="download_liked_songs_subtitle">מוריד את המוזיקה שאהבת וכל שיר שתאהב מעכשיו</string>
-    <string name="playlist_sync_ask_title">שירים חדשים ב-%1$s: %2$d</string>
-    <string name="playlist_sync_ask_text">יש להקיש כדי להוריד</string>
-    <string name="playlist_sync_done_title">נוספו אל %1$s: %2$d</string>
-    <string name="playlist_updates_channel">עדכוני רשימות השמעה</string>
-
-    <string name="player_theme">ערכת נושא לנגן</string>
-    <string name="player_theme_default">ברירת מחדל</string>
-    <string name="player_theme_legacy">קלאסי</string>
-    <string name="player_theme_simple">פשוט</string>
-    <string name="player_theme_default_subtitle">צבעי העטיפה ממשיכים מתחתיה</string>
-    <string name="player_theme_simple_subtitle">העטיפה מטושטשת מאחורי הנגן כולו</string>
-
-    <string name="player_theme_legacy_subtitle">מחזיר את כתמי הצבע הנעים מגרסה v1.5</string>
-
-    <string name="liquid_glass">זכוכית נוזלית</string>
-
-    <string name="liquid_glass_subtitle">אפקט זכוכית בסרגל הניווט. Android 12+ בלבד.</string>
-
-    <string name="liquid_glass_unavailable">דורש Android 12 ומעלה</string>
-
-    <string name="listen_as">האזן כ-</string>
-
     <string name="lyrics_debug_logs">יומני ניפוי שגיאות של מילים</string>
 
     <string name="lyrics_debug_logs_subtitle">הצג שאילתות API בזמן אמת בלוח המילים</string>
 
     <string name="manage_accounts">נהל חשבונות</string>
 
-    <string name="output_precision">דיוק פלט</string>
-
     <string name="personal">אישי</string>
 
     <string name="playlist_action">פלייליסט</string>
 
-    <string name="prefer_usb_dac">העדף USB DAC</string>
     <string name="loudness_normalization">נרמול עוצמה</string>
     <string name="loudness_normalization_subtitle">מביא כל רצועה לאותה עוצמה נשמעת</string>
-    <string name="loudness_off_on_speaker">השבתה ברמקול הטלפון</string>
     <string name="loudness_target">עוצמת יעד</string>
     <string name="loudness_target_subtitle">שקט יותר מתאים לאוזניות; חזק יותר לרכב או לרמקול הטלפון</string>
     <string name="loudness_target_value">%1$s LUFS</string>
@@ -706,12 +531,6 @@
 
     <string name="sort_songs">מיין שירים</string>
 
-    <string name="source_already_added">כבר נוסף בתור %1$s</string>
-
-    <string name="source_skipped_by_quality">לא בשימוש ב-%1$s · איכות הוגדרה ל-%2$s</string>
-
-    <string name="source_unrecognised">BMCHUSIC לא זיהה את הקישור הזה</string>
-
     <string name="start_radio">הפעל רדיו</string>
 
     <string name="subscribe">הירשם כמנוי</string>
@@ -766,101 +585,12 @@
 
     <string name="auto_unavailable_subtitle">Reopen the folder and try again</string>
 
-    <string name="settings_search_hint">Search settings</string>
-
-    <string name="settings_search_empty">No settings match “%1$s”</string>
-
-    <string name="content_preferences">Content Preferences</string>
-    <string name="hide_recents">Hide Recents</string>
-    <string name="hide_home_videos">Hide videos from Home</string>
-    <string name="hide_home_videos_subtitle">Shelves of only videos go too. Search, artists and playlists still show them</string>
-    <string name="hide_top_picks">Hide Top Picks for You</string>
-    <string name="hide_home_moods">Hide Find Your Mood</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
     <string name="prefer_music_only_subtitle">Music videos play as their audio version, and the next track in the queue is converted ahead of time so Automix and crossfade work</string>
     <string name="smart_version_alignment">יישור אודיו חכם</string>
     <string name="smart_version_alignment_subtitle">ניתוח צורות הגל כדי למצוא בדיוק את רגע ההשמעה התואם</string>
-
-    <string name="equalizer_footer">Shapes the sound inside BMCHUSIC, before it reaches the system.</string>
-
-    <string name="equalizer_dynamic">Dynamic</string>
-
-    <string name="equalizer_manual">Manual</string>
-
-    <string name="equalizer_tone">Tone</string>
-
-    <string name="equalizer_tilt">Tilt</string>
-
-    <string name="equalizer_contour">Contour</string>
-
-    <string name="equalizer_broad">Broad</string>
-
-    <string name="equalizer_focused">Focused</string>
-
-    <string name="equalizer_broad_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Broad moves wide stretches of the spectrum at once.</string>
-
-    <string name="equalizer_focused_footer">Drag left for a warmer sound and right for a brighter one; down scoops the middle, up brings it forward. Focused works on narrower stretches, so it changes less around what it moves.</string>
-
-    <string name="equalizer_preset">Preset</string>
-
-    <string name="equalizer_bands">Bands</string>
-
-    <string name="equalizer_bands_footer">Moving a band leaves the preset behind and the curve becomes your own.</string>
-
-    <string name="equalizer_reset">Reset all bands</string>
-
-    <string name="equalizer_balance">Balance</string>
-
-    <string name="equalizer_balance_left">L</string>
-
-    <string name="equalizer_balance_right">R</string>
-
-    <string name="equalizer_balance_footer">Shifts the sound towards one ear by quietening the other.</string>
-    <string name="equalizer_bitstream_title">לא פועל כרגע</string>
-    <string name="equalizer_bitstream_subtitle">הרצועה הזו נשלחת לפלט בלי פענוח</string>
-    <string name="equalizer_bitstream_footer">האקולייזר פועל על אודיו מפוענח. הרצועה הזו מועברת כ-bitstream שהמכשיר שלכם מפענח בעצמו, כך שאין כאן דגימות לסנן.</string>
-
-    <string name="system_equalizer">System equalizer</string>
-
-    <string name="system_equalizer_subtitle">Your device\'s own panel</string>
-
-    <string name="system_equalizer_footer">Runs after BMCHUSIC\'s, on the whole audio session. Using both applies both.</string>
-
-    <string name="eq_preset_flat">Flat</string>
-
-    <string name="eq_preset_acoustic">Acoustic</string>
-
-    <string name="eq_preset_bass_boost">Bass boost</string>
-
-    <string name="eq_preset_bass_cut">Bass cut</string>
-
-    <string name="eq_preset_vocal">Vocal</string>
-
-    <string name="eq_preset_treble_boost">Treble boost</string>
-
-    <string name="eq_preset_treble_cut">Treble cut</string>
-
-    <string name="eq_preset_loudness">Loudness</string>
-
-    <string name="eq_preset_spoken_word">Spoken word</string>
-
-    <string name="eq_preset_electronic">Electronic</string>
-
-    <string name="eq_preset_rock">Rock</string>
-
-    <string name="eq_preset_hip_hop">Hip-hop</string>
-
-    <string name="eq_preset_jazz">Jazz</string>
-
-    <string name="eq_preset_classical">Classical</string>
-
-    <string name="eq_preset_small_speakers">Small speakers</string>
-
-    <string name="eq_preset_late_night">Late night</string>
-
-    <string name="eq_preset_custom">Custom</string>
 
     <string name="translation_language">Translation language</string>
 
@@ -946,29 +676,9 @@
         <item quantity="other">נוסף ל-%1$d רשימות השמעה</item>
     </plurals>
 
-    <string name="source_needs_lossless_output">דורש פלט ללא אובדן · השתמשו במכשיר שתומך באודיו ללא אובדן</string>
-    <string name="source_needs_lossless_bt_codec">דורש פלט ללא אובדן · ה‑Bluetooth משתמש ב‑%1$s; השתמשו במכשיר שתומך באודיו ללא אובדן</string>
-    <string name="source_needs_lossless_bt_unknown">דורש פלט ללא אובדן · לא ניתן לדעת באיזה קודק Bluetooth נעשה שימוש</string>
-    <string name="source_downloads_on">הורדות מותרות</string>
-    <string name="source_downloads_off">הזרמה בלבד</string>
-    <string name="lossless_output_permission">בדיקת קודק Bluetooth</string>
-    <string name="lossless_output_permission_detail">אפשרו מכשירים בקרבת מקום כדי שאוזניות LDAC או LHDC יפתחו תוספים ללא אובדן</string>
-    <string name="cached_songs">שירים במטמון</string>
-    <string name="cached_songs_subtitle">שירים מ-YouTube ומ-JioSaavn במטמון השירים</string>
-    <string name="cached_songs_empty">אין עדיין שירים במטמון. שירים שתנגן מ-YouTube או מ-JioSaavn יופיעו כאן.</string>
-    <string name="cached_song_partial">חלקי</string>
-    <string name="remove_from_cache">הסרה מהמטמון</string>
-    <string name="cached_song_remove">הסרה</string>
-    <string name="removed_from_cache">הוסר ממטמון השירים</string>
-    <string name="show_cache_folder">הצג תיקיית שירים במטמון</string>
-    <string name="show_cache_folder_subtitle">מוסיף לספרייה תיקייה עם שירי YouTube ו-JioSaavn שנשמרו במטמון</string>
-    <string name="song_cache_unlimited">ללא הגבלה</string>
-    <string name="song_cache_unlimited_subtitle">אין מגבלה. האודיו במטמון יכול לגדול עד שהאחסון יתמלא.</string>
     <string name="clear_song_cache_title">לנקות את מטמון השירים?</string>
     <string name="clear_song_cache_warning">כל השירים במטמון יימחקו ותיקיית השירים במטמון תתרוקן. הם יוזרמו שוב בפעם הבאה שתנגן אותם.</string>
     <string name="local_playlist_subtitle">%1$d שירים · במכשיר זה</string>
-    <string name="lossless_output_permission_denied">הרשאת מכשירים בקרבת מקום כבויה</string>
-    <string name="lossless_output_permission_denied_detail">הקישו לפתיחת ההגדרות ולאישור מכשירים בקרבת מקום — בלעדיה לא נוכל לזהות את מקודד ה-Bluetooth שלכם</string>
     <string name="recent_album">אלבום אחרון</string>
     <string name="recent_ep">EP אחרון</string>
     <string name="recent_single">סינגל אחרון</string>
@@ -978,8 +688,6 @@
     <string name="search_addons_none">אין תוספים מופעלים. אפשר להוסיף אחד בהגדרות ← מקורות.</string>
     <string name="app_icon">סמל האפליקציה</string>
     <string name="app_icon_default">ברירת מחדל</string>
-    <string name="show_queue_history">הצגת היסטוריית התור</string>
-    <string name="show_queue_history_subtitle">מציג עד 25 שירים שהושמעו מעל \"מתנגן עכשיו\" בתור</string>
     <string name="onboarding_connect_title">חיבור חשבון YouTube</string>
     <string name="onboarding_connect_body">הביאו איתכם את הספרייה, הפלייליסטים והמיקסים.</string>
     <string name="onboarding_sign_in_google">התחברות עם Google</string>
@@ -1002,10 +710,7 @@
     <string name="offline_playlist_empty">הפלייליסט עדיין ריק. אפשר להוסיף שירים מהתפריט שלהם.</string>
     <string name="offline_liked_empty">שירים שאהבת במכשיר הזה יופיעו כאן</string>
     <string name="saved_on_this_device">נשמר במכשיר הזה</string>
-    <string name="direct_source_stream">הזרמה ישירה מהמקור</string>
     <string name="find_your_mood">מצא את מצב הרוח שלך</string>
-    <string name="progressive_blur">טשטוש הדרגתי</string>
-    <string name="glass_performance">ביצועים טובים יותר לזכוכית</string>
     <string name="remove_from_history">הסרה מההיסטוריה</string>
     <string name="remove_from_history_failed">לא ניתן להסיר מההיסטוריה</string>
     <string name="addon_blocked_title">לא ניתן לנגן את השיר הזה</string>
@@ -1013,89 +718,16 @@
     <string name="download_addon_left_out_title">מוריד בלי %1$s</string>
     <string name="download_addon_not_allowed">%1$s לא מאפשר הורדות, ולכן השירים שלך נשמרים מהמקורות האחרים שלך.</string>
     <string name="download_addon_needs_lossless_output">%1$s מספק מוזיקה רק כשמחוברות אוזניות חוטיות, USB או ברמת LDAC. ההורדות מדלגות עליו עד שיתחברו אוזניות כאלה, ולכן השירים שלך נשמרים מהמקורות האחרים שלך.</string>
-    <string name="font">גופן</string>
-    <string name="font_default">ברירת מחדל</string>
-    <string name="font_legacy">קלאסי</string>
-    <string name="font_default_subtitle">SF Pro Display · משקלי Apple Music</string>
-    <string name="font_legacy_subtitle">SF Pro Display · המשקלים העבים המקוריים</string>
-    <string name="font_footer">האפשרות קלאסי מחזירה את הגופן העבה והצפוף יותר שהאפליקציה השתמשה בו לפני שהותאמה ל-Apple Music.</string>
-    <string name="bit_perfect_output">פלט Bit-perfect</string>
-    <string name="bit_perfect_bypassed_footer">פלט Bit-perfect מוכן, ולכן ההגדרות המעומעמות אינן פעילות ולא מתבקשות גרסאות Dolby Atmos. הן יפעלו שוב כשה-DAC ינותק או כשהמצב ייכבה.</string>
-    <string name="bit_perfect_sheet_warning">שולח את הרצועה ל-DAC ללא שינוי. האקולייזר, נרמול העוצמה, ה-Crossfade, ה-Automix, מהירות ההשמעה ועוצמת הקול של BMCHUSIC אינם פעילים.</string>
-    <string name="bit_perfect_mode_off_subtitle">השמע עובר דרך המיקסר של Android והאפקטים של BMCHUSIC.</string>
-    <string name="bit_perfect_mode_usb_android">USB DAC</string>
-    <string name="bit_perfect_mode_usb_android_subtitle">Android 14 פותח את ה-DAC בקצב ובעומק הסיביות של כל רצועה, ללא מיקס וללא דגימה מחדש.</string>
-    <string name="bit_perfect_requires_android_14">נדרש Android 14 ומעלה</string>
-    <string name="bit_perfect_mode_dap_exclusive">DAC מובנה (AAudio בלעדי)</string>
-    <string name="bit_perfect_mode_dap_exclusive_subtitle">לנגני מוזיקה עם DAC משלהם. פותח את יציאת האוזניות או הקו באופן בלעדי בקצב של כל רצועה. לא כל מכשיר מאפשר מצב בלעדי.</string>
-    <string name="bit_perfect_requires_android_8_1">נדרש Android 8.1 ומעלה</string>
-    <string name="bit_perfect_mode_usb_direct">USB DAC (מנהל התקן ישיר)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">BMCHUSIC מפעיל את ה-DAC בעצמו, בכל גרסת Android, וקובע את עוצמת הקול ב-DAC. מבקש הרשאת USB. עשוי להישמע חזק בהרבה מהפלט הרגיל.</string>
-    <string name="dac_volume">עוצמת קול של ה-DAC</string>
-    <string name="dac_volume_subtitle">נקבעת ב-DAC עצמו; המוזיקה אינה משתנה</string>
-    <string name="usb_allow_fixed_volume">אפשר רכיבי DAC ללא בקרת עוצמה</string>
-    <string name="usb_allow_fixed_volume_subtitle">אחרת, DAC כזה ינגן דרך הפלט הרגיל</string>
-    <string name="usb_allow_fixed_volume_confirm_title">לנגן בעוצמה מלאה?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">BMCHUSIC לא יכול לקבוע את עוצמת הקול של DAC מסוג זה, ולכן הוא מנגן בעוצמה מלאה ורק הכפתור שלו עצמו, אם יש כזה, שולט בעוצמה. הצליל עלול להיות חזק באופן מסוכן עם אוזניות רגישות.</string>
-    <string name="convert_for_limited_dac">המרה לרכיבי DAC מוגבלים</string>
-    <string name="convert_for_limited_dac_subtitle">ממיר רצועות שמעל למגבלת ה-DAC שלך לפורמט הגבוה ביותר שלו. ייתכן שהרצועות יתחילו לאט יותר, והן לא יהיו Bit-perfect ביחס למקור.</string>
-    <string name="bit_perfect_confirm_title">להפעיל פלט Bit-perfect?</string>
-    <string name="bit_perfect_confirm_message">ה-DAC מקבל את המוזיקה בעוצמה מלאה, וייתכן שכפתורי עוצמת הקול של הטלפון יפסיקו לעבוד. יש להנמיך את ה-DAC או המגבר לפני ההשמעה.</string>
-    <string name="bit_perfect_status_active">%1$s · %2$s kHz · %3$d-bit</string>
-    <string name="bit_perfect_status_dac_limited">%1$s · %2$s kHz · %3$d-bit · מקסימום ה-DAC, הומר מהפורמט של הרצועה</string>
-    <string name="bit_perfect_status_inexact">%1$s · לא מדויק: המקור הזה אינו PCM ללא אובדן</string>
-    <string name="bit_perfect_status_waiting">ממתין לרצועת Lossless ביציאה נתמכת</string>
-    <string name="bit_perfect_status_unavailable">לא זמין עבור רצועה זו (%1$s)</string>
     <string name="find_a_playlist">חיפוש פלייליסט</string>
     <string name="no_playlists_match">אין פלייליסטים שתואמים ל־“%1$s”</string>
-    <string name="hide_lyrics_preview">הסתרת מילות השיר</string>
-    <string name="hide_lyrics_preview_subtitle">מסתיר את שורת מילות השיר בנגן</string>
-    <string name="show_total_duration">הצגת משך כולל</string>
-    <string name="show_total_duration_subtitle">מציג את האורך המלא של השיר במקום הזמן שנותר</string>
-    <string name="sleep_timer_fade_out">עמעום לפני השהיה</string>
-    <string name="sleep_timer_fade_out_subtitle">מנמיך את עוצמת הקול בהדרגה ב־30 השניות האחרונות</string>
     <string name="queue_removed_song">הוסר %1$s</string>
     <string name="queue_undo_action">ביטול</string>
     <string name="queue_cleared">התור נוקה</string>
     <string name="queue_selected_count">%1$d נבחרו</string>
     <string name="queue_playlist_added">נוספו %1$d מתוך %2$d שירים</string>
     <string name="queue_playlist_partial">%1$s (%2$d לא תואמים, %3$d כבר קיימים, %4$d נכשלו)</string>
-    <string name="automix_art_transition">מעבר עטיפות</string>
-    <string name="automix_art_transition_subtitle">ממזג בעדינות את העטיפות בין שירים במהלך AutoMix.</string>
-    <string name="automix_mini_art_transition">מעבר עטיפות בנגן המוקטן</string>
-    <string name="automix_mini_art_transition_subtitle">מציג מעברי עטיפות בנגן המוקטן במהלך AutoMix.</string>
-    <string name="show_best_part">כפתור החלק הטוב ביותר</string>
-    <string name="show_best_part_subtitle">כפתור על העטיפה שמדלג לחלק בשיר שמשמיעים שוב הכי הרבה</string>
 
-    <string name="theme_amoled">AMOLED</string>
-    <string name="accent_color">צבע הדגשה</string>
-    <string name="accent_default">מונוכרום</string>
-    <string name="accent_ruby">רובי BMCHUSIC</string>
-    <string name="accent_crimson">ארגמן</string>
-    <string name="accent_violet">סגול</string>
-    <string name="accent_ocean">אוקיינוס</string>
-    <string name="accent_emerald">אזמרגד</string>
-    <string name="accent_amber">ענבר</string>
-    <string name="animated_lyrics_backdrop">רקע מונפש למילים</string>
-    <string name="animated_lyrics_backdrop_subtitle">מניע באיטיות את צבעי העטיפה מאחורי מילים במסך מלא</string>
     <string name="lyrics">מילות שיר</string>
-    <string name="lyrics_providers">ספקי מילים</string>
-    <string name="preferred_lyrics_provider">ספק מועדף</string>
-    <string name="preferred_lyrics_provider_auto">אוטומטי (סדר עדיפויות)</string>
-    <string name="preferred_lyrics_provider_subtitle">הצמד ספק אחד לראש כל חיפוש</string>
-    <string name="lyrics_word_synced_badge">סנכרון מילים</string>
-    <string name="lyrics_line_synced_badge">סנכרון שורות</string>
-    <string name="lyrics_plain_badge">טקסט רגיל</string>
-    <string name="lyrics_provider_status_found">זמין</string>
-    <string name="lyrics_provider_status_fetching">בודק…</string>
-    <string name="lyrics_provider_status_not_found">לא נמצא</string>
-    <string name="lyrics_provider_status_error">שגיאה</string>
-    <string name="lyrics_move_up">הזז למעלה</string>
-    <string name="lyrics_move_down">הזז למטה</string>
-    <string name="lyrics_providers_order_footer">הספקים המופעלים נבדקים לפי סדר העדיפויות. במקרה של כשל או חוסר תוצאה, BMCHUSIC עובר אוטומטית לבא בתור.</string>
-    <string name="lyrics_providers_remembered_songs">בחירות שמורות לשיר</string>
-    <string name="lyrics_providers_clear_remembered">נקה</string>
-    <string name="reset_to_default_priorities">איפוס עדיפויות ברירת מחדל</string>
     <string name="export_lyrics_video">ייצוא וידאו מילים</string>
     <string name="export_lyrics_video_action">ייצוא MP4 9:16</string>
     <string name="lyrics_video_segment_label">קטע של 30 שניות</string>
@@ -1119,7 +751,6 @@
     <string name="lyrics_video_reexport">ייצא קטע נוסף</string>
     <string name="save_to_device">שמור במכשיר</string>
     <string name="crash_reports">דוחות קריסה</string>
-    <string name="crash_reports_subtitle">הצג יומני קריסה שנשמרו כשהאפליקציה נעצרה באופן לא צפוי</string>
     <string name="crash_reports_empty">אין דוחות קריסה שמורים</string>
     <string name="crash_reports_empty_subtitle">אם BMCHUSIC תיסגר באופן בלתי צפוי, הדוח הטכני המלא יופיע כאן.</string>
     <string name="crash_reports_clear">נקה הכול</string>
@@ -1130,11 +761,7 @@
     <string name="crash_reports_count">%1$d דוחות</string>
     <string name="eco_mode">מצב חיסכון ואקו</string>
     <string name="eco_mode_subtitle">הפחת טשטוש כבד, הנפשות רקע וטעינה מוקדמת כדי לחסוך בסוללה</string>
-    <string name="eco_auto_follow_system">עקוב אחר חיסכון הסוללה של Android</string>
-    <string name="eco_auto_follow_system_subtitle">הפעל אופטימיזציות אקו אוטומטית כשחיסכון הסוללה של המערכת פעיל</string>
-    <string name="eco_mode_active_badge">פעיל</string>
     <string name="audio_effects">אפקטי סאונד</string>
-    <string name="audio_effects_subtitle">מהירות ניגון, גובה צליל, הדהוד ולולאת קטע A–B</string>
     <string name="audio_effects_reset">איפוס</string>
     <string name="audio_effect_preset">פריסט מהיר</string>
     <string name="preset_normal">רגיל</string>
@@ -1154,17 +781,6 @@
     <string name="ab_loop_need_b">התחלה A ב-%1$s — הקש קבע B להפעלת הלולאה.</string>
     <string name="ab_loop_active_range">חזרה על %1$s – %2$s</string>
     <string name="ab_loop_bit_perfect_note">ההדהוד נעקף כאשר מצב USB bit-perfect פעיל.</string>
-    <string name="show_direct_queue_controls">כפתורי ערבוב וחזרה בנגן</string>
-    <string name="show_direct_queue_controls_subtitle">הצג כפתורי ערבוב וחזרה ישירות לצד פקדי הניגון</string>
-    <string name="lyrics_font_size">גודל טקסט מילים</string>
-    <string name="lyrics_font_small">קטן</string>
-    <string name="lyrics_font_default">ברירת מחדל</string>
-    <string name="lyrics_font_large">גדול</string>
-    <string name="lyrics_font_extra_large">גדול מאוד</string>
-    <string name="lyrics_alignment">יישור מילים</string>
-    <string name="lyrics_alignment_auto">אוטומטי</string>
-    <string name="lyrics_alignment_center">מרכז</string>
-    <string name="lyrics_providers_remembered_count">%1$d שמורים</string>
     <string name="pocket_lock">נעילת כיס</string>
     <string name="pocket_lock_subtitle">בטל נגיעות מסך בזמן ההאזנה</string>
     <string name="lyrics_video_background">סגנון רקע</string>

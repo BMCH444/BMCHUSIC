@@ -182,20 +182,11 @@ object LocalMediaRepository {
         takeUnless { it.isNullOrBlank() || it == "<unknown>" }
 
     /**
-     * A way for a build to look beyond MediaStore — the Android TV app reads USB
-     * drives MediaStore does not index. Handed what MediaStore found (nothing,
-     * without the storage permission) and returns the list to use. Null on the
-     * phone, where MediaStore is the whole story.
-     */
-    @Volatile
-    var extraLocalMusic: (suspend (Context, List<Song>) -> List<Song>)? = null
-
-    /**
      * Queries MediaStore for all audio files available on the device.
      */
     suspend fun getLocalMusic(context: Context): List<Song> = withContext(Dispatchers.IO) {
         if (!hasStoragePermission(context)) {
-            return@withContext extraLocalMusic?.invoke(context, emptyList()) ?: emptyList()
+            return@withContext emptyList()
         }
 
         val songs = mutableListOf<Song>()
@@ -210,35 +201,26 @@ object LocalMediaRepository {
         // here really are just local files with nothing to sync.
         val videoIdByUri = Downloads.saved.value.entries.associate { (id, uri) -> uri to id }
 
-        val filterNonMusic = AppSettings.filterNonMusicAudio.value
-        val selection = if (filterNonMusic) {
-            buildString {
-                append("${MediaStore.Audio.Media.IS_MUSIC} != 0")
-                // A duration of 0 or NULL is the scanner failing to read one,
-                // not a short clip — fragmented MP4 (how ALAC downloads often
-                // come) reads as 0, high-rate DSD as NULL — so it is let
-                // through to the extension and path checks rather than
-                // dropped as too short.
-                append(
-                    " AND (${MediaStore.Audio.Media.DURATION} >= ?" +
-                        " OR ${MediaStore.Audio.Media.DURATION} <= 0" +
-                        " OR ${MediaStore.Audio.Media.DURATION} IS NULL)",
-                )
-                append(" AND ${MediaStore.Audio.Media.IS_ALARM} = 0")
-                append(" AND ${MediaStore.Audio.Media.IS_NOTIFICATION} = 0")
-                append(" AND ${MediaStore.Audio.Media.IS_RINGTONE} = 0")
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                    append(" AND ${MediaStore.Audio.Media.IS_PODCAST} = 0")
-                }
+        val selection = buildString {
+            append("${MediaStore.Audio.Media.IS_MUSIC} != 0")
+            // A duration of 0 or NULL is the scanner failing to read one,
+            // not a short clip — fragmented MP4 (how ALAC downloads often
+            // come) reads as 0, high-rate DSD as NULL — so it is let
+            // through to the extension and path checks rather than
+            // dropped as too short.
+            append(
+                " AND (${MediaStore.Audio.Media.DURATION} >= ?" +
+                    " OR ${MediaStore.Audio.Media.DURATION} <= 0" +
+                    " OR ${MediaStore.Audio.Media.DURATION} IS NULL)",
+            )
+            append(" AND ${MediaStore.Audio.Media.IS_ALARM} = 0")
+            append(" AND ${MediaStore.Audio.Media.IS_NOTIFICATION} = 0")
+            append(" AND ${MediaStore.Audio.Media.IS_RINGTONE} = 0")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                append(" AND ${MediaStore.Audio.Media.IS_PODCAST} = 0")
             }
-        } else {
-            "${MediaStore.Audio.Media.IS_MUSIC} != 0"
         }
-        val selectionArgs = if (filterNonMusic) {
-            arrayOf(MIN_LOCAL_MUSIC_DURATION_MS.toString())
-        } else {
-            null
-        }
+        val selectionArgs = arrayOf(MIN_LOCAL_MUSIC_DURATION_MS.toString())
         val sortOrder = "${MediaStore.Audio.Media.TITLE} ASC"
 
         runCatching {
@@ -258,7 +240,7 @@ object LocalMediaRepository {
                     val durationMs = cursor.getLong(columns.duration)
                     val path = cursor.getString(columns.data)
 
-                    if (filterNonMusic && !isEligibleLocalMusic(durationMs, displayName, path)) continue
+                    if (!isEligibleLocalMusic(durationMs, displayName, path)) continue
                     if (treeUri.isNotBlank() && !isInFolder(path, chosen)) continue
 
                     songs.add(columns.song(cursor, videoIdByUri))
@@ -266,7 +248,7 @@ object LocalMediaRepository {
             }
         }.onFailure { Log.w(TAG, "Failed scanning device local music: ${it.message}") }
 
-        extraLocalMusic?.invoke(context, songs) ?: songs
+        songs
     }
 
     private val AUDIO_PROJECTION = arrayOf(

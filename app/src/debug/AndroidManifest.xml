@@ -5,7 +5,7 @@
              Exported for `adb shell am broadcast`, but guarded by DUMP, which
              the shell holds and third-party apps cannot: debug builds are
              daily drivers, and without it any installed app could seed
-             downloads, flip the export setting or delete MediaStore rows. -->
+             or delete downloads. -->
         <receiver
             android:name=".download.DownloadTestReceiver"
             android:exported="true"

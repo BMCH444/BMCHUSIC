@@ -6,19 +6,30 @@ import org.junit.Test
 
 class CacheLimitTest {
 
+    private val mb = 1024L * 1024L
+
     @Test
-    fun `cache limits allow 64 128 and 256 MB and clamp below minimum`() {
-        val mb = 1024L * 1024L
-        assertEquals(64L * mb, AppSettings.clampCacheLimit(64L * mb))
-        assertEquals(128L * mb, AppSettings.clampCacheLimit(128L * mb))
-        assertEquals(256L * mb, AppSettings.clampCacheLimit(256L * mb))
-        assertEquals(512L * mb, AppSettings.clampCacheLimit(512L * mb))
-        assertEquals(AppSettings.MAX_CACHE_LIMIT_BYTES, AppSettings.clampCacheLimit(AppSettings.MAX_CACHE_LIMIT_BYTES))
-        assertEquals(AppSettings.MIN_CACHE_LIMIT_BYTES, AppSettings.clampCacheLimit(0L))
-        assertEquals(AppSettings.MIN_CACHE_LIMIT_BYTES, AppSettings.clampCacheLimit(16L * mb))
+    fun `every size on offer is kept as it is`() {
+        AppSettings.CACHE_LIMITS_MB.forEach { assertEquals(it * mb, AppSettings.nearestCacheLimit(it * mb)) }
+    }
+
+    @Test
+    fun `a size an earlier version stored moves up to the next one on offer`() {
+        assertEquals(512 * mb, AppSettings.nearestCacheLimit(0L))
+        assertEquals(512 * mb, AppSettings.nearestCacheLimit(64 * mb))
+        assertEquals(3072 * mb, AppSettings.nearestCacheLimit(2048 * mb))
+    }
+
+    @Test
+    fun `an unlimited cache becomes the largest one on offer`() {
+        assertEquals(10240 * mb, AppSettings.nearestCacheLimit(Long.MAX_VALUE))
+    }
+
+    @Test
+    fun `the default is one of the sizes on offer`() {
         assertEquals(
-            AppSettings.UNLIMITED_CACHE_LIMIT_BYTES,
-            AppSettings.clampCacheLimit(AppSettings.MAX_CACHE_LIMIT_BYTES + 1L),
+            AppSettings.DEFAULT_CACHE_LIMIT_BYTES,
+            AppSettings.nearestCacheLimit(AppSettings.DEFAULT_CACHE_LIMIT_BYTES),
         )
     }
 }

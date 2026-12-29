@@ -90,9 +90,9 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val meteredConnection get() = AppSettings.meteredConnection
         override val streamCeilingOverride get() = AppSettings.streamCeilingOverride
         override val preferUsbDac get() = AppSettings.preferUsbDac
-        override val reduceAnimation get() = AppSettings.effectiveReduceAnimation
-        override val reduceDynamicBlur get() = AppSettings.effectiveReduceDynamicBlur
-        override val disableBlendEffects get() = AppSettings.effectiveDisableBlendEffects
+        override val reduceAnimation get() = AppSettings.effectiveEcoMode
+        override val reduceDynamicBlur get() = AppSettings.effectiveEcoMode
+        override val disableBlendEffects get() = AppSettings.effectiveEcoMode
         override val animatedLyricsBackdrop get() = AppSettings.effectiveAnimatedLyricsBackdrop
         override val ecoMode get() = AppSettings.effectiveEcoMode
         override val showDirectQueueControls get() = AppSettings.showDirectQueueControls

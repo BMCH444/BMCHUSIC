@@ -2,7 +2,6 @@ package com.music.bitchord.ui.player
 
 import android.content.Intent
 import android.graphics.Bitmap
-import com.music.bitchord.ui.screens.SegmentedControl
 import java.io.File
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -39,6 +38,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.vectorResource
 import androidx.compose.ui.semantics.Role
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.music.bitchord.ui.components.PillSegmentedControl
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.ui.components.IosSwitch
 import androidx.compose.ui.platform.LocalContext
@@ -169,7 +169,7 @@ internal fun AndroidLyricsShareSheet(
                 modifier = Modifier.fillMaxWidth().padding(start = 4.dp),
             )
 
-            SegmentedControl(
+            PillSegmentedControl(
                 options = listOf(
                     stringResource(R.string.lyrics_share_video),
                     stringResource(R.string.lyrics_share_image),

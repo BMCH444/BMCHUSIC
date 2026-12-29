@@ -41,8 +41,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.builtins.MapSerializer
@@ -315,9 +313,7 @@ object Downloads {
         // A track already on disk is never re-queued: re-tapping Download is a
         // no-op, not a second file with a second format or a second row.
         if (alreadyDownloaded(_saved.value, id) { DownloadStore.exists(app, it.toUri()) }) return
-        // A copy straight out of the song cache spends no data, so the Wi-Fi
-        // rule has nothing to say about it.
-        if (!AppSettings.downloadsAllowedNow && !servableFromCache(id)) {
+        if (!AppSettings.downloadsAllowedNow) {
             // Distinct from the duplicate-tap no-op below: nothing is in flight
             // here to leave alone, and a refusal nobody is told about reads as a
             // dead button. A download already queued or running started on a
@@ -364,32 +360,6 @@ object Downloads {
     }
 
     /**
-     * Tracks asked for from the Cached songs folder, which are saved from the
-     * cache's own complete copy when it holds one — see [AudioCache.completeCopyOf].
-     *
-     * Kept apart from every other download on purpose. Anywhere else the
-     * listener is asking for the Download quality setting, which can be a
-     * lossless file a source holds; from the folder they are asking for the
-     * song they already have, and taking that copy is instant and works
-     * offline. Any download still falls back to the cache when the network
-     * route fails — see [prepare].
-     */
-    private val fromCache = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-
-    /** Marks [videoIds] as wanted from the song cache; see [fromCache]. Call before [enqueue]. */
-    fun preferCachedCopy(videoIds: Collection<String>) {
-        fromCache += videoIds
-    }
-
-    /**
-     * Whether [videoId] was asked for from the cache and the cache can serve
-     * it whole — a download that needs no network at all. Reads the cache's
-     * index and the first bytes of one file.
-     */
-    fun servableFromCache(videoId: String): Boolean =
-        videoId in fromCache && AudioCache.completeCopyOf(videoId)?.let(::cachedRoute) != null
-
-    /**
      * Drop [videoId] from the queue, or stop it if it is one of the ones
      * running.
      *
@@ -410,77 +380,6 @@ object Downloads {
         // check on, so it leaves the manager rather than sitting in it as a
         // permanent "cancelled" row.
         DownloadSession.forget(videoId)
-    }
-
-    /**
-     * Fetch [songs] here and now, for a caller with no window to start
-     * [DownloadService] from: Android refuses a background job that, so
-     * [PlaylistSync] does the work inside the job itself instead.
-     *
-     * Claims the tracks in [running] rather than queueing them in [pending], so
-     * the service can't pick up a track only to have it die with this job. They
-     * still show in the manager, and [cancel] still stops them.
-     *
-     * Holds its caller until every track has settled, and cancelling the caller
-     * abandons what is unfinished without trace.
-     *
-     * @return the ids nobody needs to come back to: saved, called off by the
-     *   listener, or already in flight from a tap. A track that failed, or was
-     *   never reached, is not among them.
-     */
-    internal suspend fun downloadNow(context: Context, songs: List<Song>, from: String?): Set<String> {
-        val handled = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
-        val claimed = synchronized(lock) {
-            songs.filter { song ->
-                val id = song.videoId
-                if (id in pending || id in running) {
-                    handled += id
-                    false
-                } else {
-                    running[id] = null
-                    true
-                }
-            }
-        }
-        claimed.forEach { song ->
-            _active.update { it + (song.videoId to DownloadState.Queued) }
-            DownloadSession.queued(song, from)
-        }
-        val slots = Semaphore(BATCH_WORKERS)
-        try {
-            coroutineScope {
-                claimed.forEach { song ->
-                    launch {
-                        slots.withPermit {
-                            val id = song.videoId
-                            if (synchronized(lock) { id !in running }) {
-                                handled += id
-                                return@withPermit
-                            }
-                            if (!AppSettings.downloadsAllowedNow) return@withPermit
-                            val job = launch { run(context, song) }
-                            onRunning(id, job)
-                            job.join()
-                            val calledOff = synchronized(lock) { id !in running }
-                            if (calledOff || id in _saved.value) handled += id
-                        }
-                    }
-                }
-            }
-        } finally {
-            claimed.forEach { song ->
-                val id = song.videoId
-                onIdle(id)
-                // A failure stays up to be read; a track this batch never got
-                // to the end of has nothing to report.
-                val state = _active.value[id]
-                if (state is DownloadState.Queued || state is DownloadState.Running) {
-                    clear(id)
-                    DownloadSession.forget(id)
-                }
-            }
-        }
-        return handled
     }
 
     // ---- The record ---------------------------------------------------------
@@ -661,10 +560,6 @@ object Downloads {
      * would take it out of that release as well.
      */
     suspend fun deleteCollection(context: Context, id: String): Boolean {
-        // Deleting the liked songs while they are kept downloaded would have
-        // the next check fetch every one of them again. Taking them off the
-        // device says the listener no longer wants that, so it ends here.
-        if (id == com.music.bitchord.data.YtMusicRepository.LIKED_MUSIC) AppSettings.setDownloadLikedSongs(false)
         var any = false
         tracksOnlyIn(id, _collections.value, _saved.value)
             .forEach { videoId -> if (delete(context, videoId)) any = true }
@@ -1252,14 +1147,6 @@ object Downloads {
             return@withContext Prepared(song.videoId, track, route = null, alreadyAt = uri)
         }
 
-        // Asked for from the Cached songs folder: the copy already on disk is
-        // the answer, if it is whole. See [fromCache].
-        if (fromCache.remove(song.videoId)) {
-            AudioCache.completeCopyOf(song.videoId)?.let(::cachedRoute)?.let { route ->
-                Log.d(TAG, "downloading ${song.videoId} from the song cache as .${route.extension}")
-                return@withContext Prepared(song.videoId, track, route = route, alreadyAt = null)
-            }
-        }
         DownloadTestRoute.routeFor(context, track)?.let { route ->
             return@withContext Prepared(song.videoId, track, route = route, alreadyAt = null)
         }
@@ -1400,7 +1287,7 @@ object Downloads {
 
                 // Reservation and allocation happen together, so two workers
                 // finishing the same artist/title cannot choose one name.
-                val destination = DownloadStore.reserveAndBegin(context, name, route.mimeType)
+                val destination = DownloadStore.reserveAndBegin(context, name)
                 pending = destination
                 destination.openStream().use { sink ->
                     var checkedAt = 0L
@@ -1459,7 +1346,6 @@ object Downloads {
      */
     internal class Route(
         val extension: String,
-        val mimeType: String,
         /** For the log line, so a download's provenance is on the record. */
         val describe: String,
         /** Short premium-rendition badge shown only in BitChord's Downloads list. */
@@ -1513,18 +1399,13 @@ object Downloads {
             val name = SourceRegistry.config(row.first)?.displayName ?: "its source"
             error("Couldn't download this song from $name — check that it's still connected")
         }
-        // MediaStore.Audio refuses audio/webm on affected Android versions.
-        // Keep Opus for app-private downloads, but pin exported downloads to
-        // AAC-in-MP4 for both the initial resolve and any mid-transfer retry.
-        val requireM4a = AppSettings.exportDownloads.value
-        val stream = StreamResolver.resolveForDownload(track.videoId, quality.maxKbps, requireM4a)
+        val stream = StreamResolver.resolveForDownload(track.videoId, quality.maxKbps)
         return Route(
             extension = stream.downloadExtension,
-            mimeType = stream.downloadMimeType,
             describe = "${stream.kbps}kbps ${stream.mimeType}",
             downloadFormat = youtubeDownloadBadge(stream.downloadExtension, stream.kbps),
             write = { sink, onProgress ->
-                Downloader.fetch(track.videoId, stream, quality.maxKbps, requireM4a, sink, onProgress)
+                Downloader.fetch(track.videoId, stream, quality.maxKbps, sink, onProgress)
             },
         )
     }
@@ -1545,7 +1426,6 @@ object Downloads {
         return when (val probe = kept.probe) {
             is Downloader.Probe.File -> Route(
                 extension = probe.container.extension,
-                mimeType = probe.container.mimeType,
                 describe = stream.format.summary,
                 downloadFormat = stream.format.downloadBadge(),
                 write = { sink, onProgress ->
@@ -1565,7 +1445,6 @@ object Downloads {
                     // user heard FLAC and saved 131kbps AAC.
                     assembled != null -> Route(
                         extension = assembled.extension,
-                        mimeType = assembled.mimeType,
                         describe = "${stream.format.summary} (assembled from ${if (dash) "DASH" else "HLS"})",
                         downloadFormat = stream.format.downloadBadge(),
                         write = { sink, onProgress ->
@@ -1575,18 +1454,11 @@ object Downloads {
                             )
                         },
                     )
-                    // Only a codec the assembler can't file gets this far, and
-                    // [keepable] has already kept it out of an export.
-                    AppSettings.exportDownloads.value -> {
-                        Log.d(TAG, "can't export a ${stream.format.summary} manifest for ${track.videoId}")
-                        null
-                    }
                     // DASH is saved *as* HLS — see [OfflineDash] for why — so
                     // both kinds land as the same package and are named for
                     // what was written rather than for what was fetched.
                     else -> Route(
                         extension = "m3u8",
-                        mimeType = "application/vnd.apple.mpegurl",
                         describe = stream.format.summary,
                         downloadFormat = offlinePackageBadge(dash),
                         offlineHls = Manifest(stream.url, stream.headers, dash = dash),
@@ -1606,10 +1478,8 @@ object Downloads {
      * [routeFor] gives.
      */
     private fun cachedRoute(copy: AudioCache.CompleteCopy): Route? {
-        if (copy.extension == "webm" && AppSettings.exportDownloads.value) return null
         return Route(
             extension = copy.extension,
-            mimeType = copy.mimeType,
             describe = "song cache, ${copy.length} bytes",
             downloadFormat = if (copy.extension == "flac") "FLAC" else null,
             write = { sink, onProgress -> AudioCache.copyOut(copy, sink, onProgress) },
@@ -1726,24 +1596,10 @@ object Downloads {
             Log.d(TAG, "${stream.format.summary}: not a file a download can keep; passing")
             return null
         }
-        val export = AppSettings.exportDownloads.value
         return when (probe) {
-            is Downloader.Probe.Manifest -> {
-                val assembles = DownloadStore.storable(stream.format.codec)?.extension in ManifestFile.EXTENSIONS
-                if (export && !assembles) {
-                    Log.d(TAG, "${stream.format.summary}: a manifest an export can't file; passing")
-                    return null
-                }
-                Kept(stream, probe)
-            }
+            is Downloader.Probe.Manifest -> Kept(stream, probe)
             is Downloader.Probe.File -> {
                 val container = probe.container
-                // MediaStore.Audio refuses audio/webm on affected Android
-                // versions — the same reason YouTube's route pins exports to AAC.
-                if (export && container == Downloader.Container.WEBM) {
-                    Log.d(TAG, "${stream.format.summary}: WebM can't be exported; passing")
-                    return null
-                }
                 val described = stream.format.copy(
                     codec = container.codec ?: stream.format.codec ?: container.extension,
                 )
@@ -1867,9 +1723,6 @@ object Downloads {
      * that show it as a toast so the two cannot drift apart.
      */
     internal const val WIFI_ONLY_REFUSAL = "Downloads are set to Wi-Fi only"
-
-    /** As `DownloadService.WORKERS`, whose reasoning is the same here. */
-    private const val BATCH_WORKERS = 4
 
     /** Dropped when the sheet is reopened; a failure is worth showing once. */
     fun dismissFailure(videoId: String) {

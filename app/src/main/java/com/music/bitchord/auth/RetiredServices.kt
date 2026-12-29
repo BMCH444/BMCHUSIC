@@ -26,10 +26,17 @@ object RetiredServices {
         "bitchord_party_secret",
         "bitchord_party_secret_plain",
         "bitchord_party_queue_stash",
+        "bitchord_playlist_sync",
     )
     private val CACHE_FOLDERS = listOf("canvas", "remote_art")
     private val DATA_FOLDERS = listOf("listening-peers", "listening-synced", "artist_facts.json")
-    private val BACKGROUND_WORK = listOf("drive_sync", "drive_sync_catch_up")
+    private val BACKGROUND_WORK = listOf(
+        "drive_sync",
+        "drive_sync_catch_up",
+        "playlist_sync",
+        "playlist_sync_now",
+        "liked_sync_soon",
+    )
     private val WEB_ORIGINS = listOf(
         "https://discord.com",
         "https://discordapp.com",

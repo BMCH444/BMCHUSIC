@@ -5,10 +5,8 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Process
-import android.provider.MediaStore
 import androidx.work.WorkManager
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AppSettings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -65,17 +63,9 @@ class DownloadTestReceiver : BroadcastReceiver() {
         val song = testSong()
         Downloads.cancel(VIDEO_ID)
         runCatching { Downloads.delete(context, VIDEO_ID) }
-        removeMediaRows(context, DownloadStore.fileNameFor(song, EXTENSION))
         clearJournal(context)
         deleteTestState(context)
         val fixture = writeFixture(context)
-        // This runs on the developer's own debug install: remember their
-        // export setting before the test flips it, so CLEAN can put it back.
-        // Kept in its own file because the process is killed between SEED and
-        // CLEAN, and only the first SEED of a run records the original.
-        File(context.filesDir, SAVED_EXPORT).takeUnless { it.exists() }
-            ?.writeText(AppSettings.exportDownloads.value.toString())
-        AppSettings.setExportDownloads(true)
 
         val initial = Properties().apply {
             setProperty("phase", "1")
@@ -146,8 +136,6 @@ class DownloadTestReceiver : BroadcastReceiver() {
         if (saved != null) {
             val bytes = context.contentResolver.openInputStream(saved)?.use { it.readBytes() }
                 ?: error("could not read $saved")
-            val name = DownloadStore.fileNameFor(testSong(), EXTENSION)
-            val rows = mediaRows(context, name)
             val journal = pendingJournal(context)
             val work = runCatching {
                 WorkManager.getInstance(context)
@@ -157,9 +145,6 @@ class DownloadTestReceiver : BroadcastReceiver() {
             result.apply {
                 setProperty("finalBytes", bytes.size.toString())
                 setProperty("finalSha256", sha256(bytes))
-                setProperty("mediaStoreRows", rows.size.toString())
-                setProperty("mediaStorePending", rows.joinToString(",") { it.pending.toString() })
-                setProperty("mediaStoreNames", rows.joinToString(",") { it.name })
                 setProperty("journalEntries", journal.size.toString())
                 setProperty("workStates", work.joinToString(",") { it.state.name })
                 setProperty("workIds", work.joinToString(",") { it.id.toString() })
@@ -172,13 +157,8 @@ class DownloadTestReceiver : BroadcastReceiver() {
         cancelMonitor()
         Downloads.cancel(VIDEO_ID)
         runCatching { Downloads.delete(context, VIDEO_ID) }
-        removeMediaRows(context, DownloadStore.fileNameFor(testSong(), EXTENSION))
         clearJournal(context)
         deleteTestState(context)
-        File(context.filesDir, SAVED_EXPORT).takeIf { it.exists() }?.let { saved ->
-            saved.readText().trim().toBooleanStrictOrNull()?.let(AppSettings::setExportDownloads)
-            saved.delete()
-        }
     }
 
     private fun writeFixture(context: Context): File {
@@ -194,7 +174,6 @@ class DownloadTestReceiver : BroadcastReceiver() {
             videoId=$VIDEO_ID
             path=${fixture.absolutePath}
             extension=$EXTENSION
-            mimeType=audio/wav
             chunkDelayMs=20
             """.trimIndent(),
         )
@@ -221,30 +200,6 @@ class DownloadTestReceiver : BroadcastReceiver() {
         context.getSharedPreferences("bitchord_settings", Context.MODE_PRIVATE)
             .getString(KEY_PENDING, null),
     )
-
-    private data class MediaRow(val pending: Int, val name: String)
-
-    private fun mediaRows(context: Context, name: String): List<MediaRow> {
-        val rows = mutableListOf<MediaRow>()
-        context.contentResolver.query(
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-            arrayOf(MediaStore.MediaColumns.IS_PENDING, MediaStore.MediaColumns.DISPLAY_NAME),
-            "${MediaStore.MediaColumns.DISPLAY_NAME}=?",
-            arrayOf(name),
-            null,
-        )?.use { cursor ->
-            while (cursor.moveToNext()) rows += MediaRow(cursor.getInt(0), cursor.getString(1))
-        }
-        return rows
-    }
-
-    private fun removeMediaRows(context: Context, name: String) {
-        context.contentResolver.delete(
-            MediaStore.Audio.Media.EXTERNAL_CONTENT_URI,
-            "${MediaStore.MediaColumns.DISPLAY_NAME}=?",
-            arrayOf(name),
-        )
-    }
 
     private fun deleteTestState(context: Context) {
         listOf(FIXTURE, CONFIG, PROGRESS, RESULT).forEach { File(context.filesDir, it).delete() }
@@ -309,7 +264,6 @@ class DownloadTestReceiver : BroadcastReceiver() {
         private const val CONFIG = "download-test-fixture.properties"
         private const val PROGRESS = "download-process-death-progress.properties"
         private const val RESULT = "download-process-death-result.properties"
-        private const val SAVED_EXPORT = "download-test-saved-export.txt"
         private const val KEY_PENDING = "pending_download_jobs_v1"
         private const val RECOVERY_WORK = "download-recovery"
 

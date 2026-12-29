@@ -45,8 +45,8 @@ class AppNavigatorTest {
     @Test
     fun backUnwindsAPageOpenedFromAScreenUnderSettings() {
         navigator.push(AppRoute.Settings)
-        navigator.push(AppRoute.Account)
-        navigator.push(AppRoute.Equalizer)
+        navigator.push(AppRoute.Downloads)
+        navigator.push(AppRoute.CrashReports)
         releases += "playlist"
         releases += "artist"
         assertNull(navigator.visibleEntry())
@@ -55,9 +55,9 @@ class AppNavigatorTest {
         assertEquals(listOf("playlist"), releases)
         assertNull(navigator.visibleRoute())
         assertTrue(navigator.pop())
-        assertEquals(AppRoute.Equalizer, navigator.visibleRoute())
+        assertEquals(AppRoute.CrashReports, navigator.visibleRoute())
         assertTrue(navigator.pop())
-        assertEquals(AppRoute.Account, navigator.visibleRoute())
+        assertEquals(AppRoute.Downloads, navigator.visibleRoute())
         assertTrue(navigator.pop())
         assertEquals(AppRoute.Settings, navigator.visibleRoute())
         assertTrue(navigator.pop())
@@ -98,15 +98,15 @@ class AppNavigatorTest {
     @Test
     fun pushAllStartsFromWhicheverRouteIsShowing() {
         navigator.push(AppRoute.Settings)
-        navigator.pushAll(AppRoute.Settings, AppRoute.Equalizer)
-        assertEquals(listOf(AppRoute.Settings, AppRoute.Equalizer), navigator.entries.map { it.route })
-        navigator.pushAll(AppRoute.Settings, AppRoute.Equalizer)
+        navigator.pushAll(AppRoute.Settings, AppRoute.CrashReports)
+        assertEquals(listOf(AppRoute.Settings, AppRoute.CrashReports), navigator.entries.map { it.route })
+        navigator.pushAll(AppRoute.Settings, AppRoute.CrashReports)
         assertEquals(2, navigator.entries.size)
     }
 
     @Test
     fun clearAndResetLeaveNothingBehind() {
-        navigator.push(AppRoute.Equalizer)
+        navigator.push(AppRoute.CrashReports)
         releases += "playlist"
         navigator.clear()
         assertTrue(navigator.entries.isEmpty())
@@ -114,9 +114,9 @@ class AppNavigatorTest {
         assertFalse(navigator.pop())
 
         releases += "album"
-        navigator.reset(AppRoute.Settings, AppRoute.Equalizer)
+        navigator.reset(AppRoute.Settings, AppRoute.CrashReports)
         assertTrue(releases.isEmpty())
-        assertEquals(AppRoute.Equalizer, navigator.visibleRoute())
+        assertEquals(AppRoute.CrashReports, navigator.visibleRoute())
     }
 
     @Test

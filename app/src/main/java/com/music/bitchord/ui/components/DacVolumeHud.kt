@@ -62,7 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.playback.audio.bitperfect.DacVolume
-import com.music.bitchord.ui.theme.LocalAmoledTheme
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
@@ -227,8 +226,8 @@ fun DacVolumeHud(hazeState: HazeState) {
 
     if (!present || VolumeHud.suppressed) return
 
-    val reduceBlur by AppSettings.reduceDynamicBlur.collectAsStateWithLifecycle()
-    val hudSurface = if (LocalAmoledTheme.current) Color(0xFF0A0A0C) else Color(0xFF1C1C1E)
+    val reduceBlur by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
+    val hudSurface = Color(0xFF1C1C1E)
     val offscreenPx = with(density) { (EXPANDED_WIDTH + EDGE_GAP * 2).roundToPx() }
     val heightPx = with(density) { HUD_HEIGHT.toPx() }
     // Anchor on physical right beside hardware volume rockers and preserve LTR slide-off geometry.

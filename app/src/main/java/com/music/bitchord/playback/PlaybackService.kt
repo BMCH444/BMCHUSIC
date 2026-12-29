@@ -892,14 +892,6 @@ class PlaybackService : MediaLibraryService() {
      */
     private var lastRepeatMode = Player.REPEAT_MODE_OFF
 
-    /**
-     * Every song AutoPlay has offered or played this service instance, kept
-     * only so "don't repeat suggestions" has something to check against once
-     * a song scrolls out of the live queue or the queue itself is replaced.
-     * Never persisted — a fresh process means a fresh session.
-     */
-    private val sessionSongHistory = mutableListOf<Song>()
-
     private var serviceLyricsJob: Job? = null
     private var serviceLyrics: List<LyricLine>? = null
     private var lastPublishedSubtitle: String? = null
@@ -2301,7 +2293,7 @@ class PlaybackService : MediaLibraryService() {
         // fetched or measured — so it is used whether or not smart alignment
         // is on, and the measurement is skipped.
         val officialMap = YtMusicRepository.versionTimeMap(sourceSong.videoId, targetSong.videoId)
-        val measureAlignment = officialMap == null && AppSettings.smartVersionAlignment.value
+        val measureAlignment = officialMap == null
         // The bar's sheen still covers the whole swap — standby buffering and
         // the fade — for a mapped cut. Switching back to the version a switch
         // came from has no resolve in front of it, so without this the only
@@ -3176,7 +3168,7 @@ class PlaybackService : MediaLibraryService() {
         val insertion = QueueCoordinator.findUserQueueInsertionIndex(
             timeline = timeline,
             currentIndex = activePlayer.currentMediaItemIndex,
-            isNext = AppSettings.swipeToPlayNext.value,
+            isNext = false,
         )
         val target = if (from < insertion) insertion - 1 else insertion
         if (item.queueTier == QueueTier.USER_QUEUE && from == target) return false
@@ -3620,7 +3612,6 @@ class PlaybackService : MediaLibraryService() {
             return
         }
         val current = exoPlayer.currentMediaItem?.toSong() ?: return
-        if (AppSettings.dontRepeatSuggestions.value) sessionSongHistory += current
         val queuedAutoplay = (exoPlayer.currentMediaItemIndex + 1 until exoPlayer.mediaItemCount)
             .count { exoPlayer.getMediaItemAt(it).fromAutoplay }
         val needed = MAX_QUEUED_AUTOPLAY - queuedAutoplay
@@ -3644,18 +3635,13 @@ class PlaybackService : MediaLibraryService() {
                 }
                 val queueSongs = (0 until activePlayer.mediaItemCount)
                     .map { activePlayer.getMediaItemAt(it).toSong() }
-                val existing = if (AppSettings.dontRepeatSuggestions.value) {
-                    queueSongs + sessionSongHistory
-                } else {
-                    queueSongs
-                }
                 val seedSong = if (seedBack == 0) {
                     current
                 } else {
                     val at = activePlayer.currentMediaItemIndex - seedBack
                     if (at >= 0) activePlayer.getMediaItemAt(at).toSong() else current
                 }
-                val result = loadAutoplayTracks(existing, seedSong, remaining)
+                val result = loadAutoplayTracks(queueSongs, seedSong, remaining)
                 val resolved = result.getOrElse {
                     TrackLog.w(
                         "BitChord",
@@ -3685,7 +3671,6 @@ class PlaybackService : MediaLibraryService() {
                         .filterNot { song -> queuedNow.any { QueueBuilder.isSameRecording(it, song) } }
                         .take(room.coerceAtLeast(0))
                     if (fresh.isNotEmpty()) latestPlayer.addMediaItems(fresh.map { it.toMediaItem() })
-                    if (AppSettings.dontRepeatSuggestions.value) sessionSongHistory += resolved
                     return@launch
                 }
 
@@ -6517,7 +6502,6 @@ class PlaybackService : MediaLibraryService() {
         autoplaySeed = null
         repeatAllStash = emptyList()
         repeatAllStashSeed = null
-        sessionSongHistory.clear()
         persistedQueueStart = 0
         LastPlayed.clearImmediately()
     }
@@ -6796,9 +6780,6 @@ class PlaybackService : MediaLibraryService() {
         } else {
             emptyList()
         }
-        // So whatever read-ahead writes for these can be named in the Cached
-        // songs folder; its own requests carry nothing but an id.
-        AudioCache.noteSongs(upcomingSongs)
         val request = upcomingSongs.map { it.videoId }
         if (request == preferredPrefetchRequest) return
         preferredPrefetchRequest = request
@@ -7033,7 +7014,6 @@ class PlaybackService : MediaLibraryService() {
             about = next.mediaId,
         )
         val song = next.toSong()
-        AudioCache.noteSongs(listOf(song))
         AudioCache.prefetchDirect(AudioCache.Upcoming(song.videoId, TrackMatcher.targetOf(song)))
     }
 
@@ -7144,7 +7124,7 @@ class PlaybackService : MediaLibraryService() {
                 // cancelled or reset would cut into a fade it is running.
                 var faded: ExoPlayer? = null
                 try {
-                    val fadeDurationMs = if (AppSettings.sleepTimerFadeOut.value) SleepTimer.FADE_OUT_DURATION_MS else 0L
+                    val fadeDurationMs = SleepTimer.FADE_OUT_DURATION_MS
                     val totalRemaining = deadline - SystemClock.elapsedRealtime()
                     val waitBeforeFade = (totalRemaining - fadeDurationMs).coerceAtLeast(0L)
                     if (waitBeforeFade > 0) delay(waitBeforeFade)
@@ -7377,7 +7357,6 @@ class PlaybackService : MediaLibraryService() {
      * cannot be left on stale settings.
      */
     private fun applySettings(player: ExoPlayer) {
-        player.skipSilenceEnabled = AppSettings.skipSilence.value
         player.playbackParameters = PlaybackParameters(
             AppSettings.playbackSpeed.value,
             AppSettings.playbackPitch.value,
@@ -7741,9 +7720,6 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         scope.launch {
-            AppSettings.skipSilence.collect { on -> eachPlayer { it.skipSilenceEnabled = on } }
-        }
-        scope.launch {
             // The queue as it stands is re-judged at once, rather than at the
             // next track, and read-ahead may have been warming a video.
             AppSettings.preferMusicOnly.drop(1).collect {
@@ -8023,24 +7999,20 @@ class PlaybackService : MediaLibraryService() {
      * Called by Android when the user swipes this app's task away from the
      * recent apps screen.
      *
-     * When [AppSettings.stopOnTaskRemoved] is on we stop the player and let the
-     * service die naturally; otherwise we leave it running in the background so
-     * music continues past the swipe, which is the default Android behaviour for
-     * a foreground-service-backed media session.
+     * Swiping the app away is taken as being done with it, so the music stops
+     * and the service goes. Left alone, Android would keep it playing.
      */
     override fun onTaskRemoved(rootIntent: Intent?) {
         super.onTaskRemoved(rootIntent)
-        if (AppSettings.stopOnTaskRemoved.value) {
-            crossfade?.cancelAutoMixVisual()
-            // A receiver left playing with nothing on the phone to drive it
-            // would run out its few queued tracks and stop on its own anyway;
-            // better to say so now than leave the TV on a casting screen.
-            if (castPlayback.active) CastController.disconnect(resumeHere = false)
-            // Both, or a swipe-away mid-crossfade leaves the outgoing track
-            // playing on its own out of a service that is on its way out.
-            eachPlayer { it.stop() }
-            stopSelf()
-        }
+        crossfade?.cancelAutoMixVisual()
+        // A receiver left playing with nothing on the phone to drive it
+        // would run out its few queued tracks and stop on its own anyway;
+        // better to say so now than leave the TV on a casting screen.
+        if (castPlayback.active) CastController.disconnect(resumeHere = false)
+        // Both, or a swipe-away mid-crossfade leaves the outgoing track
+        // playing on its own out of a service that is on its way out.
+        eachPlayer { it.stop() }
+        stopSelf()
     }
 
 

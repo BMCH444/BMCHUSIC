@@ -3,15 +3,12 @@ package com.music.bitchord.ui.screens
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.R
 import com.music.bitchord.data.model.ShelfItem
-import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.download.SavedCollection
 
@@ -20,11 +17,10 @@ import com.music.bitchord.download.SavedCollection
 
 /**
  * The phone's folders, drawn as a list at the top of the page: Downloads and
- * Local Music, and the song cache when Settings has it shown.
+ * Local Music.
  */
 @Composable
 fun libraryLinks(): List<LibraryLink> {
-    val showCacheFolder by AppSettings.showCacheFolder.collectAsStateWithLifecycle()
     fun link(title: String, subtitle: String, browseId: String, icon: ImageVector = deviceFolderIcon(browseId) ?: Icons.Rounded.Folder) = LibraryLink(
         item = ShelfItem(
             title = title,
@@ -46,13 +42,6 @@ fun libraryLinks(): List<LibraryLink> {
             stringResource(R.string.audio_files_on_device),
             "local:all",
         ),
-        // Opt-in from Settings → Storage: what the song cache is holding from
-        // YouTube and JioSaavn. See [com.music.bitchord.playback.AudioCache.cachedSongs].
-        link(
-            stringResource(R.string.cached_songs),
-            stringResource(R.string.cached_songs_subtitle),
-            CACHE_FOLDER_BROWSE_ID,
-        ).takeIf { showCacheFolder },
     )
 }
 
@@ -90,10 +79,6 @@ fun libraryDeviceItems(downloadedReleases: List<SavedCollection>): List<ShelfIte
 fun deviceFolderIcon(browseId: String): ImageVector? = when (browseId) {
     "local:downloads" -> Icons.Rounded.Download
     "local:all" -> Icons.Rounded.Folder
-    CACHE_FOLDER_BROWSE_ID -> Icons.Rounded.Storage
     else -> null
 }
-
-/** The Cached songs folder's page id — one of the `local:` device folders. */
-const val CACHE_FOLDER_BROWSE_ID = "local:cache"
 

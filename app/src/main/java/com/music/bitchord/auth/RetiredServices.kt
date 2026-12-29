@@ -19,7 +19,14 @@ object RetiredServices {
     private const val KEY_VERSION = "retired_services_version"
 
     private val PREFIXES = listOf("discord_", "lastfm_", "listenbrainz_", "scrobble_", "spotify_", "signature_api_", "webdav_", "smb_")
-    private val PREF_FILES = listOf("bitchord_scrobble_outbox", "bitchord_drive_backup")
+    private val PREF_FILES = listOf(
+        "bitchord_scrobble_outbox",
+        "bitchord_drive_backup",
+        "bitchord_listen_together",
+        "bitchord_party_secret",
+        "bitchord_party_secret_plain",
+        "bitchord_party_queue_stash",
+    )
     private val CACHE_FOLDERS = listOf("canvas", "remote_art")
     private val DATA_FOLDERS = listOf("listening-peers", "listening-synced", "artist_facts.json")
     private val BACKGROUND_WORK = listOf("drive_sync", "drive_sync_catch_up")

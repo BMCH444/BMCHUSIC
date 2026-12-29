@@ -10,7 +10,6 @@
     <string name="automix_not_supported_video">Automix غير مدعوم في أغاني الفيديو</string>
     <string name="best_part">أفضل جزء</string>
     <string name="best_part_description">الانتقال إلى أفضل جزء</string>
-    <string name="automix_stopped_in_party">Automix: متوقف في الاستماع معًا</string>
     <string name="autoplay">التشغيل التلقائي</string>
     <string name="autoplay_empty_description">سيستمر تشغيل موسيقى مشابهة</string>
     <string name="autoplay_off">التشغيل التلقائي متوقف</string>
@@ -37,16 +36,6 @@
     <string name="increase_lyrics_offset">زيادة إزاحة كلمات الأغاني</string>
     <string name="instrumental">موسيقى فقط</string>
     <string name="like">إعجاب</string>
-    <string name="listen_together">الاستماع معًا</string>
-    <string name="listen_together_away">غائب — مكانه محفوظ</string>
-    <string name="listen_together_host">المضيف</string>
-    <string name="listen_together_in_party">في جلسة استماع · %1$s</string>
-    <string name="listen_together_jam">جلسة %1$s</string>
-    <string name="listen_together_jam_unnamed">الاستماع معًا</string>
-    <string name="listen_together_manage">إدارة</string>
-    <string name="listen_together_open">الاستماع معًا</string>
-    <string name="listen_together_open_count">الاستماع معًا · %1$d</string>
-    <string name="listen_together_you">أنت</string>
     <string name="mixing">جارٍ المزج</string>
     <string name="lossless">بدون فقدان</string>
     <string name="lyrics_already_in_language">هذه الكلمات مكتوبة بـ %1$s بالفعل</string>
@@ -110,7 +99,6 @@
     <string name="open_lyrics">كلمات الأغنية</string>
     <string name="pause">إيقاف مؤقت</string>
     <string name="play">تشغيل</string>
-    <string name="played_by">تم التشغيل بواسطة %1$s</string>
     <string name="playing_from">قيد التشغيل من %1$s</string>
     <string name="playing_radio">قيد تشغيل راديو %1$s</string>
     <string name="queue">قائمة الانتظار</string>

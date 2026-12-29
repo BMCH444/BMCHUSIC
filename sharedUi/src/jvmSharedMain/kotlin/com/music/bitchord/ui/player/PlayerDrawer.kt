@@ -53,7 +53,6 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.ui.utils.containSheetGestures
 import dev.chrisbanes.haze.HazeState
 import kotlin.math.roundToInt
@@ -85,7 +84,7 @@ private const val DISMISS_DRAG_FRACTION = 0.25f
 
 /**
  * The bottom-edge drawer shell every player sheet in this package puts up —
- * [AudioOutputSheet] and [ListenTogetherMembersSheet] alike: dark over a
+ * [AudioOutputSheet]: dark over a
  * scrim, a grab handle, a title, drag down to put it away. Pulled out because
  * the drag gesture, the scrim fade tied to it, and the haze background are
  * identical between the two and worth keeping in exactly one place.

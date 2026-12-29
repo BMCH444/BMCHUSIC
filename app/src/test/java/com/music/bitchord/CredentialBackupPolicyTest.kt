@@ -9,15 +9,12 @@ class CredentialBackupPolicyTest {
 
     private fun rules(path: String): String = File("src/main/res/xml/$path").readText()
 
-    /** Every credential or Keystore-bound store, and the party identity. */
+    /** Every credential or Keystore-bound store. */
     private val excluded = listOf(
         "bitchord_tester.xml",
         "bitchord_tester_secure.xml",
         "bitchord_addon_auth.xml",
         "bitchord_addon_auth_secure.xml",
-        "bitchord_listen_together.xml",
-        "bitchord_party_secret.xml",
-        "bitchord_party_secret_plain.xml",
     )
 
     @Test

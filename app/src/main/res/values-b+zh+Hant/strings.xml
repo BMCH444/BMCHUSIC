@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">正在播放</string>
     <string name="download_notification_title">正在下載</string>
     <string name="cancel">取消</string>
-    <string name="close">關閉</string>
-    <string name="back">返回</string>
     <string name="settings">設定</string>
     <string name="search">搜尋</string>
-    <string name="clear_search">清除搜尋</string>
     <string name="library">資料庫</string>
     <string name="home">首頁</string>
     <string name="play">播放</string>
-    <string name="explore">探索</string>
     <string name="listen_now">立即收聽</string>
     <string name="downloads">下載內容</string>
     <string name="downloaded_songs">已下載的歌曲</string>
     <string name="local_music">本地音樂</string>
     <string name="audio_files_on_device">裝置上的音訊檔案</string>
-    <string name="on_device">裝置內</string>
     <string name="playlists">播放列表</string>
     <string name="new_playlist">新建播放列表</string>
-    <string name="sign_in">登入</string>
     <string name="sign_out">退出登入</string>
     <string name="signed_in">已登入</string>
     <string name="not_signed_in">未登入</string>
@@ -39,11 +33,7 @@
     <string name="songs">歌曲</string>
     <string name="artists">藝人</string>
     <string name="albums">專輯</string>
-    <string name="recent_searches">最近搜尋</string>
     <string name="clear">清除</string>
-    <string name="search_hint">藝人、歌曲、歌詞等</string>
-    <string name="recent_search_edit">編輯“%1$s”</string>
-    <string name="recent_search_remove">從最近搜尋中移除“%1$s”</string>
     <string name="storage_required_read">需要儲存許可權才能讀取本地音訊檔案</string>
     <string name="already_downloaded">已下載</string>
     <plurals name="downloading_song_count">
@@ -51,14 +41,13 @@
     </plurals>
     <string name="youtube_premium_audio">YouTube Premium 音訊</string>
     <string name="youtube_premium_audio_subtitle">我有 Premium：串流更高音質的約 256 kbps Opus，而非標準的 160 kbps</string>
-    <string name="now_playing">正在播放</string>
     <string name="selected">已選擇</string>
     <string name="song_cache_cleared">歌曲快取已清除</string>
     <string name="software_update">軟體更新</string>
-    <string name="update_available_body">BMCHUSIC %1$s 現已可供下載。</string>
-    <string name="update_downloading_body">正在下載 BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s 已準備好安裝。</string>
-    <string name="update_failed_body">無法下載 BMCHUSIC %1$s。</string>
+    <string name="update_available_body">Rivo %1$s 現已可供下載。</string>
+    <string name="update_downloading_body">正在下載 Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s 已準備好安裝。</string>
+    <string name="update_failed_body">無法下載 Rivo %1$s。</string>
     <string name="download_now">立即下載</string>
     <string name="install_now">立即安裝</string>
     <string name="later">以後再說</string>
@@ -111,7 +100,6 @@
     <string name="italian">義大利語</string>
     <string name="turkish">土耳其語</string>
     <string name="thai">泰語</string>
-    <string name="show_all">檢視全部</string>
     <string name="audio_quality">音訊質量</string>
     <string name="appearance">外觀</string>
     <string name="storage">儲存空間</string>
@@ -137,7 +125,6 @@
     <string name="download">下載</string>
     <string name="downloaded">已下載</string>
     <string name="drag_to_reorder">拖動以重新排序</string>
-    <string name="pause">暫停</string>
     <string name="shuffle_on">隨機播放已開啟</string>
     <string name="shuffle_off">隨機播放已關閉</string>
     <string name="history">歷史記錄</string>
@@ -267,11 +254,8 @@
 
     <string name="brand_account">品牌賬號</string>
 
-    <string name="card_plays_format">%1$s 次播放</string>
 
-    <string name="card_songs_format">%1$s 首歌曲</string>
 
-    <string name="card_views_format">%1$s 次觀看</string>
 
 
 
@@ -302,66 +286,41 @@
     <string name="selected_account">已選賬號</string>
 
 
-    <string name="shelf_artists_on_the_rise">新星藝人</string>
-
-    <string name="shelf_chart">排行榜</string>
-
-    <string name="shelf_charts">排行榜</string>
-
-
-    <string name="shelf_concerts">演唱會</string>
-
-
-    <string name="shelf_featured_playlists_for_you">為你推薦的播放列表</string>
-
-
-
-    <string name="shelf_for_you">為你推薦</string>
-
-    <string name="shelf_forgotten_favorites">被遺忘的最愛</string>
-
-    <string name="shelf_from_the_community">來自社群</string>
-
-    <string name="shelf_from_your_library">來自你的媒體庫</string>
-
-    <string name="shelf_hits_today">今日熱門</string>
-
-    <string name="shelf_listen_again">再次收聽</string>
-
-    <string name="shelf_mixed_for_you">為你精選</string>
-
-
-    <string name="shelf_new_releases">最新發行</string>
-
-
-    <string name="shelf_quick_picks">快速選擇</string>
-
-    <string name="shelf_recents">最近播放</string>
-
-    <string name="shelf_recommended_music_videos">推薦音樂影片</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts 精彩短影片</string>
-
-    <string name="shelf_similar_to">與 %1$s 類似</string>
-
-    <string name="shelf_single">單曲</string>
 
 
-    <string name="shelf_song_item">歌曲</string>
-
-    <string name="shelf_top_music_videos">熱門音樂影片</string>
-
-    <string name="shelf_top_tunes_right_now">當前熱門金曲</string>
-
-    <string name="shelf_trending">熱門趨勢</string>
-
-    <string name="shelf_trending_community_playlists">熱門社群播放列表</string>
 
 
-    <string name="shelf_youtube_charts">YouTube 排行榜</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="sort_date_added_oldest">新增日期（最舊優先）</string>
 
@@ -377,7 +336,6 @@
 
     <string name="subscribe">訂閱</string>
 
-    <string name="subscriptions">訂閱</string>
 
     <string name="switch_account">切換賬號</string>
 
@@ -388,7 +346,6 @@
 
     <string name="use_this_profile">使用此資料</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -398,7 +355,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -461,7 +418,6 @@
     <string name="offline_liked_empty">你在這部裝置上喜歡的歌曲會顯示在這裡</string>
     <string name="saved_on_this_device">已儲存在這部裝置上</string>
     <string name="korean">韓語</string>
-    <string name="app_icon_default">預設</string>
     <string name="remove_from_history">從歷史記錄中移除</string>
     <string name="remove_from_history_failed">無法從歷史記錄中移除</string>
     <string name="onboarding_connect_title">連結你的 YouTube 帳號</string>
@@ -489,7 +445,7 @@
     <string name="lyrics_video_arabic_translation">包含阿拉伯語翻譯</string>
     <string name="lyrics_video_translating">正在將歌詞翻譯為阿拉伯語…</string>
     <string name="lyrics_video_translation_unavailable">目前無法使用阿拉伯語翻譯</string>
-    <string name="lyrics_video_watermark">BMCHUSIC 浮水印</string>
+    <string name="lyrics_video_watermark">Rivo 浮水印</string>
     <string name="lyrics_video_rendering">正在算繪歌詞影片…</string>
     <string name="lyrics_video_insufficient_storage">可用儲存空間不足（需要 %1$d MB，僅餘 %2$d MB）</string>
     <string name="lyrics_video_audio_unavailable">離線無法使用或無法存取歌曲音訊</string>
@@ -497,7 +453,7 @@
     <string name="save_to_device">儲存至裝置</string>
     <string name="crash_reports">當機報告</string>
     <string name="crash_reports_empty">沒有已儲存的當機報告</string>
-    <string name="crash_reports_empty_subtitle">如果 BMCHUSIC 意外關閉，完整的技術報告將會顯示在這裡。</string>
+    <string name="crash_reports_empty_subtitle">如果 Rivo 意外關閉，完整的技術報告將會顯示在這裡。</string>
     <string name="crash_reports_clear">全部清除</string>
     <string name="crash_reports_copy">複製報告</string>
     <string name="crash_reports_copied">已複製當機報告</string>

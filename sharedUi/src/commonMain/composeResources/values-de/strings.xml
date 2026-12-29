@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">Ähnliche Musik spielt danach automatisch weiter</string>
-    <string name="cancel">Abbrechen</string>
     <string name="choose_lyrics_provider">Songtext-Anbieter wählen</string>
     <string name="clear">Löschen</string>
     <string name="close_lyrics">Songtexte schließen</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Ziehen, um die Reihenfolge zu ändern</string>
-    <string name="failed">Fehlgeschlagen</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Gefällt mir</string>
     <string name="lyrics_already_in_language">Dieser Songtext ist bereits auf %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Wiederholung aus</string>
     <string name="repeat_one">Einzeltitel wiederholen</string>
     <string name="romanize_lyrics">Songtext romanisieren</string>
-    <string name="shuffle_off">Zufallswiedergabe aus</string>
-    <string name="shuffle_on">Zufallswiedergabe an</string>
     <string name="up_next">Als Nächstes</string>
     <string name="widget_next">Weiter</string>
     <string name="widget_previous">Zurück</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Melde dich mit deinem Google-Konto an, um deine gelikten Songs, Playlists und den YouTube-Music-Verlauf zu sehen.</string>
     <string name="new_playlist">Neue Playlist</string>
     <string name="on_device">Auf dem Gerät</string>
-    <string name="play_next">Als Nächstes wiedergeben</string>
     <string name="playlist">Playlist</string>
     <string name="playlists">Playlists</string>
     <string name="recent_search_edit">„%1$s“ bearbeiten</string>
     <string name="recent_search_remove">„%1$s“ aus letzten Suchanfragen entfernen</string>
     <string name="recent_searches">Letzte Suchanfragen</string>
     <string name="retry">Erneut versuchen</string>
-    <string name="search">Suchen</string>
     <string name="search_hint">Künstler, Songs, Songtexte und mehr</string>
-    <string name="selected">Ausgewählt</string>
-    <string name="share">Teilen</string>
     <string name="shelf_artists_on_the_rise">Aufstrebende Künstler</string>
     <string name="shelf_chart">Charts</string>
     <string name="shelf_charts">Charts</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Durchsuche die Songs in deinem Ordner für lokale Musik.</string>
     <string name="search_library_hint">Songs, Künstler und Alben</string>
     <string name="search_library_no_results">Nichts in der lokalen Musik passt zu „%1$s“.</string>
-    <string name="add_to_queue">Zur Warteschlange hinzufügen</string>
     <string name="back">Zurück</string>
     <string name="close">Schließen</string>
     <string name="shuffle">Zufallswiedergabe</string>

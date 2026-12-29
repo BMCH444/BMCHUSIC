@@ -140,10 +140,10 @@ fun rivoFontFamily(): FontFamily = FontFamily(
 /**
  * Line heights are stated for every size, and kept on the first and last lines
  * too: Arabic marks and dots reach past the room a Latin face leaves, and are
- * cut off without it.
+ * cut off without it. The extra all goes below, where the dots of a ي hang.
  */
 private fun typography(family: FontFamily): Typography {
-    val roomy = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
+    val roomy = LineHeightStyle(LineHeightStyle.Alignment.Top, LineHeightStyle.Trim.None)
     fun style(size: TextUnit, line: TextUnit, weight: FontWeight) =
         TextStyle(fontFamily = family, fontSize = size, lineHeight = line, fontWeight = weight, lineHeightStyle = roomy)
     return Typography(

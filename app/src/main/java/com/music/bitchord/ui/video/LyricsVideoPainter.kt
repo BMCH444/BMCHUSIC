@@ -35,6 +35,7 @@ import com.music.bitchord.R
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.ui.player.LyricsVideoExportRequest
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -101,49 +102,64 @@ class LyricsVideoPainter private constructor(
         val height = words.height + (meaning?.let { it.height + gap } ?: 0f)
         val middle = top + height / 2f
 
+        /** Keeps what is already drawn under it, as bright as its shader says. */
+        private val light = Paint().apply { xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN) }
+
         fun draw(canvas: Canvas, alpha: Float, positionMs: Long) {
             if (line.isWordSynced && alpha > RESTING) {
                 drawSung(canvas, alpha, line.revealedChars(positionMs))
             } else {
-                words.paint.alpha = (alpha * 255).toInt()
-                words.draw(canvas)
+                drawFaded(canvas, words, alpha)
             }
             if (meaning != null) {
-                meaning.paint.alpha = (alpha * 0.85f * 255).toInt()
-                canvas.withTranslation(0f, words.height + gap) { meaning.draw(this) }
+                canvas.withTranslation(0f, words.height + gap) { drawFaded(this, meaning, alpha * 0.85f) }
             }
+        }
+
+        /**
+         * Draws [text] solid and fades it as a whole. Joined Arabic letters overlap,
+         * and see-through ones would show a brighter spot at every join.
+         */
+        private fun drawFaded(canvas: Canvas, text: StaticLayout, alpha: Float) {
+            val layer = canvas.saveLayerAlpha(
+                -SPILL, -SPILL, text.width + SPILL, text.height + SPILL, (alpha * 255).toInt(),
+            )
+            text.draw(canvas)
+            canvas.restoreToCount(layer)
         }
 
         /** The words with [sung] of their letters lit, and the edge between lit and not softened. */
         private fun drawSung(canvas: Canvas, alpha: Float, sung: Float) {
-            val paint = words.paint
-            paint.alpha = 255
+            val layer = canvas.saveLayer(-SPILL, -SPILL, words.width + SPILL, words.height + SPILL, null)
+            words.draw(canvas)
             for (row in 0 until words.lineCount) {
                 val rtl = words.getParagraphDirection(row) == Layout.DIR_RIGHT_TO_LEFT
                 val from = words.getLineStart(row)
                 val to = words.getLineVisibleEnd(row)
                 val end = if (rtl) words.getLineLeft(row) else words.getLineRight(row)
                 fun edgeAt(char: Int) = if (char >= to) end else words.getPrimaryHorizontal(char)
-                val soft = paint.textSize * 0.4f * if (rtl) -1 else 1
+                val soft = words.paint.textSize * 0.4f * if (rtl) -1 else 1
                 val edge = when {
                     sung <= from -> edgeAt(from) - soft
                     sung >= to -> end + soft
                     else -> edgeAt(sung.toInt()).let { it + (edgeAt(sung.toInt() + 1) - it) * (sung - sung.toInt()) }
                 }
-                paint.shader = LinearGradient(
+                light.shader = LinearGradient(
                     edge - soft, 0f, edge + soft, 0f,
                     white(alpha), white(RESTING), Shader.TileMode.CLAMP,
                 )
-                val top = words.getLineTop(row).toFloat()
-                canvas.withClip(-words.width.toFloat(), top, words.width * 2f, words.getLineBottom(row).toFloat()) {
-                    words.draw(this)
-                }
+                val top = if (row == 0) -SPILL else words.getLineTop(row).toFloat()
+                val bottom = if (row == words.lineCount - 1) words.height + SPILL else words.getLineBottom(row).toFloat()
+                canvas.drawRect(-SPILL, top, words.width + SPILL, bottom, light)
             }
-            paint.shader = null
+            canvas.restoreToCount(layer)
         }
     }
 
     companion object {
+        /** Room around a line for its shadow and for letters that reach out of it. */
+        private const val SPILL = 24f
+
         /** How bright a line is while it waits its turn. */
         private const val RESTING = 0.45f
 
@@ -249,11 +265,9 @@ class LyricsVideoPainter private constructor(
             val left = (width - side - gap - paint.measureText(name)) / 2f
             val middle = height - 54f * unit
             paint.alpha = 170
-            ResourcesCompat.getDrawable(context.resources, R.drawable.bmchusic_logo, null)?.let { mark ->
-                val cell = RectF(left, middle - side / 2f, left + side, middle + side / 2f)
-                withClip(Path().apply { addRoundRect(cell, side * 0.24f, side * 0.24f, Path.Direction.CW) }) {
-                    drawBitmap(mark.toBitmap(), null, cell, Paint(Paint.FILTER_BITMAP_FLAG).apply { alpha = 215 })
-                }
+            ResourcesCompat.getDrawable(context.resources, R.drawable.rivo_logo, null)?.let { mark ->
+                val pixels = side.roundToInt()
+                drawBitmap(mark.toBitmap(pixels, pixels), left, middle - side / 2f, Paint().apply { alpha = 215 })
             }
             drawText(name, left + side + gap, middle - (paint.ascent() + paint.descent()) / 2f, paint)
         }

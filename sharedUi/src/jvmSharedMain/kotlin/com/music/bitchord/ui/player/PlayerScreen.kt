@@ -81,6 +81,7 @@ import com.music.bitchord.sharedui.resources.widget_previous
 import com.music.bitchord.ui.LyricsProviderState
 import com.music.bitchord.ui.components.Cover
 import com.music.bitchord.ui.components.WaveSeekBar
+import com.music.bitchord.ui.components.faded
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
@@ -340,9 +341,9 @@ private fun ArtistNames(song: Song, onOpen: (String?, String) -> Unit) {
             Text(
                 credit.name + if (index < credits.lastIndex) "، ".takeIf { isRtl(credit.name) } ?: ", " else "",
                 style = MaterialTheme.typography.bodyLarge,
-                color = playerInk().copy(alpha = 0.75f),
+                color = playerInk(),
                 maxLines = 1,
-                modifier = Modifier.clickable { onOpen(credit.browseId, credit.name) },
+                modifier = Modifier.faded(0.75f).clickable { onOpen(credit.browseId, credit.name) },
             )
         }
     }

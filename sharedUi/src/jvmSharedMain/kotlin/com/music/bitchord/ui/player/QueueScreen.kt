@@ -74,6 +74,7 @@ import com.music.bitchord.sharedui.resources.repeat_off
 import com.music.bitchord.sharedui.resources.repeat_one
 import com.music.bitchord.sharedui.resources.shuffle
 import com.music.bitchord.ui.components.Cover
+import com.music.bitchord.ui.components.faded
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
@@ -124,8 +125,8 @@ internal fun QueuePage(state: NowPlaying, actions: PlayerActions, onBack: () -> 
                                 Text(
                                     stringResource(Res.string.autoplay_empty_description),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    color = playerInk().copy(alpha = 0.7f),
-                                    modifier = Modifier.padding(horizontal = GUTTER, vertical = 20.dp),
+                                    color = playerInk(),
+                                    modifier = Modifier.padding(horizontal = GUTTER, vertical = 20.dp).faded(0.7f),
                                 )
                             }
                         }
@@ -211,10 +212,10 @@ private fun SectionHeading(title: String, trailing: @Composable () -> Unit = {})
         Text(
             title,
             style = MaterialTheme.typography.titleSmall,
-            color = playerInk().copy(alpha = 0.7f),
+            color = playerInk(),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f),
+            modifier = Modifier.weight(1f).faded(0.7f),
         )
         trailing()
     }
@@ -328,9 +329,10 @@ private fun QueueRow(
             Text(
                 song.artist,
                 style = MaterialTheme.typography.bodySmall,
-                color = playerInk().copy(alpha = 0.7f),
+                color = playerInk(),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.faded(0.7f),
             )
         }
         trailing()

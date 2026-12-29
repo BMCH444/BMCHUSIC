@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">似た曲が引き続き再生されます</string>
-    <string name="cancel">キャンセル</string>
     <string name="choose_lyrics_provider">歌詞の提供元を選択</string>
     <string name="clear">消去</string>
     <string name="close_lyrics">歌詞を閉じる</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">ドラッグして並べ替え</string>
-    <string name="failed">失敗しました</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">高評価</string>
     <string name="lyrics_already_in_language">この歌詞はすでに%1$sです</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">リピート: オフ</string>
     <string name="repeat_one">1曲をリピート</string>
     <string name="romanize_lyrics">歌詞をローマ字化</string>
-    <string name="shuffle_off">シャッフル: オフ</string>
-    <string name="shuffle_on">シャッフル: オン</string>
     <string name="up_next">次の曲</string>
     <string name="widget_next">次へ</string>
     <string name="widget_previous">前へ</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Googleアカウントにログインすると、高評価した曲、プレイリスト、YouTube Musicの履歴が表示されます。</string>
     <string name="new_playlist">新しいプレイリスト</string>
     <string name="on_device">デバイス内</string>
-    <string name="play_next">次に再生</string>
     <string name="playlist">プレイリスト</string>
     <string name="playlists">プレイリスト</string>
     <string name="recent_search_edit">「%1$s」を編集</string>
     <string name="recent_search_remove">最近の検索から「%1$s」を削除</string>
     <string name="recent_searches">最近の検索</string>
     <string name="retry">再試行</string>
-    <string name="search">検索</string>
     <string name="search_hint">アーティスト、曲、歌詞など</string>
-    <string name="selected">選択済み</string>
-    <string name="share">共有</string>
     <string name="shelf_artists_on_the_rise">注目のアーティスト</string>
     <string name="shelf_chart">チャート</string>
     <string name="shelf_charts">チャート</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">ローカル音楽フォルダ内の曲を検索します。</string>
     <string name="search_library_hint">曲・アーティスト・アルバム</string>
     <string name="search_library_no_results">ローカル音楽に「%1$s」に一致するものはありません。</string>
-    <string name="add_to_queue">再生キューに追加</string>
     <string name="back">戻る</string>
     <string name="close">閉じる</string>
     <string name="shuffle">シャッフル</string>

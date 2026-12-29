@@ -233,7 +233,7 @@
         </activity>
 
         <!--
-          Primary launcher entry for BMCHUSIC.
+          Primary launcher entry for Rivo.
         -->
         <activity-alias
             android:name=".LauncherDefault"

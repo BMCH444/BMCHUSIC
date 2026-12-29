@@ -22,11 +22,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.R
 import com.music.bitchord.sharedui.resources.Res
-import com.music.bitchord.sharedui.resources.bmchusic_logo
 import com.music.bitchord.sharedui.resources.ic_google_g
 import org.jetbrains.compose.resources.painterResource
 
@@ -41,9 +41,9 @@ fun OnboardingScreen(signedIn: Boolean, onSignIn: () -> Unit, onFinish: () -> Un
         Column(Modifier.fillMaxSize().widthIn(max = 480.dp).padding(horizontal = 28.dp)) {
             Spacer(Modifier.weight(1f))
             Image(
-                painterResource(Res.drawable.bmchusic_logo),
+                painterResource(R.drawable.rivo_logo),
                 contentDescription = null,
-                modifier = Modifier.size(84.dp).clip(MaterialTheme.shapes.extraLarge),
+                modifier = Modifier.size(84.dp),
             )
             Text(
                 stringResource(R.string.onboarding_connect_title),

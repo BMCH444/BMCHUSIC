@@ -20,9 +20,9 @@ class QaRegressionTest {
     }
 
     @Test
-    fun `backup suggested filename uses BMCHUSIC prefix`() {
+    fun `backup suggested filename uses Rivo prefix`() {
         val name = Backup.suggestedName()
-        assertTrue("Expected bmchusic-backup- prefix, got $name", name.startsWith("bmchusic-backup-"))
+        assertTrue("Expected rivo-backup- prefix, got $name", name.startsWith("rivo-backup-"))
         assertTrue("Expected .json extension, got $name", name.endsWith(".json"))
     }
 

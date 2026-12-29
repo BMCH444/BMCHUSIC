@@ -165,7 +165,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
             }
         }
         recordInit.join()
-        // Live presence telemetry to upstream BitChord server stays disabled in BMCHUSIC.
+        // Live presence telemetry to upstream BitChord server stays disabled in Rivo.
         backgroundInit.join()
         // Offline packages no record points at are reclaimed away from the
         // startup path: a save interrupted by process death, or a re-download
@@ -221,7 +221,7 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
                     chain.request().newBuilder()
                         .header(
                             "User-Agent",
-                            "BMCHUSIC/${BuildConfig.VERSION_NAME} (Android; +https://github.com/BMCH444/BMCHUSIC)",
+                            "Rivo/${BuildConfig.VERSION_NAME} (Android; +https://github.com/BMCH444/BMCHUSIC)",
                         )
                         .build(),
                 )

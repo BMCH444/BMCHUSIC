@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">Reproduciendo</string>
     <string name="download_notification_title">Descargando</string>
     <string name="cancel">Cancelar</string>
-    <string name="close">Cerrar</string>
-    <string name="back">Volver</string>
     <string name="settings">Ajustes</string>
     <string name="search">Buscar</string>
-    <string name="clear_search">Borrar búsqueda</string>
     <string name="library">Biblioteca</string>
     <string name="home">Inicio</string>
     <string name="play">Reproducir</string>
-    <string name="explore">Explorar</string>
     <string name="listen_now">Escuchar ahora</string>
     <string name="downloads">Descargas</string>
     <string name="downloaded_songs">Canciones descargadas</string>
     <string name="local_music">Música local</string>
     <string name="audio_files_on_device">Archivos de audio del dispositivo</string>
-    <string name="on_device">En el dispositivo</string>
     <string name="playlists">Listas de reproducción</string>
     <string name="new_playlist">Nueva lista</string>
-    <string name="sign_in">Iniciar sesión</string>
     <string name="sign_out">Cerrar sesión</string>
     <string name="signed_in">Sesión iniciada</string>
     <string name="not_signed_in">Sesión no iniciada</string>
@@ -40,11 +34,7 @@
     <string name="songs">Canciones</string>
     <string name="artists">Artistas</string>
     <string name="albums">Álbumes</string>
-    <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear">Borrar</string>
-    <string name="search_hint">Artistas, canciones, letras y más</string>
-    <string name="recent_search_edit">Editar “%1$s”</string>
-    <string name="recent_search_remove">Quitar “%1$s” de las búsquedas recientes</string>
     <string name="storage_required_read">Se necesita permiso de almacenamiento para leer archivos de audio locales</string>
     <string name="already_downloaded">Ya se descargó</string>
     <plurals name="downloading_song_count">
@@ -53,14 +43,13 @@
     </plurals>
     <string name="youtube_premium_audio">Audio de YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tengo Premium: reproducir el Opus de mayor calidad a ~256 kbps en lugar de los 160 kbps habituales</string>
-    <string name="now_playing">Reproduciendo</string>
     <string name="selected">Seleccionado</string>
     <string name="song_cache_cleared">Caché de canciones borrada</string>
     <string name="software_update">Actualización de software</string>
-    <string name="update_available_body">BMCHUSIC %1$s está disponible para descargar.</string>
-    <string name="update_downloading_body">Descargando BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s está listo para instalar.</string>
-    <string name="update_failed_body">No se pudo descargar BMCHUSIC %1$s.</string>
+    <string name="update_available_body">Rivo %1$s está disponible para descargar.</string>
+    <string name="update_downloading_body">Descargando Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s está listo para instalar.</string>
+    <string name="update_failed_body">No se pudo descargar Rivo %1$s.</string>
     <string name="download_now">Descargar ahora</string>
     <string name="install_now">Instalar ahora</string>
     <string name="later">Más tarde</string>
@@ -114,7 +103,6 @@
     <string name="turkish">Turco</string>
     <string name="thai">Tailandés</string>
     <string name="korean">Coreano</string>
-    <string name="show_all">Ver todo</string>
     <string name="audio_quality">Calidad de audio</string>
     <string name="appearance">Apariencia</string>
     <string name="storage">Almacenamiento</string>
@@ -140,7 +128,6 @@
     <string name="download">Descargar</string>
     <string name="downloaded">Descargada</string>
     <string name="drag_to_reorder">Arrastrar para reordenar</string>
-    <string name="pause">Pausar</string>
     <string name="shuffle_on">Orden aleatorio activado</string>
     <string name="shuffle_off">Orden aleatorio desactivado</string>
     <string name="history">Historial</string>
@@ -285,11 +272,8 @@
         <item quantity="other">%1$d pistas</item>
     </plurals>
 
-    <string name="card_plays_format">%1$s reproducciones</string>
 
-    <string name="card_songs_format">%1$s canciones</string>
 
-    <string name="card_views_format">%1$s vistas</string>
 
 
 
@@ -297,68 +281,42 @@
     <string name="loudness_normalization_subtitle">Iguala la sonoridad de todas las pistas</string>
 
 
-    <string name="shelf_artists_on_the_rise">Artistas en ascenso</string>
-
-    <string name="shelf_chart">Lista de éxitos</string>
-
-    <string name="shelf_charts">Listas de éxitos</string>
-
-
-    <string name="shelf_concerts">Conciertos</string>
-
-
-    <string name="shelf_featured_playlists_for_you">Listas destacadas para ti</string>
-
-
-
-    <string name="shelf_for_you">Para ti</string>
-
-    <string name="shelf_forgotten_favorites">Favoritos olvidados</string>
-
-    <string name="shelf_from_the_community">De la comunidad</string>
-
-    <string name="shelf_from_your_library">De tu biblioteca</string>
-
-    <string name="shelf_hits_today">Éxitos de hoy</string>
-
-    <string name="shelf_listen_again">Escuchar de nuevo</string>
-
-    <string name="shelf_mixed_for_you">Mixes para ti</string>
-
-
-    <string name="shelf_new_releases">Novedades</string>
-
-
-    <string name="shelf_quick_picks">Selección rápida</string>
-
-    <string name="shelf_recents">Recientes</string>
-
-    <string name="shelf_recommended_music_videos">Vídeos musicales recomendados</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">Similar a %1$s</string>
-
-    <string name="shelf_single">Sencillo</string>
 
 
-    <string name="shelf_song_item">Canción</string>
-
-    <string name="shelf_top_music_videos">Vídeos musicales principales</string>
-
-    <string name="shelf_top_tunes_right_now">Temas del momento</string>
-
-    <string name="shelf_trending">Tendencias</string>
-
-    <string name="shelf_trending_community_playlists">Listas populares de la comunidad</string>
 
 
-    <string name="shelf_youtube_charts">Listas de YouTube</string>
 
-    <string name="subscriptions">Suscripciones</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -387,7 +345,6 @@
     <string name="unsubscribe">Cancelar suscripción</string>
 
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -397,7 +354,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -454,7 +411,6 @@
     <string name="clear_song_cache_title">¿Borrar caché de canciones?</string>
     <string name="clear_song_cache_warning">Se eliminarán todas las canciones en caché y la carpeta de canciones en caché quedará vacía. Se volverán a transmitir la próxima vez que las reproduzcas.</string>
     <string name="local_playlist_subtitle">%1$d canciones · En este dispositivo</string>
-    <string name="app_icon_default">Predeterminado</string>
     <string name="onboarding_connect_title">Conecta tu cuenta de YouTube</string>
     <string name="onboarding_connect_body">Trae contigo tu biblioteca, listas y mixes.</string>
     <string name="onboarding_sign_in_google">Iniciar sesión con Google</string>
@@ -489,7 +445,7 @@
     <string name="lyrics_video_arabic_translation">Incluir traducción al árabe</string>
     <string name="lyrics_video_translating">Traduciendo letra al árabe…</string>
     <string name="lyrics_video_translation_unavailable">Traducción al árabe no disponible ahora</string>
-    <string name="lyrics_video_watermark">Marca de agua BMCHUSIC</string>
+    <string name="lyrics_video_watermark">Marca de agua Rivo</string>
     <string name="lyrics_video_rendering">Renderizando vídeo con letra…</string>
     <string name="lyrics_video_insufficient_storage">Sin espacio suficiente (necesita %1$d MB, solo %2$d MB libres)</string>
     <string name="lyrics_video_audio_unavailable">Audio no disponible sin conexión o bloqueado</string>
@@ -497,7 +453,7 @@
     <string name="save_to_device">Guardar en el dispositivo</string>
     <string name="crash_reports">Informes de fallos</string>
     <string name="crash_reports_empty">No hay informes guardados</string>
-    <string name="crash_reports_empty_subtitle">Si BMCHUSIC se cierra inesperadamente, aquí aparecerá el informe técnico completo.</string>
+    <string name="crash_reports_empty_subtitle">Si Rivo se cierra inesperadamente, aquí aparecerá el informe técnico completo.</string>
     <string name="crash_reports_clear">Borrar todo</string>
     <string name="crash_reports_copy">Copiar informe</string>
     <string name="crash_reports_copied">Informe de fallo copiado</string>

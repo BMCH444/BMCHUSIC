@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">הפעלה אוטומטית</string>
     <string name="autoplay_empty_description">מוזיקה דומה תמשיך להתנגן</string>
-    <string name="cancel">ביטול</string>
     <string name="choose_lyrics_provider">בחירת ספק מילים</string>
     <string name="clear">ניקוי</string>
     <string name="close_lyrics">סגור מילים</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
-    <string name="failed">נכשל</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">לייק</string>
     <string name="lyrics_already_in_language">המילים כבר ב%1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">חזרה כבויה</string>
     <string name="repeat_one">חזור על אחד</string>
     <string name="romanize_lyrics">תעתיק לטיני למילים</string>
-    <string name="shuffle_off">ערבוב כבוי</string>
-    <string name="shuffle_on">ערבוב מופעל</string>
     <string name="up_next">הבא בתור</string>
     <string name="widget_next">הבא</string>
     <string name="widget_previous">הקודם</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">היכנס לחשבון הגוגל שלך כדי לראות את השירים שאהבת, רשימות ההשמעה והיסטוריית ה-YouTube Music.</string>
     <string name="new_playlist">פלייליסט חדש</string>
     <string name="on_device">במכשיר</string>
-    <string name="play_next">נגן הבא</string>
     <string name="playlist">רשימת השמעה</string>
     <string name="playlists">פלייליסטים</string>
     <string name="recent_search_edit">עריכת “%1$s”</string>
     <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
     <string name="recent_searches">חיפושים אחרונים</string>
     <string name="retry">ניסיון חוזר</string>
-    <string name="search">חיפוש</string>
     <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
-    <string name="selected">נבחר</string>
-    <string name="share">שתף</string>
     <string name="shelf_artists_on_the_rise">אמנים בצמיחה</string>
     <string name="shelf_chart">מצעד</string>
     <string name="shelf_charts">מצעדים</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">מחפש את השירים בתיקיית המוזיקה המקומית שלכם.</string>
     <string name="search_library_hint">שירים, אמנים ואלבומים</string>
     <string name="search_library_no_results">אין דבר במוזיקה המקומית שתואם ל-„%1$s”.</string>
-    <string name="add_to_queue">הוסף לתור</string>
     <string name="back">חזרה</string>
     <string name="close">סגירה</string>
     <string name="shuffle">ערבוב</string>

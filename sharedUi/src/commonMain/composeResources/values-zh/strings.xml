@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">相似音乐将继续播放</string>
-    <string name="cancel">取消</string>
     <string name="choose_lyrics_provider">选择歌词来源</string>
     <string name="clear">清除</string>
     <string name="close_lyrics">关闭歌词</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">拖动以重新排序</string>
-    <string name="failed">失败</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">喜欢</string>
     <string name="lyrics_already_in_language">歌词已经是%1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">循环已关闭</string>
     <string name="repeat_one">单曲循环</string>
     <string name="romanize_lyrics">罗马音歌词</string>
-    <string name="shuffle_off">随机播放已关闭</string>
-    <string name="shuffle_on">随机播放已开启</string>
     <string name="up_next">接下来播放</string>
     <string name="widget_next">下一首</string>
     <string name="widget_previous">上一首</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">登录 Google 账号即可查看你喜欢的歌曲、播放列表和 YouTube Music 历史记录。</string>
     <string name="new_playlist">新建播放列表</string>
     <string name="on_device">设备内</string>
-    <string name="play_next">下一首播放</string>
     <string name="playlist">播放列表</string>
     <string name="playlists">播放列表</string>
     <string name="recent_search_edit">编辑“%1$s”</string>
     <string name="recent_search_remove">从最近搜索中移除“%1$s”</string>
     <string name="recent_searches">最近搜索</string>
     <string name="retry">重试</string>
-    <string name="search">搜索</string>
     <string name="search_hint">艺人、歌曲、歌词等</string>
-    <string name="selected">已选择</string>
-    <string name="share">分享</string>
     <string name="shelf_artists_on_the_rise">新星艺人</string>
     <string name="shelf_chart">排行榜</string>
     <string name="shelf_charts">排行榜</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">搜索本地音乐文件夹中的歌曲。</string>
     <string name="search_library_hint">歌曲、艺人和专辑</string>
     <string name="search_library_no_results">本地音乐中没有与「%1$s」匹配的内容。</string>
-    <string name="add_to_queue">添加到播放队列</string>
     <string name="back">返回</string>
     <string name="close">关闭</string>
     <string name="shuffle">随机播放</string>

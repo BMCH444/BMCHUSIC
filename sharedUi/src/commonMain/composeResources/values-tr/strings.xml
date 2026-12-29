@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">Benzer müzikler çalmaya devam edecek</string>
-    <string name="cancel">İptal</string>
     <string name="choose_lyrics_provider">Söz sağlayıcısını seç</string>
     <string name="clear">Temizle</string>
     <string name="close_lyrics">Sözleri kapat</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Yeniden sıralamak için sürükleyin</string>
-    <string name="failed">Başarısız</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Beğen</string>
     <string name="lyrics_already_in_language">Bu sözler zaten %1$s dilinde</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Tekrar kapalı</string>
     <string name="repeat_one">Birini tekrarla</string>
     <string name="romanize_lyrics">Sözleri Latin harflerine çevir</string>
-    <string name="shuffle_off">Karışık çalma kapalı</string>
-    <string name="shuffle_on">Karışık çalma açık</string>
     <string name="up_next">Sıradaki</string>
     <string name="widget_next">Sonraki</string>
     <string name="widget_previous">Önceki</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Beğendiğin şarkıları, çalma listelerini ve YouTube Music geçmişini görmek için Google hesabınla giriş yap.</string>
     <string name="new_playlist">Yeni çalma listesi</string>
     <string name="on_device">Cihazda</string>
-    <string name="play_next">Sonra çal</string>
     <string name="playlist">çalma listesi</string>
     <string name="playlists">Çalma listeleri</string>
     <string name="recent_search_edit">“%1$s” öğesini düzenle</string>
     <string name="recent_search_remove">“%1$s” öğesini son aramalardan kaldır</string>
     <string name="recent_searches">Son aramalar</string>
     <string name="retry">Yeniden dene</string>
-    <string name="search">Ara</string>
     <string name="search_hint">Sanatçılar, Şarkılar, Sözler ve Daha Fazlası</string>
-    <string name="selected">Seçildi</string>
-    <string name="share">Paylaş</string>
     <string name="shelf_artists_on_the_rise">Yükselen sanatçılar</string>
     <string name="shelf_chart">Liste</string>
     <string name="shelf_charts">Listeler</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Yerel Müzik klasörünüzdeki şarkıları arar.</string>
     <string name="search_library_hint">Şarkılar, Sanatçılar ve Albümler</string>
     <string name="search_library_no_results">Yerel Müzik’te “%1$s” ile eşleşen bir şey yok.</string>
-    <string name="add_to_queue">Sıraya ekle</string>
     <string name="back">Geri</string>
     <string name="close">Kapat</string>
     <string name="shuffle">Karışık</string>

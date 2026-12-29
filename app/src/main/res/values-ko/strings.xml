@@ -1,38 +1,31 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">지금 재생 중</string>
     <string name="download_notification_title">다운로드 중</string>
     <string name="cancel">취소</string>
-    <string name="close">닫기</string>
-    <string name="back">뒤로</string>
     <string name="settings">설정</string>
     <string name="search">검색</string>
-    <string name="clear_search">검색 지우기</string>
     <string name="library">라이브러리</string>
     <string name="home">홈</string>
     <string name="play">재생</string>
-    <string name="explore">탐색</string>
     <string name="listen_now">지금 듣기</string>
     <string name="downloads">다운로드</string>
     <string name="downloaded_songs">다운로드한 곡</string>
     <string name="local_music">로컬 음악</string>
     <string name="audio_files_on_device">기기의 오디오 파일</string>
-    <string name="on_device">기기 내</string>
     <string name="playlists">재생목록</string>
     <string name="new_playlist">새 재생목록</string>
-    <string name="sign_in">로그인</string>
     <string name="sign_out">로그아웃</string>
     <string name="signed_in">로그인함</string>
     <string name="not_signed_in">로그인하지 않음</string>
     <string name="retry">재시도</string>
     <string name="shuffle">셔플</string>
     <string name="more">더보기</string>
-    <string name="lyrics_offset">가사 오프셋</string>
     <string name="auto_quick_picks">빠른 선곡</string>
     <string name="auto_recents">최근</string>
     <string name="auto_liked">좋아요 표시한 음악</string>
     <string name="auto_login_title">폰에서 YouTube에 로그인하세요</string>
-    <string name="auto_login_subtitle">로그인하려면 폰에서 BMCHUSIC를 여세요</string>
+    <string name="auto_login_subtitle">로그인하려면 폰에서 Rivo를 여세요</string>
     <string name="auto_empty_recents_title">최근 곡 없음</string>
     <string name="auto_empty_recents_subtitle">재생한 곡이 여기에 나타납니다</string>
     <string name="auto_empty_quick_picks_title">추천 없음</string>
@@ -64,11 +57,7 @@
     <string name="songs">음악</string>
     <string name="artists">아티스트</string>
     <string name="albums">앨범</string>
-    <string name="recent_searches">최근 검색</string>
     <string name="clear">지우기</string>
-    <string name="search_hint">아티스트, 음악, 가사 등</string>
-    <string name="recent_search_edit">“%1$s” 편집</string>
-    <string name="recent_search_remove">최근 검색에서 “%1$s” 제거</string>
     <string name="storage_required_read">로컬 오디오 파일을 읽으려면 저장공간 권한이 필요합니다</string>
     <string name="already_downloaded">이미 다운로드함</string>
     <plurals name="downloading_song_count">
@@ -77,15 +66,14 @@
     </plurals>
     <string name="youtube_premium_audio">YouTube Premium 오디오</string>
     <string name="youtube_premium_audio_subtitle">Premium 사용 중: 기본 160kbps 대신 더 높은 음질의 약 256kbps Opus로 스트리밍</string>
-    <string name="now_playing">지금 재생</string>
     <string name="selected">선택함</string>
     <string name="select_all">모두 선택</string>
     <string name="song_cache_cleared">음악 캐시 지우기 완료</string>
     <string name="software_update">소프트웨어 업데이트</string>
-    <string name="update_available_body">BMCHUSIC %1$s 버전을 다운로드할 수 있습니다.</string>
-    <string name="update_downloading_body">BMCHUSIC %1$s 다운로드 중…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s 버전을 설치할 준비가 되었습니다.</string>
-    <string name="update_failed_body">BMCHUSIC %1$s 버전을 다운로드할 수 없습니다.</string>
+    <string name="update_available_body">Rivo %1$s 버전을 다운로드할 수 있습니다.</string>
+    <string name="update_downloading_body">Rivo %1$s 다운로드 중…</string>
+    <string name="update_ready_body">Rivo %1$s 버전을 설치할 준비가 되었습니다.</string>
+    <string name="update_failed_body">Rivo %1$s 버전을 다운로드할 수 없습니다.</string>
     <string name="download_now">지금 다운로드</string>
     <string name="install_now">지금 설치</string>
     <string name="later">나중에</string>
@@ -139,14 +127,12 @@
     <string name="turkish">터키어</string>
     <string name="thai">태국어</string>
     <string name="korean">한국어</string>
-    <string name="show_all">모두 표시</string>
     <string name="audio_quality">오디오 품질</string>
     <string name="appearance">모양</string>
     <string name="storage">저장공간</string>
     <string name="your_data">백업 및 복원</string>
     <string name="on_wifi">Wi-Fi에서</string>
     <string name="on_mobile_data">모바일 데이터에서</string>
-    <string name="app_icon_default">기본값</string>
     <string name="song_cache_limit">음악 캐시 제한</string>
     <string name="clear_song_cache">음악 캐시 지우기</string>
     <string name="low">낮음</string>
@@ -171,7 +157,6 @@
     <string name="download">다운로드</string>
     <string name="downloaded">다운로드 완료</string>
     <string name="drag_to_reorder">드래그해서 순서 변경</string>
-    <string name="pause">중지</string>
     <string name="shuffle_on">셔플 켬</string>
     <string name="shuffle_off">셔플 끔</string>
     <string name="history">기록</string>
@@ -340,31 +325,6 @@
 
 
 
-    <string name="shelf_trending_community_playlists">인기 급상승 커뮤니티 재생목록</string>
-
-    <string name="shelf_featured_playlists_for_you">나를 위한 추천 재생목록</string>
-
-    <string name="shelf_quick_picks">빠른 선곡</string>
-
-    <string name="shelf_listen_again">다시 듣기</string>
-
-    <string name="shelf_mixed_for_you">맞춤 믹스</string>
-
-    <string name="shelf_similar_to">%1$s 느낌 음악</string>
-
-    <string name="shelf_forgotten_favorites">잊고 있던 좋은 음악</string>
-
-    <string name="shelf_recommended_music_videos">맞춤 추천 뮤직비디오</string>
-
-    <string name="shelf_from_your_library">내 라이브러리</string>
-
-    <string name="shelf_charts">차트</string>
-
-    <string name="shelf_new_releases">최신 음악</string>
-
-    <string name="shelf_top_music_videos">인기 뮤직비디오</string>
-
-    <string name="shelf_for_you">맞춤 추천</string>
 
 
 
@@ -378,37 +338,33 @@
 
 
 
-    <string name="shelf_hits_today">오늘의 히트곡</string>
 
-    <string name="shelf_artists_on_the_rise">떠오르는 아티스트</string>
 
-    <string name="shelf_top_tunes_right_now">지금 뜨는 음악</string>
 
-    <string name="shelf_concerts">콘서트</string>
 
-    <string name="shelf_shorts">Shorts</string>
 
-    <string name="shelf_single">싱글</string>
 
-    <string name="shelf_chart">차트</string>
 
-    <string name="shelf_song_item">음악</string>
 
-    <string name="shelf_from_the_community">커뮤니티 제공</string>
 
-    <string name="shelf_youtube_charts">YouTube 차트</string>
 
-    <string name="shelf_trending">인기 급상승</string>
 
-    <string name="shelf_recents">최근</string>
 
-    <string name="subscriptions">구독</string>
 
-    <string name="card_views_format">조회수 %1$s회</string>
 
-    <string name="card_plays_format">재생 %1$s회</string>
 
-    <string name="card_songs_format">음악 %1$s곡</string>
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="clear_song_cache_title">음악 캐시를 지우시겠습니까?</string>
     <string name="clear_song_cache_warning">캐시된 음악이 모두 지워지고 캐시된 음악 폴더가 비워집니다. 다음에 재생하면 다시 채워집니다.</string>
@@ -449,7 +405,7 @@
     <string name="lyrics_video_arabic_translation">아랍어 번역 포함</string>
     <string name="lyrics_video_translating">가사를 아랍어로 번역 중…</string>
     <string name="lyrics_video_translation_unavailable">지금은 아랍어 번역을 사용할 수 없습니다</string>
-    <string name="lyrics_video_watermark">BMCHUSIC 워터마크</string>
+    <string name="lyrics_video_watermark">Rivo 워터마크</string>
     <string name="lyrics_video_rendering">가사 영상 렌더링 중…</string>
     <string name="lyrics_video_insufficient_storage">저장 공간 부족 (필요 %1$d MB, 남음 %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">오프라인에서 곡 오디오를 사용할 수 없거나 차단되었습니다</string>
@@ -457,7 +413,7 @@
     <string name="save_to_device">기기에 저장</string>
     <string name="crash_reports">오류 보고서</string>
     <string name="crash_reports_empty">저장된 오류 보고서 없음</string>
-    <string name="crash_reports_empty_subtitle">BMCHUSIC이 예기치 않게 종료되면 전체 기술 보고서가 여기에 표시됩니다.</string>
+    <string name="crash_reports_empty_subtitle">Rivo이 예기치 않게 종료되면 전체 기술 보고서가 여기에 표시됩니다.</string>
     <string name="crash_reports_clear">모두 지우기</string>
     <string name="crash_reports_copy">보고서 복사</string>
     <string name="crash_reports_copied">오류 보고서가 복사됨</string>

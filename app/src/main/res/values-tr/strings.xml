@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">Şu an çalıyor</string>
     <string name="download_notification_title">İndiriliyor</string>
     <string name="cancel">İptal</string>
-    <string name="close">Kapat</string>
-    <string name="back">Geri</string>
     <string name="settings">Ayarlar</string>
     <string name="search">Ara</string>
-    <string name="clear_search">Aramayı temizle</string>
     <string name="library">Kitaplık</string>
     <string name="home">Ana sayfa</string>
     <string name="play">Çal</string>
-    <string name="explore">Keşfet</string>
     <string name="listen_now">Şimdi Dinle</string>
     <string name="downloads">İndirmeler</string>
     <string name="downloaded_songs">İndirilen şarkılar</string>
     <string name="local_music">Yerel Müzik</string>
     <string name="audio_files_on_device">Cihazdaki ses dosyaları</string>
-    <string name="on_device">Cihazda</string>
     <string name="playlists">Çalma listeleri</string>
     <string name="new_playlist">Yeni çalma listesi</string>
-    <string name="sign_in">Giriş yap</string>
     <string name="sign_out">Çıkış yap</string>
     <string name="signed_in">Giriş yapıldı</string>
     <string name="not_signed_in">Giriş yapılmadı</string>
@@ -44,11 +38,7 @@
     <string name="songs">Şarkılar</string>
     <string name="artists">Sanatçılar</string>
     <string name="albums">Albümler</string>
-    <string name="recent_searches">Son aramalar</string>
     <string name="clear">Temizle</string>
-    <string name="search_hint">Sanatçılar, Şarkılar, Sözler ve Daha Fazlası</string>
-    <string name="recent_search_edit">“%1$s” öğesini düzenle</string>
-    <string name="recent_search_remove">“%1$s” öğesini son aramalardan kaldır</string>
     <string name="storage_required_read">Yerel ses dosyalarını okumak için depolama izni gerekiyor</string>
     <string name="already_downloaded">Zaten indirildi</string>
     <plurals name="downloading_song_count">
@@ -57,15 +47,14 @@
     </plurals>
     <string name="youtube_premium_audio">YouTube Premium sesi</string>
     <string name="youtube_premium_audio_subtitle">Premium\'um var: standart 160 kbps yerine daha yüksek kaliteli ~256 kbps Opus akışı</string>
-    <string name="now_playing">Şu an çalıyor</string>
     <string name="selected">Seçildi</string>
     <string name="select_all">Tümünü seç</string>
     <string name="song_cache_cleared">Şarkı önbelleği temizlendi</string>
     <string name="software_update">Yazılım Güncellemesi</string>
-    <string name="update_available_body">BMCHUSIC %1$s indirilmeye hazır.</string>
-    <string name="update_downloading_body">BMCHUSIC %1$s indiriliyor…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s yüklenmeye hazır.</string>
-    <string name="update_failed_body">BMCHUSIC %1$s indirilemedi.</string>
+    <string name="update_available_body">Rivo %1$s indirilmeye hazır.</string>
+    <string name="update_downloading_body">Rivo %1$s indiriliyor…</string>
+    <string name="update_ready_body">Rivo %1$s yüklenmeye hazır.</string>
+    <string name="update_failed_body">Rivo %1$s indirilemedi.</string>
     <string name="download_now">Şimdi İndir</string>
     <string name="install_now">Şimdi Yükle</string>
     <string name="later">Daha sonra</string>
@@ -119,7 +108,6 @@
     <string name="turkish">Türkçe</string>
     <string name="thai">Tayca</string>
     <string name="korean">Korece</string>
-    <string name="show_all">Tümünü göster</string>
     <string name="audio_quality">Ses kalitesi</string>
     <string name="appearance">Görünüm</string>
     <string name="storage">Depolama</string>
@@ -145,7 +133,6 @@
     <string name="download">İndir</string>
     <string name="downloaded">İndirildi</string>
     <string name="drag_to_reorder">Yeniden sıralamak için sürükleyin</string>
-    <string name="pause">Duraklat</string>
     <string name="shuffle_on">Karışık çalma açık</string>
     <string name="shuffle_off">Karışık çalma kapalı</string>
     <string name="history">Geçmiş</string>
@@ -287,11 +274,8 @@
     <string name="vietnamese">Vietnamca</string>
 
 
-    <string name="card_plays_format">%1$s oynatma</string>
 
-    <string name="card_songs_format">%1$s şarkı</string>
 
-    <string name="card_views_format">%1$s görüntüleme</string>
 
 
 
@@ -299,68 +283,42 @@
     <string name="loudness_normalization_subtitle">Her parçayı aynı ses yüksekliğine getirir</string>
 
 
-    <string name="shelf_artists_on_the_rise">Yükselen sanatçılar</string>
-
-    <string name="shelf_chart">Liste</string>
-
-    <string name="shelf_charts">Listeler</string>
-
-
-    <string name="shelf_concerts">Konserler</string>
-
-
-    <string name="shelf_featured_playlists_for_you">Sizin için öne çıkan çalma listeleri</string>
-
-
-
-    <string name="shelf_for_you">Sizin için</string>
-
-    <string name="shelf_forgotten_favorites">Unutulmuş favoriler</string>
-
-    <string name="shelf_from_the_community">Topluluktan</string>
-
-    <string name="shelf_from_your_library">Kitaplığınızdan</string>
-
-    <string name="shelf_hits_today">Günün hitleri</string>
-
-    <string name="shelf_listen_again">Tekrar dinle</string>
-
-    <string name="shelf_mixed_for_you">Sizin için karışık</string>
-
-
-    <string name="shelf_new_releases">Yeni çıkanlar</string>
-
-
-    <string name="shelf_quick_picks">Hızlı seçimler</string>
-
-    <string name="shelf_recents">Son dinlenenler</string>
-
-    <string name="shelf_recommended_music_videos">Önerilen müzik videoları</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">%1$s benzeri</string>
-
-    <string name="shelf_single">Tekli</string>
 
 
-    <string name="shelf_song_item">Şarkı</string>
-
-    <string name="shelf_top_music_videos">En popüler müzik videoları</string>
-
-    <string name="shelf_top_tunes_right_now">Şu anın popüler parçaları</string>
-
-    <string name="shelf_trending">Trendler</string>
-
-    <string name="shelf_trending_community_playlists">Popüler topluluk çalma listeleri</string>
 
 
-    <string name="shelf_youtube_charts">YouTube Listeleri</string>
 
-    <string name="subscriptions">Abonelikler</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     <string name="sort_library">Sırala</string>
@@ -376,7 +334,6 @@
 
     <string name="unsubscribe">Abonelikten çık</string>
 
-    <string name="lyrics_offset">Söz zamanlama ayarı</string>
 
     <string name="auto_quick_picks">Hızlı seçimler</string>
 
@@ -386,7 +343,7 @@
 
     <string name="auto_login_title">Telefonunuzda YouTube\'a giriş yapın</string>
 
-    <string name="auto_login_subtitle">Giriş yapmak için telefonunuzda BMCHUSIC\'u açın</string>
+    <string name="auto_login_subtitle">Giriş yapmak için telefonunuzda Rivo\'u açın</string>
 
     <string name="auto_empty_recents_title">Son çalınan şarkı yok</string>
 
@@ -452,7 +409,6 @@
     <string name="song_info_unavailable">Mevcut değil</string>
     <string name="song_info_error">Bazı bilgiler yüklenemedi.</string>
     <string name="song_info_retry">Tekrar dene</string>
-    <string name="app_icon_default">Varsayılan</string>
     <string name="onboarding_connect_title">YouTube hesabınızı bağlayın</string>
     <string name="onboarding_connect_body">Kitaplığınızı, çalma listelerinizi ve mikslerinizi yanınızda taşıyın.</string>
     <string name="onboarding_sign_in_google">Google ile giriş yap</string>
@@ -478,7 +434,7 @@
     <string name="lyrics_video_arabic_translation">Arapça çeviri ekle</string>
     <string name="lyrics_video_translating">Sözler Arapçaya çevriliyor…</string>
     <string name="lyrics_video_translation_unavailable">Arapça çeviri şu anda kullanılamıyor</string>
-    <string name="lyrics_video_watermark">BMCHUSIC filigranı</string>
+    <string name="lyrics_video_watermark">Rivo filigranı</string>
     <string name="lyrics_video_rendering">Şarkı sözü videosu işleniyor…</string>
     <string name="lyrics_video_insufficient_storage">Yeterli boş alan yok (%1$d MB gerekli, %2$d MB boş)</string>
     <string name="lyrics_video_audio_unavailable">Şarkı sesi çevrimdışı kullanılamıyor veya engelli</string>
@@ -486,7 +442,7 @@
     <string name="save_to_device">Cihaza kaydet</string>
     <string name="crash_reports">Çökme raporları</string>
     <string name="crash_reports_empty">Kayıtlı çökme raporu yok</string>
-    <string name="crash_reports_empty_subtitle">BMCHUSIC beklenmedik şekilde kapanırsa tam teknik rapor burada görünür.</string>
+    <string name="crash_reports_empty_subtitle">Rivo beklenmedik şekilde kapanırsa tam teknik rapor burada görünür.</string>
     <string name="crash_reports_clear">Tümünü temizle</string>
     <string name="crash_reports_copy">Raporu kopyala</string>
     <string name="crash_reports_copied">Çökme raporu kopyalandı</string>

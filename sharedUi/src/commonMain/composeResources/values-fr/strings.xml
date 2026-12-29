@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">Lecture automatique</string>
     <string name="autoplay_empty_description">De la musique similaire continuera d\'être lue</string>
-    <string name="cancel">Annuler</string>
     <string name="choose_lyrics_provider">Choisir la source des paroles</string>
     <string name="clear">Effacer</string>
     <string name="close_lyrics">Fermer les paroles</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Glisser pour réorganiser</string>
-    <string name="failed">Échec</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">J\'aime</string>
     <string name="lyrics_already_in_language">Ces paroles sont déjà en %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Répétition désactivée</string>
     <string name="repeat_one">Répéter une chanson</string>
     <string name="romanize_lyrics">Romaniser les paroles</string>
-    <string name="shuffle_off">Lecture aléatoire désactivée</string>
-    <string name="shuffle_on">Lecture aléatoire activée</string>
     <string name="up_next">À suivre</string>
     <string name="widget_next">Suivant</string>
     <string name="widget_previous">Précédent</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Connectez-vous à votre compte Google pour voir vos chansons aimées, vos playlists et votre historique YouTube Music.</string>
     <string name="new_playlist">Nouvelle playlist</string>
     <string name="on_device">Sur l\'appareil</string>
-    <string name="play_next">Lire ensuite</string>
     <string name="playlist">playlist</string>
     <string name="playlists">Playlists</string>
     <string name="recent_search_edit">Modifier « %1$s »</string>
     <string name="recent_search_remove">Retirer « %1$s » des recherches récentes</string>
     <string name="recent_searches">Recherches récentes</string>
     <string name="retry">Réessayer</string>
-    <string name="search">Rechercher</string>
     <string name="search_hint">Artistes, chansons, paroles et plus</string>
-    <string name="selected">Sélectionné</string>
-    <string name="share">Partager</string>
     <string name="shelf_artists_on_the_rise">Artistes émergents</string>
     <string name="shelf_chart">Classement</string>
     <string name="shelf_charts">Classements</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Recherche les titres de votre dossier Musique locale.</string>
     <string name="search_library_hint">Titres, artistes et albums</string>
     <string name="search_library_no_results">Rien dans Musique locale ne correspond à « %1$s ».</string>
-    <string name="add_to_queue">Ajouter à la file d\'attente</string>
     <string name="back">Retour</string>
     <string name="close">Fermer</string>
     <string name="shuffle">Aléatoire</string>

@@ -377,7 +377,7 @@ internal object MediaWidgetArt {
             Paint().apply {
                 shader = LinearGradient(
                     0f, 0f, 0f, height.toFloat(),
-                    intArrayOf(0xFF2A152E.toInt(), 0xFF160B1D.toInt(), 0xFF07050A.toInt()),
+                    intArrayOf(0xFF476A8A.toInt(), 0xFF2A3F54.toInt(), 0xFF161F2A.toInt()),
                     floatArrayOf(0f, 0.45f, 1f),
                     Shader.TileMode.CLAMP,
                 )

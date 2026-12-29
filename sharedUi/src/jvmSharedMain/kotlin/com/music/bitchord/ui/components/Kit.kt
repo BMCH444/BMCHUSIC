@@ -35,9 +35,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.toRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.withSaveLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,6 +105,18 @@ fun Cover(
 
 private const val COVER_RETRIES = 3
 private const val COVER_RETRY_DELAY_MS = 3_000L
+
+/**
+ * Fades what it is on as a whole. Words take this rather than a see-through colour:
+ * joined Arabic letters overlap, and would show a brighter spot at every join.
+ */
+internal fun Modifier.faded(alpha: Float): Modifier = drawWithContent { fadedLayer(alpha) { drawContent() } }
+
+/** Draws [content] into a layer [alpha] strong, with room around it for tails and dots that reach out of their line. */
+internal inline fun DrawScope.fadedLayer(alpha: Float, content: () -> Unit) {
+    if (alpha >= 1f) return content()
+    drawContext.canvas.withSaveLayer(size.toRect().inflate(16.dp.toPx()), Paint().also { it.alpha = alpha }) { content() }
+}
 
 /** What an [AppSheet] draws in: a column that can also send its own sheet away. */
 class SheetScope internal constructor(column: ColumnScope, private val onClose: () -> Unit) : ColumnScope by column {
@@ -188,7 +205,8 @@ fun SheetRow(
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (selected) MaterialTheme.colorScheme.primary else labelColor.copy(alpha = alpha),
+                color = if (selected) MaterialTheme.colorScheme.primary else labelColor,
+                modifier = Modifier.faded(alpha),
             )
             if (!description.isNullOrBlank()) {
                 Text(

@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">ऑटोप्ले</string>
     <string name="autoplay_empty_description">मिलता-जुलता संगीत चलता रहेगा</string>
-    <string name="cancel">रद्द करें</string>
     <string name="choose_lyrics_provider">लिरिक्स प्रदाता चुनें</string>
     <string name="clear">साफ़ करें</string>
     <string name="close_lyrics">लिरिक्स बंद करें</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
-    <string name="failed">विफल</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">पसंद</string>
     <string name="lyrics_already_in_language">ये लिरिक्स पहले से %1$s में हैं</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">दोहराना बंद</string>
     <string name="repeat_one">एक गाना दोहराएं</string>
     <string name="romanize_lyrics">लिरिक्स रोमन में दिखाएँ</string>
-    <string name="shuffle_off">शफ़ल बंद</string>
-    <string name="shuffle_on">शफ़ल चालू</string>
     <string name="up_next">आगे बजेगा</string>
     <string name="widget_next">अगला</string>
     <string name="widget_previous">पिछला</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">अपने पसंदीदा गाने, प्लेलिस्ट और YouTube Music इतिहास देखने के लिए अपने Google खाते में साइन इन करें।</string>
     <string name="new_playlist">नई प्लेलिस्ट</string>
     <string name="on_device">डिवाइस पर</string>
-    <string name="play_next">आगे चलाएं</string>
     <string name="playlist">प्लेलिस्ट</string>
     <string name="playlists">प्लेलिस्ट</string>
     <string name="recent_search_edit">“%1$s” संपादित करें</string>
     <string name="recent_search_remove">हाल की खोजों से “%1$s” हटाएं</string>
     <string name="recent_searches">हाल की खोजें</string>
     <string name="retry">फिर कोशिश करें</string>
-    <string name="search">खोजें</string>
     <string name="search_hint">कलाकार, गाने, लिरिक्स और बहुत कुछ</string>
-    <string name="selected">चयनित</string>
-    <string name="share">शेयर करें</string>
     <string name="shelf_artists_on_the_rise">उभरते कलाकार</string>
     <string name="shelf_chart">चार्ट</string>
     <string name="shelf_charts">चार्ट्स</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">आपके लोकल म्यूज़िक फ़ोल्डर के गाने खोजें.</string>
     <string name="search_library_hint">गाने, कलाकार और एल्बम</string>
     <string name="search_library_no_results">लोकल म्यूज़िक में “%1$s” से मेल खाता कुछ नहीं.</string>
-    <string name="add_to_queue">कतार में जोड़ें</string>
     <string name="back">वापस</string>
     <string name="close">बंद करें</string>
     <string name="shuffle">शफ़ल</string>

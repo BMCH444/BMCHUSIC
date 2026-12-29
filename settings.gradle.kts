@@ -15,7 +15,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BMCHUSIC"
+rootProject.name = "Rivo"
 include(":shared")
 include(":sharedUi")
 

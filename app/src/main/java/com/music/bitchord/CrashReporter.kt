@@ -147,7 +147,7 @@ object CrashReporter {
             stackTrace
         }
         val body = buildString {
-            appendLine("# BMCHUSIC Crash Report")
+            appendLine("# Rivo Crash Report")
             append(HEADER_TIME).appendLine(safeTimestamp)
             appendLine("Date: $formattedDate")
             appendLine("App: $appVersion")

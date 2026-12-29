@@ -43,10 +43,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -74,6 +74,8 @@ import com.music.bitchord.sharedui.resources.no_lyrics_for_track
 import com.music.bitchord.sharedui.resources.pause
 import com.music.bitchord.sharedui.resources.play
 import com.music.bitchord.sharedui.resources.translate
+import com.music.bitchord.ui.components.faded
+import com.music.bitchord.ui.components.fadedLayer
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
@@ -280,7 +282,9 @@ private fun LyricRow(line: LyricLine, extra: String?, sung: Boolean, timed: Bool
     val header = !timed && isGeniusSectionHeader(line.text)
     // Laid out at one size and scaled, so a line lighting up never moves the ones around it.
     val scale by animateFloatAsState(if (sung && timed) 1f else RESTING_SCALE, label = "lyricScale")
-    val color by animateColorAsState(if (sung && !header) Color.White else Dusk.NightMuted.copy(alpha = 0.75f), label = "lyricColor")
+    val lit = sung && !header
+    val color by animateColorAsState(if (lit) Color.White else Dusk.NightMuted, label = "lyricColor")
+    val fade by animateFloatAsState(if (lit) 1f else RESTING_ALPHA, label = "lyricFade")
     val rtl = remember(line.text) { isRtl(line.text) }
     val atEnd = line.alignment == LyricAlignment.End
     val align = if (atEnd) TextAlign.End else TextAlign.Start
@@ -301,29 +305,33 @@ private fun LyricRow(line: LyricLine, extra: String?, sung: Boolean, timed: Bool
             textDirection = TextDirection.Content,
         )
         if (line.isGap) {
-            Icon(AppIcons.MusicNote, contentDescription = null, tint = color, modifier = Modifier.size(26.dp).align(if (rtl != atEnd) Alignment.End else Alignment.Start))
+            Icon(AppIcons.MusicNote, contentDescription = null, tint = color, modifier = Modifier.faded(fade).size(26.dp).align(if (rtl != atEnd) Alignment.End else Alignment.Start))
         } else {
-            SungText(line, sung && timed, clock, color, style)
+            SungText(line, sung && timed, clock, color, style, Modifier.faded(fade))
         }
         line.background?.takeIf { !it.isGap }?.let {
-            SungText(it, sung && timed, clock, color.copy(alpha = color.alpha * 0.8f), style.copy(fontSize = 18.sp, lineHeight = 27.sp))
+            SungText(it, sung && timed, clock, color, style.copy(fontSize = 18.sp, lineHeight = 27.sp), Modifier.faded(fade * 0.8f))
         }
         if (extra != null) {
             Text(
                 extra,
                 style = MaterialTheme.typography.bodyLarge.copy(textAlign = align, textDirection = TextDirection.Content),
-                color = if (sung) Dusk.Haze else Dusk.NightMuted.copy(alpha = 0.75f),
-                modifier = Modifier.fillMaxWidth().padding(top = 2.dp),
+                color = if (sung) Dusk.Haze else Dusk.NightMuted,
+                modifier = Modifier.fillMaxWidth().padding(top = 2.dp).faded(if (sung) 1f else RESTING_ALPHA),
             )
         }
     }
 }
 
 private const val RESTING_SCALE = 0.86f
+private const val RESTING_ALPHA = 0.75f
+
+/** How bright the words still to come are in the line being sung. */
+private const val WAITING_ALPHA = 0.45f
 
 /** A line that fills with light word by word where its timing goes that deep, and all at once where it does not. */
 @Composable
-private fun SungText(line: LyricLine, sung: Boolean, clock: LongState, color: Color, style: TextStyle) {
+private fun SungText(line: LyricLine, sung: Boolean, clock: LongState, color: Color, style: TextStyle, modifier: Modifier) {
     var layout by remember(line) { mutableStateOf<TextLayoutResult?>(null) }
     val sweeping = sung && line.isWordSynced
     Text(
@@ -331,13 +339,13 @@ private fun SungText(line: LyricLine, sung: Boolean, clock: LongState, color: Co
         style = style,
         color = color,
         onTextLayout = { layout = it },
-        modifier = Modifier.fillMaxWidth().then(
+        modifier = modifier.fillMaxWidth().then(
             if (!sweeping) {
                 Modifier
             } else {
                 Modifier.drawWithContent {
                     val text = layout ?: return@drawWithContent drawContent()
-                    drawText(text, color = color.copy(alpha = 0.45f))
+                    fadedLayer(WAITING_ALPHA) { drawText(text, color = color) }
                     sungBoxes(text, line.revealedChars(clock.longValue)).forEach {
                         clipRect(it.left, it.top, it.right, it.bottom) { drawText(text, color = color) }
                     }

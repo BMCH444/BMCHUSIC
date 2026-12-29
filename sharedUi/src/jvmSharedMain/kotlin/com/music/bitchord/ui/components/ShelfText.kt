@@ -1,6 +1,8 @@
 package com.music.bitchord.ui.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import com.music.bitchord.sharedui.resources.Res
 import com.music.bitchord.sharedui.resources.albums
 import com.music.bitchord.sharedui.resources.artists
@@ -117,7 +119,16 @@ private val CARD_COUNTS by lazy {
 @Composable
 fun cardText(text: String): String {
     if (text.isBlank()) return text
-    return text.split(" • ").map { cardPart(it) }.joinToString(" • ")
+    return dotted(text.split(" • ").map { cardPart(it) }, rtl = LocalLayoutDirection.current == LayoutDirection.Rtl)
+}
+
+/**
+ * Joins [parts] with dots that read the way the page does. A plain dot after a
+ * Latin name would carry on left to right, and take the number of an Arabic count with it.
+ */
+internal fun dotted(parts: List<String>, rtl: Boolean): String {
+    val mark = if (rtl) '\u200F' else '\u200E'
+    return parts.joinToString("$mark • $mark")
 }
 
 @Composable

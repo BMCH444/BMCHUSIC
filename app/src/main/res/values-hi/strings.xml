@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">अभी चल रहा है</string>
     <string name="download_notification_title">डाउनलोड हो रहा है</string>
     <string name="cancel">रद्द करें</string>
-    <string name="close">बंद करें</string>
-    <string name="back">वापस</string>
     <string name="settings">सेटिंग्स</string>
     <string name="search">खोजें</string>
-    <string name="clear_search">खोज साफ़ करें</string>
     <string name="library">लाइब्रेरी</string>
     <string name="home">होम</string>
     <string name="play">चलाएं</string>
-    <string name="explore">एक्सप्लोर करें</string>
     <string name="listen_now">अभी सुनें</string>
     <string name="downloads">डाउनलोड</string>
     <string name="downloaded_songs">डाउनलोड किए गए गाने</string>
     <string name="local_music">लोकल संगीत</string>
     <string name="audio_files_on_device">डिवाइस पर ऑडियो फ़ाइलें</string>
-    <string name="on_device">डिवाइस पर</string>
     <string name="playlists">प्लेलिस्ट</string>
     <string name="new_playlist">नई प्लेलिस्ट</string>
-    <string name="sign_in">साइन इन करें</string>
     <string name="sign_out">साइन आउट करें</string>
     <string name="signed_in">साइन इन है</string>
     <string name="not_signed_in">साइन इन नहीं है</string>
@@ -40,11 +34,7 @@
     <string name="songs">गाने</string>
     <string name="artists">कलाकार</string>
     <string name="albums">एल्बम</string>
-    <string name="recent_searches">हाल की खोजें</string>
     <string name="clear">साफ़ करें</string>
-    <string name="search_hint">कलाकार, गाने, लिरिक्स और बहुत कुछ</string>
-    <string name="recent_search_edit">“%1$s” संपादित करें</string>
-    <string name="recent_search_remove">हाल की खोजों से “%1$s” हटाएं</string>
     <string name="storage_required_read">लोकल ऑडियो फ़ाइलें पढ़ने के लिए स्टोरेज अनुमति ज़रूरी है</string>
     <string name="already_downloaded">पहले से डाउनलोड है</string>
     <plurals name="downloading_song_count">
@@ -53,14 +43,13 @@
     </plurals>
     <string name="youtube_premium_audio">YouTube Premium ऑडियो</string>
     <string name="youtube_premium_audio_subtitle">मेरे पास Premium है: सामान्य 160 kbps के बजाय उच्च गुणवत्ता वाला ~256 kbps Opus स्ट्रीम करें</string>
-    <string name="now_playing">अभी चल रहा है</string>
     <string name="selected">चयनित</string>
     <string name="song_cache_cleared">गाना कैश साफ़ किया गया</string>
     <string name="software_update">सॉफ़्टवेयर अपडेट</string>
-    <string name="update_available_body">BMCHUSIC %1$s डाउनलोड के लिए उपलब्ध है।</string>
-    <string name="update_downloading_body">BMCHUSIC %1$s डाउनलोड हो रहा है…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s इंस्टॉल के लिए तैयार है।</string>
-    <string name="update_failed_body">BMCHUSIC %1$s डाउनलोड नहीं हो सका।</string>
+    <string name="update_available_body">Rivo %1$s डाउनलोड के लिए उपलब्ध है।</string>
+    <string name="update_downloading_body">Rivo %1$s डाउनलोड हो रहा है…</string>
+    <string name="update_ready_body">Rivo %1$s इंस्टॉल के लिए तैयार है।</string>
+    <string name="update_failed_body">Rivo %1$s डाउनलोड नहीं हो सका।</string>
     <string name="download_now">अभी डाउनलोड करें</string>
     <string name="install_now">अभी इंस्टॉल करें</string>
     <string name="later">बाद में</string>
@@ -114,7 +103,6 @@
     <string name="turkish">तुर्की</string>
     <string name="thai">थाई</string>
     <string name="korean">कोरियाई</string>
-    <string name="show_all">सभी देखें</string>
     <string name="audio_quality">ऑडियो क्वालिटी</string>
     <string name="appearance">दिखावट</string>
     <string name="storage">स्टोरेज</string>
@@ -140,7 +128,6 @@
     <string name="download">डाउनलोड करें</string>
     <string name="downloaded">डाउनलोड किया गया</string>
     <string name="drag_to_reorder">क्रम बदलने के लिए खींचें</string>
-    <string name="pause">रोकें</string>
     <string name="shuffle_on">शफ़ल चालू</string>
     <string name="shuffle_off">शफ़ल बंद</string>
     <string name="history">इतिहास</string>
@@ -280,11 +267,8 @@
 
     <string name="brand_account">ब्रांड खाता</string>
 
-    <string name="card_plays_format">%1$s बार सुना गया</string>
 
-    <string name="card_songs_format">%1$s गाने</string>
 
-    <string name="card_views_format">%1$s बार देखा गया</string>
 
 
 
@@ -315,66 +299,41 @@
     <string name="selected_account">चयनित खाता</string>
 
 
-    <string name="shelf_artists_on_the_rise">उभरते कलाकार</string>
-
-    <string name="shelf_chart">चार्ट</string>
-
-    <string name="shelf_charts">चार्ट्स</string>
-
-
-    <string name="shelf_concerts">कॉन्सर्ट्स</string>
-
-
-    <string name="shelf_featured_playlists_for_you">आपके लिए चुनिंदा प्लेलिस्ट</string>
-
-
-
-    <string name="shelf_for_you">आपके लिए</string>
-
-    <string name="shelf_forgotten_favorites">पुराने पसंदीदा</string>
-
-    <string name="shelf_from_the_community">कम्युनिटी से</string>
-
-    <string name="shelf_from_your_library">आपकी लाइब्रेरी से</string>
-
-    <string name="shelf_hits_today">आज के हिट्स</string>
-
-    <string name="shelf_listen_again">फिर से सुनें</string>
-
-    <string name="shelf_mixed_for_you">आपके लिए मिक्स</string>
-
-
-    <string name="shelf_new_releases">नई रिलीज़</string>
-
-
-    <string name="shelf_quick_picks">त्वरित चयन</string>
-
-    <string name="shelf_recents">हाल ही के</string>
-
-    <string name="shelf_recommended_music_videos">अनुशंसित संगीत वीडियो</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">%1$s के समान</string>
-
-    <string name="shelf_single">सिंगल</string>
 
 
-    <string name="shelf_song_item">गाना</string>
-
-    <string name="shelf_top_music_videos">शीर्ष संगीत वीडियो</string>
-
-    <string name="shelf_top_tunes_right_now">इस समय के ट्रेंडिंग गाने</string>
-
-    <string name="shelf_trending">ट्रेंडिंग</string>
-
-    <string name="shelf_trending_community_playlists">ट्रेंडिंग कम्युनिटी प्लेलिस्ट</string>
 
 
-    <string name="shelf_youtube_charts">YouTube चार्ट्स</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="sort_date_added_oldest">जोड़े जाने की तारीख (पुराने पहले)</string>
 
@@ -390,7 +349,6 @@
 
     <string name="subscribe">सदस्यता लें</string>
 
-    <string name="subscriptions">सदस्यताएं</string>
 
     <string name="switch_account">खाता बदलें</string>
 
@@ -401,7 +359,6 @@
 
     <string name="use_this_profile">इस प्रोफ़ाइल का उपयोग करें</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -411,7 +368,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -468,7 +425,6 @@
     <string name="clear_song_cache_title">सॉन्ग कैश साफ़ करें?</string>
     <string name="clear_song_cache_warning">सभी कैश किए गए गाने हटा दिए जाएँगे और कैश किए गए गानों का फ़ोल्डर खाली हो जाएगा। अगली बार चलाने पर वे फिर से स्ट्रीम होंगे।</string>
     <string name="local_playlist_subtitle">%1$d गाने · इस डिवाइस पर</string>
-    <string name="app_icon_default">डिफ़ॉल्ट</string>
     <string name="onboarding_connect_title">अपना YouTube खाता कनेक्ट करें</string>
     <string name="onboarding_connect_body">अपनी लाइब्रेरी, प्लेलिस्ट और मिक्स साथ लाएँ।</string>
     <string name="onboarding_sign_in_google">Google से साइन इन करें</string>
@@ -503,7 +459,7 @@
     <string name="lyrics_video_arabic_translation">अरबी अनुवाद शामिल करें</string>
     <string name="lyrics_video_translating">बोल का अरबी में अनुवाद हो रहा है…</string>
     <string name="lyrics_video_translation_unavailable">अरबी अनुवाद अभी उपलब्ध नहीं है</string>
-    <string name="lyrics_video_watermark">BMCHUSIC वॉटरमार्क</string>
+    <string name="lyrics_video_watermark">Rivo वॉटरमार्क</string>
     <string name="lyrics_video_rendering">लिरिक्स वीडियो रेंडर हो रहा है…</string>
     <string name="lyrics_video_insufficient_storage">पर्याप्त संग्रहण नहीं है (%1$d MB आवश्यक, केवल %2$d MB खाली)</string>
     <string name="lyrics_video_audio_unavailable">गाने का ऑडियो ऑफ़लाइन उपलब्ध नहीं या अवरुद्ध है</string>
@@ -511,7 +467,7 @@
     <string name="save_to_device">डिवाइस में सहेजें</string>
     <string name="crash_reports">क्रैश रिपोर्ट</string>
     <string name="crash_reports_empty">कोई क्रैश रिपोर्ट सहेजी नहीं गई</string>
-    <string name="crash_reports_empty_subtitle">यदि BMCHUSIC कभी अचानक बंद होता है, तो पूरी तकनीकी रिपोर्ट यहाँ दिखाई देगी।</string>
+    <string name="crash_reports_empty_subtitle">यदि Rivo कभी अचानक बंद होता है, तो पूरी तकनीकी रिपोर्ट यहाँ दिखाई देगी।</string>
     <string name="crash_reports_clear">सभी साफ़ करें</string>
     <string name="crash_reports_copy">रिपोर्ट कॉपी करें</string>
     <string name="crash_reports_copied">क्रैश रिपोर्ट कॉपी की गई</string>

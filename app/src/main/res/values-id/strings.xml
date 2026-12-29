@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">Sedang diputar</string>
     <string name="download_notification_title">Mengunduh</string>
     <string name="cancel">Batal</string>
-    <string name="close">Tutup</string>
-    <string name="back">Kembali</string>
     <string name="settings">Pengaturan</string>
     <string name="search">Cari</string>
-    <string name="clear_search">Hapus pencarian</string>
     <string name="library">Perpustakaan</string>
     <string name="home">Beranda</string>
     <string name="play">Putar</string>
-    <string name="explore">Jelajahi</string>
     <string name="listen_now">Dengarkan Sekarang</string>
     <string name="downloads">Unduhan</string>
     <string name="downloaded_songs">Lagu yang diunduh</string>
     <string name="local_music">Musik Lokal</string>
     <string name="audio_files_on_device">File audio di perangkat</string>
-    <string name="on_device">Di Perangkat</string>
     <string name="playlists">Playlist</string>
     <string name="new_playlist">Playlist baru</string>
-    <string name="sign_in">Masuk</string>
     <string name="sign_out">Keluar</string>
     <string name="signed_in">Sudah masuk</string>
     <string name="not_signed_in">Belum masuk</string>
@@ -39,11 +33,7 @@
     <string name="songs">Lagu</string>
     <string name="artists">Artis</string>
     <string name="albums">Album</string>
-    <string name="recent_searches">Pencarian terbaru</string>
     <string name="clear">Hapus</string>
-    <string name="search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
-    <string name="recent_search_edit">Edit “%1$s”</string>
-    <string name="recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
     <string name="storage_required_read">Izin penyimpanan diperlukan untuk membaca file audio lokal</string>
     <string name="already_downloaded">Sudah diunduh</string>
     <plurals name="downloading_song_count">
@@ -51,14 +41,13 @@
     </plurals>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Saya punya Premium: putar Opus berkualitas lebih tinggi ~256 kbps, bukan 160 kbps standar</string>
-    <string name="now_playing">Sedang diputar</string>
     <string name="selected">Dipilih</string>
     <string name="song_cache_cleared">Cache lagu dibersihkan</string>
     <string name="software_update">Pembaruan Perangkat Lunak</string>
-    <string name="update_available_body">BMCHUSIC %1$s tersedia untuk diunduh.</string>
-    <string name="update_downloading_body">Mengunduh BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s siap dipasang.</string>
-    <string name="update_failed_body">Gagal mengunduh BMCHUSIC %1$s.</string>
+    <string name="update_available_body">Rivo %1$s tersedia untuk diunduh.</string>
+    <string name="update_downloading_body">Mengunduh Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s siap dipasang.</string>
+    <string name="update_failed_body">Gagal mengunduh Rivo %1$s.</string>
     <string name="download_now">Unduh Sekarang</string>
     <string name="install_now">Pasang Sekarang</string>
     <string name="later">Nanti</string>
@@ -112,7 +101,6 @@
     <string name="turkish">Turki</string>
     <string name="thai">Thai</string>
     <string name="korean">Korea</string>
-    <string name="show_all">Lihat semua</string>
     <string name="audio_quality">Kualitas audio</string>
     <string name="appearance">Tampilan</string>
     <string name="storage">Penyimpanan</string>
@@ -138,7 +126,6 @@
     <string name="download">Unduh</string>
     <string name="downloaded">Diunduh</string>
     <string name="drag_to_reorder">Seret untuk mengatur ulang urutan</string>
-    <string name="pause">Jeda</string>
     <string name="shuffle_on">Acak aktif</string>
     <string name="shuffle_off">Acak nonaktif</string>
     <string name="history">Riwayat</string>
@@ -268,11 +255,8 @@
 
     <string name="brand_account">Akun merek</string>
 
-    <string name="card_plays_format">%1$s diputar</string>
 
-    <string name="card_songs_format">%1$s lagu</string>
 
-    <string name="card_views_format">%1$s tayangan</string>
 
 
 
@@ -303,66 +287,41 @@
     <string name="selected_account">Akun terpilih</string>
 
 
-    <string name="shelf_artists_on_the_rise">Artis pendatang baru</string>
-
-    <string name="shelf_chart">Tangga lagu</string>
-
-    <string name="shelf_charts">Tangga lagu</string>
-
-
-    <string name="shelf_concerts">Konser</string>
-
-
-    <string name="shelf_featured_playlists_for_you">Playlist pilihan untuk Anda</string>
-
-
-
-    <string name="shelf_for_you">Untuk Anda</string>
-
-    <string name="shelf_forgotten_favorites">Favorit terlupakan</string>
-
-    <string name="shelf_from_the_community">Dari komunitas</string>
-
-    <string name="shelf_from_your_library">Dari perpustakaan Anda</string>
-
-    <string name="shelf_hits_today">Hits hari ini</string>
-
-    <string name="shelf_listen_again">Dengarkan lagi</string>
-
-    <string name="shelf_mixed_for_you">Campuran untuk Anda</string>
-
-
-    <string name="shelf_new_releases">Rilisan baru</string>
-
-
-    <string name="shelf_quick_picks">Pilihan cepat</string>
-
-    <string name="shelf_recents">Terbaru</string>
-
-    <string name="shelf_recommended_music_videos">Video musik yang direkomendasikan</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">Mirip dengan %1$s</string>
-
-    <string name="shelf_single">Single</string>
 
 
-    <string name="shelf_song_item">Lagu</string>
-
-    <string name="shelf_top_music_videos">Video musik teratas</string>
-
-    <string name="shelf_top_tunes_right_now">Lagu populer saat ini</string>
-
-    <string name="shelf_trending">Sedang tren</string>
-
-    <string name="shelf_trending_community_playlists">Playlist komunitas populer</string>
 
 
-    <string name="shelf_youtube_charts">Tangga Lagu YouTube</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="sort_date_added_oldest">Tanggal ditambahkan (terlama lebih dulu)</string>
 
@@ -378,7 +337,6 @@
 
     <string name="subscribe">Langganan</string>
 
-    <string name="subscriptions">Langganan</string>
 
     <string name="switch_account">Ganti akun</string>
 
@@ -389,7 +347,6 @@
 
     <string name="use_this_profile">Gunakan profil ini</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -399,7 +356,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -454,7 +411,6 @@
     <string name="clear_song_cache_title">Hapus cache lagu?</string>
     <string name="clear_song_cache_warning">Semua lagu dalam cache akan dihapus dan folder lagu dalam cache akan dikosongkan. Lagu akan di-streaming lagi saat diputar berikutnya.</string>
     <string name="local_playlist_subtitle">%1$d lagu · Di perangkat ini</string>
-    <string name="app_icon_default">Default</string>
     <string name="onboarding_connect_title">Hubungkan akun YouTube Anda</string>
     <string name="onboarding_connect_body">Bawa pustaka, playlist, dan mix Anda.</string>
     <string name="onboarding_sign_in_google">Masuk dengan Google</string>
@@ -489,7 +445,7 @@
     <string name="lyrics_video_arabic_translation">Sertakan terjemahan Arab</string>
     <string name="lyrics_video_translating">Menerjemahkan lirik ke bahasa Arab…</string>
     <string name="lyrics_video_translation_unavailable">Terjemahan Arab tidak tersedia saat ini</string>
-    <string name="lyrics_video_watermark">Tanda air BMCHUSIC</string>
+    <string name="lyrics_video_watermark">Tanda air Rivo</string>
     <string name="lyrics_video_rendering">Merender video lirik…</string>
     <string name="lyrics_video_insufficient_storage">Penyimpanan tidak cukup (butuh %1$d MB, tersisa %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">Audio lagu tidak tersedia offline atau diblokir</string>
@@ -497,7 +453,7 @@
     <string name="save_to_device">Simpan ke perangkat</string>
     <string name="crash_reports">Laporan kerusakan</string>
     <string name="crash_reports_empty">Tidak ada laporan kerusakan tersimpan</string>
-    <string name="crash_reports_empty_subtitle">Jika BMCHUSIC pernah tertutup tiba-tiba, laporan teknis lengkap akan muncul di sini.</string>
+    <string name="crash_reports_empty_subtitle">Jika Rivo pernah tertutup tiba-tiba, laporan teknis lengkap akan muncul di sini.</string>
     <string name="crash_reports_clear">Hapus semua</string>
     <string name="crash_reports_copy">Salin laporan</string>
     <string name="crash_reports_copied">Laporan kerusakan disalin</string>

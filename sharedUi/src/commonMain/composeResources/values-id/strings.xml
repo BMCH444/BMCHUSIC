@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">AutoPlay</string>
     <string name="autoplay_empty_description">Musik serupa akan terus diputar</string>
-    <string name="cancel">Batal</string>
     <string name="choose_lyrics_provider">Pilih penyedia lirik</string>
     <string name="clear">Hapus</string>
     <string name="close_lyrics">Tutup lirik</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Seret untuk mengatur ulang urutan</string>
-    <string name="failed">Gagal</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Suka</string>
     <string name="lyrics_already_in_language">Lirik ini sudah dalam %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Ulangi nonaktif</string>
     <string name="repeat_one">Ulangi satu</string>
     <string name="romanize_lyrics">Romanisasi lirik</string>
-    <string name="shuffle_off">Acak nonaktif</string>
-    <string name="shuffle_on">Acak aktif</string>
     <string name="up_next">Berikutnya</string>
     <string name="widget_next">Berikutnya</string>
     <string name="widget_previous">Sebelumnya</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Masuk ke akun Google Anda untuk melihat lagu yang disukai, playlist, dan riwayat YouTube Music Anda.</string>
     <string name="new_playlist">Playlist baru</string>
     <string name="on_device">Di Perangkat</string>
-    <string name="play_next">Putar berikutnya</string>
     <string name="playlist">playlist</string>
     <string name="playlists">Playlist</string>
     <string name="recent_search_edit">Edit “%1$s”</string>
     <string name="recent_search_remove">Hapus “%1$s” dari pencarian terbaru</string>
     <string name="recent_searches">Pencarian terbaru</string>
     <string name="retry">Coba lagi</string>
-    <string name="search">Cari</string>
     <string name="search_hint">Artis, Lagu, Lirik, dan Lainnya</string>
-    <string name="selected">Dipilih</string>
-    <string name="share">Bagikan</string>
     <string name="shelf_artists_on_the_rise">Artis pendatang baru</string>
     <string name="shelf_chart">Tangga lagu</string>
     <string name="shelf_charts">Tangga lagu</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Cari lagu di folder Musik Lokal Anda.</string>
     <string name="search_library_hint">Lagu, Artis, dan Album</string>
     <string name="search_library_no_results">Tidak ada di Musik Lokal yang cocok dengan “%1$s”.</string>
-    <string name="add_to_queue">Tambahkan ke antrean</string>
     <string name="back">Kembali</string>
     <string name="close">Tutup</string>
     <string name="shuffle">Acak</string>

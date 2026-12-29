@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">자동 재생</string>
     <string name="autoplay_empty_description">비슷한 음악이 계속 재생됩니다</string>
-    <string name="cancel">취소</string>
     <string name="choose_lyrics_provider">가사 제공자 선택</string>
     <string name="clear">지우기</string>
     <string name="close_lyrics">가사 닫기</string>
     <string name="decrease_lyrics_offset">가사 오프셋 줄이기</string>
     <string name="drag_to_reorder">드래그하여 순서 변경</string>
-    <string name="failed">실패</string>
     <string name="increase_lyrics_offset">가사 오프셋 늘리기</string>
     <string name="like">좋아요</string>
     <string name="lyrics_already_in_language">이 가사는 이미 %1$s입니다</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">반복 끔</string>
     <string name="repeat_one">한 곡 반복</string>
     <string name="romanize_lyrics">가사 로마자 표기</string>
-    <string name="shuffle_off">셔플 끔</string>
-    <string name="shuffle_on">셔플 켬</string>
     <string name="up_next">다음 곡</string>
     <string name="widget_next">다음</string>
     <string name="widget_previous">이전</string>
@@ -59,20 +55,16 @@
         확인하세요.</string>
     <string name="new_playlist">새 재생목록</string>
     <string name="on_device">기기에 저장됨</string>
-    <string name="play_next">다음에 재생</string>
     <string name="playlist">재생목록</string>
     <string name="playlists">재생목록</string>
     <string name="recent_search_edit">“%1$s” 수정</string>
     <string name="recent_search_remove">최근 검색어에서 “%1$s” 삭제</string>
     <string name="recent_searches">최근 검색어</string>
     <string name="retry">다시 시도</string>
-    <string name="search">검색</string>
     <string name="search_hint">아티스트, 음악, 가사 등</string>
     <string name="search_library_empty">로컬 음악 폴더에서 노래를 검색합니다.</string>
     <string name="search_library_hint">음악, 아티스트, 앨범</string>
     <string name="search_library_no_results">“%1$s”에 맞는 로컬 음악이 없습니다.</string>
-    <string name="selected">선택됨</string>
-    <string name="share">공유</string>
     <string name="shelf_artists_on_the_rise">떠오르는 아티스트</string>
     <string name="shelf_chart">차트</string>
     <string name="shelf_charts">차트</string>
@@ -103,7 +95,6 @@
     <string name="sign_in_youtube_music">YouTube Music에 로그인</string>
     <string name="subscriptions">구독</string>
     <string name="sign_in_with_google">Google로 로그인</string>
-    <string name="add_to_queue">대기열에 추가</string>
     <string name="back">뒤로</string>
     <string name="close">닫기</string>
     <string name="shuffle">셔플</string>

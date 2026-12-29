@@ -111,14 +111,14 @@ fun CrashReportsScreen(
                     },
                     onCopy = {
                         val clipboard = context.getSystemService(ClipboardManager::class.java)
-                        clipboard?.setPrimaryClip(ClipData.newPlainText("BMCHUSIC crash report", entry.body))
+                        clipboard?.setPrimaryClip(ClipData.newPlainText("Rivo crash report", entry.body))
                         Toast.makeText(context, R.string.crash_reports_copied, Toast.LENGTH_SHORT).show()
                     },
                     onShare = {
                         runCatching {
                             val share = Intent(Intent.ACTION_SEND).apply {
                                 type = "text/plain"
-                                putExtra(Intent.EXTRA_SUBJECT, "BMCHUSIC Crash Report")
+                                putExtra(Intent.EXTRA_SUBJECT, "Rivo Crash Report")
                                 putExtra(Intent.EXTRA_TEXT, entry.body)
                             }
                             context.startActivity(Intent.createChooser(share, null))

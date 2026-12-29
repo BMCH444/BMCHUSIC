@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo on its own rounded tile, for places that do not mask it themselves. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+    <path
+        android:fillColor="@color/brand"
+        android:pathData="M24,0H76A24,24 0 0 1 100,24V76A24,24 0 0 1 76,100H24A24,24 0 0 1 0,76V24A24,24 0 0 1 24,0Z" />
+    <group
+        android:scaleX="0.92"
+        android:scaleY="0.92"
+        android:translateX="2.62"
+        android:translateY="4.0">
+        <path
+            android:fillColor="#FFF0F3F6"
+            android:fillType="evenOdd"
+            android:pathData="M27,20H53A21,21 0 0 1 61,60.5L76,80H56L43,62V80H27ZM42.5,32V50A1.5,1.5 0 0 0 44.772,51.286L59.772,42.286A1.5,1.5 0 0 0 59.772,39.714L44.772,30.714A1.5,1.5 0 0 0 42.5,32Z" />
+        <path
+            android:pathData="M27,20H53A21,21 0 0 1 61,60.5L76,80H56L43,62V80H27Z"
+            android:strokeWidth="4"
+            android:strokeColor="#FFF0F3F6"
+            android:strokeLineJoin="round" />
+    </group>
+</vector>

@@ -1,5 +1,20 @@
 # Changelog
 
+## v2.0.0 (`versionCode = 8`)
+
+BMCHUSIC is now **Rivo**: a new name, a new logo and a smaller, simpler app. It installs over 1.4.0 and keeps the account, downloads, playlists and settings.
+
+### Changed
+- Every page is rebuilt with one quiet blue palette, light and dark, and one typeface.
+- The player, queue and lyrics show only what is needed to listen.
+- The lyrics video has fewer choices: pick the lines, pick a look, share.
+- A backup file now holds the settings only. Older files still import.
+
+### Removed
+- Add-ons, JioSaavn and the other extra sources, Listen Together, Replay and listening statistics, Discord, Automix and crossfade, sound effects and the equaliser.
+- The output picker, volume bar, pocket lock, queue history and selecting several songs in the queue. The app no longer asks for any Bluetooth permission.
+- Sharing lyrics as a picture, and the video's font size and plain colour options.
+
 ## v1.4.0 (`versionCode = 7`)
 
 ### Added

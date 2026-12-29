@@ -1,13 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
     android:viewportWidth="24"
     android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:fillType="evenOdd"
-        android:pathData="M 7.8,2.4 Q 7.8,1.5 8.8,2.0 L 17.6,6.4 Q 18.8,7.0 17.8,7.9 L 12.4,11.6 L 7.8,8.0 Z M 10.1,4.4 L 14.4,7.0 L 10.1,8.2 Z" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M 5.8,10.6 L 12.0,15.6 L 18.2,11.6 L 18.2,20.6 L 15.4,22.0 L 15.4,16.2 L 12.0,19.1 L 8.6,16.2 L 8.6,22.0 L 5.8,20.6 Z" />
+    <group
+        android:scaleX="0.3125"
+        android:scaleY="0.3125"
+        android:translateX="-4.094"
+        android:translateY="-3.625">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M27,20H53A21,21 0 0 1 61,60.5L76,80H56L43,62V80H27ZM42.5,32V50A1.5,1.5 0 0 0 44.772,51.286L59.772,42.286A1.5,1.5 0 0 0 59.772,39.714L44.772,30.714A1.5,1.5 0 0 0 42.5,32Z" />
+        <path
+            android:pathData="M27,20H53A21,21 0 0 1 61,60.5L76,80H56L43,62V80H27Z"
+            android:strokeWidth="4"
+            android:strokeColor="#FFFFFFFF"
+            android:strokeLineJoin="round" />
+    </group>
 </vector>

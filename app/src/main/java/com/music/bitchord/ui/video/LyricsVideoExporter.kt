@@ -229,7 +229,7 @@ object LyricsVideoExporter {
         }.onFailure { Log.w(TAG, "Couldn't save the clip", it) }.isSuccess
     }
 
-    private const val FOLDER = "BMCHUSIC"
+    private const val FOLDER = "Rivo"
 
     /** Hands the painter's frames to the video, one for each moment asked about. */
     private class Frames(private val painter: LyricsVideoPainter, private val startMs: Long) : BitmapOverlay() {

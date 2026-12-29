@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">再生中</string>
     <string name="download_notification_title">ダウンロード中</string>
     <string name="cancel">キャンセル</string>
-    <string name="close">閉じる</string>
-    <string name="back">戻る</string>
     <string name="settings">設定</string>
     <string name="search">検索</string>
-    <string name="clear_search">検索をクリア</string>
     <string name="library">ライブラリ</string>
     <string name="home">ホーム</string>
     <string name="play">再生</string>
-    <string name="explore">見つける</string>
     <string name="listen_now">今すぐ聴く</string>
     <string name="downloads">ダウンロード</string>
     <string name="downloaded_songs">ダウンロード済みの曲</string>
     <string name="local_music">ローカルの音楽</string>
     <string name="audio_files_on_device">デバイス内のオーディオファイル</string>
-    <string name="on_device">デバイス内</string>
     <string name="playlists">プレイリスト</string>
     <string name="new_playlist">新しいプレイリスト</string>
-    <string name="sign_in">ログイン</string>
     <string name="sign_out">ログアウト</string>
     <string name="signed_in">ログイン済み</string>
     <string name="not_signed_in">未ログイン</string>
@@ -39,11 +33,7 @@
     <string name="songs">曲</string>
     <string name="artists">アーティスト</string>
     <string name="albums">アルバム</string>
-    <string name="recent_searches">最近の検索</string>
     <string name="clear">消去</string>
-    <string name="search_hint">アーティスト、曲、歌詞など</string>
-    <string name="recent_search_edit">「%1$s」を編集</string>
-    <string name="recent_search_remove">最近の検索から「%1$s」を削除</string>
     <string name="storage_required_read">ローカルの音声ファイルを読み込むにはストレージの権限が必要です</string>
     <string name="already_downloaded">ダウンロード済み</string>
     <plurals name="downloading_song_count">
@@ -51,14 +41,13 @@
     </plurals>
     <string name="youtube_premium_audio">YouTube Premium オーディオ</string>
     <string name="youtube_premium_audio_subtitle">Premium に加入済み：標準の 160 kbps ではなく、高音質の約 256 kbps Opus で再生します</string>
-    <string name="now_playing">再生中</string>
     <string name="selected">選択済み</string>
     <string name="song_cache_cleared">曲のキャッシュを削除しました</string>
     <string name="software_update">ソフトウェアアップデート</string>
-    <string name="update_available_body">BMCHUSIC %1$s がダウンロード可能です。</string>
-    <string name="update_downloading_body">BMCHUSIC %1$s をダウンロード中…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s のインストール準備ができました。</string>
-    <string name="update_failed_body">BMCHUSIC %1$s をダウンロードできませんでした。</string>
+    <string name="update_available_body">Rivo %1$s がダウンロード可能です。</string>
+    <string name="update_downloading_body">Rivo %1$s をダウンロード中…</string>
+    <string name="update_ready_body">Rivo %1$s のインストール準備ができました。</string>
+    <string name="update_failed_body">Rivo %1$s をダウンロードできませんでした。</string>
     <string name="download_now">今すぐダウンロード</string>
     <string name="install_now">今すぐインストール</string>
     <string name="later">後で</string>
@@ -112,7 +101,6 @@
     <string name="turkish">トルコ語</string>
     <string name="thai">タイ語</string>
     <string name="korean">韓国語</string>
-    <string name="show_all">すべて表示</string>
     <string name="audio_quality">音質</string>
     <string name="appearance">外観</string>
     <string name="storage">ストレージ</string>
@@ -138,7 +126,6 @@
     <string name="download">ダウンロード</string>
     <string name="downloaded">ダウンロード済み</string>
     <string name="drag_to_reorder">ドラッグして並べ替え</string>
-    <string name="pause">一時停止</string>
     <string name="shuffle_on">シャッフル: オン</string>
     <string name="shuffle_off">シャッフル: オフ</string>
     <string name="history">履歴</string>
@@ -288,31 +275,6 @@
 
 
 
-    <string name="shelf_trending_community_playlists">急上昇のコミュニティ再生リスト</string>
-
-    <string name="shelf_featured_playlists_for_you">おすすめの再生リスト</string>
-
-    <string name="shelf_quick_picks">クイック ミックス</string>
-
-    <string name="shelf_listen_again">もう一度聴く</string>
-
-    <string name="shelf_mixed_for_you">ミックス</string>
-
-    <string name="shelf_similar_to">%1$s に似ている曲</string>
-
-    <string name="shelf_forgotten_favorites">よく聴いたお気に入りの曲</string>
-
-    <string name="shelf_recommended_music_videos">おすすめのミュージック ビデオ</string>
-
-    <string name="shelf_from_your_library">ライブラリから</string>
-
-    <string name="shelf_charts">チャート</string>
-
-    <string name="shelf_new_releases">最新リリース</string>
-
-    <string name="shelf_top_music_videos">人気のミュージック ビデオ</string>
-
-    <string name="shelf_for_you">あなたへのおすすめ</string>
 
 
 
@@ -326,37 +288,33 @@
 
 
 
-    <string name="shelf_hits_today">今日のヒット曲</string>
 
-    <string name="shelf_artists_on_the_rise">注目のアーティスト</string>
 
-    <string name="shelf_top_tunes_right_now">注目の曲</string>
 
-    <string name="shelf_concerts">コンサート</string>
 
-    <string name="shelf_shorts">ショート</string>
 
-    <string name="shelf_single">シングル</string>
 
-    <string name="shelf_chart">チャート</string>
 
-    <string name="shelf_song_item">曲</string>
 
-    <string name="shelf_from_the_community">コミュニティより</string>
 
-    <string name="shelf_youtube_charts">YouTube チャート</string>
 
-    <string name="shelf_trending">急上昇</string>
 
-    <string name="shelf_recents">最近</string>
 
-    <string name="subscriptions">登録チャンネル</string>
 
-    <string name="card_views_format">%1$s 回視聴</string>
 
-    <string name="card_plays_format">%1$s 回再生</string>
 
-    <string name="card_songs_format">%1$s 曲</string>
+
+
+
+
+
+
+
+
+
+
+
+
 
     <plurals name="track_count_plural">
         <item quantity="other">%1$d 曲</item>
@@ -389,7 +347,6 @@
     <string name="unsubscribe">チャンネル登録を解除</string>
 
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -399,7 +356,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -454,7 +411,6 @@
     <string name="clear_song_cache_title">曲キャッシュを消去しますか？</string>
     <string name="clear_song_cache_warning">キャッシュ済みの曲はすべて削除され、キャッシュ済みの曲フォルダは空になります。次回再生時に再びストリーミングされます。</string>
     <string name="local_playlist_subtitle">%1$d 曲 · この端末内</string>
-    <string name="app_icon_default">デフォルト</string>
     <string name="onboarding_connect_title">YouTubeアカウントを接続</string>
     <string name="onboarding_connect_body">ライブラリ、プレイリスト、ミックスを引き継ぎましょう。</string>
     <string name="onboarding_sign_in_google">Googleでログイン</string>
@@ -489,7 +445,7 @@
     <string name="lyrics_video_arabic_translation">アラビア語翻訳を含める</string>
     <string name="lyrics_video_translating">歌詞をアラビア語に翻訳中…</string>
     <string name="lyrics_video_translation_unavailable">現在アラビア語翻訳を利用できません</string>
-    <string name="lyrics_video_watermark">BMCHUSIC ウォーターマーク</string>
+    <string name="lyrics_video_watermark">Rivo ウォーターマーク</string>
     <string name="lyrics_video_rendering">歌詞動画をレンダリング中…</string>
     <string name="lyrics_video_insufficient_storage">空き容量不足（必要 %1$d MB、空き %2$d MB）</string>
     <string name="lyrics_video_audio_unavailable">オフライン未対応または楽曲音声を取得できません</string>
@@ -497,7 +453,7 @@
     <string name="save_to_device">端末に保存</string>
     <string name="crash_reports">クラッシュレポート</string>
     <string name="crash_reports_empty">クラッシュレポートはありません</string>
-    <string name="crash_reports_empty_subtitle">BMCHUSICが予期せず終了した場合、完全な技術レポートがここに表示されます。</string>
+    <string name="crash_reports_empty_subtitle">Rivoが予期せず終了した場合、完全な技術レポートがここに表示されます。</string>
     <string name="crash_reports_clear">すべて消去</string>
     <string name="crash_reports_copy">レポートをコピー</string>
     <string name="crash_reports_copied">クラッシュレポートをコピーしました</string>

@@ -1,26 +1,20 @@
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">Сейчас играет</string>
     <string name="download_notification_title">Загрузка</string>
     <string name="cancel">Отмена</string>
-    <string name="close">Закрыть</string>
-    <string name="back">Назад</string>
     <string name="settings">Настройки</string>
     <string name="search">Поиск</string>
-    <string name="clear_search">Очистить поиск</string>
     <string name="library">Библиотека</string>
     <string name="home">Главная</string>
     <string name="play">Играть</string>
-    <string name="explore">Обзор</string>
     <string name="listen_now">Слушать сейчас</string>
     <string name="downloads">Загрузки</string>
     <string name="downloaded_songs">Загруженные песни</string>
     <string name="local_music">Локальная музыка</string>
     <string name="audio_files_on_device">Аудиофайлы на устройстве</string>
-    <string name="on_device">На устройстве</string>
     <string name="playlists">Плейлисты</string>
     <string name="new_playlist">Новый плейлист</string>
-    <string name="sign_in">Войти</string>
     <string name="sign_out">Выйти</string>
     <string name="signed_in">Вход выполнен</string>
     <string name="not_signed_in">Вход не выполнен</string>
@@ -42,11 +36,7 @@
     <string name="songs">Песни</string>
     <string name="artists">Исполнители</string>
     <string name="albums">Альбомы</string>
-    <string name="recent_searches">Недавние запросы</string>
     <string name="clear">Очистить</string>
-    <string name="search_hint">Исполнители, песни, тексты и многое другое</string>
-    <string name="recent_search_edit">Изменить «%1$s»</string>
-    <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="storage_required_read">Для чтения локальных аудиофайлов нужно разрешение на доступ к хранилищу</string>
     <string name="already_downloaded">Уже загружено</string>
     <plurals name="downloading_song_count">
@@ -57,14 +47,13 @@
     </plurals>
     <string name="youtube_premium_audio">Звук YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">У меня есть Premium: воспроизводить Opus повышенного качества ~256 кбит/с вместо стандартных 160 кбит/с</string>
-    <string name="now_playing">Сейчас играет</string>
     <string name="selected">Выбрано</string>
     <string name="song_cache_cleared">Кэш песен очищен</string>
     <string name="software_update">Обновление ПО</string>
-    <string name="update_available_body">BMCHUSIC %1$s доступен для загрузки.</string>
-    <string name="update_downloading_body">Загрузка BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s готов к установке.</string>
-    <string name="update_failed_body">Не удалось загрузить BMCHUSIC %1$s.</string>
+    <string name="update_available_body">Rivo %1$s доступен для загрузки.</string>
+    <string name="update_downloading_body">Загрузка Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s готов к установке.</string>
+    <string name="update_failed_body">Не удалось загрузить Rivo %1$s.</string>
     <string name="download_now">Загрузить сейчас</string>
     <string name="install_now">Установить сейчас</string>
     <string name="later">Позже</string>
@@ -118,7 +107,6 @@
     <string name="turkish">Турецкий</string>
     <string name="thai">Тайский</string>
     <string name="korean">Корейский</string>
-    <string name="show_all">Показать все</string>
     <string name="audio_quality">Качество звука</string>
     <string name="appearance">Внешний вид</string>
     <string name="storage">Хранилище</string>
@@ -144,7 +132,6 @@
     <string name="download">Загрузить</string>
     <string name="downloaded">Загружено</string>
     <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
-    <string name="pause">Пауза</string>
     <string name="shuffle_on">Перемешивание включено</string>
     <string name="shuffle_off">Перемешивание выключено</string>
     <string name="history">История</string>
@@ -295,11 +282,8 @@
 
     <string name="brand_account">Брендовый аккаунт</string>
 
-    <string name="card_plays_format">%1$s прослушиваний</string>
 
-    <string name="card_songs_format">%1$s треков</string>
 
-    <string name="card_views_format">%1$s просмотров</string>
 
 
 
@@ -330,66 +314,41 @@
     <string name="selected_account">Выбранный аккаунт</string>
 
 
-    <string name="shelf_artists_on_the_rise">Набирающие популярность</string>
-
-    <string name="shelf_chart">Чарты</string>
-
-    <string name="shelf_charts">Чарты</string>
-
-
-    <string name="shelf_concerts">Концерты</string>
-
-
-    <string name="shelf_featured_playlists_for_you">Рекомендуемые плейлисты</string>
-
-
-
-    <string name="shelf_for_you">Для вас</string>
-
-    <string name="shelf_forgotten_favorites">Забытые любимые треки</string>
-
-    <string name="shelf_from_the_community">От сообщества</string>
-
-    <string name="shelf_from_your_library">Из вашей медиатеки</string>
-
-    <string name="shelf_hits_today">Хиты сегодняшнего дня</string>
-
-    <string name="shelf_listen_again">Послушайте снова</string>
-
-    <string name="shelf_mixed_for_you">Миксы для вас</string>
-
-
-    <string name="shelf_new_releases">Новинки</string>
-
-
-    <string name="shelf_quick_picks">Быстрый выбор</string>
-
-    <string name="shelf_recents">Недавние</string>
-
-    <string name="shelf_recommended_music_videos">Рекомендуемые клипы</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">Похоже на %1$s</string>
-
-    <string name="shelf_single">Сингл</string>
 
 
-    <string name="shelf_song_item">Трек</string>
-
-    <string name="shelf_top_music_videos">Лучшие клипы</string>
-
-    <string name="shelf_top_tunes_right_now">Главные треки прямо сейчас</string>
-
-    <string name="shelf_trending">В тренде</string>
-
-    <string name="shelf_trending_community_playlists">Популярные плейлисты сообщества</string>
 
 
-    <string name="shelf_youtube_charts">Чарты YouTube</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="sort_date_added_oldest">Дата добавления (сначала старые)</string>
 
@@ -405,7 +364,6 @@
 
     <string name="subscribe">Подписаться</string>
 
-    <string name="subscriptions">Подписки</string>
 
     <string name="switch_account">Сменить аккаунт</string>
 
@@ -416,7 +374,6 @@
 
     <string name="use_this_profile">Использовать этот профиль</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -426,7 +383,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -487,7 +444,6 @@
     <string name="clear_song_cache_title">Очистить кэш треков?</string>
     <string name="clear_song_cache_warning">Все кэшированные треки будут удалены, а папка кэшированных треков опустеет. При следующем воспроизведении они снова будут загружаться потоком.</string>
     <string name="local_playlist_subtitle">%1$d треков · На этом устройстве</string>
-    <string name="app_icon_default">По умолчанию</string>
     <string name="onboarding_connect_title">Подключите аккаунт YouTube</string>
     <string name="onboarding_connect_body">Перенесите свою библиотеку, плейлисты и миксы.</string>
     <string name="onboarding_sign_in_google">Войти через Google</string>
@@ -522,7 +478,7 @@
     <string name="lyrics_video_arabic_translation">Добавить арабский перевод</string>
     <string name="lyrics_video_translating">Перевод текста на арабский…</string>
     <string name="lyrics_video_translation_unavailable">Арабский перевод сейчас недоступен</string>
-    <string name="lyrics_video_watermark">Водяной знак BMCHUSIC</string>
+    <string name="lyrics_video_watermark">Водяной знак Rivo</string>
     <string name="lyrics_video_rendering">Рендеринг видео с текстом…</string>
     <string name="lyrics_video_insufficient_storage">Недостаточно памяти (нужно %1$d МБ, свободно %2$d МБ)</string>
     <string name="lyrics_video_audio_unavailable">Звук трека недоступен офлайн или заблокирован</string>
@@ -530,7 +486,7 @@
     <string name="save_to_device">Сохранить на устройство</string>
     <string name="crash_reports">Отчёты о сбоях</string>
     <string name="crash_reports_empty">Сохранённых отчётов нет</string>
-    <string name="crash_reports_empty_subtitle">Если BMCHUSIC завершится со сбоем, полный технический отчёт появится здесь.</string>
+    <string name="crash_reports_empty_subtitle">Если Rivo завершится со сбоем, полный технический отчёт появится здесь.</string>
     <string name="crash_reports_clear">Очистить всё</string>
     <string name="crash_reports_copy">Копировать отчёт</string>
     <string name="crash_reports_copied">Отчёт о сбое скопирован</string>

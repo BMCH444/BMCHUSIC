@@ -60,7 +60,7 @@ android {
         create("dev") {
             dimension = "env"
             applicationId = "com.bmch.bmchusic.dev"
-            resValue("string", "app_name", "BMCHUSIC Dev")
+            resValue("string", "app_name", "Rivo Dev")
         }
         create("prod") {
             dimension = "env"

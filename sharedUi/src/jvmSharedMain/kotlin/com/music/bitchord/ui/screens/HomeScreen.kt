@@ -60,6 +60,7 @@ import com.music.bitchord.ui.components.PullToRefresh
 import com.music.bitchord.ui.components.SectionHeader
 import com.music.bitchord.ui.components.Shelf
 import com.music.bitchord.ui.components.SignInCard
+import com.music.bitchord.ui.components.faded
 import com.music.bitchord.ui.components.feedSkeleton
 import com.music.bitchord.ui.components.playingItem
 import com.music.bitchord.ui.components.shelfText
@@ -188,8 +189,9 @@ private fun ResumeCard(
             Text(
                 stringResource(if (isPlaying) Res.string.now_playing else Res.string.continue_listening),
                 style = MaterialTheme.typography.labelMedium,
-                color = ink.copy(alpha = 0.8f),
+                color = ink,
                 maxLines = 1,
+                modifier = Modifier.faded(0.8f),
             )
             Text(
                 title,
@@ -201,10 +203,10 @@ private fun ResumeCard(
             Text(
                 artist,
                 style = MaterialTheme.typography.bodySmall,
-                color = ink.copy(alpha = 0.8f),
+                color = ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.padding(top = 2.dp),
+                modifier = Modifier.padding(top = 2.dp).faded(0.8f),
             )
             Spacer(Modifier.weight(1f))
             Surface(onClick = onPlay, shape = CircleShape, color = ink, contentColor = fill, modifier = Modifier.size(44.dp)) {

@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">Автовоспроизведение</string>
     <string name="autoplay_empty_description">Похожая музыка будет продолжать играть</string>
-    <string name="cancel">Отмена</string>
     <string name="choose_lyrics_provider">Выбрать источник текстов</string>
     <string name="clear">Очистить</string>
     <string name="close_lyrics">Закрыть текст песни</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Перетащите, чтобы изменить порядок</string>
-    <string name="failed">Ошибка</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Нравится</string>
     <string name="lyrics_already_in_language">Текст уже на языке %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Повтор выключен</string>
     <string name="repeat_one">Повтор одной песни</string>
     <string name="romanize_lyrics">Транслитерировать текст</string>
-    <string name="shuffle_off">Перемешивание выключено</string>
-    <string name="shuffle_on">Перемешивание включено</string>
     <string name="up_next">Далее</string>
     <string name="widget_next">Далее</string>
     <string name="widget_previous">Назад</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Войдите в свой аккаунт Google, чтобы видеть понравившиеся песни, плейлисты и историю YouTube Music.</string>
     <string name="new_playlist">Новый плейлист</string>
     <string name="on_device">На устройстве</string>
-    <string name="play_next">Следующим</string>
     <string name="playlist">плейлист</string>
     <string name="playlists">Плейлисты</string>
     <string name="recent_search_edit">Изменить «%1$s»</string>
     <string name="recent_search_remove">Удалить «%1$s» из недавних запросов</string>
     <string name="recent_searches">Недавние запросы</string>
     <string name="retry">Повторить</string>
-    <string name="search">Поиск</string>
     <string name="search_hint">Исполнители, песни, тексты и многое другое</string>
-    <string name="selected">Выбрано</string>
-    <string name="share">Поделиться</string>
     <string name="shelf_artists_on_the_rise">Набирающие популярность</string>
     <string name="shelf_chart">Чарты</string>
     <string name="shelf_charts">Чарты</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Поиск треков в папке локальной музыки.</string>
     <string name="search_library_hint">Треки, исполнители и альбомы</string>
     <string name="search_library_no_results">В локальной музыке нет ничего, совпадающего с «%1$s».</string>
-    <string name="add_to_queue">Добавить в очередь</string>
     <string name="back">Назад</string>
     <string name="close">Закрыть</string>
     <string name="shuffle">Перемешать</string>

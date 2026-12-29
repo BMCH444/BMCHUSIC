@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">Autoodtwarzanie</string>
     <string name="autoplay_empty_description">Podobna muzyka będzie nadal odtwarzana</string>
-    <string name="cancel">Anuluj</string>
     <string name="choose_lyrics_provider">Wybierz źródło tekstów</string>
     <string name="clear">Wyczyść</string>
     <string name="close_lyrics">Zamknij teksty</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Przeciągnij, aby zmienić kolejność</string>
-    <string name="failed">Błąd</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Lubię</string>
     <string name="lyrics_already_in_language">Ten tekst jest już w języku %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Powtarzanie wyłączone</string>
     <string name="repeat_one">Powtórz jeden</string>
     <string name="romanize_lyrics">Latynizuj tekst</string>
-    <string name="shuffle_off">Losowanie wyłączone</string>
-    <string name="shuffle_on">Losowanie włączone</string>
     <string name="up_next">Następne</string>
     <string name="widget_next">Dalej</string>
     <string name="widget_previous">Poprzedni</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Zaloguj się na swoje konto Google, aby zobaczyć polubione piosenki, playlisty i historię YouTube Music.</string>
     <string name="new_playlist">Nowa playlista</string>
     <string name="on_device">Na urządzeniu</string>
-    <string name="play_next">Odtwarzaj dalej</string>
     <string name="playlist">playlista</string>
     <string name="playlists">Playlisty</string>
     <string name="recent_search_edit">Edytuj “%1$s”</string>
     <string name="recent_search_remove">Usuń “%1$s” z ostatnich wyszukiwań</string>
     <string name="recent_searches">Ostatnie wyszukiwania</string>
     <string name="retry">Spróbuj ponownie</string>
-    <string name="search">Szukaj</string>
     <string name="search_hint">Artyści, Piosenki, Teksty i więcej</string>
-    <string name="selected">Wybrano</string>
-    <string name="share">Udostępnij</string>
     <string name="shelf_artists_on_the_rise">Wschodzący artyści</string>
     <string name="shelf_chart">Listy przebojów</string>
     <string name="shelf_charts">Listy przebojów</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Szukaj utworów w folderze muzyki lokalnej.</string>
     <string name="search_library_hint">Utwory, wykonawcy i albumy</string>
     <string name="search_library_no_results">NIC w muzyce lokalnej nie pasuje do „%1$s”.</string>
-    <string name="add_to_queue">Dodaj do kolejki</string>
     <string name="back">Cofnij</string>
     <string name="close">Zamknij</string>
     <string name="shuffle">Losowo</string>

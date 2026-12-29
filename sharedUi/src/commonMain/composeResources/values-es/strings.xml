@@ -2,13 +2,11 @@
 <resources>
     <string name="autoplay">Reproducción automática</string>
     <string name="autoplay_empty_description">Seguirá reproduciéndose música similar</string>
-    <string name="cancel">Cancelar</string>
     <string name="choose_lyrics_provider">Elegir proveedor de letras</string>
     <string name="clear">Borrar</string>
     <string name="close_lyrics">Cerrar letra</string>
     <string name="decrease_lyrics_offset">Decrease lyrics offset</string>
     <string name="drag_to_reorder">Arrastrar para reordenar</string>
-    <string name="failed">Error</string>
     <string name="increase_lyrics_offset">Increase lyrics offset</string>
     <string name="like">Me gusta</string>
     <string name="lyrics_already_in_language">Esta letra ya está en %1$s</string>
@@ -41,8 +39,6 @@
     <string name="repeat_off">Repetición desactivada</string>
     <string name="repeat_one">Repetir una canción</string>
     <string name="romanize_lyrics">Romanizar letra</string>
-    <string name="shuffle_off">Orden aleatorio desactivado</string>
-    <string name="shuffle_on">Orden aleatorio activado</string>
     <string name="up_next">A continuación</string>
     <string name="widget_next">Siguiente</string>
     <string name="widget_previous">Anterior</string>
@@ -58,17 +54,13 @@
     <string name="library_sign_in_description">Inicia sesión en tu cuenta de Google para ver tus canciones favoritas, playlists e historial de YouTube Music.</string>
     <string name="new_playlist">Nueva lista</string>
     <string name="on_device">En el dispositivo</string>
-    <string name="play_next">Reproducir después</string>
     <string name="playlist">playlist</string>
     <string name="playlists">Listas de reproducción</string>
     <string name="recent_search_edit">Editar “%1$s”</string>
     <string name="recent_search_remove">Quitar “%1$s” de las búsquedas recientes</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="retry">Reintentar</string>
-    <string name="search">Buscar</string>
     <string name="search_hint">Artistas, canciones, letras y más</string>
-    <string name="selected">Seleccionado</string>
-    <string name="share">Compartir</string>
     <string name="shelf_artists_on_the_rise">Artistas en ascenso</string>
     <string name="shelf_chart">Lista de éxitos</string>
     <string name="shelf_charts">Listas de éxitos</string>
@@ -101,7 +93,6 @@
     <string name="search_library_empty">Busca las canciones de tu carpeta de Música local.</string>
     <string name="search_library_hint">Canciones, artistas y álbumes</string>
     <string name="search_library_no_results">Nada en Música local coincide con “%1$s”.</string>
-    <string name="add_to_queue">Agregar a la cola</string>
     <string name="back">Volver</string>
     <string name="close">Cerrar</string>
     <string name="shuffle">Aleatorio</string>

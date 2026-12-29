@@ -1,27 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">Đang phát</string>
     <string name="download_notification_title">Đang tải xuống</string>
     <string name="cancel">Hủy</string>
-    <string name="close">Đóng</string>
-    <string name="back">Quay lại</string>
     <string name="settings">Cài đặt</string>
     <string name="search">Tìm kiếm</string>
-    <string name="clear_search">Xóa tìm kiếm</string>
     <string name="library">Thư viện</string>
     <string name="home">Trang chủ</string>
     <string name="play">Phát</string>
-    <string name="explore">Khám phá</string>
     <string name="listen_now">Nghe ngay</string>
     <string name="downloads">Tải xuống</string>
     <string name="downloaded_songs">Bài hát đã tải</string>
     <string name="local_music">Nhạc trên thiết bị</string>
     <string name="audio_files_on_device">Tệp âm thanh trên thiết bị</string>
-    <string name="on_device">Trên thiết bị</string>
     <string name="playlists">Danh sách phát</string>
     <string name="new_playlist">Danh sách phát mới</string>
-    <string name="sign_in">Đăng nhập</string>
     <string name="sign_out">Đăng xuất</string>
     <string name="signed_in">Đã đăng nhập</string>
     <string name="not_signed_in">Chưa đăng nhập</string>
@@ -45,11 +39,7 @@
     <string name="songs">Bài hát</string>
     <string name="artists">Nghệ sĩ</string>
     <string name="albums">Album</string>
-    <string name="recent_searches">Tìm kiếm gần đây</string>
     <string name="clear">Xóa</string>
-    <string name="search_hint">Nghệ sĩ, bài hát, lời bài hát và hơn thế nữa</string>
-    <string name="recent_search_edit">Chỉnh sửa “%1$s”</string>
-    <string name="recent_search_remove">Xóa “%1$s” khỏi tìm kiếm gần đây</string>
     <string name="storage_required_read">Cần quyền bộ nhớ để đọc các tệp âm thanh trên thiết bị</string>
     <string name="already_downloaded">Đã tải xuống</string>
     <plurals name="downloading_song_count">
@@ -57,15 +47,14 @@
     </plurals>
     <string name="youtube_premium_audio">Âm thanh YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tôi có Premium: phát Opus chất lượng cao hơn ~256 kbps thay vì 160 kbps tiêu chuẩn</string>
-    <string name="now_playing">Đang phát</string>
     <string name="selected">Đã chọn</string>
     <string name="select_all">Chọn tất cả</string>
     <string name="song_cache_cleared">Đã xóa bộ nhớ đệm bài hát</string>
     <string name="software_update">Cập nhật phần mềm</string>
-    <string name="update_available_body">BMCHUSIC %1$s đã sẵn sàng để tải xuống.</string>
-    <string name="update_downloading_body">Đang tải xuống BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s đã sẵn sàng để cài đặt.</string>
-    <string name="update_failed_body">Không thể tải xuống BMCHUSIC %1$s.</string>
+    <string name="update_available_body">Rivo %1$s đã sẵn sàng để tải xuống.</string>
+    <string name="update_downloading_body">Đang tải xuống Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s đã sẵn sàng để cài đặt.</string>
+    <string name="update_failed_body">Không thể tải xuống Rivo %1$s.</string>
     <string name="download_now">Tải ngay</string>
     <string name="install_now">Cài đặt ngay</string>
     <string name="later">Để sau</string>
@@ -119,7 +108,6 @@
     <string name="turkish">Tiếng Thổ Nhĩ Kỳ</string>
     <string name="korean">Tiếng Hàn</string>
     <string name="vietnamese">Tiếng Việt</string>
-    <string name="show_all">Xem tất cả</string>
     <string name="audio_quality">Chất lượng âm thanh</string>
     <string name="appearance">Giao diện</string>
     <string name="storage">Bộ nhớ</string>
@@ -145,7 +133,6 @@
     <string name="download">Tải xuống</string>
     <string name="downloaded">Đã tải</string>
     <string name="drag_to_reorder">Kéo để sắp xếp lại</string>
-    <string name="pause">Tạm dừng</string>
     <string name="shuffle_on">Bật trộn bài</string>
     <string name="shuffle_off">Tắt trộn bài</string>
     <string name="history">Lịch sử</string>
@@ -281,37 +268,7 @@
     <string name="profile_unavailable">Chưa có hồ sơ đã đăng nhập nào trên trang này.</string>
     <string name="loudness_normalization">Chuẩn hóa âm lượng</string>
     <string name="loudness_normalization_subtitle">Cân bằng âm lượng giữa các bài hát</string>
-    <string name="shelf_trending_community_playlists">Danh sách phát cộng đồng thịnh hành</string>
-    <string name="shelf_featured_playlists_for_you">Danh sách phát đề xuất cho bạn</string>
-    <string name="shelf_quick_picks">Lựa chọn nhanh</string>
-    <string name="shelf_listen_again">Nghe lại</string>
-    <string name="shelf_mixed_for_you">Dành riêng cho bạn</string>
-    <string name="shelf_similar_to">Tương tự như %1$s</string>
-    <string name="shelf_forgotten_favorites">Giai điệu quen thuộc</string>
-    <string name="shelf_recommended_music_videos">Video âm nhạc đề xuất</string>
-    <string name="shelf_from_your_library">Từ thư viện của bạn</string>
-    <string name="shelf_charts">Bảng xếp hạng</string>
-    <string name="shelf_new_releases">Bản phát hành mới</string>
-    <string name="shelf_top_music_videos">Video âm nhạc hàng đầu</string>
-    <string name="shelf_for_you">Dành cho bạn</string>
-    <string name="shelf_hits_today">Bản hit hôm nay</string>
-    <string name="shelf_artists_on_the_rise">Nghệ sĩ đang lên</string>
-    <string name="shelf_top_tunes_right_now">Giai điệu hàng đầu hiện nay</string>
-    <string name="shelf_concerts">Buổi hòa nhạc</string>
-    <string name="shelf_shorts">Shorts nổi bật</string>
-    <string name="shelf_single">Đĩa đơn</string>
-    <string name="shelf_chart">Bảng xếp hạng</string>
-    <string name="shelf_song_item">Bài hát</string>
-    <string name="shelf_from_the_community">Từ cộng đồng</string>
-    <string name="shelf_youtube_charts">Bảng xếp hạng YouTube</string>
-    <string name="shelf_trending">Thịnh hành</string>
-    <string name="shelf_recents">Gần đây</string>
-    <string name="subscriptions">Đã đăng ký</string>
-    <string name="card_views_format">%1$s lượt xem</string>
-    <string name="card_plays_format">%1$s lượt phát</string>
-    <string name="card_songs_format">%1$s bài hát</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -321,7 +278,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -381,7 +338,6 @@
     <string name="clear_song_cache_title">Xóa bộ nhớ đệm bài hát?</string>
     <string name="clear_song_cache_warning">Tất cả bài hát trong bộ nhớ đệm sẽ bị xóa và thư mục bài hát trong bộ nhớ đệm sẽ trống. Chúng sẽ được phát trực tuyến lại vào lần phát tiếp theo.</string>
     <string name="local_playlist_subtitle">%1$d bài hát · Trên thiết bị này</string>
-    <string name="app_icon_default">Mặc định</string>
     <string name="onboarding_connect_title">Kết nối tài khoản YouTube của bạn</string>
     <string name="onboarding_connect_body">Mang theo thư viện, danh sách phát và mix của bạn.</string>
     <string name="onboarding_sign_in_google">Đăng nhập bằng Google</string>
@@ -416,7 +372,7 @@
     <string name="lyrics_video_arabic_translation">Bao gồm bản dịch tiếng Ả Rập</string>
     <string name="lyrics_video_translating">Đang dịch lời bài hát sang tiếng Ả Rập…</string>
     <string name="lyrics_video_translation_unavailable">Hiện không có bản dịch tiếng Ả Rập</string>
-    <string name="lyrics_video_watermark">Hình mờ BMCHUSIC</string>
+    <string name="lyrics_video_watermark">Hình mờ Rivo</string>
     <string name="lyrics_video_rendering">Đang kết xuất video lời bài hát…</string>
     <string name="lyrics_video_insufficient_storage">Không đủ dung lượng trống (cần %1$d MB, chỉ còn %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">Âm thanh không khả dụng ngoại tuyến hoặc bị chặn</string>
@@ -424,7 +380,7 @@
     <string name="save_to_device">Lưu vào thiết bị</string>
     <string name="crash_reports">Báo cáo sự cố</string>
     <string name="crash_reports_empty">Không có báo cáo sự cố nào</string>
-    <string name="crash_reports_empty_subtitle">Nếu BMCHUSIC đóng đột ngột, báo cáo kỹ thuật đầy đủ sẽ xuất hiện tại đây.</string>
+    <string name="crash_reports_empty_subtitle">Nếu Rivo đóng đột ngột, báo cáo kỹ thuật đầy đủ sẽ xuất hiện tại đây.</string>
     <string name="crash_reports_clear">Xóa tất cả</string>
     <string name="crash_reports_copy">Sao chép báo cáo</string>
     <string name="crash_reports_copied">Đã sao chép báo cáo sự cố</string>

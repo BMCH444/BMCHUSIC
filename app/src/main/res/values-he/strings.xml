@@ -1,27 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">BMCHUSIC</string>
+    <string name="app_name">Rivo</string>
     <string name="playback_channel_name">מתנגן כעת</string>
     <string name="download_notification_title">מוריד</string>
     <string name="cancel">ביטול</string>
-    <string name="close">סגירה</string>
-    <string name="back">חזרה</string>
     <string name="settings">הגדרות</string>
     <string name="search">חיפוש</string>
-    <string name="clear_search">ניקוי חיפוש</string>
     <string name="library">ספרייה</string>
     <string name="home">בית</string>
     <string name="play">הפעלה</string>
-    <string name="explore">גלה</string>
     <string name="listen_now">האזן עכשיו</string>
     <string name="downloads">הורדות</string>
     <string name="downloaded_songs">שירים שהורדו</string>
     <string name="local_music">מוזיקה מקומית</string>
     <string name="audio_files_on_device">קובצי אודיו במכשיר</string>
-    <string name="on_device">במכשיר</string>
     <string name="playlists">פלייליסטים</string>
     <string name="new_playlist">פלייליסט חדש</string>
-    <string name="sign_in">התחברות</string>
     <string name="sign_out">התנתקות</string>
     <string name="signed_in">מחובר</string>
     <string name="not_signed_in">לא מחובר</string>
@@ -41,11 +35,7 @@
     <string name="songs">שירים</string>
     <string name="artists">אמנים</string>
     <string name="albums">אלבומים</string>
-    <string name="recent_searches">חיפושים אחרונים</string>
     <string name="clear">ניקוי</string>
-    <string name="search_hint">אמנים, שירים, מילות שיר ועוד</string>
-    <string name="recent_search_edit">עריכת “%1$s”</string>
-    <string name="recent_search_remove">הסרת “%1$s” מהחיפושים האחרונים</string>
     <string name="storage_required_read">נדרש אישור אחסון כדי לקרוא קובצי אודיו מקומיים</string>
     <string name="already_downloaded">כבר הורד</string>
     <plurals name="downloading_song_count">
@@ -54,14 +44,13 @@
     </plurals>
     <string name="youtube_premium_audio">אודיו של YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">יש לי Premium: הזרמת Opus באיכות גבוהה יותר של ~256 kbps במקום 160 kbps הרגילים</string>
-    <string name="now_playing">מתנגן כעת</string>
     <string name="selected">נבחר</string>
     <string name="song_cache_cleared">מטמון השירים נוקה</string>
     <string name="software_update">עדכון תוכנה</string>
-    <string name="update_available_body">BMCHUSIC %1$s זמין להורדה.</string>
-    <string name="update_downloading_body">מוריד את BMCHUSIC %1$s…</string>
-    <string name="update_ready_body">BMCHUSIC %1$s מוכן להתקנה.</string>
-    <string name="update_failed_body">לא ניתן היה להוריד את BMCHUSIC %1$s.</string>
+    <string name="update_available_body">Rivo %1$s זמין להורדה.</string>
+    <string name="update_downloading_body">מוריד את Rivo %1$s…</string>
+    <string name="update_ready_body">Rivo %1$s מוכן להתקנה.</string>
+    <string name="update_failed_body">לא ניתן היה להוריד את Rivo %1$s.</string>
     <string name="download_now">הורדה עכשיו</string>
     <string name="install_now">התקנה עכשיו</string>
     <string name="later">מאוחר יותר</string>
@@ -114,7 +103,6 @@
     <string name="turkish">טורקית</string>
     <string name="thai">תאית</string>
     <string name="korean">קוריאנית</string>
-    <string name="show_all">הצג הכול</string>
     <string name="audio_quality">איכות אודיו</string>
     <string name="appearance">מראה</string>
     <string name="storage">אחסון</string>
@@ -140,7 +128,6 @@
     <string name="download">הורד</string>
     <string name="downloaded">הורד</string>
     <string name="drag_to_reorder">גרור כדי לשנות סדר</string>
-    <string name="pause">השהה</string>
     <string name="shuffle_on">ערבוב מופעל</string>
     <string name="shuffle_off">ערבוב כבוי</string>
     <string name="history">היסטוריה</string>
@@ -281,11 +268,8 @@
 
     <string name="brand_account">חשבון מותג</string>
 
-    <string name="card_plays_format">%1$s השמעות</string>
 
-    <string name="card_songs_format">%1$s שירים</string>
 
-    <string name="card_views_format">%1$s צפיות</string>
 
 
 
@@ -316,66 +300,41 @@
     <string name="selected_account">חשבון נבחר</string>
 
 
-    <string name="shelf_artists_on_the_rise">אמנים בצמיחה</string>
-
-    <string name="shelf_chart">מצעד</string>
-
-    <string name="shelf_charts">מצעדים</string>
-
-
-    <string name="shelf_concerts">הופעות</string>
-
-
-    <string name="shelf_featured_playlists_for_you">פלייליסטים מומלצים עבורך</string>
-
-
-
-    <string name="shelf_for_you">עבורך</string>
-
-    <string name="shelf_forgotten_favorites">מועדפים שנשכחו</string>
-
-    <string name="shelf_from_the_community">מהקהילה</string>
-
-    <string name="shelf_from_your_library">מהספרייה שלך</string>
-
-    <string name="shelf_hits_today">הלהיטים של היום</string>
-
-    <string name="shelf_listen_again">האזן שוב</string>
-
-    <string name="shelf_mixed_for_you">מיקסים עבורך</string>
-
-
-    <string name="shelf_new_releases">יציאות חדשות</string>
-
-
-    <string name="shelf_quick_picks">בחירות מהירות</string>
-
-    <string name="shelf_recents">אחרונים</string>
-
-    <string name="shelf_recommended_music_videos">קליפים מומלצים</string>
 
 
 
 
-    <string name="shelf_shorts">Shorts</string>
-
-    <string name="shelf_similar_to">דומה ל-%1$s</string>
-
-    <string name="shelf_single">סינגל</string>
 
 
-    <string name="shelf_song_item">שיר</string>
-
-    <string name="shelf_top_music_videos">קליפים מובילים</string>
-
-    <string name="shelf_top_tunes_right_now">השירים החמים עכשיו</string>
-
-    <string name="shelf_trending">פופולרי עכשיו</string>
-
-    <string name="shelf_trending_community_playlists">פלייליסטים קהילתיים פופולריים</string>
 
 
-    <string name="shelf_youtube_charts">מצעדי YouTube</string>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <string name="sort_date_added_oldest">תאריך הוספה (מהישן לחדש)</string>
 
@@ -391,7 +350,6 @@
 
     <string name="subscribe">הירשם כמנוי</string>
 
-    <string name="subscriptions">מנויים</string>
 
     <string name="switch_account">החלף חשבון</string>
 
@@ -402,7 +360,6 @@
 
     <string name="use_this_profile">השתמש בפרופיל זה</string>
 
-    <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="auto_quick_picks">Quick picks</string>
 
@@ -412,7 +369,7 @@
 
     <string name="auto_login_title">Sign in to YouTube on your phone</string>
 
-    <string name="auto_login_subtitle">Open BMCHUSIC on your phone to sign in</string>
+    <string name="auto_login_subtitle">Open Rivo on your phone to sign in</string>
 
     <string name="auto_empty_recents_title">No recent songs</string>
 
@@ -469,7 +426,6 @@
     <string name="clear_song_cache_title">לנקות את מטמון השירים?</string>
     <string name="clear_song_cache_warning">כל השירים במטמון יימחקו ותיקיית השירים במטמון תתרוקן. הם יוזרמו שוב בפעם הבאה שתנגן אותם.</string>
     <string name="local_playlist_subtitle">%1$d שירים · במכשיר זה</string>
-    <string name="app_icon_default">ברירת מחדל</string>
     <string name="onboarding_connect_title">חיבור חשבון YouTube</string>
     <string name="onboarding_connect_body">הביאו איתכם את הספרייה, הפלייליסטים והמיקסים.</string>
     <string name="onboarding_sign_in_google">התחברות עם Google</string>
@@ -504,7 +460,7 @@
     <string name="lyrics_video_arabic_translation">כלול תרגום לערבית</string>
     <string name="lyrics_video_translating">מתרגם מילים לערבית…</string>
     <string name="lyrics_video_translation_unavailable">תרגום לערבית אינו זמין כעת</string>
-    <string name="lyrics_video_watermark">סימן מים BMCHUSIC</string>
+    <string name="lyrics_video_watermark">סימן מים Rivo</string>
     <string name="lyrics_video_rendering">מעבד וידאו מילים…</string>
     <string name="lyrics_video_insufficient_storage">אין מספיק שטח פנוי (נדרשים %1$d MB, פנויים %2$d MB)</string>
     <string name="lyrics_video_audio_unavailable">שמע השיר אינו זמין במצב לא מקוון או חסום</string>
@@ -512,7 +468,7 @@
     <string name="save_to_device">שמור במכשיר</string>
     <string name="crash_reports">דוחות קריסה</string>
     <string name="crash_reports_empty">אין דוחות קריסה שמורים</string>
-    <string name="crash_reports_empty_subtitle">אם BMCHUSIC תיסגר באופן בלתי צפוי, הדוח הטכני המלא יופיע כאן.</string>
+    <string name="crash_reports_empty_subtitle">אם Rivo תיסגר באופן בלתי צפוי, הדוח הטכני המלא יופיע כאן.</string>
     <string name="crash_reports_clear">נקה הכול</string>
     <string name="crash_reports_copy">העתק דוח</string>
     <string name="crash_reports_copied">דוח הקריסה הועתק</string>

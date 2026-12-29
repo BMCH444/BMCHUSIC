@@ -172,7 +172,7 @@ fun MiniPlayer(
         ) { (title, artist) ->
             Column {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                Text(artist, style = MaterialTheme.typography.bodySmall, color = Dusk.Haze.copy(alpha = 0.8f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(artist, style = MaterialTheme.typography.bodySmall, color = Dusk.Haze, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.faded(0.8f))
             }
         }
         IconButton(onClick = onPlayPause) {

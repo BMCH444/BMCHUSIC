@@ -141,6 +141,7 @@ fun ShelfCard(
 ) {
     Column(
         modifier
+            .springy()
             // Square at the foot: a round corner would cut into the last line.
             .clip(RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongPress),

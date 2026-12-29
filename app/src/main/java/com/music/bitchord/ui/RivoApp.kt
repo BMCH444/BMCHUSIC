@@ -7,9 +7,13 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
@@ -50,8 +54,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -83,6 +91,7 @@ import com.music.bitchord.ui.components.Backdrop
 import com.music.bitchord.ui.components.BottomTab
 import com.music.bitchord.ui.components.BottomTabBar
 import com.music.bitchord.ui.components.LocalPlayingBarsMotion
+import com.music.bitchord.ui.components.LocalStill
 import com.music.bitchord.ui.components.MiniPlayer
 import com.music.bitchord.ui.components.MiniPlayerActions
 import com.music.bitchord.ui.components.NoticeHost
@@ -91,6 +100,7 @@ import com.music.bitchord.ui.components.rememberBackdrop
 import com.music.bitchord.ui.icons.AppIcons
 import com.music.bitchord.ui.navigation.AppDestination
 import com.music.bitchord.ui.onboarding.OnboardingScreen
+import com.music.bitchord.ui.player.PLAYER_FLING
 import com.music.bitchord.ui.player.rememberPlayerSheetState
 import com.music.bitchord.ui.theme.SystemBarIcons
 import com.music.bitchord.ui.theme.pageLight
@@ -131,47 +141,58 @@ fun RivoApp(darkTheme: Boolean, viewModel: MainViewModel = viewModel()) {
     val lists = List(3) { rememberLazyListState() }
     val lean by AppSettings.effectiveEcoMode.collectAsStateWithLifecycle()
     val backdrop = rememberBackdrop(enabled = !lean)
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        Scaffold(
-            modifier = Modifier.drawWithContent { if (!playerSheet.coversPage) drawContent() },
-            containerColor = Color.Transparent,
-            contentColor = MaterialTheme.colorScheme.onBackground,
-            contentWindowInsets = WindowInsets(0),
-            snackbarHost = { NoticeHost(app.notice) },
-            bottomBar = {
-                if (!typing) {
-                    FloatingBars(app, player, backdrop) { scope.launch { lists[app.tab].animateToTop() } }
+    val fling = with(LocalDensity.current) { PLAYER_FLING.toPx() }
+    CompositionLocalProvider(LocalStill provides lean) {
+        Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+            Scaffold(
+                modifier = Modifier
+                    .drawWithContent { if (!playerSheet.coversPage) drawContent() }
+                    // The page steps back as the player comes over it.
+                    .graphicsLayer {
+                        val scale = 1f - 0.06f * playerSheet.cover
+                        scaleX = scale
+                        scaleY = scale
+                    },
+                containerColor = Color.Transparent,
+                contentColor = MaterialTheme.colorScheme.onBackground,
+                contentWindowInsets = WindowInsets(0),
+                snackbarHost = { NoticeHost(app.notice) },
+                bottomBar = {
+                    if (!typing) {
+                        FloatingBars(app, player, backdrop, fling) { scope.launch { lists[app.tab].animateToTop() } }
+                    }
+                },
+            ) { bars ->
+                CompositionLocalProvider(
+                    LocalPlayingBarsMotion provides !playerSheet.isOpen,
+                    LocalFloorRoom provides bars.calculateBottomPadding(),
+                ) {
+                    Pages(
+                        app, player, details, lists,
+                        Modifier
+                            .fillMaxSize()
+                            .behindGlass(backdrop)
+                            .pageLight()
+                            .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
+                            .then(if (typing) Modifier.imePadding() else Modifier),
+                    )
                 }
-            },
-        ) { bars ->
-            CompositionLocalProvider(
-                LocalPlayingBarsMotion provides !playerSheet.isOpen,
-                LocalFloorRoom provides bars.calculateBottomPadding(),
-            ) {
-                Pages(
-                    app, player, details, lists,
-                    Modifier
-                        .fillMaxSize()
-                        .behindGlass(backdrop)
-                        .pageLight()
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))
-                        .then(if (typing) Modifier.imePadding() else Modifier),
-                )
             }
+            AppPlayer(app, player)
+            AnimatedVisibility(!onboarded, enter = EnterTransition.None, exit = slideOutVertically(tween(420)) { it }) {
+                OnboardingScreen(signedIn, onSignIn = { app.webSession = WebSessionMode.SIGN_IN }, onFinish = AppSettings::setOnboardingComplete)
+            }
+            app.webSession?.let { WebSession(app, it) }
         }
-        AppPlayer(app, player)
-        AnimatedVisibility(!onboarded, enter = EnterTransition.None, exit = slideOutVertically(tween(420)) { it }) {
-            OnboardingScreen(signedIn, onSignIn = { app.webSession = WebSessionMode.SIGN_IN }, onFinish = AppSettings::setOnboardingComplete)
-        }
-        app.webSession?.let { WebSession(app, it) }
+        AppSheets(app)
     }
-    AppSheets(app)
 }
 
 /** The mini player and the tabs, floating over the foot of the page. */
 @Composable
-private fun FloatingBars(app: AppState, player: PlayerState, backdrop: Backdrop?, onScrollToTop: () -> Unit) {
+private fun FloatingBars(app: AppState, player: PlayerState, backdrop: Backdrop?, fling: Float, onScrollToTop: () -> Unit) {
     val floor = MaterialTheme.colorScheme.background
+    val scope = rememberCoroutineScope()
     Box(
         Modifier
             .fillMaxWidth()
@@ -194,6 +215,8 @@ private fun FloatingBars(app: AppState, player: PlayerState, backdrop: Backdrop?
                         next = { if (player.hasNext) app.playback.next() },
                         previous = app.playback::previous,
                         toggleLike = { app.viewModel.toggleLike(song) },
+                        pull = { scope.launch { app.player.dragBy(it) } },
+                        letGo = { scope.launch { app.player.letGo(it, fling) } },
                     ),
                     backdrop = backdrop,
                 )
@@ -255,6 +278,11 @@ private fun Pages(
         closed.forEach(saved::removeState)
         seen -= closed
     }
+    val still = LocalStill.current
+    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val depth = open.size
+    val lastDepth = remember { mutableIntStateOf(depth) }
+    LaunchedEffect(depth) { lastDepth.intValue = depth }
     AnimatedContent(
         targetState = when {
             entry != null -> AppDestination.Route(entry)
@@ -263,9 +291,23 @@ private fun Pages(
         },
         contentKey = { it.key },
         transitionSpec = {
-            if (initialState is AppDestination.Tab && targetState is AppDestination.Tab) EnterTransition.None togetherWith ExitTransition.None
+            val from = initialState
+            val to = targetState
             // The pages are see-through, so the old one has to be gone before the new one shows.
-            else fadeIn(tween(200, delayMillis = 70)) togetherWith fadeOut(tween(70))
+            val gone = fadeOut(tween(PAGE_OUT_MS))
+            val shown = fadeIn(tween(PAGE_IN_MS, delayMillis = PAGE_OUT_MS))
+            val settle = tween<Float>(PAGE_IN_MS + PAGE_OUT_MS, easing = LinearOutSlowInEasing)
+            when {
+                still -> EnterTransition.None togetherWith ExitTransition.None
+                from is AppDestination.Tab && to is AppDestination.Tab -> {
+                    // Tabs lie side by side, in the order of the bar.
+                    val side = if ((to.index > from.index) != rtl) 1 else -1
+                    (shown + slideInHorizontally(tween(PAGE_IN_MS + PAGE_OUT_MS, easing = LinearOutSlowInEasing)) { side * it / 14 }) togetherWith gone
+                }
+                // One page opens out of another, and falls back into it.
+                depth >= lastDepth.intValue -> (shown + scaleIn(settle, 0.94f)) togetherWith gone
+                else -> (shown + scaleIn(settle, 1.05f)) togetherWith (gone + scaleOut(tween(PAGE_OUT_MS), 0.97f))
+            }
         },
         label = "page",
         modifier = modifier.fillMaxWidth(),
@@ -287,6 +329,9 @@ private fun Pages(
         }
     }
 }
+
+private const val PAGE_OUT_MS = 70
+private const val PAGE_IN_MS = 230
 
 @Composable
 private fun WebSession(app: AppState, mode: WebSessionMode) {

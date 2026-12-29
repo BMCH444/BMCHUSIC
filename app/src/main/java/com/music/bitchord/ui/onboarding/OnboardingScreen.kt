@@ -44,11 +44,7 @@ fun OnboardingScreen(signedIn: Boolean, onSignIn: () -> Unit, onFinish: () -> Un
     ) {
         Column(Modifier.fillMaxSize().widthIn(max = 480.dp).padding(horizontal = 28.dp)) {
             Spacer(Modifier.weight(1f))
-            Image(
-                painterResource(R.drawable.rivo_logo),
-                contentDescription = null,
-                modifier = Modifier.size(104.dp),
-            )
+            RiverLogo(Modifier.size(104.dp))
             Text(
                 stringResource(R.string.onboarding_connect_title),
                 style = MaterialTheme.typography.headlineLarge,

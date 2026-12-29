@@ -10,6 +10,7 @@ BMCHUSIC is now **Rivo**: a new name, a new logo and a smaller, simpler app. It 
 - Home can be narrowed to one mood from the row at its top.
 - The Library is one list with filters, a search, and rows or covers.
 - Swipe the mini player sideways to change track, or pull it up to open the player.
+- Things move the way they are touched: covers slide with the finger, the player rises with the pull, buttons give and spring back. The battery saver keeps it all still.
 - Download, share, sleep timer and queue are one tap away in the player.
 - The lyrics video has fewer choices: pick the lines, pick a look, share.
 - A backup file now holds the settings only. Older files still import.

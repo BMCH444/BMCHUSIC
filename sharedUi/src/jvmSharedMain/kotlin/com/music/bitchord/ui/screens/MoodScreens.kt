@@ -50,6 +50,7 @@ import com.music.bitchord.ui.components.PAGE_GUTTER
 import com.music.bitchord.ui.components.SectionHeader
 import com.music.bitchord.ui.components.Shelf
 import com.music.bitchord.ui.components.feedSkeleton
+import com.music.bitchord.ui.components.springy
 import com.music.bitchord.ui.theme.glass
 import org.jetbrains.compose.resources.stringResource
 
@@ -77,6 +78,7 @@ private fun MoodTile(mood: MoodGenre, onClick: () -> Unit, modifier: Modifier) {
     val color = remember(mood) { tileColor(mood) }
     Box(
         modifier
+            .springy()
             .height(92.dp)
             .clip(shape)
             .background(Brush.linearGradient(listOf(color, lerp(color, Color.Black, 0.32f))))

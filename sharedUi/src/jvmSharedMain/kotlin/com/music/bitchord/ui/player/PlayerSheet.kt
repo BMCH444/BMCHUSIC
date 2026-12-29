@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,7 +15,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -34,6 +34,25 @@ class PlayerSheetState(initiallyOpen: Boolean = false) {
 
     /** 0 with the player filling the screen, 1 with it out of sight. */
     internal val travel = Animatable(if (initiallyOpen) 0f else 1f)
+
+    /** How tall the window is, for a pull to be a part of it. */
+    internal var height = 1
+
+    /** How much of the window the player covers, 0 to 1. */
+    val cover: Float get() = 1f - travel.value
+
+    /** Moves the player by [delta] pixels, downwards where it is above nought. */
+    suspend fun dragBy(delta: Float) = travel.snapTo((travel.value + delta / height).coerceIn(0f, 1f))
+
+    /** Where the player goes once the finger is off it: on, if it was thrown or taken far enough, or back. */
+    suspend fun letGo(velocity: Float, fling: Float) {
+        if (isOpen) {
+            if (velocity > fling || travel.value > TURNING_TRAVEL) return close()
+        } else {
+            if (velocity < -fling || travel.value < 1f - TURNING_TRAVEL) return open()
+        }
+        travel.animateTo(if (isOpen) 0f else 1f, tween(SLIDE_MS / 2))
+    }
 
     /** On screen at all, moving or still. */
     val isVisible by derivedStateOf { isOpen || travel.value < 1f }
@@ -69,32 +88,24 @@ fun PlayerSheet(
         val target = if (state.isOpen) 0f else 1f
         if (reduceMotion) state.travel.snapTo(target) else state.travel.animateTo(target, tween(SLIDE_MS, easing = SlideEasing))
     }
+    Spacer(Modifier.fillMaxSize().onSizeChanged { state.height = it.height.coerceAtLeast(1) })
     if (!state.isVisible) return
     val scope = rememberCoroutineScope()
-    val height = remember { intArrayOf(1) }
-    val fling = with(LocalDensity.current) { CLOSING_FLING.toPx() }
+    val fling = with(LocalDensity.current) { PLAYER_FLING.toPx() }
     Box(
         modifier
             .fillMaxSize()
-            .onSizeChanged { height[0] = it.height.coerceAtLeast(1) }
             .graphicsLayer { translationY = state.travel.value * size.height }
             .draggable(
-                rememberDraggableState { delta ->
-                    scope.launch { state.travel.snapTo((state.travel.value + delta / height[0]).coerceIn(0f, 1f)) }
-                },
+                rememberDraggableState { delta -> scope.launch { state.dragBy(delta) } },
                 Orientation.Vertical,
-                onDragStopped = { velocity ->
-                    if (state.travel.value > CLOSING_TRAVEL || velocity > fling) {
-                        state.close()
-                    } else {
-                        scope.launch { state.travel.animateTo(0f, tween(SLIDE_MS / 2)) }
-                    }
-                },
+                onDragStopped = { velocity -> scope.launch { state.letGo(velocity, fling) } },
             ),
     ) { content() }
 }
 
 private const val SLIDE_MS = 320
-private const val CLOSING_TRAVEL = 0.2f
-private val CLOSING_FLING = 700.dp
+private const val TURNING_TRAVEL = 0.2f
+/** How fast a throw has to be to open or close the player by itself, a second. */
+val PLAYER_FLING = 700.dp
 private val SlideEasing = CubicBezierEasing(0.2f, 0.8f, 0.2f, 1f)

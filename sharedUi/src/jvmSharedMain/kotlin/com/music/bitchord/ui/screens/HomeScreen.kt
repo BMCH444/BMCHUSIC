@@ -50,6 +50,7 @@ import com.music.bitchord.ui.components.Shelf
 import com.music.bitchord.ui.components.SignInCard
 import com.music.bitchord.ui.components.feedSkeleton
 import com.music.bitchord.ui.components.playingItem
+import com.music.bitchord.ui.components.springy
 import com.music.bitchord.ui.theme.glass
 import org.jetbrains.compose.resources.stringResource
 
@@ -212,6 +213,7 @@ private fun RecentGrid(
 private fun RecentTile(item: ShelfItem, isPlaying: Boolean, onClick: () -> Unit, onLongPress: () -> Unit, modifier: Modifier) {
     Row(
         modifier
+            .springy()
             .height(58.dp)
             .glass(RoundedCornerShape(17.dp))
             .combinedClickable(onClick = onClick, onLongClick = onLongPress)

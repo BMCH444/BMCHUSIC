@@ -1,5 +1,8 @@
 package com.music.bitchord.ui.components
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -42,6 +45,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.withSaveLayer
 import androidx.compose.ui.layout.ContentScale
@@ -50,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
+import coil3.decode.DataSource
 import com.music.bitchord.ui.icons.AppIcons
 import com.music.bitchord.ui.theme.Ice
 import kotlinx.coroutines.delay
@@ -71,6 +76,7 @@ fun Cover(
 ) {
     var loaded by remember(url) { mutableStateOf(false) }
     var attempt by remember(url) { mutableIntStateOf(0) }
+    var fetched by remember(url) { mutableStateOf(false) }
     var failed by remember(url) { mutableStateOf(false) }
     LaunchedEffect(url, failed) {
         if (url == null || !failed || attempt >= COVER_RETRIES) return@LaunchedEffect
@@ -78,6 +84,8 @@ fun Cover(
         failed = false
         attempt++
     }
+    // One that had to be fetched comes up softly; one already at hand is simply there.
+    val shown = animateFloatAsState(if (loaded) 1f else 0f, if (fetched && !LocalStill.current) tween(260) else snap(), label = "cover")
     Box(
         modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center,
@@ -96,9 +104,12 @@ fun Cover(
                     model = url,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    onSuccess = { loaded = true },
+                    onSuccess = {
+                        fetched = it.result.dataSource != DataSource.MEMORY_CACHE
+                        loaded = true
+                    },
                     onError = { failed = true },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().graphicsLayer { alpha = shown.value },
                 )
             }
         }

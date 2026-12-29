@@ -3,6 +3,9 @@ package com.music.bitchord.ui.player
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
@@ -13,6 +16,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -40,9 +44,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -50,6 +56,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -60,6 +67,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import coil3.SingletonImageLoader
+import coil3.compose.LocalPlatformContext
+import coil3.request.ImageRequest
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.model.PLAYER_ART_PX
@@ -91,10 +101,12 @@ import com.music.bitchord.ui.AppUi
 import com.music.bitchord.ui.LyricsProviderState
 import com.music.bitchord.ui.components.Cover
 import com.music.bitchord.ui.components.LikeButton
+import com.music.bitchord.ui.components.LocalStill
 import com.music.bitchord.ui.components.PlayButton
 import com.music.bitchord.ui.components.SeekBar
 import com.music.bitchord.ui.components.meltingAway
 import com.music.bitchord.ui.components.rememberCoverLight
+import com.music.bitchord.ui.components.trackSlide
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.AppIcons
@@ -102,6 +114,7 @@ import com.music.bitchord.ui.theme.NightColors
 import com.music.bitchord.ui.theme.glass
 import com.music.bitchord.ui.theme.pageLight
 import kotlin.math.abs
+import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -280,32 +293,58 @@ private fun CoverTopRow(song: Song, actions: PlayerActions, modifier: Modifier =
     }
 }
 
-/** The cover. A swipe across it changes track, leftwards for the next one. */
+private data class ShownCover(val id: String, val url: String?, val index: Int)
+
+/** The cover. It follows the finger sideways, and lets go into the next track, or the last. */
 @Composable
 private fun SwipedCover(state: NowPlaying, actions: PlayerActions, modifier: Modifier, shape: Shape) {
     val current by rememberUpdatedState(state)
+    val act by rememberUpdatedState(actions)
     val haptics = rememberHaptics()
-    Cover(
-        url = state.song.artworkAt(PLAYER_ART_PX),
-        shape = shape,
-        noteSize = 72.dp,
-        modifier = modifier.pointerInput(Unit) {
+    val scope = rememberCoroutineScope()
+    val still = LocalStill.current
+    val slid = remember { Animatable(0f) }
+    val context = LocalPlatformContext.current
+    // The cover to come is fetched ahead, so it slides in as a picture.
+    val upcoming = state.queue.getOrNull(state.queueIndex + 1)?.artworkAt(PLAYER_ART_PX)
+    LaunchedEffect(upcoming) {
+        if (upcoming != null) SingletonImageLoader.get(context).enqueue(ImageRequest.Builder(context).data(upcoming).build())
+    }
+    Box(
+        modifier.pointerInput(Unit) {
             var pulled = 0f
+            fun settle() {
+                scope.launch { slid.animateTo(0f, spring(Spring.DampingRatioLowBouncy, Spring.StiffnessMediumLow)) }
+            }
             detectHorizontalDragGestures(
                 onDragStart = { pulled = 0f },
+                onDragCancel = ::settle,
                 onDragEnd = {
                     when {
                         abs(pulled) < 56.dp.toPx() -> Unit
-                        pulled < 0f && current.hasNext -> { haptics.play(Haptic.SkipNext); actions.next() }
-                        pulled > 0f -> { haptics.play(Haptic.SkipPrevious); actions.previous() }
+                        pulled < 0f && current.hasNext -> { haptics.play(Haptic.SkipNext); act.next() }
+                        pulled > 0f -> { haptics.play(Haptic.SkipPrevious); act.previous() }
                     }
+                    settle()
                 },
             ) { change, delta ->
                 change.consume()
                 pulled += delta
+                scope.launch { slid.snapTo(pulled * 0.5f) }
             }
         },
-    )
+    ) {
+        AnimatedContent(
+            targetState = ShownCover(state.song.videoId, state.song.artworkAt(PLAYER_ART_PX), state.queueIndex),
+            contentKey = { it.id },
+            transitionSpec = {
+                if (still) EnterTransition.None togetherWith ExitTransition.None
+                else trackSlide(targetState.index >= initialState.index, 1)
+            },
+            label = "playerCover",
+            modifier = Modifier.fillMaxSize().graphicsLayer { translationX = slid.value },
+        ) { shown -> Cover(shown.url, Modifier.fillMaxSize(), shape, noteSize = 72.dp) }
+    }
 }
 
 /** Everything that acts on the song, on one pane. */

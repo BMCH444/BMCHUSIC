@@ -9,12 +9,10 @@ import com.music.bitchord.data.canvas.CanvasArtwork
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsSource
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.settings.LyricsFontSize
 import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.data.settings.PlayerTheme
-import com.music.bitchord.data.settings.SmartAnalysis
 import com.music.bitchord.data.settings.MixBlend
 import com.music.bitchord.data.settings.MixTransitionView
 import com.music.bitchord.data.settings.TransitionWindow
@@ -59,13 +57,6 @@ interface PlayerHost {
 
     /** Looks a Canvas up for [song]; null is the normal answer. */
     suspend fun canvasFor(song: Song): CanvasArtwork? = null
-
-    /**
-     * Where [song]'s best part starts, in ms: the stretch listeners replay most,
-     * or failing that its chorus. Null when neither is known — a guess is not
-     * worth a button.
-     */
-    suspend fun bestPartMs(song: Song): Long? = null
 
     /** The looping clip over the cover, decoded however this platform decodes video. */
     @Composable
@@ -160,9 +151,6 @@ object PlayerPlatform {
 /** The settings the player reads, named and typed as the phone's AppSettings has them. */
 interface PlayerSettingsSource {
     val animatedCanvas: StateFlow<Boolean> get() = off
-    val audioQualityCellular: StateFlow<AudioQuality>
-    val audioQualityWifi: StateFlow<AudioQuality>
-    val canvasOverCellular: StateFlow<Boolean> get() = off
     val fullBleedArtwork: StateFlow<Boolean>
     val showTotalDuration: StateFlow<Boolean>
     val hideSongStatus: StateFlow<Boolean>
@@ -179,38 +167,25 @@ interface PlayerSettingsSource {
     val animatedLyricsBackdrop: StateFlow<Boolean> get() = defaultAnimatedLyricsBackdrop
     val lyricsOffsetMs: StateFlow<Int>
     val lyricsSourceOrder: StateFlow<List<LyricsSource>>
-    val meteredConnection: StateFlow<Boolean?>
-    /** A temporary cap over both ceilings, null when none applies — the watch's, on the phone. */
-    val streamCeilingOverride: StateFlow<AudioQuality?>
     val disableSpotifyCanvas: StateFlow<Boolean> get() = off
     val prioritizeSpotifyCanvas: StateFlow<Boolean> get() = off
     val reduceAnimation: StateFlow<Boolean>
     val reduceDynamicBlur: StateFlow<Boolean>
     /** Turns [LocalPlayerChrome] off: glyphs and text over the artwork in plain white. */
     val disableBlendEffects: StateFlow<Boolean>
-    val showNerdStats: StateFlow<Boolean>
-    /** Whether the "Best Part" button is offered on the artwork. */
-    val showBestPart: StateFlow<Boolean>
-    val smartAnalysis: StateFlow<SmartAnalysis>
-    /**
-     * Automix's detailed stats line — both songs' analysis, then the planned
-     * mix (loop lengths and what cleared them, the tempo ramp) — or null when
-     * there is nothing to say beyond [smartAnalysis].
-     */
-    val automixDetail: StateFlow<String?>
-    val smartFadeEnabled: StateFlow<Boolean>
+    val smartFadeEnabled: StateFlow<Boolean> get() = off
     val autoMixArtwork: StateFlow<AutoMixArtworkPreferences> get() = defaultAutoMixArtwork
     /** True only while an analysed Automix transition is audibly mixing two tracks. */
-    val smartMixInProgress: StateFlow<Boolean>
+    val smartMixInProgress: StateFlow<Boolean> get() = off
     /** The Automix blend in flight, for the scrubber's beat glow; null between blends. */
-    val smartMixBlend: StateFlow<MixBlend?>
+    val smartMixBlend: StateFlow<MixBlend?> get() = nothing
     /** The Automix blend in flight laid out for the mix popup; null between blends. */
-    val smartMixView: StateFlow<MixTransitionView?>
+    val smartMixView: StateFlow<MixTransitionView?> get() = nothing
     /** Progress through [smartMixView]'s blend, 0..1. */
-    val smartMixProgress: StateFlow<Float>
+    val smartMixProgress: StateFlow<Float> get() = zero
     /** The next transition as planned, while the mix popup is open between blends; null otherwise. */
-    val smartMixPreview: StateFlow<MixTransitionView?>
-    val smartTransitionWindow: StateFlow<TransitionWindow?>
+    val smartMixPreview: StateFlow<MixTransitionView?> get() = nothing
+    val smartTransitionWindow: StateFlow<TransitionWindow?> get() = nothing
     val spotifyCanvasAutoHide: StateFlow<Boolean> get() = off
     val syncedLyrics: StateFlow<Boolean>
     val translationLanguage: StateFlow<String>
@@ -226,7 +201,7 @@ interface PlayerSettingsSource {
     fun setLyricsFontSize(value: LyricsFontSize) = Unit
     fun setLyricsTextAlignment(value: LyricsTextAlignment) = Unit
     /** Whether the mix popup is up, so the host lays out [smartMixPreview] for it. */
-    fun setMixViewOpen(open: Boolean)
+    fun setMixViewOpen(open: Boolean) = Unit
 }
 
 /** The player's name for the installed host's settings, read where AppSettings used to be. */
@@ -236,6 +211,8 @@ internal val PlayerSettings: PlayerSettingsSource
 private val defaultAutoMixArtwork: StateFlow<AutoMixArtworkPreferences> = MutableStateFlow(AutoMixArtworkPreferences())
 
 private val off: StateFlow<Boolean> = MutableStateFlow(false)
+private val zero: StateFlow<Float> = MutableStateFlow(0f)
+private val nothing: StateFlow<Nothing?> = MutableStateFlow(null)
 private val defaultAnimatedLyricsBackdrop: StateFlow<Boolean> = MutableStateFlow(true)
 
 /** The lyric offset sheet's range, in milliseconds either way. */

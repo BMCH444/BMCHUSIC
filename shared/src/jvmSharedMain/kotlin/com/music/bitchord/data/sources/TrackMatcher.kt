@@ -9,13 +9,12 @@ import java.util.Locale
  * Decides whether one catalogue's track is the same recording as another's,
  * and what to ask that catalogue for in the first place.
  *
- * Split out of [SourceResolver] because it is the only part of the source
- * layer that is a judgement rather than plumbing, and because both of its
- * failure modes are silent:
+ * Kept apart from the search itself because it is a judgement rather than
+ * plumbing, and because both of its failure modes are silent:
  *
  *  - **Too loose** and the wrong recording plays under the right title — a
  *    cover, a remix, an hour-long loop — with nothing on screen to say so.
- *  - **Too strict** and the module the user configured is quietly never used,
+ *  - **Too strict** and a video's own song is never found,
  *    which is what "Paniyon Sa (From "Satyamev Jayate")" by Atif Aslam did
  *    against a catalogue holding the same audio as "Paniyon Sa" by
  *    Atif Aslam, Tulsi Kumar.
@@ -133,61 +132,14 @@ object TrackMatcher {
     fun best(candidates: List<Song>, target: Target): Song? =
         ranked(candidates, target).firstOrNull()
 
-    /**
-     * The catalogue counterpart for a music-video upload selected explicitly
-     * by the listener.
-     *
-     * A video and the song it promotes can legitimately differ by well over a
-     * minute: the video includes an intro, an outro and sometimes dialogue.
-     * The ordinary source matcher must reject that gap because it is choosing
-     * a stream without anyone watching it. The player audio switch is a
-     * different contract: it asks YouTube Music's *Songs* shelf for the
-     * official release of a known video. Here an exact recording title,
-     * identical version markers and a shared artist are enough to establish
-     * that relationship; duration only ranks equivalent releases and never
-     * vetoes one.
-     *
-     * This remains deliberately stricter than a search engine's first row.
-     * A cover, remix or karaoke version still cannot cross the switch just
-     * because it happens to share a title.
-     */
-    fun bestOfficialAudioForVideo(candidates: List<Song>, target: Target): Song? {
-        val wanted = parseTitle(target.title, target.artist)
-        if (wanted.core.isEmpty()) return null
-        return candidates
-            .mapNotNull { candidate ->
-                val got = parseTitle(candidate.title, candidate.artist)
-                if (wanted.core != got.core || wanted.versions != got.versions) return@mapNotNull null
-                val artist = artistScore(target.artist, candidate.artist) ?: return@mapNotNull null
-                val duration = target.durationSec?.let { expected ->
-                    secondsOf(candidate.durationText)?.let { actual -> -abs(expected - actual) }
-                        ?: -120
-                } ?: 0
-                candidate to (artist * 1_000 + duration)
-            }
-            .sortedByDescending { it.second }
-            .firstOrNull()
-            ?.first
-    }
-
-    /**
-     * Every candidate that really is [target], most confident first.
-     *
-     * The whole list rather than the winner, because identity is not the only
-     * question worth asking of it: two catalogues can both genuinely hold a
-     * recording and offer it at different qualities, and that choice belongs
-     * to [SourceResolver], which knows what was asked for. Confidence orders
-     * what it is given; it does not get to spend it.
-     */
-    fun ranked(candidates: List<Song>, target: Target): List<Song> =
+    /** Every candidate that really is [target], most confident first. */
+    private fun ranked(candidates: List<Song>, target: Target): List<Song> =
         candidates
             .mapNotNull { candidate -> score(candidate, target)?.let { candidate to it } }
             // A runtime-identical cover is only a last-resort explanation for
             // catalogues crediting the same master differently. If this search
             // also returned anything carrying the requested artist, there is
-            // no reason to keep the different-artist rows in contention. Apart
-            // from preventing covers winning ties, this avoids opening their
-            // stream URLs while a correct lossy result waits to be returned.
+            // no reason to keep the different-artist rows in contention.
             .let { scored ->
                 val credited = scored.filter { (candidate, _) ->
                     artistScore(target.artist, candidate.artist) != null
@@ -200,9 +152,8 @@ object TrackMatcher {
     /**
      * How confident this is the same recording, or null when it is not one.
      *
-     * Null is the common answer and the safe one: it costs a source its turn,
-     * and the next source — ultimately YouTube, which by definition has the
-     * track — still plays what the user asked for.
+     * Null is the common answer and the safe one: the caller keeps what it
+     * already had, which is what the listener asked for.
      */
     fun score(candidate: Song, target: Target): Int? {
         val wanted = parseTitle(target.title, target.artist)
@@ -228,7 +179,7 @@ object TrackMatcher {
         // land on the live take, and asking for the live take must not land on
         // the album cut. Markers living on the release rather than the row come
         // in two kinds. A wanted take found on the album completes the row
-        // (Tidal's "KALYANI" + "KALYANI (Remix)"), but only ever in that
+        // ("KALYANI" + "KALYANI (Remix)"), but only ever in that
         // direction. The no-vocal takes are bidirectional instead: a row from
         // an "INSTRUMENTAL EDITION" album *is* the instrumental even when its
         // title says nothing, so it must neither stand in for the vocal nor be
@@ -288,52 +239,6 @@ object TrackMatcher {
         val explicit = explicitScore(target.isExplicit, candidate.isExplicit) ?: return null
         return BASE + artist + duration + albumScore(target.album, candidate.albumName) + explicit +
                 contextScore(wanted, got)
-    }
-
-    /**
-     * Whether otherwise valid rows describe more than one release while the
-     * requested track gives us no release with which to choose between them.
-     *
-     * JioSaavn has catalogue collisions where title and artist are identical
-     * but the audio is not. Picking the runtime-nearest row is unsafe there:
-     * a different recording can be only a second nearer than the wanted one.
-     * The caller uses this as a conservative source miss and leaves the track
-     * on YouTube instead of guessing.
-     */
-    fun hasConflictingAlbums(candidates: List<Song>, target: Target): Boolean {
-        if (!target.album.isNullOrBlank()) return false
-        val comparable = if (target.durationSec != null) {
-            candidates.filter { withinSeconds(it, target, DURATION_LIMIT_SEC) }
-        } else {
-            candidates
-        }
-        // No catalogue audio is within the normal song window. This is the
-        // shape of an unlabelled music video with a long visual intro/outro;
-        // release disagreement cannot be resolved from that video runtime and
-        // must not veto the search engine's top same-artist result.
-        if (target.durationSec != null && comparable.isEmpty()) return false
-        return comparable.mapNotNull { albumKey(it.albumName) }.distinct().size > 1
-    }
-
-    /**
-     * Resolves a JioSaavn release collision only when one candidate is plainly
-     * more specifically credited than every other close-duration candidate.
-     *
-     * A film's original release often names the complete vocal ensemble while
-     * compilation rows reduce it to the lead singer or add composer/lyricist
-     * credits. That is useful evidence, but not enough to guess on a tie: a
-     * unique, fuller credit may win; otherwise callers must keep the fallback.
-     */
-    fun uniquelyMostCreditedCloseMatch(candidates: List<Song>, target: Target): Song? {
-        val close = candidates.filter { withinSeconds(it, target, DURATION_LIMIT_SEC) }
-        if (close.size < 2) return null
-        val ranked = close.map { it to artistNames(it.artist).size }
-        val topCredits = ranked.maxOfOrNull { it.second } ?: return null
-        // A single name cannot establish that a row is the canonical recording
-        // rather than a compilation's abbreviated credit.
-        if (topCredits < 2) return null
-        val winners = ranked.filter { it.second == topCredits }.map { it.first }
-        return winners.singleOrNull()
     }
 
     /**
@@ -486,7 +391,7 @@ object TrackMatcher {
      * label, `Official Video`, the remaster note. The phrases in
      * [NEUTRAL_SEGMENTS] are the exceptions that read like takes and aren't:
      * `Album Version` and `Radio Edit` describe the ordinary release, and
-     * treating them as versions would stop a module ever matching the plain
+     * treating them as versions would stop a search ever matching the plain
      * listing of the same track.
      */
     private fun classify(
@@ -695,9 +600,9 @@ object TrackMatcher {
      * The disagreement that matters is a cover: same title, different singer.
      * The agreement that has to survive is a *partial* credit, because which
      * of a duet's singers reaches the title is a formatting choice — YouTube's
-     * "Atif Aslam" and a module's "Atif Aslam, Tulsi Kumar" are one recording
-     * with two spellings of its credit, and refusing that pairing is what kept
-     * the module out of the way of the very tracks it held.
+     * "Atif Aslam" and a listing's "Atif Aslam, Tulsi Kumar" are one recording
+     * with two spellings of its credit, and refusing that pairing
+     * would lose the match altogether.
      *
      * A side with no credit at all scores zero rather than failing: there is
      * nothing to disagree with, and the title has already had to match exactly.
@@ -748,8 +653,7 @@ object TrackMatcher {
      *
      * The strongest signal available, and the one that catches what titles
      * cannot: the ten-minute loop, the album-side upload, the snippet. Only
-     * consulted when both sides state a runtime — most module rows do, and a
-     * queue row usually does.
+     * consulted when both sides state a runtime, which rows usually do.
      */
     private fun durationScore(wanted: Int?, got: Int?, allowVideoDrift: Boolean = false): Int? {
         if (wanted == null || got == null) return 0
@@ -856,16 +760,6 @@ object TrackMatcher {
      * enough to rule out an extended cut or a full-album upload.
      */
     const val DURATION_LIMIT_SEC = 30
-
-    /**
-     * Whether two runtimes differ by more than [DURATION_LIMIT_SEC], meaning
-     * they cannot be the same recording. Used to detect when a cached or
-     * live stream is a different edit from the requested catalogue track.
-     */
-    fun isSevereMismatch(expectedSec: Int?, actualSec: Int?): Boolean {
-        if (expectedSec == null || actualSec == null) return false
-        return abs(actualSec - expectedSec) > DURATION_LIMIT_SEC
-    }
 
     /** Visual intros/outros can make the video substantially longer than its audio master. */
     private const val VIDEO_DURATION_LIMIT_SEC = 90

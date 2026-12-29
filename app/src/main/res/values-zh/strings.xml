@@ -70,9 +70,6 @@
     <string name="lossless_source_subtitle">直接从来源获取 FLAC 和 ALAC</string>
     <string name="overridden">已覆盖</string>
     <string name="add_module_source">添加模块来源</string>
-    <string name="remove_source">移除此来源</string>
-    <string name="test">测试</string>
-    <string name="testing">测试中…</string>
     <string name="youtube_premium_audio">YouTube Premium 音频</string>
     <string name="youtube_premium_audio_subtitle">我有 Premium：串流更高音质的约 256 kbps Opus，而不是标准的 160 kbps</string>
     <string name="now_playing">正在播放</string>
@@ -159,16 +156,13 @@
     <string name="lossless_hq_audio">无损 / 高品质音频</string>
     <string name="on_wifi">使用 Wi-Fi 时</string>
     <string name="on_mobile_data">使用移动数据时</string>
-    <string name="automix_overview">Automix 概览</string>
     <string name="full_screen_cover_art">全屏封面</string>
     <string name="synced_lyrics">同步歌词</string>
     <string name="synced_lyrics_subtitle">随着演唱在播放器上高亮显示歌词</string>
     <string name="song_cache_limit">歌曲缓存上限</string>
     <string name="clear_song_cache">清除歌曲缓存</string>
     <string name="low">低</string>
-    <string name="medium">中</string>
     <string name="high">高</string>
-    <string name="lossless">无损</string>
     <string name="system">跟随系统</string>
     <string name="light">浅色</string>
     <string name="dark">深色</string>
@@ -190,11 +184,7 @@
     <string name="pause">暂停</string>
     <string name="shuffle_on">随机播放已开启</string>
     <string name="shuffle_off">随机播放已关闭</string>
-    <string name="mono">单声道</string>
-    <string name="stereo">立体声</string>
     <string name="history">历史记录</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">移动数据</string>
     <string name="couldnt_load_tracks">无法加载这些曲目</string>
     <string name="wifi_only_download_refusal">下载已限制为仅使用 Wi-Fi。请在设置中关闭此项以使用移动数据。</string>
     <string name="pinned_playlist_limit">最多只能固定 %1$d 个播放列表</string>
@@ -268,7 +258,6 @@
     <string name="pause_countdown">还有 %1$s 播放将暂停</string>
     <string name="playlist_name">播放列表名称</string>
     <string name="queued">已加入队列</string>
-    <string name="remove">移除</string>
     <string name="remove_from_liked">从喜欢的音乐中移除</string>
     <string name="remove_from_playlist">从此播放列表中移除</string>
     <string name="rename_playlist">重命名播放列表</string>
@@ -413,8 +402,6 @@
 
     <string name="radio_started">已开启 %1$s 电台</string>
 
-    <string name="revert_to_original">还原为原始版本</string>
-
     <string name="select_all">全选</string>
 
     <string name="selected_account">已选账号</string>
@@ -516,8 +503,6 @@
 
     <string name="unsubscribe">取消订阅</string>
 
-    <string name="upgrade_quality">提升音质</string>
-
     <string name="use_this_channel">使用此频道</string>
 
     <string name="use_this_profile">使用此资料</string>
@@ -599,8 +584,6 @@
     <string name="recent_single">最近的单曲</string>
     <string name="spotify_empty_playlists">此账号没有播放列表</string>
     <string name="spotify_track_unavailable">在 YouTube Music 上找不到该歌曲</string>
-    <string name="search_source_addons">插件</string>
-    <string name="search_addons_none">未启用任何插件。请在“设置 → 音源”中添加。</string>
     <string name="app_icon">应用图标</string>
     <string name="app_icon_default">默认</string>
     <string name="onboarding_connect_title">连接你的 YouTube 账号</string>
@@ -628,11 +611,6 @@
     <string name="find_your_mood">寻找你的心情</string>
     <string name="remove_from_history">从历史记录中移除</string>
     <string name="remove_from_history_failed">无法从历史记录中移除</string>
-    <string name="addon_blocked_title">无法播放这首歌</string>
-    <string name="addon_blocked_quality">%1$s 下的音频质量设为%2$s。来自 %3$s 的歌曲仅以无损播放——请在 设置 → 音频质量 中更改后再播放。</string>
-    <string name="download_addon_left_out_title">正在下载（不使用 %1$s）</string>
-    <string name="download_addon_not_allowed">%1$s 不允许下载，因此你的歌曲将从其他来源保存。</string>
-    <string name="download_addon_needs_lossless_output">%1$s 仅在连接有线、USB 或 LDAC 级耳机时提供音乐。在连接此类耳机前，下载会跳过它，因此你的歌曲将从其他来源保存。</string>
     <string name="find_a_playlist">查找播放列表</string>
     <string name="no_playlists_match">没有与“%1$s”匹配的播放列表</string>
     <plurals name="queue_removed_count">

@@ -6,7 +6,6 @@ import com.music.bitchord.data.model.PlaybackSourceType
 import com.music.bitchord.data.model.QueueTier
 import com.music.bitchord.data.model.Song
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -34,7 +33,6 @@ class BoundedContextPersistenceTest {
                 albumId = "album-id",
                 albumName = "Album",
                 isVideo = index == 3,
-                isVideoOrigin = index == 3,
                 setVideoId = "set-$index",
                 radioName = "Station",
                 localUri = "content://$index",
@@ -42,7 +40,6 @@ class BoundedContextPersistenceTest {
                 localPath = "/music/$index",
                 localDateAddedSeconds = 10L,
                 localDateModifiedSeconds = 20L,
-                sourceQuality = "LOSSLESS",
                 isExplicit = true,
                 playbackSource = source.title,
                 playbackSourceType = source.type,

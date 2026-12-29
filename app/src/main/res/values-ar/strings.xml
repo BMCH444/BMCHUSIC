@@ -22,13 +22,6 @@
     <string name="downloads">التنزيلات</string>
     <string name="downloaded_songs">الأغاني المنزّلة</string>
     <string name="local_music">الموسيقى المحلية</string>
-    <string name="search_source_addons">الإضافات</string>
-    <string name="search_addons_none">لا توجد إضافات مفعّلة. أضف واحدة من الإعدادات ← المصادر.</string>
-    <string name="addon_blocked_title">تعذّر تشغيل هذه الأغنية</string>
-    <string name="addon_blocked_quality">جودة الصوت عبر %1$s مضبوطة على %2$s. لا تعمل أغاني %3$s إلا بجودة «بلا فقدان» — غيّرها من الإعدادات ← جودة الصوت لتشغيل هذه الأغنية.</string>
-    <string name="download_addon_left_out_title">التنزيل بدون %1$s</string>
-    <string name="download_addon_not_allowed">لا يسمح %1$s بالتنزيل، لذا تُحفَظ أغانيك من مصادرك الأخرى بدلًا منه.</string>
-    <string name="download_addon_needs_lossless_output">لا يوفّر %1$s الموسيقى إلا عند توصيل سماعات سلكية أو عبر USB أو سماعات بفئة LDAC. تتخطّاه التنزيلات حتى تتصل إحداها، لذا تُحفَظ أغانيك من مصادرك الأخرى بدلًا منه.</string>
     <string name="audio_files_on_device">ملفات الصوت على الجهاز</string>
     <string name="on_device">على الجهاز</string>
     <string name="playlists">قوائم التشغيل</string>
@@ -42,7 +35,6 @@
     <string name="shuffle">تشغيل عشوائي</string>
     <string name="more">المزيد</string>
     <string name="lyrics_offset">إزاحة توقيت الكلمات</string>
-    <string name="automix_overview">نظرة عامة على Automix</string>
     <string name="auto_quick_picks">اختيارات سريعة</string>
     <string name="auto_recents">المشغّلة مؤخرًا</string>
     <string name="auto_liked">الأغاني التي أعجبتك</string>
@@ -127,9 +119,6 @@
     <string name="lossless_source_subtitle">صيغتا FLAC وALAC مباشرةً من المصدر</string>
     <string name="overridden">تم تجاوزه</string>
     <string name="add_module_source">إضافة مصدر وحدة</string>
-    <string name="remove_source">إزالة هذا المصدر</string>
-    <string name="test">اختبار</string>
-    <string name="testing">جارٍ الاختبار…</string>
     <string name="youtube_premium_audio">صوت YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">لديّ اشتراك Premium: بث صوت Opus بجودة أعلى (~256 kbps) بدلًا من الجودة القياسية 160 kbps</string>
     <string name="spotify_empty_playlists">لا توجد قوائم تشغيل في هذا الحساب</string>
@@ -187,8 +176,6 @@
     <string name="convert_to_audio">تحويل إلى صوت</string>
     <string name="convert_to_video">تحويل إلى فيديو</string>
     <string name="converting_to_audio">جارٍ التحويل إلى صوت…</string>
-    <string name="revert_to_original">العودة إلى الأصل</string>
-    <string name="upgrade_quality">ترقية الجودة</string>
     <string name="export_data">تصدير البيانات</string>
     <string name="export_data_subtitle">الإعدادات وسجل الاستماع في ملف JSON واحد</string>
     <string name="import_data">استيراد البيانات</string>
@@ -244,9 +231,7 @@
     <string name="song_cache_limit">حد ذاكرة التخزين المؤقت للأغنيات</string>
     <string name="clear_song_cache">مسح ذاكرة التخزين المؤقت للأغنيات</string>
     <string name="low">منخفضة</string>
-    <string name="medium">متوسطة</string>
     <string name="high">عالية</string>
-    <string name="lossless">دون فقدان الجودة</string>
     <string name="system">النظام</string>
     <string name="light">فاتح</string>
     <string name="dark">داكن</string>
@@ -274,11 +259,7 @@
     <string name="pause">إيقاف مؤقت</string>
     <string name="shuffle_on">التشغيل العشوائي مفعّل</string>
     <string name="shuffle_off">التشغيل العشوائي متوقف</string>
-    <string name="mono">أحادي</string>
-    <string name="stereo">ستيريو</string>
     <string name="history">السجل</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">بيانات الجوال</string>
     <string name="couldnt_load_tracks">تعذّر تحميل هذه المقاطع</string>
     <string name="wifi_only_download_refusal">التنزيلات مقتصرة على شبكة Wi-Fi. أوقف هذا الخيار من الإعدادات لاستخدام بيانات الجوال.</string>
     <string name="pinned_playlist_limit">لا يمكن تثبيت سوى %1$d من قوائم التشغيل</string>
@@ -432,7 +413,6 @@
     <string name="pause_countdown">يتبقى %1$s قبل إيقاف التشغيل مؤقتًا</string>
     <string name="playlist_name">اسم قائمة التشغيل</string>
     <string name="queued">في قائمة الانتظار</string>
-    <string name="remove">إزالة</string>
     <string name="remove_from_liked">إزالة من الموسيقى التي أعجبتك</string>
     <string name="remove_from_playlist">إزالة من قائمة التشغيل هذه</string>
     <string name="rename_playlist">إعادة تسمية قائمة التشغيل</string>

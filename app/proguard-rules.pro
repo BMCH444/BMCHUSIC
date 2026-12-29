@@ -38,8 +38,7 @@
 -keep class com.dokar.quickjs.** { *; }
 
 # ---- Native --------------------------------------------------------
-# ONNX Runtime and QuickJS are called from JNI, which R8 cannot see.
--keep class ai.onnxruntime.** { *; }
+# QuickJS is called from JNI, which R8 cannot see.
 -keepclasseswithmembernames,includedescriptorclasses class * { native <methods>; }
 # The vendored FFmpeg extension's JNI calls back into this by name to grow
 # its output buffer (native/ffmpeg/ffmpeg_jni.cc, JNI_OnLoad).

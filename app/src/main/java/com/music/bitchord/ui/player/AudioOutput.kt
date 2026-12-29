@@ -23,7 +23,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.AudioRouting
 
 /**
@@ -47,17 +46,6 @@ import com.music.bitchord.playback.AudioRouting
  * `getDevices` yet, and on the way out it lingers for a moment after the
  * broadcast. Reading once, on the event, is what made a disconnect take so long
  * to show — the read happened, saw the device still listed, and believed it.
- *
- * Which row is *active*, though, is not decided here a second time. It comes
- * from [AudioOutputStatus.activeDeviceId] — the exact device
- * `PlaybackService.resolveActiveOutputDevice` just handed the player — because
- * this function's own [AudioRouting.activeOf] and that resolution can name two
- * different devices: `activeOf` falls back through Bluetooth-then-wired-then-USB
- * on its own.
- * Two independent guesses is exactly what let the picker mark one output active
- * while the caption under the transport kept naming another. The picker still
- * decides *which devices exist to choose between*; only which one is lit comes
- * from the pipeline.
  */
 @Composable
 internal fun rememberAndroidAudioOutputs(): List<AudioOutputDevice> {
@@ -70,9 +58,6 @@ internal fun rememberAndroidAudioOutputs(): List<AudioOutputDevice> {
     // broadcast that has already been and gone.
     val selectedId by AudioRouting.selectedId.collectAsStateWithLifecycle()
     var outputs by remember(manager) { mutableStateOf(AudioRouting.outputs(manager)) }
-
-    val outputStatus by AudioOutputStatus.current.collectAsStateWithLifecycle()
-    val pipelineActiveId = outputStatus.activeDeviceId
 
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(manager, selectedId, lifecycle) {
@@ -128,17 +113,7 @@ internal fun rememberAndroidAudioOutputs(): List<AudioOutputDevice> {
         }
     }
 
-    // Only overridden once the pipeline has named a device this list actually
-    // has a row for — early in the service's life, before anything has been
-    // resolved once, [pipelineActiveId] is null and the list keeps the answer
-    // [AudioRouting.outputs] already marked.
-    return remember(outputs, pipelineActiveId) {
-        if (pipelineActiveId != null && outputs.any { it.id == pipelineActiveId }) {
-            outputs.map { it.copy(isActive = it.id == pipelineActiveId) }
-        } else {
-            outputs
-        }.map { it.toOutputDevice() }
-    }
+    return remember(outputs) { outputs.map { it.toOutputDevice() } }
 }
 
 private fun AudioRouting.Device.toOutputDevice() = AudioOutputDevice(

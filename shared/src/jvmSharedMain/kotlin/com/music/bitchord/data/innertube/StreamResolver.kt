@@ -3,7 +3,6 @@ package com.music.bitchord.data.innertube
 import com.music.bitchord.data.MonotonicClock
 import com.music.bitchord.data.TrackLog
 import com.music.bitchord.data.Http
-import com.music.bitchord.data.NerdStats
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -287,9 +286,6 @@ object StreamResolver {
 
         val stream = coalescedResolve(videoId)
 
-        // The container carries no bitrate field, so this is the only place the
-        // real figure is ever known.
-        NerdStats.onStreamPicked(videoId, stream.kbps)
         stream.loudnessDb?.let { loudness[videoId] = it }
         remember(videoId, stream.url)
         return stream.url
@@ -302,12 +298,7 @@ object StreamResolver {
      * YouTube's own normalization figure for [videoId], or null when it has
      * never resolved or never carried one.
      *
-     * Populated by [resolve] the first time a track's stream is asked for —
-     * which happens for every YouTube-queued track whether or not another
-     * source ends up serving its bytes, since the YouTube walk always runs
-     * alongside a substitute lookup rather than only when one fails. So a
-     * track substituted to JioSaavn or an addon still carries the figure its
-     * YouTube counterpart resolved.
+     * Populated by [resolve] the first time a track's stream is asked for.
      */
     fun loudnessDbFor(videoId: String): Double? = loudness[videoId]
 
@@ -511,7 +502,6 @@ object StreamResolver {
     private suspend fun innerTubeXStream(
         videoId: String,
         maxKbps: Int = maxKbps(),
-        requireM4a: Boolean = false,
         uploaded: Boolean = false,
         escalateToUpload: Boolean = true,
         playRefusedUpload: Boolean = false,
@@ -519,7 +509,7 @@ object StreamResolver {
         val skip = mutableSetOf<String>()
         repeat(INNERTUBEX_ATTEMPTS) { attempt ->
             val found = try {
-                InnerTubeXResolver.extract(videoId, maxKbps, skip, requireM4a, uploaded, premiumAudio())
+                InnerTubeXResolver.extract(videoId, maxKbps, skip, uploaded, premiumAudio())
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -542,17 +532,17 @@ object StreamResolver {
             if (escalateToUpload && attempt == 0 && !uploaded &&
                 verdict == Probe.REFUSED && !Innertube.cookie.isNullOrBlank()
             ) {
-                askAsUpload(videoId, maxKbps, requireM4a)?.let { return it }
+                askAsUpload(videoId, maxKbps)?.let { return it }
             }
         }
         return null
     }
 
     /** One ask for [videoId] as the user's own upload; a hit is remembered in [UploadedTracks]. */
-    private suspend fun askAsUpload(videoId: String, maxKbps: Int, requireM4a: Boolean): Stream? {
+    private suspend fun askAsUpload(videoId: String, maxKbps: Int): Stream? {
         TrackLog.d(TAG, "first stream for $videoId was refused; asking as an upload")
         val found = try {
-            InnerTubeXResolver.extract(videoId, maxKbps, emptySet(), requireM4a, uploaded = true, premium = premiumAudio())
+            InnerTubeXResolver.extract(videoId, maxKbps, emptySet(), uploaded = true, premium = premiumAudio())
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -583,16 +573,15 @@ object StreamResolver {
     private suspend fun innerTubeXStreamAllowingUploads(
         videoId: String,
         maxKbps: Int = maxKbps(),
-        requireM4a: Boolean = false,
     ): Stream? {
         val known = UploadedTracks.contains(videoId)
         if (known) {
-            innerTubeXStream(videoId, maxKbps, requireM4a, uploaded = true, playRefusedUpload = true)
+            innerTubeXStream(videoId, maxKbps, uploaded = true, playRefusedUpload = true)
                 ?.let { return it }
             TrackLog.w(TAG, "$videoId is marked as an upload but did not resolve as one; trying an ordinary ask")
-            return innerTubeXStream(videoId, maxKbps, requireM4a, uploaded = false, escalateToUpload = false)
+            return innerTubeXStream(videoId, maxKbps, uploaded = false, escalateToUpload = false)
         }
-        return innerTubeXStream(videoId, maxKbps, requireM4a)
+        return innerTubeXStream(videoId, maxKbps)
     }
 
     /** The headers a media fetch for [url] must carry to match whoever minted it. */
@@ -627,128 +616,46 @@ object StreamResolver {
          * `.opus`, and an `.opus` file is expected to be Ogg — which is how a
          * perfectly good download ends up refusing to open in half the players
          * on the device.
-         *
-         * App-private downloads can keep the WebM rendition, while exported
-         * downloads require MP4. Playback also hands Opus around, and a file an
-         * older build already wrote is still a `.webm` this app has to be able
-         * to describe.
          */
         val downloadExtension: String
             get() = when {
                 "mp4" in mimeType || "m4a" in mimeType -> "m4a"
                 else -> "webm"
             }
-
-        /** What the media store should be told this file is. */
-        val downloadMimeType: String
-            get() = if (downloadExtension == "m4a") "audio/mp4" else "audio/webm"
     }
 
     /**
      * As [resolve], but for a file being kept rather than a stream being heard:
-     * the best format the *download* setting allows, and no connection has a
-     * say. Opus-in-WebM is preferred for app-private downloads; exported files
-     * require AAC-in-MP4 because Android's Music collection rejects WebM.
-     *
-     * Every adaptive audio format YouTube offers is either AAC in MP4 or Opus
-     * (or Vorbis) in WebM. Android's media store will not mint an audio row for
-     * `audio/webm` — measured on-device as
-     * `IllegalArgumentException: Unsupported MIME type audio/webm` out of
-     * `ContentResolver.insert`, thrown before a single byte has been fetched.
-     * App-private storage has no such restriction, so it keeps Opus; an export
-     * asks for MP4 from the start instead of discovering the restriction when
-     * it creates the destination.
-     *
-     * There is no "best available" fallback below. A walk that takes another
-     * container can no longer fulfil the destination already chosen: WebM
-     * cannot be exported through the Music collection, and silently replacing
-     * a requested private Opus download with AAC changes its codec. Running out
-     * of the required ladder is therefore a failure with a sentence attached.
-     *
-     * The container is asked of InnerTubeX up front rather than filtered out
-     * of whatever it picks, because it answers with one format per ask: MP4
-     * when the destination needs it, its best Opus otherwise. It has no
-     * bitrate ceiling of its own, so a rung over [maxKbps] sends the download
-     * on to extraction for a lower one, and is kept should extraction fail.
+     * always the best audio the track has, whatever the connection's streaming
+     * setting says.
      *
      * Nothing here touches [recent]. That cache exists to keep ExoPlayer's
      * re-opens off the network, and its entries are picked under the *playback*
      * ceiling — seeding it from here would hand a capped connection a stream it
      * was capped to avoid, and reading from it would hand a download whatever
-     * bitrate playback happened to settle for. Both directions are wrong, and
-     * they are wrong independently of what [maxKbps] says.
+     * bitrate playback happened to settle for.
      *
      * Extraction sits behind InnerTubeX for the same reason it does in
      * [resolve]: a download reaching a wall playback climbs over has to climb
      * it too, or it fails while the track it is refusing to save is audibly
      * playing.
-     *
-     * @param maxKbps the ceiling from
-     *   [DownloadQuality][com.music.bitchord.data.settings.DownloadQuality].
-     *   Passed in rather than read here so that one download resolves at one
-     *   bitrate: a setting changed mid-fetch, or a re-resolve after a refusal
-     *   (see [Downloader.fetch][com.music.bitchord.download.Downloader.fetch]),
-     *   must not splice two different renditions into one file.
      */
-    suspend fun resolveForDownload(
-        videoId: String,
-        maxKbps: Int,
-        requireM4a: Boolean = false,
-    ): Stream {
-        val stream = downloadStream(videoId, maxKbps, requireM4a)
-        val allowed = if (requireM4a) setOf("m4a") else setOf("m4a", "webm")
-        check(stream.downloadExtension in allowed) {
-            "Can't save ${stream.mimeType} — try again"
-        }
-        return stream
-    }
-
-    private suspend fun downloadStream(videoId: String, maxKbps: Int, requireM4a: Boolean): Stream =
-        withContext(TrackLog.about(videoId)) {
-            init
-
-            // Whether any client offered AAC at all, as distinct from whether one
-            // could be turned into a working URL. Those are different failures and
-            // only one of them is worth telling someone to try again about: a track
-            // no client has an MP4 for will not have one in five minutes either,
-            // while an MP4 that won't probe is a bad afternoon on Google's side.
-            var offered = false
-
-            // InnerTubeX hands back its best rung of the container asked for, and
-            // has no ceiling of its own. Within the setting's ceiling it is the
-            // answer; above it (best Opus over Standard's 128kbps) extraction
-            // below can pick the lower rung, and this is kept as the fallback.
-            val found = innerTubeXStreamAllowingUploads(videoId, maxKbps, requireM4a)
-                ?.takeIf { if (requireM4a) it.downloadExtension == "m4a" else it.downloadExtension == "webm" }
-            if (found != null) {
-                offered = true
-                if (found.kbps <= maxKbps) return@withContext found
-                TrackLog.d(TAG, "InnerTubeX's ${found.kbps}kbps is over the ${maxKbps}kbps download ceiling for $videoId")
+    suspend fun resolveForDownload(videoId: String): Stream = withContext(TrackLog.about(videoId)) {
+        init
+        innerTubeXStreamAllowingUploads(videoId, Int.MAX_VALUE)?.let { return@withContext it }
+        TrackLog.w(TAG, "InnerTubeX found nothing usable for $videoId; extracting")
+        try {
+            newPipeStream(videoId) { candidates ->
+                // Opus first: at the bitrates YouTube serves it beats the AAC beside it.
+                candidates.filter { it.second.isWebmOpus }.ifEmpty { candidates }.maxByOrNull { it.first }?.second
             }
-
-            // The failsafe changes how the URL is found, not which container the
-            // destination can accept.
-            val format = if (requireM4a) "MP4" else "Opus"
-            if (found == null) TrackLog.w(TAG, "InnerTubeX found no usable $format for $videoId; extracting")
-            runCatching {
-                newPipeStream(videoId) { candidates ->
-                    // Capped the same way as the player-response selection, off
-                    // the same setting, or the failsafe would quietly hand back
-                    // a rendition the user said they didn't want to keep.
-                    val matching = candidates.filter {
-                        if (requireM4a) it.second.isM4a else it.second.isWebmOpus
-                    }
-                    underCeiling(matching, maxKbps)
-                        ?.also { offered = true }
-                }
-            }.onSuccess { return@withContext it }
-                .onFailure { TrackLog.w(TAG, "extraction found no $format for $videoId: ${it.message}") }
-
-            // A rung above the ceiling beats no download at all; extraction does the same.
-            found?.let { return@withContext it }
-            if (offered) error("Couldn't reach a downloadable copy just now — try again")
-            error("No downloadable audio for this track")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            TrackLog.w(TAG, "extraction found nothing for $videoId: ${e.message}")
+            error("Couldn't reach a downloadable copy just now — try again")
         }
+    }
 
     // ---- Format selection ---------------------------------------------------
 
@@ -762,7 +669,7 @@ object StreamResolver {
 
     /**
      * Highest of [candidates] at or under [maxKbps]; if everything is above it
-     * — Standard on a track whose AAC ladder starts at 256, say — the cheapest
+     * — a track with nothing under the Low setting, say — the cheapest
      * available, because a rung over budget still beats no audio at all.
      */
     private fun <T> underCeiling(candidates: List<Pair<Int, T>>, maxKbps: Int): T? {
@@ -807,12 +714,7 @@ object StreamResolver {
     suspend fun signatureTimestamp(videoId: String): Int? {
         cachedSignatureTimestamp?.let { return it }
         // NewPipe fetches the player script through the downloader [init]
-        // installs. Every other caller has already been through [resolve] or
-        // [downloadStream] by the time it gets here, which hid that this one
-        // never touched it. With Direct Source Stream a track plays from an
-        // addon and YouTube is never resolved at all, so the parse failed
-        // with no downloader, the tracker never got a timestamp, and no play
-        // reached the account's history.
+        // installs, and this can be asked before any track has been resolved.
         init
         return runCatching {
             jsPlayerManager { YoutubeJavaScriptPlayerManager.getSignatureTimestamp(videoId) }
@@ -956,9 +858,7 @@ object StreamResolver {
      */
     fun onPlaybackRefused(url: String, responseCode: Int) {
         if (responseCode !in REFUSAL_CODES) return
-        // Only googlevideo's URLs say anything about the client that minted
-        // them. A module's stream URL answering 404 is that server's business,
-        // and must not bench a YouTube client.
+        // Only googlevideo's URLs say anything about the client that minted them.
         if (url.toHttpUrlOrNull()?.host?.endsWith("googlevideo.com") != true) return
         val videoId = InnerTubeXResolver.onRefused(url)
             // The map is a latency cache of a few dozen entries, so finding the
@@ -1191,24 +1091,9 @@ object StreamResolver {
      * `MediaFormat.WEBMA_OPUS` — what YouTube's Opus arrives as — carries the
      * mime type `audio/webm`, identical to the Vorbis-in-WebM entry beside it.
      * Accurate about the bytes, and useless for telling the codec apart, which
-     * is what [isM4a] is asked of the format for instead.
+     * is what [isWebmOpus] is asked of the format for instead.
      */
     private val AudioStream.mime: String get() = format?.mimeType.orEmpty()
-
-    /**
-     * Whether these bytes are AAC in MP4, asked of the format rather than its
-     * name.
-     *
-     * The name would in fact do here — `MediaFormat.M4A` reports `audio/mp4`,
-     * the same thing the player endpoint calls it — but the enum is what
-     * actually carries the answer, and the sibling case is a standing warning
-     * against reading these mime types as codecs: the format that means Opus
-     * says `audio/webm`, so a download demanding Opus by name concluded the
-     * track hadn't any and fell through, while playback took the very same
-     * stream and played it as Opus.
-     */
-    private val AudioStream.isM4a: Boolean
-        get() = format == MediaFormat.M4A
 
     private val AudioStream.isWebmOpus: Boolean
         get() = format == MediaFormat.WEBMA_OPUS

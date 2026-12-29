@@ -15,13 +15,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsTranslation
-import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.settings.LyricsFontSize
 import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.playback.AudioRouting
-import com.music.bitchord.playback.AutoMixVisualFeed
 import com.music.bitchord.ui.components.backdrop.backdrops.SnapshotBackdrop
 import com.music.bitchord.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
 import com.music.bitchord.ui.components.backdrop.backdrops.snapshotBackdropSource
@@ -47,22 +45,8 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val main = Handler(Looper.getMainLooper())
 
-    override val autoMixVisualState get() = AutoMixVisualFeed.state
-
-    override fun onAutoMixScrubIntent() = AutoMixVisualFeed.cancel()
-
-    @Composable
-    override fun autoMixIncomingReveal(
-        eased: () -> Float,
-        reducedMotion: () -> Boolean,
-        generation: Long,
-        blur: Boolean,
-    ): Modifier = androidAutoMixIncomingReveal(eased, reducedMotion, generation, blur)
-
 
     override val settings: PlayerSettingsSource = object : PlayerSettingsSource {
-        override val audioQualityCellular get() = AppSettings.audioQualityCellular
-        override val audioQualityWifi get() = AppSettings.audioQualityWifi
         override val fullBleedArtwork get() = AppSettings.fullBleedArtwork
         override val showTotalDuration get() = AppSettings.showTotalDuration
         override val hideSongStatus get() = AppSettings.hideSongStatus
@@ -75,8 +59,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val lyricsBlur get() = AppSettings.lyricsBlur
         override val lyricsOffsetMs get() = AppSettings.lyricsOffsetMs
         override val lyricsSourceOrder get() = AppSettings.lyricsSourceOrder
-        override val meteredConnection get() = AppSettings.meteredConnection
-        override val streamCeilingOverride get() = AppSettings.streamCeilingOverride
         override val reduceAnimation get() = AppSettings.effectiveEcoMode
         override val reduceDynamicBlur get() = AppSettings.effectiveEcoMode
         override val disableBlendEffects get() = AppSettings.effectiveEcoMode
@@ -86,18 +68,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val lyricsFontSize get() = AppSettings.lyricsFontSize
         override val lyricsTextAlignment get() = AppSettings.lyricsTextAlignment
         override val songLyricsOffsets get() = AppSettings.songLyricsOffsets
-        override val showNerdStats get() = AppSettings.showNerdStats
-        override val showBestPart get() = AppSettings.showBestPart
-        override val smartAnalysis get() = AppSettings.smartAnalysis
-        override val automixDetail get() = AppSettings.automixDetail
-        override val smartFadeEnabled get() = AppSettings.smartFadeEnabled
-        override val autoMixArtwork get() = AppSettings.autoMixArtwork
-        override val smartMixInProgress get() = AppSettings.smartMixInProgress
-        override val smartMixBlend get() = AppSettings.smartMixBlend
-        override val smartMixView get() = AppSettings.smartMixView
-        override val smartMixProgress get() = AppSettings.smartMixProgress
-        override val smartMixPreview get() = AppSettings.smartMixPreview
-        override val smartTransitionWindow get() = AppSettings.smartTransitionWindow
         override val syncedLyrics get() = AppSettings.syncedLyrics
         override val translationLanguage get() = AppSettings.translationLanguage
 
@@ -108,15 +78,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override fun setLyricsFontSize(value: LyricsFontSize) = AppSettings.setLyricsFontSize(value)
         override fun setLyricsTextAlignment(value: LyricsTextAlignment) =
             AppSettings.setLyricsTextAlignment(value)
-        override fun setMixViewOpen(open: Boolean) {
-            AppSettings.mixViewOpen.value = open
-        }
     }
-
-    override suspend fun bestPartMs(song: Song): Long? =
-        com.music.bitchord.playback.bestpart.BestParts.startFor(app, song)
-            .takeIf { it.source != com.music.bitchord.playback.bestpart.BestPartStart.Source.FALLBACK }
-            ?.startMs
 
     // Lazy, all three: the player is not the first thing the process does, and
     // none of these objects should be woken for a launch that never opens it.

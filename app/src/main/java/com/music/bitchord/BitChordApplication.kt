@@ -32,12 +32,10 @@ import com.music.bitchord.ui.player.PlayerPlatform
 import com.music.bitchord.playback.AudioCache
 import com.music.bitchord.playback.LastPlayed
 import com.music.bitchord.playback.BoundedContextPersistence
-import com.music.bitchord.playback.OriginalVersion
 import com.music.bitchord.data.innertube.Innertube
 import com.music.bitchord.data.innertube.AndroidStreamHooks
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.SearchHistory
-import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.data.stats.ListeningStats
 import com.music.bitchord.download.Downloads
 import androidx.work.Configuration
@@ -104,15 +102,10 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         // PlaybackService shares this process, so seeding the cookie here means
         // stream resolution is authenticated from the first play onwards.
         authStore = AuthStore(this)
-        // Opened off the main thread, alongside everything below: none of these
-        // reads a setting or the session, and between them they are the slowest
-        // opens at startup — SourceRegistry's encrypted store most of all.
-        // Started only once [AuthStore] exists, because both encrypted stores
-        // share one keystore master key and a first launch must not have two
-        // threads racing to create it. Joined before onCreate returns, so
-        // nothing that runs after startup can see any of them half open.
+        // Off the main thread, alongside everything below: it reads no setting
+        // and no session. Joined before onCreate returns, so nothing that runs
+        // after startup can see it half open.
         val backgroundInit = thread(name = "startup-init") {
-            SourceRegistry.init(this)
             AndroidStreamHooks.initInnerTubeX(this)
         }
         // Migration-safe: an old single cookie becomes the first encrypted
@@ -138,22 +131,9 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         }
         AppSettings.init(this, authStore)
         installPowerSaveObserver()
-        // After AppSettings: fetches Automix's models as soon as Automix is on,
-        // rather than waiting for the first song it would mix.
-        com.music.bitchord.playback.smart.AutomixModels.install(this)
-        // Restores the addon token, so the first search after a process restart
-        // doesn't have to attest the device again.
-        com.music.bitchord.data.sources.addon.AddonAuth.init(this)
-        // Before anything resolves a track: an addon with `checkValidLossless`
-        // is gated on this, and the gate reads "no" until it has looked.
-        com.music.bitchord.playback.audio.LosslessOutput.init(this)
         SearchHistory.init(this)
         LastPlayed.init(this)
         BoundedContextPersistence.init(this)
-        // Which tracks the listener has reverted to YouTube's own upload. Read
-        // by [Song.toMediaItem], so it has to be open before the restart
-        // snapshot below is turned back into queue items.
-        OriginalVersion.init(this)
         // What's already saved to Downloads, parsed on its own thread:
         // [Downloads.init] decodes three
         // JSON blobs whose size follows the size of someone's download library,
@@ -228,7 +208,6 @@ class BitChordApplication : Application(), SingletonImageLoader.Factory, Configu
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
             runCatching { SingletonImageLoader.get(this).memoryCache?.clear() }
         }
-        AudioCache.trimMemory(level)
     }
 
     /**

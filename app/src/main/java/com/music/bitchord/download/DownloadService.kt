@@ -100,27 +100,10 @@ class DownloadService : Service() {
      * This used to be one, on the reasoning that these are ranged fetches
      * already served at line rate and two at once would finish neither sooner.
      * That reasoning was about the *transfer*, and the transfer turned out to
-     * be the small half. Working out where a lossless track's bytes come from
-     * — a search across every module in the index, then a stream endpoint
-     * opened against the winner, then another when that one answers with a
-     * lossy copy — is tens of seconds a track, and none of it is bandwidth. On
-     * a 300-track queue drained one at a time, that is a connection sitting
-     * idle for the great majority of the run: measured at ~19s a track against
-     * a few seconds of actual transfer.
-     *
-     * It is latency, so the answer is overlap. Four in flight means four
-     * lookups outstanding at once, and the module engines they land on are
-     * pooled to match — see `QuickJsExecutor.ENGINES_PER_MODULE`, without which
-     * this would be four workers taking turns on one interpreter and no faster
-     * than one.
-     *
-     * A worker that finds the queue empty waits [IDLE_GRACE_MS] before giving
-     * up rather than exiting on the spot. The queue is filled by a loop of
-     * [Downloads.enqueue] calls and the first of them is what starts this
-     * service, so at the moment the workers spin up there may be exactly one
-     * track in it — and workers that took "empty" for "finished" would leave a
-     * 300-track download being drained by however many happened to win that
-     * race.
+     * be the small half. Working out where a track's bytes come from is seconds
+     * of latency, none of it bandwidth, so a queue drained one at a time leaves
+     * the connection idle for much of the run. The answer is overlap: four in
+     * flight means four lookups outstanding at once.
      */
     private suspend fun drainQueue() = coroutineScope {
         repeat(WORKERS) { launch { work() } }
@@ -271,14 +254,10 @@ class DownloadService : Service() {
         /**
          * How many tracks are fetched at once.
          *
-         * Sized against what is actually scarce. Bandwidth is not: four
-         * lossless tracks at once is comfortably inside a home connection, and
-         * the transfers were never the bottleneck. Lookup latency is, and four
-         * is where the module engines stop being the limit — the pool behind
-         * them is three deep per module, so a fifth worker would mostly be
-         * queueing for an interpreter rather than resolving anything. It is
-         * also the point past which a failure gets hard to read: eight rows
-         * moving at once is a wall of text, not a download.
+         * Lookup latency is what a queue waits on, not bandwidth, so a few at
+         * once finish it sooner. It is also about the point past which a
+         * failure gets hard to read: eight rows moving at once is a wall of
+         * text, not a download.
          */
         const val WORKERS = 4
 

@@ -17,8 +17,6 @@ import com.google.common.util.concurrent.ListenableFuture
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertSame
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -34,15 +32,13 @@ class StableSessionControllerTest {
     private lateinit var facade: StableSessionPlayer
     private lateinit var session: MediaSession
     private lateinit var controller: MediaController
-    private lateinit var first: FakeDelegate
-    private lateinit var second: FakeDelegate
+    private lateinit var delegate: FakeDelegate
 
     @Before
     fun setUp() {
         context = ApplicationProvider.getApplicationContext()
-        first = FakeDelegate("first", Looper.getMainLooper())
-        second = FakeDelegate("second", Looper.getMainLooper())
-        facade = StableSessionPlayer(first, Looper.getMainLooper())
+        delegate = FakeDelegate("song", Looper.getMainLooper())
+        facade = StableSessionPlayer(delegate, Looper.getMainLooper())
         lateinit var built: MediaSession
         lateinit var connected: MediaController
         val latch = CountDownLatch(1)
@@ -85,76 +81,24 @@ class StableSessionControllerTest {
     }
 
     @Test
-    fun controllerStaysConnectedAndCommandsReachTheCurrentDelegate() {
+    fun commandsReachTheDelegate() {
         onMain { controller.play() }
         idle()
-        assertTrue("first delegate should receive play", first.playing)
-        assertFalse("second delegate must not receive play", second.playing)
-
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { facade.switchTo(second) }
-        idle()
-
-        assertEquals("second", onMain { controller.currentMediaItem?.mediaId })
-        assertSame("the session must keep the production facade", facade, onMain { session.player })
+        assertTrue(delegate.playing)
 
         onMain { controller.pause() }
         idle()
-        assertFalse("second delegate should receive pause", second.playing)
-        assertTrue("demoted first delegate must not receive post-handoff pause", first.playing)
+        assertFalse(delegate.playing)
     }
 
     @Test
-    fun stateAndMetadataFollowTheActiveDelegateWithoutReconnect() {
-        assertEquals("first", onMain { controller.currentMediaItem?.mediaId })
-
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { facade.switchTo(second) }
-        idle()
-
-        assertEquals("second", onMain { controller.currentMediaItem?.mediaId })
-        assertEquals("second", onMain { controller.mediaMetadata.title?.toString() })
-        assertSame(facade, onMain { session.player })
+    fun theDelegatesItemAndMetadataReachTheController() {
+        assertEquals("song", onMain { controller.currentMediaItem?.mediaId })
+        assertEquals("song", onMain { controller.mediaMetadata.title?.toString() })
     }
 
     @Test
-    fun rapidHandoffsLeaveTheLastDelegateCurrent() {
-        repeat(21) {
-            InstrumentationRegistry.getInstrumentation().runOnMainSync {
-                facade.switchTo(if (it % 2 == 0) second else first)
-            }
-        }
-        idle()
-        assertEquals("second", onMain { controller.currentMediaItem?.mediaId })
-        onMain { controller.play() }
-        idle()
-        assertTrue(second.playing)
-        assertFalse(first.playing)
-    }
-
-
-    @Test
-    fun commandQueuedAtTheHandoffBoundaryGoesToTheNewDelegate() {
-        onMain { controller.play() }
-        idle()
-        assertTrue(first.playing)
-
-        // The switch and the next command are serialized on the application
-        // looper; the command must resolve the active delegate, not the first one.
-        onMain {
-            facade.switchTo(second)
-            controller.pause()
-        }
-        idle()
-
-        assertFalse("the new delegate receives the boundary pause", second.playing)
-        assertTrue("the demoted delegate keeps its earlier play", first.playing)
-    }
-
-
-    @Test
-    fun seekRepeatShuffleAndQueueMutationsReachTheCurrentDelegate() {
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { facade.switchTo(second) }
-        idle()
-
+    fun seekRepeatShuffleAndQueueMutationsReachTheDelegate() {
         onMain {
             controller.seekTo(1_234L)
             controller.setRepeatMode(Player.REPEAT_MODE_ONE)
@@ -163,14 +107,10 @@ class StableSessionControllerTest {
         }
         idle()
 
-        assertTrue("second delegate receives seek", second.seekCalls > 0)
-        assertEquals(Player.REPEAT_MODE_ONE, second.repeatModeValue)
-        assertTrue(second.shuffleOn)
-        assertTrue("second delegate receives queue mutation", second.queueEdits > 0)
-        assertEquals(0, first.seekCalls)
-        assertEquals(Player.REPEAT_MODE_OFF, first.repeatModeValue)
-        assertFalse(first.shuffleOn)
-        assertEquals(0, first.queueEdits)
+        assertTrue(delegate.seekCalls > 0)
+        assertEquals(Player.REPEAT_MODE_ONE, delegate.repeatModeValue)
+        assertTrue(delegate.shuffleOn)
+        assertTrue(delegate.queueEdits > 0)
     }
 
     @Test

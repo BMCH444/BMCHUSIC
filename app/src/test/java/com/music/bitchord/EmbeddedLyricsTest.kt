@@ -6,7 +6,6 @@ import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricWord
 import com.music.bitchord.data.lyrics.toEnhancedLrc
 import com.music.bitchord.data.lyrics.toLrc
-import com.music.bitchord.download.FlacTagger
 import com.music.bitchord.download.Mp4Tagger
 import com.music.bitchord.download.WebmTagger
 import org.junit.Assert.assertEquals
@@ -102,17 +101,8 @@ class EmbeddedLyricsTest {
     }
 
     @Test
-    fun `a flac written by the tagger reads back`() {
-        val tagged = FlacTagger.tag(
-            bytes = minimalFlac(),
-            title = "t",
-            artist = "a",
-            album = null,
-            lyrics = lrc,
-            cover = null,
-            coverMime = "image/jpeg",
-        )
-        assertEquals(lrc, EmbeddedLyrics.fromBytes(tagged))
+    fun `a flac's lyrics comment is read`() {
+        assertEquals(lrc, EmbeddedLyrics.fromBytes(flacWith("TITLE=t", "LYRICS=$lrc")))
     }
 
     @Test
@@ -154,7 +144,7 @@ class EmbeddedLyricsTest {
      * highlighting while a streamed one keeps its syllables.
      */
     @Test
-    fun `word timings survive the write and the read, in all three containers`() {
+    fun `word timings survive the write and the read, in both containers we write`() {
         val words = listOf(
             LyricLine(
                 timeMs = 1_000L,
@@ -170,7 +160,6 @@ class EmbeddedLyricsTest {
 
         val written = listOf(
             Mp4Tagger.tag(minimalMp4(), "t", "a", null, plain, null, false, enhanced),
-            FlacTagger.tag(minimalFlac(), "t", "a", null, plain, null, "image/jpeg", enhanced),
             WebmTagger.tag(minimalWebm(), "t", "a", null, plain, null, "image/jpeg", enhanced),
         )
         for (bytes in written) {
@@ -333,12 +322,14 @@ class EmbeddedLyricsTest {
         ) + type.toByteArray(Charsets.ISO_8859_1) + payload
     }
 
-    /** `fLaC`, a last-block STREAMINFO, then a byte standing in for the frames. */
-    private fun minimalFlac(): ByteArray {
-        val streamInfo = ByteArray(34)
-        return "fLaC".toByteArray() +
-            byteArrayOf(0x80.toByte(), 0, 0, streamInfo.size.toByte()) + streamInfo +
-            byteArrayOf(0xFF.toByte())
+    /** `fLaC`, a STREAMINFO, the given Vorbis comments, then a byte standing in for the frames. */
+    private fun flacWith(vararg comments: String): ByteArray {
+        fun le32(v: Int) = ByteArray(4) { (v ushr (8 * it)).toByte() }
+        fun block(type: Int, payload: ByteArray) =
+            byteArrayOf(type.toByte(), 0, (payload.size ushr 8).toByte(), payload.size.toByte()) + payload
+        val body = comments.map { it.toByteArray() }
+            .fold(le32(0) + le32(comments.size)) { all, comment -> all + le32(comment.size) + comment }
+        return "fLaC".toByteArray() + block(0, ByteArray(34)) + block(0x84, body) + byteArrayOf(0xFF.toByte())
     }
 
     /** An EBML header and a Segment whose declared size covers the rest of the file. */

@@ -26,25 +26,20 @@ import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 
 /**
- * The one Player MediaSession sees for the life of the service. Crossfade and
- * version swaps replace [delegate] rather than `mediaSession.player`, so a
- * controller that resolves its player at a handoff boundary can never keep a
- * reference to the demoted deck.
+ * The Player MediaSession sees: [delegate], through SimpleBasePlayer.
  *
- * State is projected from the current delegate into SimpleBasePlayer's state
- * snapshot; every delegate event invalidates that snapshot so timeline,
- * metadata, commands and position remain those of the active deck.
+ * State is projected from the delegate into SimpleBasePlayer's state snapshot,
+ * and every delegate event invalidates that snapshot. Going through it is what
+ * keeps a controller from ever being handed a non-idle state over an empty
+ * queue, or a next track picked by ExoPlayer's unused random shuffle order.
  */
 @OptIn(UnstableApi::class)
 internal class StableSessionPlayer(
-    initial: Player,
+    internal val delegate: Player,
     looper: Looper = Looper.getMainLooper(),
 ) : SimpleBasePlayer(looper) {
 
-    @Volatile private var delegate: Player = initial
     @Volatile private var released = false
-
-    internal val currentDelegate: Player get() = delegate
 
     /**
      * Why playWhenReady last changed on the delegate. Controllers act on it
@@ -65,14 +60,6 @@ internal class StableSessionPlayer(
 
     init {
         delegate.addListener(relay)
-    }
-
-    fun switchTo(next: Player) {
-        if (released || next === delegate) return
-        delegate.removeListener(relay)
-        delegate = next
-        next.addListener(relay)
-        invalidateState()
     }
 
     override fun getState(): State {
@@ -261,10 +248,10 @@ internal class StableSessionPlayer(
     /**
      * SimpleBasePlayer reduces every seek-like command to an index and a
      * position. The delegate is a SessionPlayer that gives next, previous,
-     * scrubbing, back/forward and default-position their own handling — the
-     * crossfade cancel, and a "jump to a later row"
-     * that is deliberately different from a plain Next — so each command is
-     * handed back to the matching delegate method instead of a raw seekTo.
+     * scrubbing, back/forward and default-position their own handling — a "jump
+     * to a later row" is deliberately different from a plain Next — so each
+     * command is handed back to the matching delegate method instead of a raw
+     * seekTo.
      */
     override fun handleSeek(
         mediaItemIndex: Int,

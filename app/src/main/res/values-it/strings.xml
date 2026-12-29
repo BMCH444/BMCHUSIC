@@ -95,9 +95,6 @@
     <string name="lossless_source_subtitle">FLAC e ALAC direttamente dalla sorgente</string>
     <string name="overridden">Sovrascritto</string>
     <string name="add_module_source">Aggiungi una sorgente modulo</string>
-    <string name="remove_source">Rimuovi questa sorgente</string>
-    <string name="test">Testa</string>
-    <string name="testing">Test in corso…</string>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Ho Premium: riproduci l\'Opus di qualità superiore a ~256 kbps invece dei 160 kbps standard</string>
     <string name="now_playing">In riproduzione</string>
@@ -151,7 +148,6 @@
     <string name="convert_to_audio">Converti in audio</string>
     <string name="convert_to_video">Converti in video</string>
     <string name="converting_to_audio">Conversione in audio…</string>
-    <string name="revert_to_original">Ripristina originale</string>
     <string name="export_data">Esporta dati</string>
     <string name="export_data_subtitle">Impostazioni e cronologia di ascolto, in un unico file JSON</string>
     <string name="import_data">Importa dati</string>
@@ -193,16 +189,13 @@
     <string name="lossless_hq_audio">Audio lossless / HQ</string>
     <string name="on_wifi">Via Wi-Fi</string>
     <string name="on_mobile_data">Con dati mobili</string>
-    <string name="automix_overview">Panoramica di Automix</string>
     <string name="full_screen_cover_art">Copertina a tutto schermo</string>
     <string name="synced_lyrics">Testi sincronizzati</string>
     <string name="synced_lyrics_subtitle">Evidenzia le parole sul player mentre vengono cantate</string>
     <string name="song_cache_limit">Limite cache brani</string>
     <string name="clear_song_cache">Svuota cache brani</string>
     <string name="low">Bassa</string>
-    <string name="medium">Media</string>
     <string name="high">Alta</string>
-    <string name="lossless">Lossless</string>
     <string name="system">Sistema</string>
     <string name="light">Chiaro</string>
     <string name="dark">Scuro</string>
@@ -224,11 +217,7 @@
     <string name="pause">Pausa</string>
     <string name="shuffle_on">Casuale attivo</string>
     <string name="shuffle_off">Casuale disattivo</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stereo</string>
     <string name="history">Cronologia</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Dati mobili</string>
     <string name="couldnt_load_tracks">Impossibile caricare questi brani</string>
     <string name="wifi_only_download_refusal">I download sono limitati al Wi-Fi. Disattivalo nelle Impostazioni per usare i dati mobili.</string>
     <string name="pinned_playlist_limit">È possibile fissare solo %1$d playlist</string>
@@ -313,7 +302,6 @@
     <string name="pause_countdown">%1$s alla pausa della riproduzione</string>
     <string name="playlist_name">Nome playlist</string>
     <string name="queued">In coda</string>
-    <string name="remove">Rimuovi</string>
     <string name="remove_from_liked">Rimuovi da Musica che mi piace</string>
     <string name="remove_from_playlist">Rimuovi da questa playlist</string>
     <string name="rename_playlist">Rinomina playlist</string>
@@ -527,8 +515,6 @@
 
     <string name="unsubscribe">Annulla iscrizione</string>
 
-    <string name="upgrade_quality">Migliora qualità</string>
-
     <string name="lyrics_offset">Lyrics offset</string>
 
     <string name="square_video_thumbnails">Square video thumbnails</string>
@@ -574,8 +560,6 @@
     <string name="recent_single">Singolo recente</string>
     <string name="spotify_empty_playlists">Nessuna playlist su questo account</string>
     <string name="spotify_track_unavailable">Impossibile trovare quel brano su YouTube Music</string>
-    <string name="search_source_addons">Addon</string>
-    <string name="search_addons_none">Nessun addon attivo. Aggiungine uno in Impostazioni → Fonti.</string>
     <string name="app_icon">Icona dell’app</string>
     <string name="app_icon_default">Predefinita</string>
     <string name="onboarding_connect_title">Collega il tuo account YouTube</string>
@@ -603,11 +587,6 @@
     <string name="find_your_mood">Trova il tuo mood</string>
     <string name="remove_from_history">Rimuovi dalla cronologia</string>
     <string name="remove_from_history_failed">Impossibile rimuovere dalla cronologia</string>
-    <string name="addon_blocked_title">Impossibile riprodurre questo brano</string>
-    <string name="addon_blocked_quality">La qualità audio su %1$s è impostata su %2$s. I brani di %3$s si riproducono solo in Lossless: cambiala in Impostazioni → Qualità audio per riprodurre questo.</string>
-    <string name="download_addon_left_out_title">Download senza %1$s</string>
-    <string name="download_addon_not_allowed">%1$s non consente i download, quindi i tuoi brani vengono salvati dalle altre fonti.</string>
-    <string name="download_addon_needs_lossless_output">%1$s fornisce musica solo con cuffie cablate, USB o di classe LDAC collegate. I download lo saltano finché non ne colleghi una, quindi i tuoi brani vengono salvati dalle altre fonti.</string>
     <string name="find_a_playlist">Cerca una playlist</string>
     <string name="no_playlists_match">Nessuna playlist corrisponde a “%1$s”</string>
     <plurals name="queue_removed_count">

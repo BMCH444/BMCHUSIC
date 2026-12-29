@@ -124,23 +124,6 @@ fun SongActionsMenu(
      */
     onRemoveFromHistory: (() -> Unit)? = null,
     showSleepTimer: Boolean = false,
-    /**
-     * Sends the playing track back to YouTube's own upload, and keeps it there.
-     * Offered for any player item that has one behind it — a substituted copy
-     * can be the wrong recording from the first second, not only after a
-     * visible upgrade. See
-     * [com.music.bitchord.playback.hasYouTubeOriginal].
-     */
-    onRollbackToOriginal: (() -> Unit)? = null,
-    /**
-     * The way back from a revert: available only for a player item the listener
-     * has pinned to YouTube's own upload, where nothing will go looking for a
-     * better copy again until they ask.
-     * See [com.music.bitchord.playback.OriginalVersion].
-     */
-    onUpgradeQuality: (() -> Unit)? = null,
-    /** Keeps the upgrade row visible but untappable while its lookup is running. */
-    upgradeQualityInProgress: Boolean = false,
     onShare: (() -> Unit)? = null,
     /**
      * Copies what the app logged while starting this track. Null everywhere
@@ -153,11 +136,6 @@ fun SongActionsMenu(
     onExportLyricsVideo: (() -> Unit)? = null,
     /** Locks screen touches to avoid accidental taps in pocket. */
     onPocketLock: (() -> Unit)? = null,
-    /**
-     * Opens the Automix mix popup on the next transition. Null hides the row —
-     * the player passes one only while Automix is on.
-     */
-    onAutomixOverview: (() -> Unit)? = null,
     /**
      * True while a lookup for this track's album/artist ids is still in
      * flight, so it isn't yet known whether "Open album" and "Open artist"
@@ -218,34 +196,6 @@ fun SongActionsMenu(
                 shareAction?.let {
                     IosMenuQuickAction(icon = SfIcons.Share, label = stringResource(R.string.share), onClick = it)
                 }
-            }
-        }
-
-        // Leads the list whenever it's available: which recording is playing
-        // is the one question that has to be answered before any of the rows
-        // below mean anything — there is no point rating, queueing or
-        // downloading the wrong version of a song.
-        //
-        // The two are never both present — one is offered for a track playing
-        // a substituted copy, the other for a track held on YouTube's own —
-        // and between them they are the whole of the choice, which is why they
-        // sit in the same group.
-        if (onRollbackToOriginal != null || onUpgradeQuality != null) {
-            if (startsGroup()) IosMenuSeparator()
-            (onRollbackToOriginal ?: onUpgradeQuality)?.let {
-                ActionRow(
-                    icon = if (onRollbackToOriginal != null) SfIcons.Revert else SfIcons.Upgrade,
-                    label = stringResource(
-                        if (onRollbackToOriginal != null) {
-                            R.string.revert_to_original
-                        } else {
-                            R.string.upgrade_quality
-                        },
-                    ),
-                    accent = palette.accent,
-                    enabled = onRollbackToOriginal != null || !upgradeQualityInProgress,
-                    onClick = it,
-                )
             }
         }
 
@@ -341,7 +291,7 @@ fun SongActionsMenu(
         // about the song as a thing in a library.
         if (
             showSleepTimer || onLyricsOffset != null || onExportLyricsVideo != null ||
-            onPocketLock != null || onAutomixOverview != null || onCopyLog != null
+            onPocketLock != null || onCopyLog != null
         ) {
             if (startsGroup()) IosMenuSeparator()
             if (showSleepTimer) {
@@ -356,16 +306,6 @@ fun SongActionsMenu(
                 ActionRow(
                     icon = SfIcons.Lock,
                     label = stringResource(R.string.pocket_lock),
-                    accent = palette.accent,
-                    onClick = it,
-                )
-            }
-            // The same popup "Mixing" opens mid-blend, on the transition
-            // still to come.
-            onAutomixOverview?.let {
-                ActionRow(
-                    icon = SfIcons.GraphicEq,
-                    label = stringResource(R.string.automix_overview),
                     accent = palette.accent,
                     onClick = it,
                 )

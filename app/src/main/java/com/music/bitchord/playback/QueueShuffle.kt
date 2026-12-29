@@ -61,9 +61,6 @@ object QueueShuffle {
             if (value.isEmpty()) clearCanonicalContext() else setCanonicalContext(value)
         }
 
-    /** Callback to check if CrossfadeController is currently in a transition (ARMING/FADING/etc.). */
-    internal var isCrossfadeTransitioning: (() -> Boolean)? = null
-
     fun setCanonicalContext(items: List<MediaItem>) {
         val byEntry = HashMap<String, Int>(items.size)
         val byMediaId = HashMap<String, Int>(items.size)
@@ -145,12 +142,8 @@ object QueueShuffle {
         return newItem
     }
 
-    /**
-     * Checks if a transition to the next item in the queue is imminent
-     * (either actively arming/blending in CrossfadeController or within 5 seconds of track completion).
-     */
+    /** Whether the next item in the queue is about to start (within 5 seconds of the end of this one). */
     internal fun isNextItemImminent(player: Player): Boolean {
-        if (isCrossfadeTransitioning?.invoke() == true) return true
         val duration = runCatching { player.duration }.getOrDefault(0L)
         val position = runCatching { player.currentPosition }.getOrDefault(0L)
         if (duration > 0 && duration != androidx.media3.common.C.TIME_UNSET && position >= 0) {
@@ -226,7 +219,7 @@ object QueueShuffle {
      * - History tracks are NEVER reintroduced into upcoming, preventing phantom duplicates in the context queue.
      * - USER_QUEUE tracks are never shuffled and stay pinned at the front.
      * - AUTOPLAY tracks sit at the tail.
-     * - If the next item is imminent (within 5s or crossfade arming/fading), cur + 1 is preserved in place
+     * - If the next item is imminent (within 5s), cur + 1 is preserved in place
      *   and shuffle applies from cur + 2 onward.
      */
     private fun shuffle(player: Player) {
@@ -273,21 +266,6 @@ object QueueShuffle {
         }
     }
 
-    /**
-     * Randomises one queue section but never returns its unchanged order when
-     * at least two tracks can move.
-     */
-    internal fun avoidIdentityShuffleMediaItems(
-        original: List<MediaItem>,
-        shuffled: List<MediaItem>,
-    ): List<MediaItem> {
-        if (original.size <= 1 || shuffled != original) return shuffled
-        return shuffled.drop(1) + shuffled.first()
-    }
-
-    private fun shuffledSection(indices: List<Int>): List<Int> =
-        avoidIdentityShuffle(indices, indices.shuffled())
-
     internal fun avoidIdentityShuffle(original: List<Int>, shuffled: List<Int>): List<Int> {
         if (original.size <= 1 || shuffled != original) return shuffled
         return shuffled.drop(1) + shuffled.first()
@@ -304,7 +282,7 @@ object QueueShuffle {
      * playing item and preloaded next items are completely untouched: no gap, no rebuffer,
      * and no playback position reset.
      *
-     * If the next item is imminent (within 5s or crossfade arming/fading), cur + 1 is preserved
+     * If the next item is imminent (within 5s), cur + 1 is preserved
      * in place and restore applies from cur + 2 onward.
      */
     private fun restore(player: Player) {

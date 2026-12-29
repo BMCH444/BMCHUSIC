@@ -29,16 +29,9 @@ internal data class PendingDownload(
     val albumName: String? = null,
     val radioName: String? = null,
     val isVideo: Boolean = false,
-    val sourceQuality: String? = null,
-    val sourceHiRes: Boolean = false,
     val from: String? = null,
     val enqueuedAt: Long = 0L,
-    /**
-     * TrackMatcher.targetOf reads it to pick the explicit or the clean cut when
-     * a download is matched on another source; without it a download resumed
-     * after process death could come back as the radio edit. Defaulted, so a
-     * journal written before this field still decodes.
-     */
+    /** Defaulted, so a journal written before this field still decodes. */
     val isExplicit: Boolean? = null,
 ) {
     fun toSong(): Song = Song(
@@ -50,8 +43,6 @@ internal data class PendingDownload(
         albumName = albumName,
         radioName = radioName,
         isVideo = isVideo,
-        sourceQuality = sourceQuality,
-        sourceHiRes = sourceHiRes,
         isExplicit = isExplicit,
     )
 
@@ -65,8 +56,6 @@ internal data class PendingDownload(
             albumName = song.albumName,
             radioName = song.radioName,
             isVideo = song.isVideo,
-            sourceQuality = song.sourceQuality,
-            sourceHiRes = song.sourceHiRes,
             from = from,
             enqueuedAt = enqueuedAt,
             isExplicit = song.isExplicit,

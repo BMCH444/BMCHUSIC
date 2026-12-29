@@ -15,7 +15,6 @@ class PendingDownloadTest {
         thumbnailUrl = "https://example.test/$id.jpg",
         durationText = "3:21",
         albumName = "Album",
-        sourceQuality = "LOSSLESS",
     )
 
     @Test
@@ -28,7 +27,7 @@ class PendingDownloadTest {
         assertEquals(listOf("a", "b"), decoded.map { it.videoId })
         assertEquals("Title a", decoded[0].toSong().title)
         assertEquals("Artist b", decoded[1].toSong().artist)
-        assertEquals("LOSSLESS", decoded[0].toSong().sourceQuality)
+        assertEquals("Album", decoded[0].toSong().albumName)
         assertEquals("album", decoded[0].from)
         assertEquals(2L, decoded[1].enqueuedAt)
     }

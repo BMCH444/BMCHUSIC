@@ -3,8 +3,7 @@ package com.music.bitchord.playback
 /**
  * Pending logical edits for a bounded context queue.
  *
- * The service can keep one value of this type while a crossfade is active.  A
- * request only changes the state when its [contextGeneration] is still current,
+ * A request only changes the state when its [contextGeneration] is still current,
  * so a continuation callback or a UI event from an old context cannot affect a
  * newly installed queue.
  */

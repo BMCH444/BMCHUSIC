@@ -20,13 +20,22 @@ class RetiredServicesTest {
             "webdav_url",
             "setting.webdav_password",
             "smb_host",
+            "automix_performance_mode",
+            "equalizer_bands",
+            "addon_order",
+            "smart_fade_enabled",
+            "audio_quality_download",
+            "direct_source_stream",
         )
         assertEquals(stored, RetiredServices.keysToErase(stored))
     }
 
     @Test
     fun `leaves the YouTube session and current settings alone`() {
-        val stored = setOf("cookie", "google_account_sessions_v2", "channel_page_id", "theme_mode", "synced_lyrics")
+        val stored = setOf(
+            "cookie", "google_account_sessions_v2", "channel_page_id", "theme_mode", "synced_lyrics",
+            "audio_quality_wifi", "audio_quality_cellular", "loudness_normalization",
+        )
         assertEquals(emptySet<String>(), RetiredServices.keysToErase(stored))
     }
 }

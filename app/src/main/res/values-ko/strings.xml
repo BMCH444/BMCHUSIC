@@ -22,8 +22,6 @@
     <string name="downloaded_songs">다운로드한 곡</string>
     <string name="local_music">로컬 음악</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>
-    <string name="search_source_addons">애드온</string>
-    <string name="search_addons_none">켜진 애드온이 없습니다. 설정 → 소스에서 하나 켜세요.</string>
     <string name="audio_files_on_device">기기의 오디오 파일</string>
     <string name="on_device">기기 내</string>
     <string name="playlists">재생목록</string>
@@ -101,9 +99,6 @@
     <string name="lossless_source_subtitle">원본 그대로의 FLAC 및 ALAC</string>
     <string name="overridden">덮어써짐</string>
     <string name="add_module_source">모듈 소스 추가</string>
-    <string name="remove_source">이 소스 제거</string>
-    <string name="test">시험</string>
-    <string name="testing">시험 중…</string>
     <string name="youtube_premium_audio">YouTube Premium 오디오</string>
     <string name="youtube_premium_audio_subtitle">Premium 사용 중: 기본 160kbps 대신 더 높은 음질의 약 256kbps Opus로 스트리밍</string>
     <string name="spotify_empty_playlists">이 계정에 재생목록이 없습니다</string>
@@ -159,8 +154,6 @@
     <string name="convert_to_audio">오디오로 변환</string>
     <string name="convert_to_video">비디오로 변환</string>
     <string name="converting_to_audio">오디오로 변환 중…</string>
-    <string name="revert_to_original">원본으로 되돌리기</string>
-    <string name="upgrade_quality">품질 향상</string>
     <string name="export_data">데이터 내보내기</string>
     <string name="export_data_subtitle">설정 및 재생 기록을 JSON 파일 하나로 내보냅니다</string>
     <string name="import_data">데이터 가져오기</string>
@@ -202,7 +195,6 @@
     <string name="lossless_hq_audio">무손실 / HQ 음원</string>
     <string name="on_wifi">Wi-Fi에서</string>
     <string name="on_mobile_data">모바일 데이터에서</string>
-    <string name="automix_overview">자동 믹스 개요</string>
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
     <string name="prefer_music_only">Prefer music-only version</string>
@@ -229,9 +221,7 @@
     <string name="song_cache_limit">음악 캐시 제한</string>
     <string name="clear_song_cache">음악 캐시 지우기</string>
     <string name="low">낮음</string>
-    <string name="medium">보통</string>
     <string name="high">높음</string>
-    <string name="lossless">무손실</string>
     <string name="system">시스템</string>
     <string name="light">밝게</string>
     <string name="dark">어둡게</string>
@@ -259,11 +249,7 @@
     <string name="pause">중지</string>
     <string name="shuffle_on">셔플 켬</string>
     <string name="shuffle_off">셔플 끔</string>
-    <string name="mono">모노</string>
-    <string name="stereo">스테레오</string>
     <string name="history">기록</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">모바일 데이터</string>
     <string name="couldnt_load_tracks">음악을 불러올 수 없습니다</string>
     <string name="wifi_only_download_refusal">Wi-Fi에서만 다운로드하도록 제한되었습니다. 모바일 데이터를 사용하려면 제한 설정을 끄세요.</string>
     <string name="pinned_playlist_limit">재생목록은 %1$d개만 고정할 수 있습니다</string>
@@ -364,7 +350,6 @@
     <string name="pause_countdown">%1$s 후 재생 중지</string>
     <string name="playlist_name">재생목록 이름</string>
     <string name="queued">대기열에 추가함</string>
-    <string name="remove">제거</string>
     <string name="remove_from_liked">좋아요 표시한 음악에서 제거</string>
     <string name="remove_from_playlist">이 재생목록에서 제거</string>
     <string name="rename_playlist">재생목록 이름 변경</string>
@@ -603,11 +588,6 @@
     <string name="find_your_mood">분위기 찾기</string>
     <string name="no_audio_version">이 동영상의 오디오 버전을 찾을 수 없습니다</string>
     <string name="no_video_version">이 노래의 동영상 버전을 찾을 수 없습니다</string>
-    <string name="addon_blocked_title">이 노래를 재생할 수 없음</string>
-    <string name="addon_blocked_quality">%1$s의 오디오 품질이 %2$s(으)로 설정되어 있습니다. %3$s의 노래는 무손실로만 재생됩니다. 이 노래를 재생하려면 설정 → 오디오 품질에서 변경하세요.</string>
-    <string name="download_addon_left_out_title">%1$s 없이 다운로드 중</string>
-    <string name="download_addon_not_allowed">%1$s에서 다운로드를 허용하지 않아 다른 소스에서 노래를 저장합니다.</string>
-    <string name="download_addon_needs_lossless_output">%1$s은(는) 유선, USB 또는 LDAC급 헤드폰이 연결된 경우에만 음악을 제공합니다. 연결될 때까지 다운로드에서 제외되므로 다른 소스에서 노래를 저장합니다.</string>
     <string name="find_a_playlist">재생목록 찾기</string>
     <string name="no_playlists_match">“%1$s”와(과) 일치하는 재생목록이 없습니다</string>
     <plurals name="queue_removed_count">

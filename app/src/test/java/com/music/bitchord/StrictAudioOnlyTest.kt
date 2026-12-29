@@ -2,7 +2,6 @@ package com.music.bitchord
 
 import com.music.bitchord.data.YouTubeThumbnailFallback
 import com.music.bitchord.data.settings.AppSettings
-import com.music.bitchord.playback.MusicOnlyPlayback
 import com.music.bitchord.ui.components.VideoThumbnails
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -14,12 +13,6 @@ import org.junit.Test
  * full-screen artwork presentation, and multi-tier cover thumbnail fallbacks.
  */
 class StrictAudioOnlyTest {
-
-    @Test
-    fun `music-only mode never shows a video surface`() {
-        assertFalse(MusicOnlyPlayback.showsPicture("dQw4w9WgXcQ"))
-        assertFalse(MusicOnlyPlayback.showsPicture(""))
-    }
 
     @Test
     fun `full-screen cover art and square thumbnails remain permanently active`() {

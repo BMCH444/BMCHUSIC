@@ -22,13 +22,6 @@
     <string name="downloaded_songs">Downloaded songs</string>
     <string name="local_music">Local Music</string>
     <string name="search_source_youtube" translatable="false">YouTube</string>
-    <string name="search_source_addons">Addons</string>
-    <string name="search_addons_none">No addons are enabled. Add one in Settings → Sources.</string>
-    <string name="addon_blocked_title">Can\'t play this song</string>
-    <string name="addon_blocked_quality">Audio quality on %1$s is set to %2$s. Songs from %3$s only play at Lossless — change it in Settings → Audio quality to play this one.</string>
-    <string name="download_addon_left_out_title">Downloading without %1$s</string>
-    <string name="download_addon_not_allowed">%1$s doesn\'t allow downloads, so your songs are being saved from your other sources instead.</string>
-    <string name="download_addon_needs_lossless_output">%1$s only serves music while wired, USB or LDAC-class headphones are connected. Downloads skip it until one is, so your songs are being saved from your other sources instead.</string>
     <string name="audio_files_on_device">Audio files on device</string>
     <string name="on_device">On Device</string>
     <string name="playlists">Playlists</string>
@@ -42,7 +35,6 @@
     <string name="shuffle">Shuffle</string>
     <string name="more">More</string>
     <string name="lyrics_offset">Lyrics offset</string>
-    <string name="automix_overview">Automix overview</string>
     <string name="auto_quick_picks">Quick picks</string>
     <string name="auto_recents">Recent</string>
     <string name="auto_liked">Liked songs</string>
@@ -107,9 +99,6 @@
     <string name="lossless_source_subtitle">FLAC and ALAC straight from the source</string>
     <string name="overridden">Overridden</string>
     <string name="add_module_source">Add a module source</string>
-    <string name="remove_source">Remove this source</string>
-    <string name="test">Test</string>
-    <string name="testing">Testing…</string>
     <string name="youtube_premium_audio">YouTube Premium audio</string>
     <string name="youtube_premium_audio_subtitle">I have Premium: stream the higher-quality ~256 kbps Opus instead of the standard 160 kbps</string>
     <string name="spotify_empty_playlists">No playlists on this account</string>
@@ -168,8 +157,6 @@
     <string name="convert_to_audio">Convert to audio</string>
     <string name="convert_to_video">Convert to video</string>
     <string name="converting_to_audio">Converting to audio…</string>
-    <string name="revert_to_original">Revert to original</string>
-    <string name="upgrade_quality">Upgrade quality</string>
     <string name="export_data">Export data</string>
     <string name="export_data_subtitle">Settings and listening history, as one JSON file</string>
     <string name="import_data">Import data</string>
@@ -181,12 +168,6 @@
     <string name="app_language">App language</string>
     <string name="app_language_description">Choose the language used by BMCHUSIC.</string>
     <!-- Hidden tester-code field: tap the App language title 10 times. Not translated: testers only. -->
-    <string name="tester_code_title" translatable="false">Tester code</string>
-    <string name="tester_code_message" translatable="false">For BMCHUSIC testers. Lets addon verification work on this phone with an unlocked bootloader.</string>
-    <string name="tester_code_message_saved" translatable="false">A tester code is saved on this phone. Enter a new one to replace it, or remove it.</string>
-    <string name="tester_code_placeholder" translatable="false">XXXXX-XXXXX-XXXXX-XXXXX-XXXXX</string>
-    <string name="tester_code_saved" translatable="false">Tester code saved</string>
-    <string name="tester_code_removed" translatable="false">Tester code removed</string>
     <string name="english">English</string>
     <string name="arabic">Arabic</string>
     <string name="spanish">Spanish</string>
@@ -254,9 +235,7 @@
     <string name="song_cache_limit">Song cache limit</string>
     <string name="clear_song_cache">Clear song cache</string>
     <string name="low">Low</string>
-    <string name="medium">Medium</string>
     <string name="high">High</string>
-    <string name="lossless">Lossless</string>
     <string name="system">System</string>
     <string name="light">Light</string>
     <string name="dark">Dark</string>
@@ -284,11 +263,7 @@
     <string name="pause">Pause</string>
     <string name="shuffle_on">Shuffle on</string>
     <string name="shuffle_off">Shuffle off</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stereo</string>
     <string name="history">History</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Mobile data</string>
     <string name="couldnt_load_tracks">Could not load these tracks</string>
     <string name="wifi_only_download_refusal">Downloads are limited to Wi-Fi. Turn that off in Settings to use mobile data.</string>
     <string name="pinned_playlist_limit">Only %1$d playlists can be pinned</string>
@@ -394,7 +369,6 @@
     <string name="pause_countdown">%1$s until playback pauses</string>
     <string name="playlist_name">Playlist name</string>
     <string name="queued">Queued</string>
-    <string name="remove">Remove</string>
     <string name="remove_from_liked">Remove from Liked Music</string>
     <string name="remove_from_playlist">Remove from this playlist</string>
     <string name="rename_playlist">Rename playlist</string>

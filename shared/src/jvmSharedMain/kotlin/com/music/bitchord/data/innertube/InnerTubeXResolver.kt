@@ -14,7 +14,6 @@ import com.metrolist.innertubex.extraction.PoTokenResult
 import com.metrolist.innertubex.extraction.TokenProvider
 import com.metrolist.innertubex.extraction.TokenProviderCapabilities
 
-import com.metrolist.innertubex.extraction.strategy.PoTokenProviderKind
 import com.metrolist.innertubex.extraction.YtConfigParserImpl
 import com.metrolist.innertubex.extraction.generateClientPlaybackNonce
 import com.metrolist.innertubex.models.YouTubeLocale
@@ -207,15 +206,14 @@ object InnerTubeXResolver {
 
     /**
      * InnerTubeX picks one format per ask and has no bitrate ceiling of its own:
-     * [maxKbps] only chooses between its smallest and best rungs, and
-     * [requireM4a] asks for its best AAC-in-MP4.
+     * [maxKbps] only chooses between its smallest and best rungs.
      *
      * [uploaded] says [videoId] is one of the signed-in user's own uploads. That
      * changes which clients InnerTubeX will use — authenticated ones only, login
      * cookies first, no embedded fallback — see [UploadedTracks].
      *
-     * [premium] says the signed-in account has YouTube Premium. For an Opus ask
-     * it sends InnerTubeX down the route age-restricted tracks already take:
+     * [premium] says the signed-in account has YouTube Premium. It then
+     * sends InnerTubeX down the route age-restricted tracks already take:
      * the signed-in clients first, instead of the anonymous direct ask that
      * answers everything else. Only a signed-in client is offered Premium's
      * ~256kbps Opus (itag 774); the anonymous one tops out at itag 251. The
@@ -231,7 +229,6 @@ object InnerTubeXResolver {
         videoId: String,
         maxKbps: Int,
         skipClients: Set<String> = emptySet(),
-        requireM4a: Boolean = false,
         uploaded: Boolean = false,
         premium: Boolean = false,
     ): Extracted? {
@@ -239,7 +236,7 @@ object InnerTubeXResolver {
         innerTube.visitorData = Innertube.ensureVisitorData()
         innerTube.locale = YouTubeLocale(gl = Innertube.currentRegion, hl = Innertube.currentLanguage)
         // Premium's rung is ~256kbps; a ceiling under that couldn't keep it.
-        val premiumOpus = premium && !requireM4a && maxKbps >= PREMIUM_OPUS_KBPS
+        val premiumOpus = premium && maxKbps >= PREMIUM_OPUS_KBPS
         val stream = extractor.extract(
             videoId = videoId,
             hints = ContentHints(isUploaded = true.takeIf { uploaded })
@@ -247,7 +244,6 @@ object InnerTubeXResolver {
                 .withStreamCapabilities(allowHls = false, allowSabr = false, allowBoundedRange = true),
             excludedClients = excludedFor(videoId) + skipClients,
             audioQuality = when {
-                requireM4a -> AudioQuality.MP4
                 maxKbps <= LOW_KBPS -> AudioQuality.LOW
                 premiumOpus -> AudioQuality.HIGH
                 else -> AudioQuality.AUTO

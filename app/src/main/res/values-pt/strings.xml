@@ -75,9 +75,6 @@
     <string name="lossless_source_subtitle">FLAC e ALAC direto da fonte</string>
     <string name="overridden">Substituído</string>
     <string name="add_module_source">Adicionar uma fonte de módulo</string>
-    <string name="remove_source">Remover esta fonte</string>
-    <string name="test">Testar</string>
-    <string name="testing">Testando…</string>
     <string name="youtube_premium_audio">Áudio do YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tenho Premium: transmitir o Opus de maior qualidade a ~256 kbps em vez dos 160 kbps padrão</string>
     <string name="now_playing">Tocando agora</string>
@@ -164,16 +161,13 @@
     <string name="lossless_hq_audio">Áudio sem perdas / HQ</string>
     <string name="on_wifi">No Wi-Fi</string>
     <string name="on_mobile_data">Nos dados móveis</string>
-    <string name="automix_overview">Visão geral do Automix</string>
     <string name="full_screen_cover_art">Capa em tela cheia</string>
     <string name="synced_lyrics">Letras sincronizadas</string>
     <string name="synced_lyrics_subtitle">Destaca as palavras no player conforme são cantadas</string>
     <string name="song_cache_limit">Limite de cache de músicas</string>
     <string name="clear_song_cache">Limpar cache de músicas</string>
     <string name="low">Baixa</string>
-    <string name="medium">Média</string>
     <string name="high">Alta</string>
-    <string name="lossless">Sem perdas</string>
     <string name="system">Sistema</string>
     <string name="light">Claro</string>
     <string name="dark">Escuro</string>
@@ -195,11 +189,7 @@
     <string name="pause">Pausar</string>
     <string name="shuffle_on">Ordem aleatória ativada</string>
     <string name="shuffle_off">Ordem aleatória desativada</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Estéreo</string>
     <string name="history">Histórico</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Dados móveis</string>
     <string name="couldnt_load_tracks">Não foi possível carregar essas faixas</string>
     <string name="wifi_only_download_refusal">Os downloads são limitados ao Wi-Fi. Desligue isso nas Configurações para usar dados móveis.</string>
     <string name="pinned_playlist_limit">Apenas %1$d playlists podem ser fixadas</string>
@@ -246,7 +236,6 @@
     <string name="pause_countdown">%1$s até a reprodução pausar</string>
     <string name="playlist_name">Nome da playlist</string>
     <string name="queued">Na fila</string>
-    <string name="remove">Remover</string>
     <string name="remove_from_liked">Remover de Músicas Curtidas</string>
     <string name="remove_from_playlist">Remover desta playlist</string>
     <string name="rename_playlist">Renomear playlist</string>
@@ -430,8 +419,6 @@
 
     <string name="radio_started">Rádio %1$s iniciada</string>
 
-    <string name="revert_to_original">Reverter para o original</string>
-
     <string name="select_all">Selecionar tudo</string>
 
     <string name="selected_account">Conta selecionada</string>
@@ -533,8 +520,6 @@
 
     <string name="unsubscribe">Cancelar inscrição</string>
 
-    <string name="upgrade_quality">Melhorar qualidade</string>
-
     <string name="use_this_channel">Usar este canal</string>
 
     <string name="use_this_profile">Usar este perfil</string>
@@ -618,8 +603,6 @@
     <string name="recent_single">Single recente</string>
     <string name="spotify_empty_playlists">Nenhuma playlist nesta conta</string>
     <string name="spotify_track_unavailable">Não foi possível encontrar essa música no YouTube Music</string>
-    <string name="search_source_addons">Addons</string>
-    <string name="search_addons_none">Nenhum addon ativado. Adicione um em Configurações → Fontes.</string>
     <string name="app_icon">Ícone do app</string>
     <string name="app_icon_default">Padrão</string>
     <string name="onboarding_connect_title">Conecte sua conta do YouTube</string>
@@ -647,11 +630,6 @@
     <string name="find_your_mood">Encontre seu humor</string>
     <string name="remove_from_history">Remover do histórico</string>
     <string name="remove_from_history_failed">Não foi possível remover do histórico</string>
-    <string name="addon_blocked_title">Não é possível tocar esta música</string>
-    <string name="addon_blocked_quality">A qualidade de áudio em %1$s está definida como %2$s. As músicas de %3$s só tocam em Sem perdas — altere em Configurações → Qualidade de áudio para tocar esta.</string>
-    <string name="download_addon_left_out_title">Baixando sem %1$s</string>
-    <string name="download_addon_not_allowed">%1$s não permite downloads, então suas músicas estão sendo salvas das suas outras fontes.</string>
-    <string name="download_addon_needs_lossless_output">%1$s só envia música com fones com fio, USB ou de classe LDAC conectados. Os downloads o ignoram até que um esteja conectado, então suas músicas estão sendo salvas das suas outras fontes.</string>
     <string name="find_a_playlist">Buscar playlist</string>
     <string name="no_playlists_match">Nenhuma playlist corresponde a “%1$s”</string>
     <plurals name="queue_removed_count">

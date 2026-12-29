@@ -32,10 +32,6 @@ import com.music.bitchord.data.model.QueueTier
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import com.music.bitchord.data.model.youTubeThumbnailFallback
-import com.music.bitchord.data.sources.SourceKind
-import com.music.bitchord.data.sources.SourceRegistry
-import com.music.bitchord.data.sources.SourceResolver
-import com.music.bitchord.data.sources.TrackMatcher
 import com.music.bitchord.download.Downloads
 import com.music.bitchord.ui.rememberIsForeground
 import kotlinx.coroutines.Dispatchers
@@ -96,8 +92,6 @@ data class PlayerState(
      */
     val hasPrevious: Boolean = false,
     val hasNext: Boolean = false,
-    /** True while the current item is the replacement installed by a quality upgrade. */
-    val isQualityUpgraded: Boolean = false,
 )
 
 /** Binds to [PlaybackService] for the lifetime of the composition. */
@@ -190,42 +184,6 @@ suspend fun MediaController.beginRadioQueue() {
 }
 
 /**
- * Asks the service to go looking for a better copy of the playing track, now,
- * because the listener asked for it.
- *
- * A session command rather than a `replaceMediaItem` from here: the item has to
- * be rebuilt, the track's cached rendition has to be dropped and the automatic
- * path's verdicts about it have to be cleared, and all three live on the
- * service's side of the session — see [PlaybackService]'s `upgradeQualityNow`.
- */
-fun MediaController.upgradeQuality() {
-    sendCustomCommand(
-        SessionCommand(ACTION_UPGRADE_QUALITY, Bundle.EMPTY),
-        Bundle.EMPTY,
-    )
-}
-
-/**
- * Asks the service to revert the playing track to YouTube's original stream.
- */
-fun MediaController.revertToOriginal() {
-    sendCustomCommand(
-        SessionCommand(ACTION_REVERT_TO_ORIGINAL, Bundle.EMPTY),
-        Bundle.EMPTY,
-    )
-}
-
-/**
- * Asks the service to smoothly transition the playing track to another version/rendition.
- */
-fun MediaController.swapToVersion(targetSong: Song) {
-    sendCustomCommand(
-        SessionCommand(ACTION_SWAP_VERSION, Bundle.EMPTY),
-        bundleOf(EXTRA_SWAP_MEDIA_ITEM to targetSong.toSongBundle()),
-    )
-}
-
-/**
  * The credited artists, read back out of the two parallel lists they travel in.
  *
  * A `Song` is a data class and a `MediaItem`'s extras are a `Bundle`, which
@@ -249,68 +207,6 @@ private fun Bundle.artistsFromBundle(): List<ArtistRef> {
 
 private const val ARTISTS_NAMES = "artistNames"
 private const val ARTISTS_IDS = "artistIds"
-
-fun Song.toSongBundle(): Bundle = bundleOf(
-    "videoId" to videoId,
-    "title" to title,
-    "artist" to artist,
-    "thumbnailUrl" to thumbnailUrl,
-    "durationText" to durationText,
-    "artistId" to artistId,
-    "albumId" to albumId,
-    "albumName" to albumName,
-    "isVideo" to isVideo,
-    "isVideoOrigin" to isVideoOrigin,
-    "setVideoId" to setVideoId,
-    "fromAutoplay" to fromAutoplay,
-    "radioName" to radioName,
-    "localUri" to localUri,
-    "downloadFormat" to downloadFormat,
-    "localPath" to localPath,
-    "sourceQuality" to sourceQuality,
-    "playbackSource" to playbackSource,
-    "playbackSourceType" to playbackSourceType?.name,
-    "playbackSourceId" to playbackSourceId,
-    "isExplicit" to (isExplicit ?: false),
-    "queueTier" to queueTier.name,
-    "queueEntryId" to queueEntryId,
-    // `bundleOf` has no overload for a list of strings, so the two halves of
-    // the credits go in afterwards.
-).apply {
-    putStringArrayList(ARTISTS_NAMES, ArrayList(artists.map { it.name }))
-    putStringArrayList(ARTISTS_IDS, ArrayList(artists.map { it.browseId.orEmpty() }))
-}
-
-fun songFromBundle(b: Bundle): Song {
-    val queueTier = b.getString("queueTier")?.let {
-        runCatching { QueueTier.valueOf(it) }.getOrNull()
-    } ?: if (b.getBoolean("fromAutoplay")) QueueTier.AUTOPLAY else QueueTier.CONTEXT
-    return Song(
-        videoId = b.getString("videoId").orEmpty(),
-        title = b.getString("title").orEmpty(),
-        artist = b.getString("artist").orEmpty(),
-        thumbnailUrl = b.getString("thumbnailUrl"),
-        durationText = b.getString("durationText"),
-        artistId = b.getString("artistId"),
-        artists = b.artistsFromBundle(),
-        albumId = b.getString("albumId"),
-        albumName = b.getString("albumName"),
-        isVideo = b.getBoolean("isVideo"),
-        isVideoOrigin = b.getBoolean("isVideoOrigin"),
-        setVideoId = b.getString("setVideoId"),
-        radioName = b.getString("radioName"),
-        localUri = b.getString("localUri"),
-        downloadFormat = b.getString("downloadFormat"),
-        localPath = b.getString("localPath"),
-        sourceQuality = b.getString("sourceQuality"),
-        playbackSource = b.getString("playbackSource"),
-        playbackSourceType = b.getString("playbackSourceType")?.let { runCatching { com.music.bitchord.data.model.PlaybackSourceType.valueOf(it) }.getOrNull() },
-        playbackSourceId = b.getString("playbackSourceId"),
-        isExplicit = if (b.containsKey("isExplicit")) b.getBoolean("isExplicit") else null,
-        queueTier = queueTier,
-        queueEntryId = b.getString("queueEntryId"),
-    )
-}
 
 /** Flushes the current radio queue to disk before reporting that it started. */
 suspend fun MediaController.commitRadioQueue() {
@@ -460,8 +356,6 @@ fun rememberPlayerState(controller: MediaController?): PlayerState {
                 queueIndex = player.currentMediaItemIndex,
                 hasPrevious = player.hasPreviousMediaItem(),
                 hasNext = player.hasNextMediaItem(),
-                isQualityUpgraded = item?.mediaMetadata?.extras
-                    ?.getBoolean(EXTRA_QUALITY_UPGRADED) == true,
             )
         }
 
@@ -565,11 +459,7 @@ fun MediaItem.toSong() = Song(
     isExplicit = mediaMetadata.extras?.takeIf { it.containsKey(EXTRA_EXPLICIT) }
         ?.getBoolean(EXTRA_EXPLICIT),
     isVideo = mediaMetadata.extras?.getBoolean(EXTRA_IS_VIDEO) == true,
-    isVideoOrigin = mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_ORIGIN) == true ||
-        mediaMetadata.extras?.getBoolean(EXTRA_IS_VIDEO) == true,
     setVideoId = mediaMetadata.extras?.getString(EXTRA_SET_VIDEO_ID),
-    sourceQuality = mediaMetadata.extras?.getString(EXTRA_SOURCE_QUALITY),
-    sourceHiRes = mediaMetadata.extras?.getBoolean(EXTRA_SOURCE_HI_RES) == true,
     queueTier = this.queueTier,
     queueEntryId = this.queueEntryId,
     radioName = mediaMetadata.extras?.getString(EXTRA_RADIO_NAME),
@@ -669,43 +559,18 @@ internal const val EXTRA_LOCAL_PATH = "bitchord.localPath"
  *
  * On the item rather than left to [MediaMetadata.durationMs] because that field
  * is the *player's* to state, and the player takes its own figure from the
- * decoder. This one is the claim a cross-source match is made on — see
- * [TrackMatcher] — and the two disagree often enough that overwriting either
- * with the other loses information. Carried so that [toSong] can give it back
- * to the live queue and matching code.
+ * decoder. Carried so that [toSong] can give the row's back to the live queue.
  */
 private const val EXTRA_DURATION = "bitchord.durationText"
 private const val EXTRA_EXPLICIT = "bitchord.explicit"
 
-/**
- * @see Song.sourceQuality — carried so an addon row rebuilt from the queue
- * (a restore, a reorder) keeps the `&mix=` its first item had; see
- * [SourceResolver.MIX_PARAM].
- */
-private const val EXTRA_SOURCE_QUALITY = "bitchord.sourceQuality"
-private const val EXTRA_SOURCE_HI_RES = "bitchord.sourceHiRes"
 private const val EXTRA_IS_VIDEO = "bitchord.isVideo"
-private const val EXTRA_VIDEO_ORIGIN = "bitchord.isVideoOrigin"
-
-/** Set only on the replacement item produced by [QualityUpgrade]. */
-const val EXTRA_QUALITY_UPGRADED = "bitchord.qualityUpgraded"
-
-/** Whether this item was selected from a music-video row, even after conversion. */
-val MediaItem.isVideoOrigin: Boolean
-    get() = mediaMetadata.extras?.getBoolean(EXTRA_VIDEO_ORIGIN) == true ||
-        mediaMetadata.extras?.getBoolean(EXTRA_IS_VIDEO) == true
 
 fun MediaController.autoplaySectionStart(): Int = autoplaySectionStart(
     fromAutoplay = (0 until mediaItemCount).map { getMediaItemAt(it).fromAutoplay },
     currentIndex = currentMediaItemIndex,
 )
 
-/**
- * Custom scheme; PlaybackService resolves the real stream URL at play time.
- *
- * A video-tagged [Song] plays using the video's own audio by default. The
- * player can explicitly replace just the current item with a catalogue match.
- */
 /**
  * MP4-family containers (m4a/aac/amr/wma/...) store their header or trailing
  * metadata in a way that needs backward seeking to parse, which the
@@ -726,39 +591,8 @@ private fun resolvePlaybackUri(uriString: String, localPath: String?): String {
     return if (file.exists() && file.canRead()) Uri.fromFile(file).toString() else uriString
 }
 
-/**
- * The `&n=&a=&d=` tail every playback URI carries: what this track is, in the
- * terms [com.music.bitchord.data.sources.TrackMatcher] compares recordings on.
- *
- * The runtime is the one of the three that can rule a candidate *out* on its
- * own, and it is only ever a hint here — a row that never carried a duration
- * simply omits it and the match is made on title and artist alone, as it was
- * before.
- */
-private fun Song.matchQuery(): String = buildString {
-    append("&n=").append(Uri.encode(title))
-    append("&a=").append(Uri.encode(artist))
-    TrackMatcher.secondsOf(durationText)?.let { append("&d=").append(it) }
-    albumName?.takeIf { it.isNotBlank() }?.let { append("&l=").append(Uri.encode(it)) }
-    isExplicit?.let { append("&e=").append(if (it) "1" else "0") }
-    // `m` controls source routing, not player policy. A converted catalogue
-    // track keeps [isVideoOrigin] for AutoMix, but is intentionally audio here
-    // so the normal source-quality upgrade path can improve it.
-    if (isVideo) append("&m=1")
-}
-
-/**
- * `&mix=` on every addon row, naming the mix its search answer said it is, so
- * its play asks for that row and nothing else — see [SourceResolver.MIX_PARAM].
- * Empty for every other source.
- */
-private fun Song.pickedMixQuery(configId: String): String {
-    if (SourceRegistry.config(configId)?.kind != SourceKind.ADDON) return ""
-    return "&${SourceResolver.MIX_PARAM}=${SourceResolver.mixOf(sourceQuality)}"
-}
-
+/** The `bitchord://` scheme is the app's own; PlaybackService resolves the real stream URL at play time. */
 fun Song.toMediaItem(): MediaItem {
-    val sourceTrack = SourceRegistry.parseTrackKey(videoId)
     // A row from search or a playlist carries no file of its own, but the track
     // may still be on disk from a download — see [Downloads.saved].
     //
@@ -787,27 +621,7 @@ fun Song.toMediaItem(): MediaItem {
         ?: Downloads.verifiedSavedUri(videoId)
     val uriString = offlineUri ?: when {
         videoId.startsWith("content://") || videoId.startsWith("file://") -> videoId
-        // Title, artist and runtime ride along in the URI because they are what
-        // a cross-source match is made on, and the resolver runs on ExoPlayer's
-        // loader thread with nothing but a DataSpec in hand — see
-        // [SourceResolver.resolve]. Read-ahead resolves tracks that aren't the
-        // current item, so reaching back for the session's metadata isn't an
-        // option either.
-        sourceTrack != null -> SourceRegistry.trackUri(sourceTrack.first, sourceTrack.second)
-            .let { "$it${matchQuery()}${pickedMixQuery(sourceTrack.first)}" }
-        // A track the listener reverted by hand stays reverted — see
-        // [OriginalVersion]. Applied here rather than at the one menu that
-        // reverts, because "stays" has to mean the next queue entry built for
-        // this song too: another play from a list, a restored queue, Android
-        // Auto. Everything downstream reads the item's URI and nothing reads
-        // the preference, so this is the only place it has to be said.
-        OriginalVersion.isPinned(videoId) -> directYouTubeUri()
-        // The same three fields, for the same reason, on the YouTube path: a
-        // source ranked above YouTube gets offered this track before YouTube
-        // resolves it — see [SourceResolver.substituteForYouTube] — and that
-        // match is made on them, which the loader thread has no other way to
-        // reach.
-        else -> "bitchord://watch?v=$videoId${matchQuery()}"
+        else -> "bitchord://watch?v=$videoId"
     }
     return MediaItem.Builder()
         .setMediaId(videoId)
@@ -851,15 +665,13 @@ fun Song.toMediaItem(): MediaItem {
             //
             // Set for every track rather than only the local and AutoPlay ones,
             // because the runtime applies to all of them: gated on those two, a
-            // plain YouTube track carries no extras at all, so [toSong] reads
-            // back a null duration and later matching loses the `&d=` it
-            // depends on.
+            // plain YouTube track carries no extras at all, and [toSong] reads
+            // back a null duration.
             .apply {
                 if (queueTier != QueueTier.CONTEXT || queueEntryId != null || fromAutoplay ||
                     offlineUri != null || durationText != null ||
                     artistId != null || albumId != null || setVideoId != null ||
-                    isExplicit != null || isVideo || isVideoOrigin || radioName != null ||
-                    sourceQuality != null ||
+                    isExplicit != null || isVideo || radioName != null ||
                     playbackSource != null || playbackSourceType != null || playbackSourceId != null
                 ) {
                     setExtras(
@@ -879,9 +691,6 @@ fun Song.toMediaItem(): MediaItem {
                             EXTRA_SET_VIDEO_ID to setVideoId,
                             EXTRA_EXPLICIT to isExplicit,
                             EXTRA_IS_VIDEO to isVideo,
-                            EXTRA_VIDEO_ORIGIN to isVideoOrigin,
-                            EXTRA_SOURCE_QUALITY to sourceQuality,
-                            EXTRA_SOURCE_HI_RES to sourceHiRes,
                         ),
                     )
                 }
@@ -896,78 +705,15 @@ fun Song.toMediaItem(): MediaItem {
 }
 
 /**
- * The current song reopened through YouTube alone, bypassing every substitute
- * and quality-upgrade path.  The separate rendition tag is essential: the
- * base cache key may currently contain JioSaavn or module bytes, and resuming
- * that entry as though it were a YouTube WebM corrupts the stream.
- */
-fun Song.toDirectYouTubeMediaItem(): MediaItem =
-    toMediaItem().buildUpon()
-        .setUri(directYouTubeUri())
-        .build()
-
-private fun Song.directYouTubeUri(): String =
-    "bitchord://watch?v=$videoId${matchQuery()}&$DIRECT_YOUTUBE_PARAMETER=1&q=original"
-
-/**
- * Whether there is a YouTube upload behind this song to go back *to* — the
- * question "Revert to original" only means something for.
- *
- * Offered for any track that has one rather than only for a track a quality
- * upgrade has visibly swapped, because the swap is not the only way to end up
- * on a copy that is wrong. A source ranked above YouTube gets first refusal on
- * every track — see [SourceResolver.substituteForYouTube] — so a song can be
- * playing JioSaavn's or a module's idea of it from its very first second, with
- * nothing on screen having changed and nothing to undo. Those are precisely the
- * ones worth doubting: the match is made on title, artist and runtime, and a
- * live version, a remaster or a different mix agreeing on all three is a
- * catalogue's ordinary business. The listener is the only one who can hear that
- * it is the wrong recording, and until this was always available they had no
- * way to say so.
- *
- * The three exclusions are all "there is no such upload", not "reverting would
- * be unwise":
- *
- *  - a track queued from a module's own catalogue has no YouTube id at all,
- *    only a source-and-track key that would build a nonsense URI;
- *  - a file on the device is identified by its own `content://` or `file://`
- *    URI, for the same reason;
- *  - a music video *is* the YouTube upload, so there is nowhere for it to go.
- *    Its catalogue match is a separate control with its own way back — see
- *    `VideoAudioVersionButton`.
- */
-fun Song.hasYouTubeOriginal(): Boolean =
-    videoId.isNotBlank() &&
-        !videoId.startsWith("content://") &&
-        !videoId.startsWith("file://") &&
-        !isVideo &&
-        SourceRegistry.parseTrackKey(videoId) == null
-
-/** A playback URI carrying this is explicitly requested YouTube, never a substitute. */
-const val DIRECT_YOUTUBE_PARAMETER = "direct_youtube"
-
-/**
  * Which track a playback URI is for, as a media id — the inverse of the URI
- * [toMediaItem] builds, as far as the identity goes.
+ * [toMediaItem] builds. Null for a file on the device.
  *
- * Needed because most of what this app does to a track happens somewhere that
- * has only the URI: the resolver runs on ExoPlayer's loader thread with a
- * DataSpec in hand, and read-ahead means the track being fetched is usually not
- * the one playing. That is what makes it the answer to "whose log line is this"
- * — see [com.music.bitchord.data.TrackLog.about].
- *
- * Deliberately not the cache key, which looks similar and is not the same
- * thing: that one splits a track's renditions apart on purpose and spells a
- * source-backed track differently again, so filing lines under it would scatter
- * one song's story across several names.
+ * Needed because the resolver runs on ExoPlayer's loader thread with only the
+ * URI in hand, and read-ahead means the track being fetched is usually not the
+ * one playing. That is what makes it the answer to "whose log line is this" —
+ * see [com.music.bitchord.data.TrackLog.about].
  */
-fun mediaIdIn(uri: Uri): String? = if (uri.authority == "source") {
-    val configId = uri.getQueryParameter("s")
-    val trackId = uri.getQueryParameter("t")
-    if (configId != null && trackId != null) SourceRegistry.trackKey(configId, trackId) else null
-} else {
-    uri.getQueryParameter("v")
-}
+fun mediaIdIn(uri: Uri): String? = if (uri.scheme == "bitchord") uri.getQueryParameter("v") else null
 
 /**
  * Replaces the queue with [songs] and starts it.

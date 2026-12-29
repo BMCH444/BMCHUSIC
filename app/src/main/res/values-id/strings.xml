@@ -70,9 +70,6 @@
     <string name="lossless_source_subtitle">FLAC dan ALAC langsung dari sumber</string>
     <string name="overridden">Ditimpa</string>
     <string name="add_module_source">Tambahkan sumber modul</string>
-    <string name="remove_source">Hapus sumber ini</string>
-    <string name="test">Uji</string>
-    <string name="testing">Menguji…</string>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Saya punya Premium: putar Opus berkualitas lebih tinggi ~256 kbps, bukan 160 kbps standar</string>
     <string name="now_playing">Sedang diputar</string>
@@ -159,16 +156,13 @@
     <string name="lossless_hq_audio">Audio Lossless / HQ</string>
     <string name="on_wifi">Saat Wi-Fi</string>
     <string name="on_mobile_data">Saat data seluler</string>
-    <string name="automix_overview">Ringkasan Automix</string>
     <string name="full_screen_cover_art">Sampul layar penuh</string>
     <string name="synced_lyrics">Lirik tersinkron</string>
     <string name="synced_lyrics_subtitle">Menyorot kata-kata di pemutar saat dinyanyikan</string>
     <string name="song_cache_limit">Batas cache lagu</string>
     <string name="clear_song_cache">Bersihkan cache lagu</string>
     <string name="low">Rendah</string>
-    <string name="medium">Sedang</string>
     <string name="high">Tinggi</string>
-    <string name="lossless">Lossless</string>
     <string name="system">Sistem</string>
     <string name="light">Terang</string>
     <string name="dark">Gelap</string>
@@ -190,11 +184,7 @@
     <string name="pause">Jeda</string>
     <string name="shuffle_on">Acak aktif</string>
     <string name="shuffle_off">Acak nonaktif</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stereo</string>
     <string name="history">Riwayat</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Data seluler</string>
     <string name="couldnt_load_tracks">Tidak dapat memuat trek ini</string>
     <string name="wifi_only_download_refusal">Unduhan dibatasi hanya lewat Wi-Fi. Nonaktifkan itu di Pengaturan untuk menggunakan data seluler.</string>
     <string name="pinned_playlist_limit">Hanya %1$d playlist yang dapat disematkan</string>
@@ -268,7 +258,6 @@
     <string name="pause_countdown">%1$s hingga pemutaran dijeda</string>
     <string name="playlist_name">Nama playlist</string>
     <string name="queued">Dalam antrean</string>
-    <string name="remove">Hapus</string>
     <string name="remove_from_liked">Hapus dari Musik yang Disukai</string>
     <string name="remove_from_playlist">Hapus dari playlist ini</string>
     <string name="rename_playlist">Ganti nama playlist</string>
@@ -413,8 +402,6 @@
 
     <string name="radio_started">Radio %1$s dimulai</string>
 
-    <string name="revert_to_original">Kembalikan ke asli</string>
-
     <string name="select_all">Pilih semua</string>
 
     <string name="selected_account">Akun terpilih</string>
@@ -516,8 +503,6 @@
 
     <string name="unsubscribe">Berhenti berlangganan</string>
 
-    <string name="upgrade_quality">Tingkatkan kualitas</string>
-
     <string name="use_this_channel">Gunakan channel ini</string>
 
     <string name="use_this_profile">Gunakan profil ini</string>
@@ -599,8 +584,6 @@
     <string name="recent_single">Single Terbaru</string>
     <string name="spotify_empty_playlists">Tidak ada playlist di akun ini</string>
     <string name="spotify_track_unavailable">Lagu itu tidak ditemukan di YouTube Music</string>
-    <string name="search_source_addons">Addon</string>
-    <string name="search_addons_none">Tidak ada addon yang aktif. Tambahkan satu di Pengaturan → Sumber.</string>
     <string name="app_icon">Ikon aplikasi</string>
     <string name="app_icon_default">Default</string>
     <string name="onboarding_connect_title">Hubungkan akun YouTube Anda</string>
@@ -628,11 +611,6 @@
     <string name="find_your_mood">Temukan Mood Anda</string>
     <string name="remove_from_history">Hapus dari riwayat</string>
     <string name="remove_from_history_failed">Tidak dapat menghapus dari riwayat</string>
-    <string name="addon_blocked_title">Tidak dapat memutar lagu ini</string>
-    <string name="addon_blocked_quality">Kualitas audio di %1$s diatur ke %2$s. Lagu dari %3$s hanya diputar dalam Lossless — ubah di Pengaturan → Kualitas audio untuk memutar lagu ini.</string>
-    <string name="download_addon_left_out_title">Mengunduh tanpa %1$s</string>
-    <string name="download_addon_not_allowed">%1$s tidak mengizinkan unduhan, jadi lagu Anda disimpan dari sumber Anda yang lain.</string>
-    <string name="download_addon_needs_lossless_output">%1$s hanya menyajikan musik saat headphone kabel, USB, atau kelas LDAC terhubung. Unduhan melewatinya sampai ada yang terhubung, jadi lagu Anda disimpan dari sumber Anda yang lain.</string>
     <string name="find_a_playlist">Cari playlist</string>
     <string name="no_playlists_match">Tidak ada playlist yang cocok dengan “%1$s”</string>
     <plurals name="queue_removed_count">

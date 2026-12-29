@@ -25,7 +25,7 @@ object SleepTimer {
      * Pause when the current track ends instead of after a fixed wait.
      *
      * Deliberately not expressed as a deadline of "duration minus position":
-     * seeking, crossfade and a queue that reorders itself would all leave that
+     * seeking and a queue that reorders itself would all leave that
      * number wrong, whereas the track ending is an event the player reports.
      */
     val afterTrack = MutableStateFlow(false)
@@ -48,9 +48,6 @@ object SleepTimer {
     /** Where [minutes] sits along the custom slider, the inverse of [minutesAt]. */
     fun fractionOf(minutes: Int): Float =
         (minutes - STEP_MINUTES).toFloat() / (MAX_MINUTES - STEP_MINUTES)
-
-    /** Whether any kind of timer is currently armed. */
-    val isRunning: Boolean get() = deadline.value != null || afterTrack.value
 
     fun start(minutes: Int) {
         afterTrack.value = false

@@ -21,17 +21,17 @@ class CachedContainerTest {
 
     @Test
     fun `an EBML header is a WebM`() {
-        assertEquals("webm" to "audio/webm", cachedContainerOf(head(0x1A, 0x45, 0xDF, 0xA3)))
+        assertEquals("webm", cachedContainerOf(head(0x1A, 0x45, 0xDF, 0xA3)))
     }
 
     @Test
     fun `an ftyp box is an MP4 filed as m4a`() {
-        assertEquals("m4a" to "audio/mp4", cachedContainerOf(head("ftypdash", at = 4)))
+        assertEquals("m4a", cachedContainerOf(head("ftypdash", at = 4)))
     }
 
     @Test
-    fun `a FLAC stream marker is a FLAC`() {
-        assertEquals("flac" to "audio/flac", cachedContainerOf(head("fLaC")))
+    fun `a FLAC cached by an earlier version is refused, so the song downloads afresh`() {
+        assertNull(cachedContainerOf(head("fLaC")))
     }
 
     @Test

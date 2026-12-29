@@ -78,9 +78,6 @@
     <string name="lossless_source_subtitle">Doğrudan kaynaktan FLAC ve ALAC</string>
     <string name="overridden">Geçersiz kılındı</string>
     <string name="add_module_source">Modül kaynağı ekle</string>
-    <string name="remove_source">Bu kaynağı kaldır</string>
-    <string name="test">Test et</string>
-    <string name="testing">Test ediliyor…</string>
     <string name="youtube_premium_audio">YouTube Premium sesi</string>
     <string name="youtube_premium_audio_subtitle">Premium\'um var: standart 160 kbps yerine daha yüksek kaliteli ~256 kbps Opus akışı</string>
     <string name="now_playing">Şu an çalıyor</string>
@@ -134,7 +131,6 @@
     <string name="convert_to_audio">Sese dönüştür</string>
     <string name="convert_to_video">Videoya dönüştür</string>
     <string name="converting_to_audio">Sese dönüştürülüyor…</string>
-    <string name="revert_to_original">Orijinaline geri dön</string>
     <string name="export_data">Verileri dışa aktar</string>
     <string name="export_data_subtitle">Ayarlar ve dinleme geçmişi, tek bir JSON dosyası olarak</string>
     <string name="import_data">Verileri içe aktar</string>
@@ -176,16 +172,13 @@
     <string name="lossless_hq_audio">Kayıpsız / Yüksek Kaliteli Ses</string>
     <string name="on_wifi">Wi-Fi\'de</string>
     <string name="on_mobile_data">Mobil veride</string>
-    <string name="automix_overview">Automix genel bakışı</string>
     <string name="full_screen_cover_art">Tam ekran kapak resmi</string>
     <string name="synced_lyrics">Senkronize sözler</string>
     <string name="synced_lyrics_subtitle">Söylenirken oynatıcıdaki kelimeleri aydınlatır</string>
     <string name="song_cache_limit">Şarkı önbelleği sınırı</string>
     <string name="clear_song_cache">Şarkı önbelleğini temizle</string>
     <string name="low">Düşük</string>
-    <string name="medium">Orta</string>
     <string name="high">Yüksek</string>
-    <string name="lossless">Kayıpsız</string>
     <string name="system">Sistem</string>
     <string name="light">Açık</string>
     <string name="dark">Koyu</string>
@@ -207,11 +200,7 @@
     <string name="pause">Duraklat</string>
     <string name="shuffle_on">Karışık çalma açık</string>
     <string name="shuffle_off">Karışık çalma kapalı</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stereo</string>
     <string name="history">Geçmiş</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Mobil veri</string>
     <string name="couldnt_load_tracks">Bu parçalar yüklenemedi</string>
     <string name="wifi_only_download_refusal">İndirmeler yalnızca Wi-Fi ile sınırlıdır. Mobil veri kullanmak için Ayarlar\'dan bunu kapatın.</string>
     <string name="pinned_playlist_limit">Yalnızca %1$d çalma listesi sabitlenebilir</string>
@@ -296,7 +285,6 @@
     <string name="pause_countdown">Çalma duraklatılana kadar %1$s</string>
     <string name="playlist_name">Çalma listesi adı</string>
     <string name="queued">Sırada</string>
-    <string name="remove">Kaldır</string>
     <string name="remove_from_liked">Beğenilen Müzikten kaldır</string>
     <string name="remove_from_playlist">Bu çalma listesinden kaldır</string>
     <string name="rename_playlist">Çalma listesini yeniden adlandır</string>
@@ -510,8 +498,6 @@
 
     <string name="unsubscribe">Abonelikten çık</string>
 
-    <string name="upgrade_quality">Kaliteyi yükselt</string>
-
     <string name="lyrics_offset">Söz zamanlama ayarı</string>
 
     <string name="auto_quick_picks">Hızlı seçimler</string>
@@ -600,8 +586,6 @@
     <string name="song_info_unavailable">Mevcut değil</string>
     <string name="song_info_error">Bazı bilgiler yüklenemedi.</string>
     <string name="song_info_retry">Tekrar dene</string>
-    <string name="search_source_addons">Eklentiler</string>
-    <string name="search_addons_none">Etkin eklenti yok. Ayarlar → Kaynaklar bölümünden bir tane ekleyin.</string>
     <string name="app_icon">Uygulama simgesi</string>
     <string name="app_icon_default">Varsayılan</string>
     <string name="onboarding_connect_title">YouTube hesabınızı bağlayın</string>
@@ -620,11 +604,6 @@
     <string name="find_your_mood">Ruh Halini Bul</string>
     <string name="remove_from_history">Geçmişten kaldır</string>
     <string name="remove_from_history_failed">Geçmişten kaldırılamadı</string>
-    <string name="addon_blocked_title">Bu şarkı çalınamıyor</string>
-    <string name="addon_blocked_quality">%1$s üzerindeki ses kalitesi %2$s olarak ayarlı. %3$s şarkıları yalnızca Kayıpsız çalar; bunu çalmak için Ayarlar → Ses kalitesi bölümünden değiştirin.</string>
-    <string name="download_addon_left_out_title">%1$s olmadan indiriliyor</string>
-    <string name="download_addon_not_allowed">%1$s indirmeye izin vermiyor, bu yüzden şarkılarınız diğer kaynaklarınızdan kaydediliyor.</string>
-    <string name="download_addon_needs_lossless_output">%1$s yalnızca kablolu, USB veya LDAC sınıfı kulaklık bağlıyken müzik sunar. Biri bağlanana kadar indirmeler onu atlar, bu yüzden şarkılarınız diğer kaynaklarınızdan kaydediliyor.</string>
     <string name="find_a_playlist">Çalma listesi bul</string>
     <string name="no_playlists_match">“%1$s” ile eşleşen çalma listesi yok</string>
     <plurals name="queue_removed_count">

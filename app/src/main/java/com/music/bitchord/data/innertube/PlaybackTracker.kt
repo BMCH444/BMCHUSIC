@@ -62,8 +62,8 @@ object PlaybackTracker {
     /**
      * A videoId, as opposed to anything else that can be a media id.
      *
-     * Local files carry their `content://` URI as an id, and a module source
-     * carries whatever that module uses. Asking Google to register a play of one
+     * Local files carry their `content://` URI as an id, and a song
+     * saved by an earlier version may name an add-on. Asking Google to register a play of one
      * of those is a request that cannot succeed, made once per track, and it was
      * being made — the guard is here rather than at the call site because this
      * object is the thing that knows what an id has to look like to be useful.
@@ -131,16 +131,6 @@ object PlaybackTracker {
                 if (opening == videoId) opening = null
             }
         }
-    }
-
-    /**
-     * The playing track became its other video/audio version mid-play. It is
-     * the same listen, so the session already open (or opening) carries over
-     * to [toVideoId] instead of a second history entry being registered.
-     */
-    fun onVersionSwapped(fromVideoId: String, toVideoId: String) {
-        session?.takeIf { it.videoId == fromVideoId }?.videoId = toVideoId
-        if (opening == fromVideoId) opening = toVideoId
     }
 
     /**

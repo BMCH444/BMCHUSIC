@@ -28,7 +28,6 @@ import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.sources.SourceRegistry
 import com.music.bitchord.data.sources.TrackMatcher
 import java.util.concurrent.ConcurrentHashMap
 import com.music.bitchord.data.DebugLog as Log
@@ -143,7 +142,7 @@ internal suspend fun exportLyricsVideo(
         }.getOrNull()
     } ?: return null
 
-    // Looked up once: for an addon or JioSaavn row it is a YouTube search.
+    // Looked up once: for a file on the phone it is a YouTube search.
     val opus = timeline?.let { shareOpusFor(request.song) }?.let { (factory, uri) ->
         ShareAudio(factory, uri, timeline)
     }
@@ -237,21 +236,20 @@ private class ShareAudio(val factory: DataSource.Factory, val uri: Uri, val time
  *
  * A share is cut from the same rendition every time — the Opus YouTube serves
  * and the player fetches first — rather than from whichever stream playback
- * settled on: Direct Source Stream's addon file, JioSaavn, a lossless upgrade.
- * A YouTube track reads its own; an addon or JioSaavn row (and a file on the
- * device) is matched to its YouTube recording first, the way Automix's analysis
- * is, and has no audio when nothing matches. See [AudioCache.opusShareSource].
+ * settled on. A YouTube track reads its own; a file on the phone is matched to
+ * its YouTube recording first, and has no audio when nothing matches. See
+ * [AudioCache.shareSource].
  */
 internal suspend fun shareOpusFor(song: Song): Pair<DataSource.Factory, Uri>? {
     val id = youTubeIdOf(song) ?: return null
-    return AudioCache.opusShareSource(id)
+    return AudioCache.shareSource(id)
 }
 
 private suspend fun youTubeIdOf(song: Song): String? {
     val key = song.videoId
     if (key.isBlank()) return null
     val local = key.startsWith("content://") || key.startsWith("file://")
-    if (!local && SourceRegistry.parseTrackKey(key) == null) return key
+    if (!local) return key
     youTubeMatches[key]?.let { return it }
     val target = TrackMatcher.targetOf(song).copy(isVideo = false)
     if (target.title.isBlank()) return null
@@ -270,7 +268,7 @@ private suspend fun youTubeIdOf(song: Song): String? {
     }
 }
 
-/** Addon and JioSaavn rows already matched to YouTube, so a second export doesn't search again. */
+/** Files already matched to YouTube, so a second export doesn't search again. */
 private val youTubeMatches = ConcurrentHashMap<String, String>()
 
 @androidx.annotation.OptIn(UnstableApi::class)

@@ -119,7 +119,7 @@ class AuthStore(context: Context) {
      * Stored beside the cookie rather than in the plain settings because it is
      * only meaningful with that cookie and must not outlive it: a `dataSyncId`
      * from one login, replayed under another, is answered with 401 on every
-     * request. [signOut] and [onNewSession] both clear it for that reason.
+     * request. [signOut] clears it for that reason.
      *
      * A null [channelPageId] with a [channelDataSyncId] set is a real state,
      * not an absent one — it is the account's own channel, deliberately chosen
@@ -166,15 +166,6 @@ class AuthStore(context: Context) {
         .apply()
 
     /**
-     * A fresh login lands here. The cookie is new, so any channel chosen under
-     * the old one names an identity this session cannot act as.
-     */
-    fun onNewSession(cookie: String) {
-        this.cookie = cookie
-        clearChannel()
-    }
-
-    /**
      * Persisted account-transition state.
      *
      * An account switch is not instantaneous: detaching the old account's
@@ -189,8 +180,6 @@ class AuthStore(context: Context) {
     fun beginTransition(from: String?, to: String) = transitionJournal.begin(from, to)
 
     fun clearTransition() = transitionJournal.clear()
-
-    fun hasPendingTransition(): Boolean = transitionJournal.hasPending()
 
     fun pendingTransition(): AccountTransition? = transitionJournal.pending()
 

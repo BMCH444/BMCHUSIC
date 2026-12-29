@@ -86,10 +86,6 @@ object TrackLog {
     @Volatile
     var echo: ((level: Char, tag: String, message: String, error: Throwable?) -> Unit)? = null
 
-    /** The exported header's line on which sources may stand in for YouTube, where there is one. */
-    @Volatile
-    var sourcesLine: () -> String? = { null }
-
     /** The platform's own closing lines for an exported log's header — the build, the device. */
     @Volatile
     var headerLines: () -> List<String> = { emptyList() }
@@ -235,7 +231,7 @@ object TrackLog {
      * track nothing was ever filed against — one served whole from the disk
      * cache, or the track a cold start resumes on.
      */
-    suspend fun forTrack(song: Song, stats: NerdStats.Snapshot?): String = withContext(Dispatchers.Default) {
+    suspend fun forTrack(song: Song): String = withContext(Dispatchers.Default) {
         val held = synchronized(lines) { lines.toList() }
         val from = listOfNotNull(
             held.firstOrNull { it.track == song.videoId }?.at,
@@ -243,7 +239,7 @@ object TrackLog {
         ).minOrNull()
         val since = held.filter { from == null || it.at >= from }
         val window = since.filter { it.track == null || it.track == song.videoId }
-        header(song, stats, from, window.size, since.size - window.size) + "\n" +
+        header(song, from, window.size, since.size - window.size) + "\n" +
             window.joinToString("\n") { "${CLOCK.format(Date(it.at))} ${it.level} ${it.text}" } +
             "\n"
     }
@@ -251,8 +247,8 @@ object TrackLog {
     // ── The part that isn't the log ─────────────────────────────────────────
 
     /**
-     * What the lines alone can't say: which build produced them, on what, and
-     * what the player believed it was playing when the log was taken.
+     * What the lines alone can't say: which track they are about, which build
+     * produced them and on what.
      *
      * @param elsewhere how many lines in the same stretch belonged to another
      *   track and were left out. Stated rather than silently dropped: it is the
@@ -261,40 +257,18 @@ object TrackLog {
      */
     private fun header(
         song: Song,
-        stats: NerdStats.Snapshot?,
         from: Long?,
         count: Int,
         elsewhere: Int,
     ) = buildString {
         appendLine("BitChord log — ${song.title} — ${song.artist}")
         appendLine("id=${song.videoId} duration=${song.durationText ?: "?"} album=${song.albumName ?: "?"}")
-        appendLine("playing: ${stats.describe()}")
-        sourcesLine()?.let(::appendLine)
         appendLine(
             "window: ${from?.let { CLOCK.format(Date(it)) } ?: "everything held"} → " +
                 "${CLOCK.format(Date())} ($count lines" +
                 (if (elsewhere > 0) ", $elsewhere for other tracks left out)" else ")"),
         )
         headerLines().forEach(::appendLine)
-    }
-
-    private fun NerdStats.Snapshot?.describe(): String {
-        if (this == null) return "nothing reported"
-        val measured = listOfNotNull(
-            mimeType,
-            bitDepth?.let { "$it-bit" },
-            bitrateKbps?.let { "$it kbps" },
-            sampleRateHz?.let { "$it Hz" },
-            channels?.let { "${it}ch" },
-        ).joinToString(" · ").ifEmpty { "nothing reported" }
-        val promised = claimed?.summary?.let { " (source said: $it)" }.orEmpty()
-        val tier = when {
-            isHiRes -> " [Hi-Res Lossless]"
-            isLossless -> " [Lossless]"
-            isHiQuality -> " [Hi-Quality]"
-            else -> ""
-        }
-        return measured + promised + tier
     }
 
     private val CLOCK = SimpleDateFormat("HH:mm:ss.SSS", Locale.US)

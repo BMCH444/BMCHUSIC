@@ -73,9 +73,6 @@
     <string name="lossless_source_subtitle">FLAC และ ALAC ตรงจากแหล่งที่มา</string>
     <string name="overridden">ถูกแทนที่</string>
     <string name="add_module_source">เพิ่มแหล่งข้อมูลโมดูล</string>
-    <string name="remove_source">นำแหล่งข้อมูลนี้ออก</string>
-    <string name="test">ทดสอบ</string>
-    <string name="testing">กำลังทดสอบ…</string>
     <string name="youtube_premium_audio">เสียง YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">ฉันมี Premium: สตรีม Opus คุณภาพสูงกว่า ~256 kbps แทน 160 kbps มาตรฐาน</string>
     <string name="now_playing">กำลังเล่น</string>
@@ -129,7 +126,6 @@
     <string name="convert_to_audio">แปลงเป็นเสียง</string>
     <string name="convert_to_video">แปลงเป็นวิดีโอ</string>
     <string name="converting_to_audio">กำลังแปลงเป็นเสียง…</string>
-    <string name="revert_to_original">กลับไปใช้ต้นฉบับ</string>
     <string name="export_data">ส่งออกข้อมูล</string>
     <string name="export_data_subtitle">การตั้งค่าและประวัติการฟัง เป็นไฟล์ JSON เดียว</string>
     <string name="import_data">นำเข้าข้อมูล</string>
@@ -171,16 +167,13 @@
     <string name="lossless_hq_audio">เสียงไม่สูญเสียคุณภาพ / คุณภาพสูง</string>
     <string name="on_wifi">เมื่อใช้ Wi-Fi</string>
     <string name="on_mobile_data">เมื่อใช้เน็ตมือถือ</string>
-    <string name="automix_overview">ภาพรวม Automix</string>
     <string name="full_screen_cover_art">ปกอัลบั้มเต็มจอ</string>
     <string name="synced_lyrics">เนื้อเพลงซิงค์</string>
     <string name="synced_lyrics_subtitle">ไฮไลต์คำร้องบนหน้าเครื่องเล่นตามจังหวะที่ร้อง</string>
     <string name="song_cache_limit">ขีดจำกัดแคชเพลง</string>
     <string name="clear_song_cache">ล้างแคชเพลง</string>
     <string name="low">ต่ำ</string>
-    <string name="medium">ปานกลาง</string>
     <string name="high">สูง</string>
-    <string name="lossless">ไม่สูญเสียคุณภาพ</string>
     <string name="system">ระบบ</string>
     <string name="light">สว่าง</string>
     <string name="dark">มืด</string>
@@ -202,11 +195,7 @@
     <string name="pause">หยุดชั่วคราว</string>
     <string name="shuffle_on">เปิดสุ่มเล่น</string>
     <string name="shuffle_off">ปิดสุ่มเล่น</string>
-    <string name="mono">โมโน</string>
-    <string name="stereo">สเตอริโอ</string>
     <string name="history">ประวัติ</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">เน็ตมือถือ</string>
     <string name="couldnt_load_tracks">โหลดแทร็กเหล่านี้ไม่ได้</string>
     <string name="wifi_only_download_refusal">การดาวน์โหลดจำกัดไว้เฉพาะ Wi-Fi ปิดการตั้งค่านี้เพื่อใช้เน็ตมือถือ</string>
     <string name="pinned_playlist_limit">ปักหมุดได้สูงสุด %1$d เพลย์ลิสต์</string>
@@ -282,7 +271,6 @@
     <string name="pause_countdown">อีก %1$s จะหยุดเล่นชั่วคราว</string>
     <string name="playlist_name">ชื่อเพลย์ลิสต์</string>
     <string name="queued">อยู่ในคิว</string>
-    <string name="remove">นำออก</string>
     <string name="remove_from_liked">นำออกจากเพลงที่ถูกใจ</string>
     <string name="remove_from_playlist">นำออกจากเพลย์ลิสต์นี้</string>
     <string name="rename_playlist">เปลี่ยนชื่อเพลย์ลิสต์</string>
@@ -420,8 +408,6 @@
     <string name="subscribe">Subscribe</string>
 
     <string name="unsubscribe">Unsubscribe</string>
-
-    <string name="upgrade_quality">Upgrade quality</string>
 
     <string name="square_video_thumbnails">Square video thumbnails</string>
     <string name="square_video_thumbnails_subtitle">Show music videos as squares everywhere, including the player</string>
@@ -573,8 +559,6 @@
     <string name="recent_single">ซิงเกิลล่าสุด</string>
     <string name="spotify_empty_playlists">ไม่มีเพลย์ลิสต์ในบัญชีนี้</string>
     <string name="spotify_track_unavailable">หาเพลงนั้นบน YouTube Music ไม่พบ</string>
-    <string name="search_source_addons">แอดออน</string>
-    <string name="search_addons_none">ยังไม่ได้เปิดใช้แอดออน เพิ่มได้ที่ การตั้งค่า → แหล่งที่มา</string>
     <string name="app_icon">ไอคอนแอป</string>
     <string name="app_icon_default">ค่าเริ่มต้น</string>
     <string name="onboarding_connect_title">เชื่อมต่อบัญชี YouTube ของคุณ</string>
@@ -602,11 +586,6 @@
     <string name="find_your_mood">ค้นหาอารมณ์ของคุณ</string>
     <string name="remove_from_history">นำออกจากประวัติ</string>
     <string name="remove_from_history_failed">นำออกจากประวัติไม่ได้</string>
-    <string name="addon_blocked_title">เล่นเพลงนี้ไม่ได้</string>
-    <string name="addon_blocked_quality">คุณภาพเสียงบน %1$s ตั้งไว้ที่ %2$s เพลงจาก %3$s เล่นได้เฉพาะแบบไม่สูญเสียคุณภาพ — เปลี่ยนได้ที่ การตั้งค่า → คุณภาพเสียง เพื่อเล่นเพลงนี้</string>
-    <string name="download_addon_left_out_title">กำลังดาวน์โหลดโดยไม่ใช้ %1$s</string>
-    <string name="download_addon_not_allowed">%1$s ไม่อนุญาตให้ดาวน์โหลด เพลงของคุณจึงถูกบันทึกจากแหล่งอื่นแทน</string>
-    <string name="download_addon_needs_lossless_output">%1$s ให้บริการเพลงเฉพาะเมื่อเชื่อมต่อหูฟังแบบมีสาย USB หรือระดับ LDAC เท่านั้น การดาวน์โหลดจะข้ามไปจนกว่าจะเชื่อมต่อ เพลงของคุณจึงถูกบันทึกจากแหล่งอื่นแทน</string>
     <string name="find_a_playlist">ค้นหาเพลย์ลิสต์</string>
     <string name="no_playlists_match">ไม่มีเพลย์ลิสต์ที่ตรงกับ “%1$s”</string>
     <plurals name="queue_removed_count">

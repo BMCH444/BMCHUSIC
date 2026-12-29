@@ -82,9 +82,6 @@
     <string name="lossless_source_subtitle">FLAC и ALAC прямо из источника</string>
     <string name="overridden">Переопределено</string>
     <string name="add_module_source">Добавить источник-модуль</string>
-    <string name="remove_source">Удалить этот источник</string>
-    <string name="test">Проверить</string>
-    <string name="testing">Проверка…</string>
     <string name="youtube_premium_audio">Звук YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">У меня есть Premium: воспроизводить Opus повышенного качества ~256 кбит/с вместо стандартных 160 кбит/с</string>
     <string name="now_playing">Сейчас играет</string>
@@ -171,16 +168,13 @@
     <string name="lossless_hq_audio">Без потерь / HQ-аудио</string>
     <string name="on_wifi">По Wi-Fi</string>
     <string name="on_mobile_data">По мобильным данным</string>
-    <string name="automix_overview">Обзор автомикса</string>
     <string name="full_screen_cover_art">Обложка на весь экран</string>
     <string name="synced_lyrics">Синхронизированный текст</string>
     <string name="synced_lyrics_subtitle">Подсвечивает слова в плеере по мере исполнения</string>
     <string name="song_cache_limit">Лимит кэша песен</string>
     <string name="clear_song_cache">Очистить кэш песен</string>
     <string name="low">Низкое</string>
-    <string name="medium">Среднее</string>
     <string name="high">Высокое</string>
-    <string name="lossless">Без потерь</string>
     <string name="system">Системная</string>
     <string name="light">Светлая</string>
     <string name="dark">Тёмная</string>
@@ -202,11 +196,7 @@
     <string name="pause">Пауза</string>
     <string name="shuffle_on">Перемешивание включено</string>
     <string name="shuffle_off">Перемешивание выключено</string>
-    <string name="mono">Моно</string>
-    <string name="stereo">Стерео</string>
     <string name="history">История</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Мобильные данные</string>
     <string name="couldnt_load_tracks">Не удалось загрузить эти треки</string>
     <string name="wifi_only_download_refusal">Загрузки ограничены сетью Wi-Fi. Отключите это в настройках, чтобы использовать мобильные данные.</string>
     <string name="pinned_playlist_limit">Можно закрепить не более %1$d плейлистов</string>
@@ -298,7 +288,6 @@
     <string name="pause_countdown">%1$s до паузы</string>
     <string name="playlist_name">Название плейлиста</string>
     <string name="queued">В очереди</string>
-    <string name="remove">Удалить</string>
     <string name="remove_from_liked">Удалить из понравившейся музыки</string>
     <string name="remove_from_playlist">Удалить из этого плейлиста</string>
     <string name="rename_playlist">Переименовать плейлист</string>
@@ -450,8 +439,6 @@
 
     <string name="radio_started">Радио %1$s запущено</string>
 
-    <string name="revert_to_original">Вернуть оригинал</string>
-
     <string name="select_all">Выбрать все</string>
 
     <string name="selected_account">Выбранный аккаунт</string>
@@ -553,8 +540,6 @@
 
     <string name="unsubscribe">Отписаться</string>
 
-    <string name="upgrade_quality">Улучшить качество</string>
-
     <string name="use_this_channel">Использовать этот канал</string>
 
     <string name="use_this_profile">Использовать этот профиль</string>
@@ -642,8 +627,6 @@
     <string name="recent_single">Недавний сингл</string>
     <string name="spotify_empty_playlists">В этом аккаунте нет плейлистов</string>
     <string name="spotify_track_unavailable">Не удалось найти этот трек на YouTube Music</string>
-    <string name="search_source_addons">Аддоны</string>
-    <string name="search_addons_none">Нет включённых аддонов. Добавьте аддон в Настройки → Источники.</string>
     <string name="app_icon">Значок приложения</string>
     <string name="app_icon_default">По умолчанию</string>
     <string name="onboarding_connect_title">Подключите аккаунт YouTube</string>
@@ -671,11 +654,6 @@
     <string name="find_your_mood">Найдите своё настроение</string>
     <string name="remove_from_history">Удалить из истории</string>
     <string name="remove_from_history_failed">Не удалось удалить из истории</string>
-    <string name="addon_blocked_title">Не удаётся воспроизвести этот трек</string>
-    <string name="addon_blocked_quality">Качество звука через %1$s установлено на «%2$s». Треки из %3$s воспроизводятся только без потерь — измените это в Настройки → Качество звука, чтобы воспроизвести этот трек.</string>
-    <string name="download_addon_left_out_title">Загрузка без %1$s</string>
-    <string name="download_addon_not_allowed">%1$s не разрешает загрузки, поэтому треки сохраняются из других ваших источников.</string>
-    <string name="download_addon_needs_lossless_output">%1$s отдаёт музыку, только когда подключены проводные, USB или LDAC-наушники. Пока их нет, загрузки его пропускают, поэтому треки сохраняются из других ваших источников.</string>
     <string name="find_a_playlist">Найти плейлист</string>
     <string name="no_playlists_match">Нет плейлистов по запросу «%1$s»</string>
     <plurals name="queue_removed_count">

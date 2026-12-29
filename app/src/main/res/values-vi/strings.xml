@@ -76,9 +76,6 @@
     <string name="lossless_source_subtitle">FLAC và ALAC trực tiếp từ nguồn gốc</string>
     <string name="overridden">Đã ghi đè</string>
     <string name="add_module_source">Thêm nguồn module</string>
-    <string name="remove_source">Xóa nguồn này</string>
-    <string name="test">Kiểm tra</string>
-    <string name="testing">Đang kiểm tra…</string>
     <string name="youtube_premium_audio">Âm thanh YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">Tôi có Premium: phát Opus chất lượng cao hơn ~256 kbps thay vì 160 kbps tiêu chuẩn</string>
     <string name="now_playing">Đang phát</string>
@@ -132,8 +129,6 @@
     <string name="convert_to_audio">Chuyển đổi thành âm thanh</string>
     <string name="convert_to_video">Chuyển đổi thành video</string>
     <string name="converting_to_audio">Đang chuyển đổi thành âm thanh…</string>
-    <string name="revert_to_original">Khôi phục về bản gốc</string>
-    <string name="upgrade_quality">Nâng cấp chất lượng</string>
     <string name="export_data">Xuất dữ liệu</string>
     <string name="export_data_subtitle">Cài đặt và lịch sử nghe, dưới dạng một tệp JSON</string>
     <string name="import_data">Nhập dữ liệu</string>
@@ -175,16 +170,13 @@
     <string name="lossless_hq_audio">Âm thanh Lossless / HQ</string>
     <string name="on_wifi">Khi dùng Wi-Fi</string>
     <string name="on_mobile_data">Khi dùng dữ liệu di động</string>
-    <string name="automix_overview">Tổng quan Automix</string>
     <string name="full_screen_cover_art">Ảnh bìa toàn màn hình</string>
     <string name="synced_lyrics">Lời bài hát đồng bộ</string>
     <string name="synced_lyrics_subtitle">Làm sáng các từ trên trình phát khi đang được hát</string>
     <string name="song_cache_limit">Giới hạn bộ nhớ đệm bài hát</string>
     <string name="clear_song_cache">Xóa bộ nhớ đệm bài hát</string>
     <string name="low">Thấp</string>
-    <string name="medium">Trung bình</string>
     <string name="high">Cao</string>
-    <string name="lossless">Lossless</string>
     <string name="system">Hệ thống</string>
     <string name="light">Sáng</string>
     <string name="dark">Tối</string>
@@ -207,11 +199,7 @@
     <string name="pause">Tạm dừng</string>
     <string name="shuffle_on">Bật trộn bài</string>
     <string name="shuffle_off">Tắt trộn bài</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stereo</string>
     <string name="history">Lịch sử</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Dữ liệu di động</string>
     <string name="couldnt_load_tracks">Không thể tải các bài hát này</string>
     <string name="wifi_only_download_refusal">Tải xuống đang bị giới hạn chỉ qua Wi-Fi. Hãy tắt tùy chọn đó trong Cài đặt để sử dụng dữ liệu di động.</string>
     <string name="pinned_playlist_limit">Chỉ có thể ghim tối đa %1$d danh sách phát</string>
@@ -287,7 +275,6 @@
     <string name="pause_countdown">%1$s cho đến khi tạm dừng phát</string>
     <string name="playlist_name">Tên danh sách phát</string>
     <string name="queued">Đã thêm vào hàng đợi</string>
-    <string name="remove">Xóa</string>
     <string name="remove_from_liked">Xóa khỏi Nhạc đã thích</string>
     <string name="remove_from_playlist">Xóa khỏi danh sách phát này</string>
     <string name="rename_playlist">Đổi tên danh sách phát</string>
@@ -524,8 +511,6 @@
     <string name="recent_single">Đơn gần đây</string>
     <string name="spotify_empty_playlists">Không có danh sách phát nào trên tài khoản này</string>
     <string name="spotify_track_unavailable">Không tìm thấy bài hát đó trên YouTube Music</string>
-    <string name="search_source_addons">Addon</string>
-    <string name="search_addons_none">Chưa bật addon nào. Hãy thêm một addon trong Cài đặt → Nguồn.</string>
     <string name="app_icon">Biểu tượng ứng dụng</string>
     <string name="app_icon_default">Mặc định</string>
     <string name="onboarding_connect_title">Kết nối tài khoản YouTube của bạn</string>
@@ -553,11 +538,6 @@
     <string name="find_your_mood">Tìm tâm trạng của bạn</string>
     <string name="remove_from_history">Xóa khỏi lịch sử</string>
     <string name="remove_from_history_failed">Không thể xóa khỏi lịch sử</string>
-    <string name="addon_blocked_title">Không thể phát bài hát này</string>
-    <string name="addon_blocked_quality">Chất lượng âm thanh khi dùng %1$s đang đặt là %2$s. Bài hát từ %3$s chỉ phát ở Lossless — hãy đổi trong Cài đặt → Chất lượng âm thanh để phát bài này.</string>
-    <string name="download_addon_left_out_title">Đang tải xuống không dùng %1$s</string>
-    <string name="download_addon_not_allowed">%1$s không cho phép tải xuống, nên bài hát của bạn được lưu từ các nguồn khác.</string>
-    <string name="download_addon_needs_lossless_output">%1$s chỉ phát nhạc khi có tai nghe có dây, USB hoặc chuẩn LDAC được kết nối. Lượt tải xuống sẽ bỏ qua nó cho đến khi có tai nghe như vậy, nên bài hát của bạn được lưu từ các nguồn khác.</string>
     <string name="find_a_playlist">Tìm danh sách phát</string>
     <string name="no_playlists_match">Không có danh sách phát nào khớp với “%1$s”</string>
     <plurals name="queue_removed_count">

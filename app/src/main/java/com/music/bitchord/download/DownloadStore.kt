@@ -7,7 +7,6 @@ import com.music.bitchord.data.DebugLog as Log
 import com.music.bitchord.data.model.Song
 import java.io.File
 import java.io.OutputStream
-import java.util.Locale
 
 /**
  * Where a downloaded track goes: the app's own `downloads` folder, written
@@ -103,7 +102,7 @@ object DownloadStore {
      * have to throw away.
      *
      * The check at [begin] is a snapshot taken before the first byte; a queue of
-     * four lossless albums can fill the device long before the last one starts.
+     * four albums can fill the device long before the last one starts.
      * This is the same question asked again mid-flight, which is the only way a
      * download that is *already* doomed stops early enough to say why.
      */
@@ -169,38 +168,6 @@ internal fun nextAvailableName(name: String, taken: (String) -> Boolean): String
     private const val MIN_FREE_BYTES = 64L * 1024 * 1024
 
     class InsufficientSpaceException(message: String) : IllegalStateException(message)
-
-    /** What a file of some codec is called and what the store is told it is. */
-    class Storable(val extension: String, val mimeType: String)
-
-    /**
-     * How to file a track of [codec], or null if this device won't have it.
-     *
-     * A source that can serve lossless does not thereby serve something Android
-     * will keep: the media store's audio collection accepts a closed list of
-     * MIME types, and one it doesn't recognise is refused outright at [begin] —
-     * which is a download that cannot start rather than one that sounds worse
-     * than hoped.
-     *
-     * Only asked of manifests now, whose segments [ManifestFile] joins into one
-     * of these. A plain file is named for what its opening bytes are — see
-     * [Downloader.Container] — because a codec label alone can't tell raw ADTS
-     * from AAC-in-MP4, and this table used to send every addon `aac` and `mp3`
-     * to YouTube for want of an entry.
-     *
-     * Kept as a table rather than derived from the codec string because two of
-     * these are not the identity mapping they look like. WAV's registered type
-     * is `audio/x-wav` on Android, and ALAC ships inside an MP4 container, so an
-     * ALAC file is an `.m4a` as far as both the store and [Mp4Tagger] are
-     * concerned — the tagger works on the box tree and never asks what the
-     * samples inside are.
-     */
-    fun storable(codec: String?): Storable? = when (codec?.lowercase(Locale.ROOT)?.trim()) {
-        "flac", "x-flac" -> Storable("flac", "audio/flac")
-        "wav", "x-wav", "wave" -> Storable("wav", "audio/x-wav")
-        "alac", "m4a", "mp4", "eac3-joc", "ec3-joc", "dolby-atmos" -> Storable("m4a", "audio/mp4")
-        else -> null
-    }
 
     // ---- Lookup -------------------------------------------------------------
 

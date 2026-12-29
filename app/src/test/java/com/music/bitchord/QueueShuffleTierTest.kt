@@ -13,7 +13,6 @@ import com.music.bitchord.playback.toMediaItem
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -127,7 +126,6 @@ class QueueShuffleTierTest {
 
         QueueShuffle.setEnabled(false)
         QueueShuffle.clearCanonicalContext()
-        QueueShuffle.isCrossfadeTransitioning = null
     }
 
     @Test
@@ -1080,29 +1078,4 @@ class QueueShuffleTierTest {
         // Replace calls must not touch index 0 or index 1
         assertTrue(state.replaceCalls.all { it.first >= 2 })
     }
-
-    @Test
-    fun `isCrossfadeTransitioning callback triggers imminent protection even with long remaining duration`() {
-        val c0 = testSong("c0", QueueTier.CONTEXT, "e0").toMediaItem()
-        val c1 = testSong("c1", QueueTier.CONTEXT, "e1").toMediaItem()
-        val c2 = testSong("c2", QueueTier.CONTEXT, "e2").toMediaItem()
-        val c3 = testSong("c3", QueueTier.CONTEXT, "e3").toMediaItem()
-        QueueShuffle.setCanonicalContext(listOf(c0, c1, c2, c3))
-
-        val items = mutableListOf(c0, c1, c2, c3)
-        // 170 seconds remaining (not naturally imminent)
-        val state = MockPlayerState(items, currentIndex = 0, currentPosition = 10000L, duration = 180000L)
-
-        // Arming / transitioning in CrossfadeController
-        QueueShuffle.isCrossfadeTransitioning = { true }
-
-        QueueShuffle.toggle(state.player)
-        assertTrue(QueueShuffle.enabled.value)
-
-        // Index 1 (c1) must be preserved in place
-        assertEquals("c1", state.items[1].mediaId)
-        assertTrue(state.replaceCalls.all { it.first >= 2 })
-    }
 }
-
-

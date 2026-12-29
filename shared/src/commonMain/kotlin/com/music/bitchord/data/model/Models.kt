@@ -57,12 +57,6 @@ data class Song(
     /** A music-video upload rather than the catalogue track. */
     val isVideo: Boolean = false,
     /**
-     * True for a video upload and for its manually selected catalogue match.
-     * The latter remains video-origin so playback policies such as AutoMix do
-     * not mistake a converted video for a normal music track.
-     */
-    val isVideoOrigin: Boolean = isVideo,
-    /**
      * This track's identity *within one playlist*, which is not its [videoId]:
      * the same song added twice is two entries with two set-video-ids, and
      * removing one of them is only expressible in those terms. Present only on
@@ -109,26 +103,7 @@ data class Song(
      * rather than their position in that list.
      */
     val trackNumber: Int? = null,
-    /**
-     * What a non-YouTube source says it can serve this recording at, as one of
-     * `LOSSLESS`, `HIGH` or `LOW` — null for every row that didn't come from
-     * one.
-     *
-     * Carried on the row rather than discovered at stream time because it is
-     * the only thing that distinguishes two catalogues holding the same track,
-     * and the choice between them has to be made *before* either is asked for
-     * a URL. Without it the picker was blind: a Deezer row and a 16-bit FLAC
-     * row looked identical, the FLAC lost a tie-break on artist spelling, and
-     * the track played as a 128kbps MP3.
-     */
-    val sourceQuality: String? = null,
-    /**
-     * Whether a `LOSSLESS` [sourceQuality] row said it was the hi-res tier
-     * (`HI_RES_LOSSLESS`, `hires-96`, `24-bit`). Display only — the resolver
-     * ranks on [sourceQuality], where 16-bit and 24-bit are one tier.
-     */
-    val sourceHiRes: Boolean = false,
-    /** Explicit-content state from the catalogue; null when that source does not say. */
+    /** Explicit-content state from the catalogue; null when it does not say. */
     val isExplicit: Boolean? = null,
     /**
      * The page, collection, or feed section that put this track in the queue.
@@ -165,7 +140,6 @@ data class Song(
         albumId: String? = null,
         albumName: String? = null,
         isVideo: Boolean = false,
-        isVideoOrigin: Boolean = isVideo,
         setVideoId: String? = null,
         fromAutoplay: Boolean,
         radioName: String? = null,
@@ -175,7 +149,6 @@ data class Song(
         localDateAddedSeconds: Long? = null,
         localDateModifiedSeconds: Long? = null,
         trackNumber: Int? = null,
-        sourceQuality: String? = null,
         isExplicit: Boolean? = null,
         playbackSource: String? = null,
         playbackSourceType: PlaybackSourceType? = null,
@@ -191,7 +164,6 @@ data class Song(
         albumId = albumId,
         albumName = albumName,
         isVideo = isVideo,
-        isVideoOrigin = isVideoOrigin,
         setVideoId = setVideoId,
         queueTier = if (fromAutoplay) QueueTier.AUTOPLAY else QueueTier.CONTEXT,
         queueEntryId = null,
@@ -202,7 +174,6 @@ data class Song(
         localDateAddedSeconds = localDateAddedSeconds,
         localDateModifiedSeconds = localDateModifiedSeconds,
         trackNumber = trackNumber,
-        sourceQuality = sourceQuality,
         isExplicit = isExplicit,
         playbackSource = playbackSource,
         playbackSourceType = playbackSourceType,
@@ -234,7 +205,7 @@ fun Song.artworkAt(px: Int): String? = thumbnailUrl.artworkAt(px)
  * two playlists hand the same one to unrelated tracks, which is what used to
  * light up a stranger's row while something else played. A video id is no
  * better across catalogues — the same recording arrives with a different id
- * from a local file, a download and a module source, and the highlight would
+ * from a local file and a download, and the highlight would
  * simply go missing.
  *
  * The cost is that name and credit are not unique: an album track and its
@@ -257,8 +228,7 @@ fun Song.isSameTrackAs(other: Song?): Boolean {
  * played, not every row that shares its name.
  *
  * [isSameTrackAs] alone lit up both a song and its music video in a search,
- * and both an addon's stereo and Atmos rows, whichever was tapped. So
- * identity is tried first, list-wide: when any row *is* the playing track —
+ * whichever was tapped. So identity is tried first, list-wide: when any row *is* the playing track —
  * same id, and the same playlist slot when the player knows it — only that
  * row lights. Only when none is does the name rule apply, for the
  * cross-catalogue case it exists for (a local file playing over a YouTube

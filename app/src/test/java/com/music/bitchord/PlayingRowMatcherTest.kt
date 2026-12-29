@@ -24,12 +24,11 @@ class PlayingRowMatcherTest {
         assertEquals(listOf("track"), lit(listOf(track, video), track))
     }
 
-    /** An addon's stereo and Atmos rows are two ids under one name. */
     @Test
-    fun `an addon's stereo row lights alone when it is the one playing`() {
-        val stereo = song("src:a::tidal:1")
-        val atmos = song("src:a::tidal:2")
-        assertEquals(listOf("src:a::tidal:1"), lit(listOf(stereo, atmos), stereo))
+    fun `of two uploads of one song, only the one playing lights`() {
+        val first = song("upload-1")
+        val second = song("upload-2")
+        assertEquals(listOf("upload-1"), lit(listOf(first, second), first))
     }
 
     /** A local file playing over a YouTube page still finds its row by name — the first one. */

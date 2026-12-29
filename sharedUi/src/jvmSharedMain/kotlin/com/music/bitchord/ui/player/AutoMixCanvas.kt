@@ -198,16 +198,14 @@ internal fun rememberAutoMixCanvasPair(
     val host = PlayerPlatform.host
     val feed = host.autoMixVisualState
     val enabled by PlayerSettings.animatedCanvas.collectAsStateWithLifecycle()
-    val metered by PlayerSettings.meteredConnection.collectAsStateWithLifecycle()
-    val cellular by PlayerSettings.canvasOverCellular.collectAsStateWithLifecycle()
     val spotifyDisabled by PlayerSettings.disableSpotifyCanvas.collectAsStateWithLifecycle()
     val spotifyFirst by PlayerSettings.prioritizeSpotifyCanvas.collectAsStateWithLifecycle()
     val foreground = rememberIsForeground()
-    val allowed = enabled && (metered != true || cellular) && foreground && isPlaying
+    val allowed = enabled && foreground && isPlaying
     val currentEntry by rememberUpdatedState(entry)
     val currentQueue by rememberUpdatedState(queue)
     val pair = remember(feed) { AutoMixCanvasPair() }
-    val canvasAllowed = enabled && (metered != true || cellular)
+    val canvasAllowed = enabled
     LaunchedEffect(canvasAllowed, spotifyDisabled, spotifyFirst, landscape, fullWindow, fullBleed) {
         pair.invalidatePromotion()
     }

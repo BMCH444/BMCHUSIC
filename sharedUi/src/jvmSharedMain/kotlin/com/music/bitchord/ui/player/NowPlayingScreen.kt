@@ -63,7 +63,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material.icons.rounded.Lock
@@ -214,9 +213,6 @@ internal const val ART_RETRY_DELAY_MS = 1_500L
  */
 internal const val ALBUM_SETTLE_MS = 700L
 
-/** Long enough for the post-upgrade rollback cue to be noticed without lingering. */
-private const val REVERT_CUE_MS = 2_600L
-
 /**
  * How close the player's reported position has to get to a released scrub
  * handle before the handle stops being drawn where it was dropped. Wide enough
@@ -237,8 +233,6 @@ private val THUMB_SIZE = 54.dp
 private val HEADER_HEIGHT = 60.dp
 private val ART_TITLE_GAP = 20.dp
 
-/** How much lower the sleeve's foot (stats, Best Part) sits over full-screen art than on the card. */
-private val BANNER_FOOT_DROP = 26.dp
 /**
  * How long the sleeve takes to travel the whole way between the full player and
  * the queue's header.
@@ -893,8 +887,6 @@ fun NowPlayingScreen(
      */
     position: PlaybackPosition,
     durationMs: Long,
-    /** The player has just swapped this item to a higher-quality source. */
-    qualityUpgraded: Boolean,
     queue: List<Song>,
     queueIndex: Int,
     hasPrevious: Boolean,
@@ -1318,20 +1310,6 @@ fun NowPlayingScreen(
     // so the words change underneath them and the panel stays. Closing it
     // dropped them back onto the artwork every few minutes with no gesture of
     // their own behind it.
-    // A brief, non-modal confirmation that the three-dot menu now contains a
-    // way back to the original YouTube rendition. The control keeps its usual
-    // action — opening the menu — so the cue teaches rather than surprises.
-    var showRevertCue by remember(song.videoId) { mutableStateOf(false) }
-    LaunchedEffect(song.videoId, qualityUpgraded) {
-        if (!qualityUpgraded) {
-            showRevertCue = false
-            return@LaunchedEffect
-        }
-        showRevertCue = true
-        delay(REVERT_CUE_MS)
-        showRevertCue = false
-    }
-
     // Lyrics are meant to be read continuously, so hold off the device's normal
     // screen timeout — but only while the panel is actually up. Closing it hands
     // the screen back, and the system starts its own timeout from that moment
@@ -2451,18 +2429,6 @@ fun NowPlayingScreen(
                                     closeLyrics()
                                 },
                         ) {
-                            // The stats belong to the player, not to the sleeve, so
-                            // they leave it along with the rest of the player.
-                            SleeveNerdStats(
-                                song = song,
-                                modifier = Modifier
-                                    .align(Alignment.BottomCenter)
-                                    .padding(horizontal = 10.dp, vertical = 8.dp)
-                                    // Faded with the player rather than flown with
-                                    // the sleeve: the cover in the bar has none.
-                                    .graphicsLayer { alpha = if (panelOpen) 0f else dockFade() },
-                                bestPart = { BestPartPill(song, position, playerHaze, onSeek, overlayOpen = { overlayOpen.value }) },
-                            )
                         }
                     },
                     actions = playerActions,
@@ -2477,7 +2443,6 @@ fun NowPlayingScreen(
                                     infoTransition = infoTransition,
                                     signedIn = signedIn,
                                     likeStatus = likeStatus,
-                                    showRevertCue = showRevertCue,
                                     onToggleLike = onToggleLike,
                                     onOpenMenu = onOpenMenu,
                                     onOpenAlbum = onOpenAlbum,
@@ -2514,15 +2479,7 @@ fun NowPlayingScreen(
                                     onScrub = onScrub,
                                     onScrubFinished = onScrubFinished,
                                     trackId = song.videoId,
-                                ) {
-                                    PlaybackQualityLabel(
-                                        song = song,
-                                        isLoading = isLoading,
-                                        modifier = Modifier
-                                            .align(Alignment.Center)
-                                            .padding(horizontal = 8.dp),
-                                    )
-                                }
+                                )
                             },
                             transport = {
                                 TransportRow(
@@ -3984,31 +3941,6 @@ fun NowPlayingScreen(
                                 ),
                             contentAlignment = Alignment.Center,
                         ) {
-                            // Measured stats stay on the sleeve's bottom centre. They
-                            // fade away with Spotify's lower control deck rather than
-                            // following the compact credits to the bottom edge.
-                            WhileShown({ !collapsePastHalf }) {
-                                SleeveNerdStats(
-                                    song = song,
-                                    modifier = Modifier
-                                        .align(Alignment.BottomCenter)
-                                        .padding(horizontal = 10.dp, vertical = 8.dp)
-                                        .graphicsLayer {
-                                            alpha = (1f - p() * 2f) * spotifyChromeAlpha
-                                            // Full screen, the art runs on past the
-                                            // card's foot (the banner dissolving there,
-                                            // or a Canvas to the screen's edges), so
-                                            // the foot sits lower, nearer the title.
-                                            translationY = BANNER_FOOT_DROP.toPx() * if (spotifyCanvasPresentation) {
-                                                1f - p()
-                                            } else {
-                                                bannerShown()
-                                            }
-                                        },
-                                    // Under the stats, or in their place with them off.
-                                    bestPart = { BestPartPill(song, position, playerHaze, onSeek, overlayOpen = { overlayOpen.value }) },
-                                )
-                            }
                         }
 
                         // ---- Title + menu ----
@@ -4170,26 +4102,23 @@ fun NowPlayingScreen(
                                     !lyrics.isNullOrEmpty() && (!lyricsControlsOpen || lyricPicker.picking)
                                 CircleGlyph(
                                     icon = when {
-                                        showRevertCue -> Icons.AutoMirrored.Rounded.Undo
                                         lyricsShareGlyphVisible && lyricPicker.picking -> Icons.Rounded.Close
                                         lyricsShareGlyphVisible -> Icons.Rounded.IosShare
                                         else -> Icons.Rounded.MoreHoriz
                                     },
                                     contentDescription = stringResource(
                                         when {
-                                            showRevertCue -> Res.string.more
                                             lyricsShareGlyphVisible && lyricPicker.picking -> Res.string.cancel
                                             lyricsShareGlyphVisible -> Res.string.share
                                             else -> Res.string.more
                                         },
                                     ),
                                     onClick = when {
-                                        showRevertCue -> onOpenMenu
                                         lyricsShareGlyphVisible && lyricPicker.picking -> lyricPicker.cancel
                                         lyricsShareGlyphVisible -> lyricPicker.beginPicking
                                         else -> onOpenMenu
                                     },
-                                    haptic = if (lyricsShareGlyphVisible && !showRevertCue) {
+                                    haptic = if (lyricsShareGlyphVisible) {
                                         Haptic.Select
                                     } else {
                                         Haptic.Tap
@@ -4519,15 +4448,7 @@ fun NowPlayingScreen(
                         onScrub = onScrub,
                         onScrubFinished = onScrubFinished,
                         trackId = song.videoId,
-                    ) {
-                        PlaybackQualityLabel(
-                            song = song,
-                            isLoading = isLoading,
-                            modifier = Modifier
-                                .align(Alignment.Center)
-                                .padding(horizontal = 8.dp),
-                        )
-                    }
+                    )
 
                     val transport: @Composable () -> Unit = {
                         TransportRow(

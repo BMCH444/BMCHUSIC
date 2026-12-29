@@ -74,9 +74,6 @@
     <string name="lossless_source_subtitle">FLAC et ALAC directement depuis la source</string>
     <string name="overridden">Remplacé</string>
     <string name="add_module_source">Ajouter une source de module</string>
-    <string name="remove_source">Supprimer cette source</string>
-    <string name="test">Tester</string>
-    <string name="testing">Test en cours…</string>
     <string name="youtube_premium_audio">Audio YouTube Premium</string>
     <string name="youtube_premium_audio_subtitle">J\'ai Premium : diffuser l\'Opus de meilleure qualité à ~256 kbps au lieu des 160 kbps standard</string>
     <string name="now_playing">Lecture en cours</string>
@@ -163,16 +160,13 @@
     <string name="lossless_hq_audio">Audio sans perte / haute qualité</string>
     <string name="on_wifi">En Wi-Fi</string>
     <string name="on_mobile_data">En données mobiles</string>
-    <string name="automix_overview">Vue d\'ensemble d\'Automix</string>
     <string name="full_screen_cover_art">Pochette plein écran</string>
     <string name="synced_lyrics">Paroles synchronisées</string>
     <string name="synced_lyrics_subtitle">Met en surbrillance les mots au fil de la chanson</string>
     <string name="song_cache_limit">Limite du cache des chansons</string>
     <string name="clear_song_cache">Vider le cache des chansons</string>
     <string name="low">Faible</string>
-    <string name="medium">Moyenne</string>
     <string name="high">Élevée</string>
-    <string name="lossless">Sans perte</string>
     <string name="system">Système</string>
     <string name="light">Clair</string>
     <string name="dark">Sombre</string>
@@ -194,11 +188,7 @@
     <string name="pause">Pause</string>
     <string name="shuffle_on">Lecture aléatoire activée</string>
     <string name="shuffle_off">Lecture aléatoire désactivée</string>
-    <string name="mono">Mono</string>
-    <string name="stereo">Stéréo</string>
     <string name="history">Historique</string>
-    <string name="wifi">Wi-Fi</string>
-    <string name="mobile_data">Données mobiles</string>
     <string name="couldnt_load_tracks">Impossible de charger ces titres</string>
     <string name="wifi_only_download_refusal">Les téléchargements sont limités au Wi-Fi. Désactivez cette option dans les paramètres pour utiliser les données mobiles.</string>
     <string name="pinned_playlist_limit">Seulement %1$d playlists peuvent être épinglées</string>
@@ -281,7 +271,6 @@
     <string name="pause_countdown">%1$s avant la pause de la lecture</string>
     <string name="playlist_name">Nom de la playlist</string>
     <string name="queued">En file d\'attente</string>
-    <string name="remove">Retirer</string>
     <string name="remove_from_liked">Retirer de Musique que j\'aime</string>
     <string name="remove_from_playlist">Retirer de cette playlist</string>
     <string name="rename_playlist">Renommer la playlist</string>
@@ -429,8 +418,6 @@
 
     <string name="radio_started">Radio %1$s démarrée</string>
 
-    <string name="revert_to_original">Rétablir l\'original</string>
-
     <string name="select_all">Tout sélectionner</string>
 
     <string name="selected_account">Compte sélectionné</string>
@@ -532,8 +519,6 @@
 
     <string name="unsubscribe">Se désabonner</string>
 
-    <string name="upgrade_quality">Améliorer la qualité</string>
-
     <string name="use_this_channel">Utiliser cette chaîne</string>
 
     <string name="use_this_profile">Utiliser ce profil</string>
@@ -617,8 +602,6 @@
     <string name="recent_single">Single récent</string>
     <string name="spotify_empty_playlists">Aucune playlist sur ce compte</string>
     <string name="spotify_track_unavailable">Impossible de trouver ce titre sur YouTube Music</string>
-    <string name="search_source_addons">Addons</string>
-    <string name="search_addons_none">Aucun addon n\'est activé. Ajoutez-en un dans Réglages → Sources.</string>
     <string name="app_icon">Icône de l\'app</string>
     <string name="app_icon_default">Par défaut</string>
     <string name="onboarding_connect_title">Connectez votre compte YouTube</string>
@@ -646,11 +629,6 @@
     <string name="find_your_mood">Trouvez votre humeur</string>
     <string name="remove_from_history">Retirer de l\'historique</string>
     <string name="remove_from_history_failed">Impossible de retirer de l\'historique</string>
-    <string name="addon_blocked_title">Impossible de lire ce titre</string>
-    <string name="addon_blocked_quality">La qualité audio en %1$s est réglée sur %2$s. Les titres de %3$s ne sont lus qu\'en Sans perte : modifiez-la dans Paramètres → Qualité audio pour lire celui-ci.</string>
-    <string name="download_addon_left_out_title">Téléchargement sans %1$s</string>
-    <string name="download_addon_not_allowed">%1$s n\'autorise pas les téléchargements : vos titres sont donc enregistrés depuis vos autres sources.</string>
-    <string name="download_addon_needs_lossless_output">%1$s ne diffuse de la musique que lorsqu\'un casque filaire, USB ou de classe LDAC est connecté. Les téléchargements l\'ignorent tant qu\'aucun ne l\'est : vos titres sont donc enregistrés depuis vos autres sources.</string>
     <string name="find_a_playlist">Rechercher une playlist</string>
     <string name="no_playlists_match">Aucune playlist ne correspond à « %1$s »</string>
     <plurals name="queue_removed_count">

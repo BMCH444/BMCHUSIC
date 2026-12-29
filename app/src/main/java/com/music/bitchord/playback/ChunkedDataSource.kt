@@ -1,7 +1,6 @@
 package com.music.bitchord.playback
 
 import android.net.Uri
-import android.util.Log
 import com.music.bitchord.data.TrackLog
 import androidx.media3.common.C
 import androidx.media3.common.util.UnstableApi
@@ -74,12 +73,9 @@ class ChunkedDataSource(
         if (total == null) {
             passthrough = true
             chunkOpen = true
-            // Reported, not just thrown. Nothing but googlevideo carries `clen`,
-            // so every module stream comes through this branch — and this was
-            // the one open in the app whose refusal was neither logged nor
-            // handed anywhere. A dead Tidal URL surfaced as a bare
-            // ExoPlaybackException with not one line naming the server that
-            // produced it or the status it produced.
+            // Reported, not just thrown. Without `clen` the track is
+            // opened in one go, and a refusal would otherwise surface as a
+            // bare ExoPlaybackException that names neither server nor status.
             try {
                 return upstream.open(dataSpec)
             } catch (e: Exception) {

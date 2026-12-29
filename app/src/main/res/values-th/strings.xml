@@ -177,7 +177,6 @@
     <string name="synced_lyrics_subtitle">ไฮไลต์คำร้องบนหน้าเครื่องเล่นตามจังหวะที่ร้อง</string>
     <string name="song_cache_limit">ขีดจำกัดแคชเพลง</string>
     <string name="clear_song_cache">ล้างแคชเพลง</string>
-    <string name="off">ปิด</string>
     <string name="low">ต่ำ</string>
     <string name="medium">ปานกลาง</string>
     <string name="high">สูง</string>
@@ -443,61 +442,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">เส้นทางสัญญาณแบบเรียลไทม์ จากตัวถอดรหัสถึงเอาต์พุต</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -534,12 +500,7 @@
     <string name="loudness_target_subtitle">เบาลงเหมาะกับหูฟัง ดังขึ้นเหมาะกับในรถหรือลำโพงโทรศัพท์</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">ความดัง</string>
-    <string name="pipeline_loudness_gain">เกน</string>
-    <string name="pipeline_loudness_measured">วัดได้</string>
-    <string name="pipeline_bit_exact">บิตตรงต้นฉบับ</string>
     <string name="loudness_measuring">กำลังวัด…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="lyrics_debug_logs">Lyrics debug logs</string>
 
@@ -725,8 +686,6 @@
     <string name="playback_speed_label">ความเร็ว</string>
     <string name="playback_pitch_label">ระดับเสียง</string>
     <string name="reverb_amount_label">เสียงก้อง</string>
-    <string name="reverb_dsp_label">เสียงก้องฮอลล์สเตอริโอ</string>
-    <string name="reverb_dsp_status">%1$d%% เอฟเฟกต์</string>
     <string name="ab_loop_title">วนซ้ำช่วง A–B</string>
     <string name="ab_loop_set_a">ตั้งจุด A</string>
     <string name="ab_loop_set_b">ตั้งจุด B</string>
@@ -734,7 +693,6 @@
     <string name="ab_loop_inactive">กำหนดจุด A และ B ระหว่างเล่นเพื่อเล่นซ้ำช่วงนั้น</string>
     <string name="ab_loop_need_b">เริ่ม A ที่ %1$s — แตะ ตั้งจุด B เพื่อเริ่มวนซ้ำ</string>
     <string name="ab_loop_active_range">วนซ้ำ %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">เสียงก้องจะถูกข้ามขณะเปิดโหมด USB bit-perfect</string>
     <string name="pocket_lock">ล็อกกันสัมผัส</string>
     <string name="pocket_lock_subtitle">ปิดการสัมผัสหน้าจอขณะฟังเพลง</string>
     <string name="lyrics_video_background">รูปแบบพื้นหลัง</string>

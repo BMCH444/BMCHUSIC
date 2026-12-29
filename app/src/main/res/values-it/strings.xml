@@ -199,7 +199,6 @@
     <string name="synced_lyrics_subtitle">Evidenzia le parole sul player mentre vengono cantate</string>
     <string name="song_cache_limit">Limite cache brani</string>
     <string name="clear_song_cache">Svuota cache brani</string>
-    <string name="off">Disattivato</string>
     <string name="low">Bassa</string>
     <string name="medium">Media</string>
     <string name="high">Alta</string>
@@ -435,12 +434,7 @@
     <string name="loudness_target_subtitle">Più bassa per le cuffie; più alta per l\'auto o l\'altoparlante del telefono</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">Intensità</string>
-    <string name="pipeline_loudness_gain">Guadagno</string>
-    <string name="pipeline_loudness_measured">Misurata</string>
-    <string name="pipeline_bit_exact">Bit-exact</string>
     <string name="loudness_measuring">Misurazione…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="shelf_100_on_repeat">In ripetizione continua</string>
 
@@ -556,61 +550,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">Percorso del segnale in tempo reale, dal decoder all\'uscita</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -727,8 +688,6 @@
     <string name="playback_speed_label">Velocità</string>
     <string name="playback_pitch_label">Tonalità</string>
     <string name="reverb_amount_label">Riverbero</string>
-    <string name="reverb_dsp_label">Riverbero stereo sala</string>
-    <string name="reverb_dsp_status">%1$d%% effetto</string>
     <string name="ab_loop_title">Loop sezione A–B</string>
     <string name="ab_loop_set_a">Imposta A</string>
     <string name="ab_loop_set_b">Imposta B</string>
@@ -736,7 +695,6 @@
     <string name="ab_loop_inactive">Segna i punti A e B durante l’ascolto per ripetere quel tratto.</string>
     <string name="ab_loop_need_b">Inizio A a %1$s — tocca Imposta B per avviare il loop.</string>
     <string name="ab_loop_active_range">Loop %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">Il riverbero è escluso quando la modalità USB bit-perfect è attiva.</string>
     <string name="pocket_lock">Blocco tasca</string>
     <string name="pocket_lock_subtitle">Disattiva i tocchi sullo schermo durante l’ascolto</string>
     <string name="lyrics_video_background">Stile sfondo</string>

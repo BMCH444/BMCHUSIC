@@ -253,7 +253,6 @@
     <string name="synced_lyrics_subtitle">Lights up the words on the player as they’re sung</string>
     <string name="song_cache_limit">Song cache limit</string>
     <string name="clear_song_cache">Clear song cache</string>
-    <string name="off">Off</string>
     <string name="low">Low</string>
     <string name="medium">Medium</string>
     <string name="high">High</string>
@@ -285,40 +284,6 @@
     <string name="pause">Pause</string>
     <string name="shuffle_on">Shuffle on</string>
     <string name="shuffle_off">Shuffle off</string>
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">Live signal path, decoder to output</string>
-    <string name="pipeline_track_info">Track Info</string>
-    <string name="pipeline_decoder">Decoder</string>
-    <string name="pipeline_resampler">Resampler</string>
-    <string name="pipeline_dsp">DSP</string>
-    <string name="pipeline_output_device">Output Device</string>
-    <string name="pipeline_source">Source</string>
-    <string name="pipeline_format">Format</string>
-    <string name="pipeline_bit_depth">Bit Depth</string>
-    <string name="pipeline_sample_rate">Sample Rate</string>
-    <string name="pipeline_bitrate">Bitrate</string>
-    <string name="pipeline_pcm_data_rate" translatable="false">PCM Data Rate</string>
-    <string name="pipeline_channels">Channels</string>
-    <string name="pipeline_decoder_name">Decoder Name</string>
-    <string name="pipeline_io_rate">I/O Rate</string>
-    <string name="pipeline_type">Type</string>
-    <string name="pipeline_cutoff">Cutoff</string>
-    <string name="pipeline_quality">Quality</string>
-    <string name="pipeline_pcm_format">PCM Format</string>
-    <string name="pipeline_eq_preset">EQ Preset</string>
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
-    <string name="pipeline_buffers">Buffers</string>
-    <string name="pipeline_output_api">Output API</string>
-    <string name="pipeline_device_name">Device Name</string>
     <string name="mono">Mono</string>
     <string name="stereo">Stereo</string>
     <string name="history">History</string>
@@ -552,17 +517,12 @@
 
     <string name="pipeline_loudness">Loudness</string>
 
-    <string name="pipeline_loudness_gain">Gain</string>
 
-    <string name="pipeline_loudness_measured">Measured</string>
 
-    <string name="pipeline_bit_exact">Bit-exact</string>
 
     <string name="loudness_measuring">Measuring…</string>
 
-    <string name="loudness_gain_db">%1$s dB</string>
 
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="lyrics_debug_logs">Lyrics debug logs</string>
 
@@ -731,8 +691,6 @@
     <string name="playback_speed_label">Speed</string>
     <string name="playback_pitch_label">Pitch</string>
     <string name="reverb_amount_label">Reverb</string>
-    <string name="reverb_dsp_label">Stereo hall reverb</string>
-    <string name="reverb_dsp_status">%1$d%% wet</string>
     <string name="ab_loop_title">A–B section loop</string>
     <string name="ab_loop_set_a">Set A</string>
     <string name="ab_loop_set_b">Set B</string>
@@ -740,7 +698,6 @@
     <string name="ab_loop_inactive">Mark points A and B while playing to repeat that section.</string>
     <string name="ab_loop_need_b">Start A at %1$s — tap Set B to start looping.</string>
     <string name="ab_loop_active_range">Looping %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">Reverb is bypassed while USB bit-perfect mode is active.</string>
     <string name="pocket_lock">Pocket lock</string>
     <string name="pocket_lock_subtitle">Disable screen touches while listening</string>
     <string name="lyrics_video_background">Background style</string>

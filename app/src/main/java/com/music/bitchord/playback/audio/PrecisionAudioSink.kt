@@ -865,8 +865,7 @@ class PrecisionAudioSink(
      *
      * This is the *encoding* half of bit-exactness — whether anything is being
      * lost between [PcmBoundary] and the track. Whether the listener also has a
-     * DSP stage switched on is a separate question, and the readout combines the
-     * two; see `AudioPipelineDialog.bitExactVerdict`.
+     * DSP stage switched on is a separate question.
      *
      * The combinations that are genuinely lossless:
      *

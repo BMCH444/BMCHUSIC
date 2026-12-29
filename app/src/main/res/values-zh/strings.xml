@@ -165,7 +165,6 @@
     <string name="synced_lyrics_subtitle">随着演唱在播放器上高亮显示歌词</string>
     <string name="song_cache_limit">歌曲缓存上限</string>
     <string name="clear_song_cache">清除歌曲缓存</string>
-    <string name="off">关闭</string>
     <string name="low">低</string>
     <string name="medium">中</string>
     <string name="high">高</string>
@@ -406,12 +405,7 @@
     <string name="loudness_target_subtitle">较低适合耳机；较高适合车载或手机扬声器</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">响度</string>
-    <string name="pipeline_loudness_gain">增益</string>
-    <string name="pipeline_loudness_measured">测量值</string>
-    <string name="pipeline_bit_exact">比特精确</string>
     <string name="loudness_measuring">正在测量…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="profile_unavailable">此页面暂无已登录的个人资料。</string>
 
@@ -583,61 +577,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">实时信号路径，从解码器到输出</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -751,8 +712,6 @@
     <string name="playback_speed_label">速度</string>
     <string name="playback_pitch_label">音调</string>
     <string name="reverb_amount_label">混响</string>
-    <string name="reverb_dsp_label">立体声大厅混响</string>
-    <string name="reverb_dsp_status">%1$d%% 湿声</string>
     <string name="ab_loop_title">A–B 段落循环</string>
     <string name="ab_loop_set_a">设为 A 点</string>
     <string name="ab_loop_set_b">设为 B 点</string>
@@ -760,7 +719,6 @@
     <string name="ab_loop_inactive">在播放时标记 A 与 B 点以循环播放该片段。</string>
     <string name="ab_loop_need_b">起点 A 为 %1$s — 点击设为 B 点开始循环。</string>
     <string name="ab_loop_active_range">正在循环 %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">启用 USB 位元直出模式时将旁路混响效果。</string>
     <string name="pocket_lock">防误触锁屏</string>
     <string name="pocket_lock_subtitle">聆听时屏蔽屏幕误触点击</string>
     <string name="lyrics_video_background">背景样式</string>

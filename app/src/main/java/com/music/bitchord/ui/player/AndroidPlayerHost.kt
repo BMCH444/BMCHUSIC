@@ -13,7 +13,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.lyrics.LyricLine
 import com.music.bitchord.data.lyrics.LyricsTranslation
 import com.music.bitchord.data.model.Song
@@ -23,12 +22,8 @@ import com.music.bitchord.data.settings.LastPlayerScreen
 import com.music.bitchord.data.settings.LyricsFontSize
 import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.playback.AbLoop
-import com.music.bitchord.playback.AudioOutputStatus
 import com.music.bitchord.playback.AudioRouting
 import com.music.bitchord.playback.AutoMixVisualFeed
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
-import com.music.bitchord.playback.audio.bitperfect.DacVolume
-import com.music.bitchord.playback.cast.CastController
 import com.music.bitchord.ui.components.backdrop.backdrops.SnapshotBackdrop
 import com.music.bitchord.ui.components.backdrop.backdrops.rememberSnapshotBackdrop
 import com.music.bitchord.ui.components.backdrop.backdrops.snapshotBackdropSource
@@ -39,13 +34,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.stateIn
-import java.util.Locale
 import kotlin.math.roundToInt
 
 /**
@@ -89,7 +79,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val lyricsSourceOrder get() = AppSettings.lyricsSourceOrder
         override val meteredConnection get() = AppSettings.meteredConnection
         override val streamCeilingOverride get() = AppSettings.streamCeilingOverride
-        override val preferUsbDac get() = AppSettings.preferUsbDac
         override val reduceAnimation get() = AppSettings.effectiveEcoMode
         override val reduceDynamicBlur get() = AppSettings.effectiveEcoMode
         override val disableBlendEffects get() = AppSettings.effectiveEcoMode
@@ -141,39 +130,16 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
 
     // Lazy, all three: the player is not the first thing the process does, and
     // none of these objects should be woken for a launch that never opens it.
-    override val volume: SystemVolume by lazy { CastAwareVolume(MusicStreamVolume(app), scope) }
+    override val volume: SystemVolume by lazy { MusicStreamVolume(app) }
 
     @Composable
-    override fun rememberAudioOutputs(): List<AudioOutputDevice> {
-        val outputs = rememberAndroidAudioOutputs()
-        val cast by CastController.state.collectAsStateWithLifecycle()
-        // While a receiver is the speaker no output of this phone is the one
-        // playing, so none of them is lit; the Cast row is.
-        return if (cast.casting) {
-            List(outputs.size) { index -> outputs[index].copy(isActive = false) }
-        } else {
-            outputs
-        }
-    }
+    override fun rememberAudioOutputs(): List<AudioOutputDevice> = rememberAndroidAudioOutputs()
 
     @Composable
     override fun rememberOutputPicker(onOpen: () -> Unit): () -> Unit = rememberAndroidOutputPicker(onOpen)
 
     override fun selectAudioOutput(id: Int?) {
-        // Picking an output of this phone is picking this phone: the receiver
-        // is let go of, and the music carries on here if it was playing.
-        if (CastController.state.value.casting) CastController.disconnect(resumeHere = true)
         AudioRouting.select(id)
-    }
-
-    override val outputFormat: StateFlow<OutputFormatUi> by lazy {
-        combine(AudioOutputStatus.current, BitPerfectOutput.status) { status, bitPerfect ->
-            status.toOutputFormat(bitPerfect)
-        }.stateIn(
-            scope,
-            SharingStarted.Eagerly,
-            AudioOutputStatus.current.value.toOutputFormat(BitPerfectOutput.status.value),
-        )
     }
 
     override suspend fun translateLyrics(
@@ -201,25 +167,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
     override fun showMessage(message: String) {
         main.post { Toast.makeText(app, message, Toast.LENGTH_SHORT).show() }
     }
-
-    override val castState: StateFlow<CastUi> by lazy {
-        CastController.ensureStarted(app)
-        CastController.state
-            .map { CastUi(supported = it.supported, connectedName = it.connectedName, connecting = it.connecting) }
-            .stateIn(scope, SharingStarted.Eagerly, CastUi())
-    }
-
-    @Composable
-    override fun CastDialog(hazeState: HazeState, onDismiss: () -> Unit) =
-        com.music.bitchord.ui.components.CastDialog(hazeState = hazeState, onDismiss = onDismiss)
-
-    @Composable
-    override fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =
-        com.music.bitchord.ui.components.AudioPipelineDialog(
-            hazeState = hazeState,
-            onDismiss = onDismiss,
-            isPlaying = isPlaying,
-        )
 
     // The ⋯ menu's own material: a still of the player, blurred under each
     // panel exactly as [menuBackdropFrost] blurs it under the menu. Below
@@ -280,63 +227,6 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
     override fun setAbLoopPointB(trackId: String, positionMs: Long) = AbLoop.setPointB(trackId, positionMs)
 
     override fun clearAbLoop() = AbLoop.clear()
-}
-
-/**
- * The output's format line, and whether the track is reaching the DAC
- * bit-perfect. On the exclusive output the format is the one written to
- * the DAC, not the ordinary AudioTrack's, which is idle meanwhile.
- */
-private fun AudioOutputStatus.Snapshot.toOutputFormat(bitPerfect: BitPerfectOutput.Status): OutputFormatUi {
-    val encoding = if (bitPerfect.active) "${bitPerfect.outputBits}-bit PCM" else AudioOutputStatus.encodingLabel(this)
-    val rate = (if (bitPerfect.active) bitPerfect.sampleRateHz else actualSampleRateHz)?.takeIf { it > 0 }
-    val format = if (rate == null) {
-        encoding
-    } else {
-        "$encoding · ${"%.1f".format(Locale.ROOT, rate / 1000f).removeSuffix(".0")} kHz"
-    }
-    val dacLimited = bitPerfect.active && bitPerfect.dacLimited
-    return OutputFormatUi(
-        summary = if (dacLimited) "$format · DAC max" else format,
-        bitPerfect = bitPerfect.active && bitPerfect.exact,
-        dacLimited = dacLimited,
-    )
-}
-
-/**
- * The volume bar's level: the receiver's while the music is on one, the DAC's
- * own while direct USB output drives it, the music stream's otherwise. The two are different numbers on different devices, and
- * the bar must never show one while moving the other.
- */
-private class CastAwareVolume(
-    private val system: SystemVolume,
-    scope: CoroutineScope,
-) : SystemVolume {
-    override val level: StateFlow<Float> = combine(
-        system.level,
-        CastController.volume,
-        CastController.state.map { it.casting },
-        DacVolume.level,
-    ) { phone, receiver, casting, dac ->
-        when {
-            casting -> receiver
-            // Direct USB: the music stream no longer reaches the DAC, so its
-            // own hardware volume is the only one that means anything.
-            dac != null -> dac
-            else -> phone
-        }
-    }
-        .stateIn(scope, SharingStarted.Eagerly, system.level.value)
-
-    override fun set(level: Float) {
-        when {
-            CastController.state.value.casting -> CastController.setVolume(level)
-            DacVolume.level.value != null -> DacVolume.set(level)
-            else -> system.set(level)
-        }
-    }
-
-    override fun refresh() = system.refresh()
 }
 
 /**

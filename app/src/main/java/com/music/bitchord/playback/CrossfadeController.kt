@@ -14,7 +14,6 @@ import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.MixBlend
 import com.music.bitchord.data.settings.MixDeck
 import com.music.bitchord.data.settings.MixTransitionView
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
 import com.music.bitchord.data.settings.SmartAnalysis
 import com.music.bitchord.data.settings.TrackAnalysisState
 import com.music.bitchord.data.settings.TransitionWindow
@@ -1055,12 +1054,6 @@ class CrossfadeController(
         // same item, so the transition window and mix flag it would have
         // armed still describe the next track correctly once the swap lets go.
         if (versionSwapActive()) return
-        // Bit-perfect output carries one stream to the DAC, unchanged. A blend
-        // needs two, with gain on both, so the queue plays gapless instead.
-        if (BitPerfectOutput.status.value.active) {
-            AppSettings.smartTransitionWindow.value = null
-            return
-        }
         // Nothing to transition *into*, so any analysis state left over from the
         // previous pair is stale — the last track of a queue should not still be
         // claiming both songs are measured.

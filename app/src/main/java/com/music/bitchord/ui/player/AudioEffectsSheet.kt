@@ -45,7 +45,6 @@ import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioEffectPreset
 import com.music.bitchord.playback.AbLoop
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
 import com.music.bitchord.ui.haptics.Haptic
 import com.music.bitchord.ui.haptics.rememberHaptics
 import com.music.bitchord.ui.icons.SfIcons
@@ -76,7 +75,6 @@ internal fun AudioEffectsSheet(
     val reverb by AppSettings.reverbAmount.collectAsStateWithLifecycle()
     val activePreset by AppSettings.audioEffectPreset.collectAsStateWithLifecycle()
     val abLoop by AbLoop.state.collectAsStateWithLifecycle()
-    val bitPerfect by BitPerfectOutput.status.collectAsStateWithLifecycle()
 
     PlayerDrawer(
         hazeState = hazeState,
@@ -231,14 +229,6 @@ internal fun AudioEffectsSheet(
                     )
                 }
 
-                if (bitPerfect.active && reverb > 0.001f) {
-                    Text(
-                        text = stringResource(R.string.ab_loop_bit_perfect_note),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color(0xFFFFD180),
-                        modifier = Modifier.padding(top = 2.dp),
-                    )
-                }
             }
 
             // A–B Section Loop card.

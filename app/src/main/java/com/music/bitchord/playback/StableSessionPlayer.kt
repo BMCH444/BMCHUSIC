@@ -80,8 +80,8 @@ internal class StableSessionPlayer(
         val p = delegate
         val timeline = p.currentTimeline
         // SimpleBasePlayer rejects a non-idle, non-ended state over an empty
-        // playlist. The delegate reports a Cast/watch receiver's state while
-        // the phone's queue can already be empty, so never build that pair.
+        // playlist. A queue can empty a moment before the delegate's state
+        // follows it, so never build that pair.
         val playbackState = p.playbackState.let { state ->
             if (timeline.isEmpty && state != Player.STATE_IDLE && state != Player.STATE_ENDED) {
                 Player.STATE_IDLE
@@ -125,8 +125,8 @@ internal class StableSessionPlayer(
     private fun done(): ListenableFuture<*> = Futures.immediateVoidFuture()
 
     override fun handleSetPlayWhenReady(playWhenReady: Boolean): ListenableFuture<*> {
-        // play()/pause(), not the playWhenReady setter: SessionPlayer gives
-        // play() a Cast path of its own.
+        // play()/pause(), not the playWhenReady setter: SessionPlayer tells
+        // the two intents apart.
         if (playWhenReady) delegate.play() else delegate.pause()
         return done()
     }
@@ -262,7 +262,7 @@ internal class StableSessionPlayer(
      * SimpleBasePlayer reduces every seek-like command to an index and a
      * position. The delegate is a SessionPlayer that gives next, previous,
      * scrubbing, back/forward and default-position their own handling — the
-     * Cast routing, crossfade cancel, and a "jump to a later row"
+     * crossfade cancel, and a "jump to a later row"
      * that is deliberately different from a plain Next — so each command is
      * handed back to the matching delegate method instead of a raw seekTo.
      */

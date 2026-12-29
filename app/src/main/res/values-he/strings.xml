@@ -169,7 +169,6 @@
     <string name="synced_lyrics_subtitle">מדגיש את המילים בנגן בזמן שהן מושרות</string>
     <string name="song_cache_limit">מגבלת מטמון שירים</string>
     <string name="clear_song_cache">ניקוי מטמון שירים</string>
-    <string name="off">כבוי</string>
     <string name="low">נמוך</string>
     <string name="medium">בינוני</string>
     <string name="high">גבוה</string>
@@ -427,12 +426,7 @@
     <string name="loudness_target_subtitle">שקט יותר מתאים לאוזניות; חזק יותר לרכב או לרמקול הטלפון</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">עוצמה</string>
-    <string name="pipeline_loudness_gain">הגבר</string>
-    <string name="pipeline_loudness_measured">נמדד</string>
-    <string name="pipeline_bit_exact">זהה ברמת הביט</string>
     <string name="loudness_measuring">מודד…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="profile_unavailable">אין עדיין פרופיל מחובר זמין בדף זה.</string>
 
@@ -604,61 +598,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">נתיב האות בזמן אמת, מהמפענח ועד הפלט</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -771,8 +732,6 @@
     <string name="playback_speed_label">מהירות</string>
     <string name="playback_pitch_label">גובה צליל</string>
     <string name="reverb_amount_label">הדהוד</string>
-    <string name="reverb_dsp_label">הדהוד אולם סטריאו</string>
-    <string name="reverb_dsp_status">%1$d%% רטוב</string>
     <string name="ab_loop_title">לולאת קטע A–B</string>
     <string name="ab_loop_set_a">קבע A</string>
     <string name="ab_loop_set_b">קבע B</string>
@@ -780,7 +739,6 @@
     <string name="ab_loop_inactive">סמן את נקודות A ו-B בזמן הניגון כדי לחזור על הקטע.</string>
     <string name="ab_loop_need_b">התחלה A ב-%1$s — הקש קבע B להפעלת הלולאה.</string>
     <string name="ab_loop_active_range">חזרה על %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">ההדהוד נעקף כאשר מצב USB bit-perfect פעיל.</string>
     <string name="pocket_lock">נעילת כיס</string>
     <string name="pocket_lock_subtitle">בטל נגיעות מסך בזמן ההאזנה</string>
     <string name="lyrics_video_background">סגנון רקע</string>

@@ -182,7 +182,6 @@
     <string name="synced_lyrics_subtitle">Söylenirken oynatıcıdaki kelimeleri aydınlatır</string>
     <string name="song_cache_limit">Şarkı önbelleği sınırı</string>
     <string name="clear_song_cache">Şarkı önbelleğini temizle</string>
-    <string name="off">Kapalı</string>
     <string name="low">Düşük</string>
     <string name="medium">Orta</string>
     <string name="high">Yüksek</string>
@@ -418,12 +417,7 @@
     <string name="loudness_target_subtitle">Daha düşük kulaklığa, daha yüksek araba veya telefon hoparlörüne uygundur</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">Ses yüksekliği</string>
-    <string name="pipeline_loudness_gain">Kazanç</string>
-    <string name="pipeline_loudness_measured">Ölçülen</string>
-    <string name="pipeline_bit_exact">Bit düzeyinde birebir</string>
     <string name="loudness_measuring">Ölçülüyor…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="shelf_100_on_repeat">Sürekli tekrarda</string>
 
@@ -573,61 +567,28 @@
 
     <string name="no_languages_match">Eşleşen dil yok</string>
 
-    <string name="audio_pipeline">Ses Hattı</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">Kod çözücüden çıkışa canlı sinyal yolu</string>
 
-    <string name="pipeline_track_info">Parça Bilgisi</string>
 
-    <string name="pipeline_decoder">Kod Çözücü</string>
 
-    <string name="pipeline_resampler">Yeniden Örnekleyici</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Çıkış Cihazı</string>
 
-    <string name="pipeline_source">Kaynak</string>
 
-    <string name="pipeline_format">Biçim</string>
 
-    <string name="pipeline_bit_depth">Bit Derinliği</string>
 
-    <string name="pipeline_sample_rate">Örnekleme Oranı</string>
 
-    <string name="pipeline_bitrate">Bit Hızı</string>
 
-    <string name="pipeline_channels">Kanallar</string>
 
-    <string name="pipeline_decoder_name">Kod Çözücü Adı</string>
 
-    <string name="pipeline_io_rate">G/Ç Hızı</string>
 
-    <string name="pipeline_type">Tür</string>
 
-    <string name="pipeline_cutoff">Kesme Frekansı</string>
 
-    <string name="pipeline_quality">Kalite</string>
 
-    <string name="pipeline_pcm_format">PCM Biçimi</string>
 
-    <string name="pipeline_eq_preset">EQ Ön Ayarı</string>
 
-    <string name="pipeline_stereo_expand">Stereo Genişletme</string>
 
-    <string name="pipeline_buffers">Tamponlar</string>
 
-    <string name="pipeline_output_api">Çıkış API\'si</string>
 
-    <string name="pipeline_device_name">Cihaz Adı</string>
 
     <string name="shared_link">Paylaşılan bağlantı</string>
 
@@ -744,8 +705,6 @@
     <string name="playback_speed_label">Hız</string>
     <string name="playback_pitch_label">Perde</string>
     <string name="reverb_amount_label">Yankı</string>
-    <string name="reverb_dsp_label">Stereo salon yankısı</string>
-    <string name="reverb_dsp_status">%1$d%% efekt</string>
     <string name="ab_loop_title">A–B bölüm döngüsü</string>
     <string name="ab_loop_set_a">A Ayarla</string>
     <string name="ab_loop_set_b">B Ayarla</string>
@@ -753,7 +712,6 @@
     <string name="ab_loop_inactive">Bu bölümü tekrarlamak için çalarken A ve B noktalarını işaretleyin.</string>
     <string name="ab_loop_need_b">Başlangıç A: %1$s — döngü için B Ayarla’ya dokunun.</string>
     <string name="ab_loop_active_range">Döngü %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">USB bit-perfect modu etkinken yankı devre dışı bırakılır.</string>
     <string name="pocket_lock">Cep kilidi</string>
     <string name="pocket_lock_subtitle">Dinlerken ekran dokunuşlarını devre dışı bırak</string>
     <string name="lyrics_video_background">Arka plan stili</string>

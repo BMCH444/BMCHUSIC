@@ -177,7 +177,6 @@
     <string name="synced_lyrics_subtitle">Подсвечивает слова в плеере по мере исполнения</string>
     <string name="song_cache_limit">Лимит кэша песен</string>
     <string name="clear_song_cache">Очистить кэш песен</string>
-    <string name="off">Выкл</string>
     <string name="low">Низкое</string>
     <string name="medium">Среднее</string>
     <string name="high">Высокое</string>
@@ -443,12 +442,7 @@
     <string name="loudness_target_subtitle">Тише — для наушников; громче — для машины или динамика телефона</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">Громкость</string>
-    <string name="pipeline_loudness_gain">Усиление</string>
-    <string name="pipeline_loudness_measured">Измерено</string>
-    <string name="pipeline_bit_exact">Бит в бит</string>
     <string name="loudness_measuring">Измерение…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="profile_unavailable">На этой странице еще нет авторизованного профиля.</string>
 
@@ -620,61 +614,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">Путь сигнала в реальном времени, от декодера до выхода</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -797,8 +758,6 @@
     <string name="playback_speed_label">Скорость</string>
     <string name="playback_pitch_label">Тон</string>
     <string name="reverb_amount_label">Реверберация</string>
-    <string name="reverb_dsp_label">Стерео-реверберация зала</string>
-    <string name="reverb_dsp_status">%1$d%% эффекта</string>
     <string name="ab_loop_title">Повтор фрагмента A–B</string>
     <string name="ab_loop_set_a">Точка A</string>
     <string name="ab_loop_set_b">Точка B</string>
@@ -806,7 +765,6 @@
     <string name="ab_loop_inactive">Отметьте точки A и B во время воспроизведения для повтора фрагмента.</string>
     <string name="ab_loop_need_b">Начало A: %1$s — нажмите «Точка B» для запуска цикла.</string>
     <string name="ab_loop_active_range">Повтор %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">Реверберация отключается при активном режиме USB bit-perfect.</string>
     <string name="pocket_lock">Карманная блокировка</string>
     <string name="pocket_lock_subtitle">Отключить касания экрана во время прослушивания</string>
     <string name="lyrics_video_background">Стиль фона</string>

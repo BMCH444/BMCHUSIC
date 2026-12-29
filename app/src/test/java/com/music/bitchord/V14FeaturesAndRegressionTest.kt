@@ -1,9 +1,7 @@
 package com.music.bitchord
 
-import androidx.media3.common.C
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioEffectPreset
-import com.music.bitchord.data.settings.BitPerfectMode
 import com.music.bitchord.data.settings.LyricsFontSize
 import com.music.bitchord.data.settings.LyricsTextAlignment
 import com.music.bitchord.playback.AbLoop
@@ -12,7 +10,6 @@ import com.music.bitchord.playback.audio.AudioBlock
 import com.music.bitchord.playback.audio.ReverbAudioProcessor
 import com.music.bitchord.playback.audio.dspNeedsLimiter
 import com.music.bitchord.playback.resolvePrefetchMode
-import com.music.bitchord.playback.wakeModeForOutput
 import com.music.bitchord.ui.player.AbLoopUi
 import com.music.bitchord.ui.player.LYRICS_VIDEO_CLIP_MAX_MS
 import com.music.bitchord.ui.player.LyricsVideoAspectRatio
@@ -39,7 +36,6 @@ import kotlin.math.abs
  * - Stereo Freeverb [ReverbAudioProcessor] & [dspNeedsLimiter]
  * - [AbLoop] section looping & track-change cleanup
  * - [AppSettings] Eco & Battery Saver effective resolution and [AudioEffectPreset] matching
- * - [wakeModeForOutput] exclusive DAC wake-lock gating
  * - [resolvePrefetchMode] Eco & metered prefetch throttling
  * - [CrashReporter] local log storage, sorting, pruning, and path-traversal protection
  * - [BmchLyricsVideoConfig] 1:1 / 9:16 dimensions, solid presets, and segment clamping
@@ -236,16 +232,6 @@ class V14FeaturesAndRegressionTest {
     }
 
     // ── Playback Battery & Prefetch Policies ──────────────────────────────────
-
-    @Test
-    fun `wakeModeForOutput holds wake lock only for owned exclusive DAC playback`() {
-        assertEquals(C.WAKE_MODE_LOCAL, wakeModeForOutput(ownsSession = true, BitPerfectMode.USB_DIRECT))
-        assertEquals(C.WAKE_MODE_LOCAL, wakeModeForOutput(ownsSession = true, BitPerfectMode.DAP_EXCLUSIVE))
-        assertEquals(C.WAKE_MODE_NONE, wakeModeForOutput(ownsSession = true, BitPerfectMode.OFF))
-        assertEquals(C.WAKE_MODE_NONE, wakeModeForOutput(ownsSession = true, BitPerfectMode.USB_ANDROID))
-        assertEquals(C.WAKE_MODE_NONE, wakeModeForOutput(ownsSession = false, BitPerfectMode.USB_DIRECT))
-        assertEquals(C.WAKE_MODE_NONE, wakeModeForOutput(ownsSession = false, BitPerfectMode.DAP_EXCLUSIVE))
-    }
 
     @Test
     fun `resolvePrefetchMode disables prefetch in Eco mode and throttles metered networks`() {

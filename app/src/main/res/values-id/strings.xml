@@ -165,7 +165,6 @@
     <string name="synced_lyrics_subtitle">Menyorot kata-kata di pemutar saat dinyanyikan</string>
     <string name="song_cache_limit">Batas cache lagu</string>
     <string name="clear_song_cache">Bersihkan cache lagu</string>
-    <string name="off">Nonaktif</string>
     <string name="low">Rendah</string>
     <string name="medium">Sedang</string>
     <string name="high">Tinggi</string>
@@ -406,12 +405,7 @@
     <string name="loudness_target_subtitle">Lebih pelan cocok untuk headphone; lebih keras cocok untuk mobil atau speaker ponsel</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">Kenyaringan</string>
-    <string name="pipeline_loudness_gain">Gain</string>
-    <string name="pipeline_loudness_measured">Terukur</string>
-    <string name="pipeline_bit_exact">Bit-exact</string>
     <string name="loudness_measuring">Mengukur…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="profile_unavailable">Belum ada profil masuk yang tersedia di halaman ini.</string>
 
@@ -583,61 +577,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">Jalur sinyal langsung, dari dekoder ke output</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -751,8 +712,6 @@
     <string name="playback_speed_label">Kecepatan</string>
     <string name="playback_pitch_label">Nada</string>
     <string name="reverb_amount_label">Gema</string>
-    <string name="reverb_dsp_label">Gema aula stereo</string>
-    <string name="reverb_dsp_status">%1$d%% efek</string>
     <string name="ab_loop_title">Pengulangan bagian A–B</string>
     <string name="ab_loop_set_a">Atur A</string>
     <string name="ab_loop_set_b">Atur B</string>
@@ -760,7 +719,6 @@
     <string name="ab_loop_inactive">Tandai titik A dan B saat memutar untuk mengulang bagian tersebut.</string>
     <string name="ab_loop_need_b">Mulai A di %1$s — ketuk Atur B untuk memulai pengulangan.</string>
     <string name="ab_loop_active_range">Mengulang %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">Gema dilewati saat mode USB bit-perfect aktif.</string>
     <string name="pocket_lock">Kunci saku</string>
     <string name="pocket_lock_subtitle">Nonaktifkan sentuhan layar saat mendengarkan</string>
     <string name="lyrics_video_background">Gaya latar belakang</string>

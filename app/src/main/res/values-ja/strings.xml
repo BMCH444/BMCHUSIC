@@ -165,7 +165,6 @@
     <string name="synced_lyrics_subtitle">歌われている歌詞をプレイヤー上でハイライト表示します</string>
     <string name="song_cache_limit">曲キャッシュの上限</string>
     <string name="clear_song_cache">曲のキャッシュを削除</string>
-    <string name="off">オフ</string>
     <string name="low">低</string>
     <string name="medium">中</string>
     <string name="high">高</string>
@@ -391,12 +390,7 @@
     <string name="loudness_target_subtitle">小さめはヘッドホン向け、大きめは車やスマホのスピーカー向けです</string>
     <string name="loudness_target_value">%1$s LUFS</string>
     <string name="pipeline_loudness">ラウドネス</string>
-    <string name="pipeline_loudness_gain">ゲイン</string>
-    <string name="pipeline_loudness_measured">測定値</string>
-    <string name="pipeline_bit_exact">ビットパーフェクト</string>
     <string name="loudness_measuring">測定中…</string>
-    <string name="loudness_gain_db">%1$s dB</string>
-    <string name="loudness_lufs">%1$s LUFS</string>
 
     <string name="lyrics_debug_logs">歌詞デバッグログ</string>
 
@@ -583,61 +577,28 @@
 
     <string name="no_languages_match">No languages match</string>
 
-    <string name="audio_pipeline">Audio Pipeline</string>
-    <string name="cast_dialog_title">Cast</string>
-    <string name="cast_dialog_subtitle">Play on a Chromecast or Google Cast speaker</string>
-    <string name="cast_searching">Looking for devices…</string>
-    <string name="cast_searching_hint">Your phone and the receiver need to be on the same Wi-Fi network.</string>
-    <string name="cast_device_connecting">Connecting…</string>
-    <string name="cast_device_connected">Casting</string>
-    <string name="cast_stop">Stop casting</string>
-    <string name="cast_track_unsupported">This track can\'t be cast</string>
-    <string name="cast_connect_failed">Couldn\'t connect to the receiver</string>
-    <string name="audio_pipeline_subtitle">デコーダーから出力までのリアルタイム信号経路</string>
 
-    <string name="pipeline_track_info">Track Info</string>
 
-    <string name="pipeline_decoder">Decoder</string>
 
-    <string name="pipeline_resampler">Resampler</string>
 
-    <string name="pipeline_dsp">DSP</string>
 
-    <string name="pipeline_output_device">Output Device</string>
 
-    <string name="pipeline_source">Source</string>
 
-    <string name="pipeline_format">Format</string>
 
-    <string name="pipeline_bit_depth">Bit Depth</string>
 
-    <string name="pipeline_sample_rate">Sample Rate</string>
 
-    <string name="pipeline_bitrate">Bitrate</string>
 
-    <string name="pipeline_channels">Channels</string>
 
-    <string name="pipeline_decoder_name">Decoder Name</string>
 
-    <string name="pipeline_io_rate">I/O Rate</string>
 
-    <string name="pipeline_type">Type</string>
 
-    <string name="pipeline_cutoff">Cutoff</string>
 
-    <string name="pipeline_quality">Quality</string>
 
-    <string name="pipeline_pcm_format">PCM Format</string>
 
-    <string name="pipeline_eq_preset">EQ Preset</string>
 
-    <string name="pipeline_stereo_expand">Stereo Expand</string>
 
-    <string name="pipeline_buffers">Buffers</string>
 
-    <string name="pipeline_output_api">Output API</string>
 
-    <string name="pipeline_device_name">Device Name</string>
 
     <string name="shared_link">Shared link</string>
 
@@ -751,8 +712,6 @@
     <string name="playback_speed_label">再生速度</string>
     <string name="playback_pitch_label">ピッチ</string>
     <string name="reverb_amount_label">リバーブ</string>
-    <string name="reverb_dsp_label">ステレオホールリバーブ</string>
-    <string name="reverb_dsp_status">%1$d%% ウェット</string>
     <string name="ab_loop_title">A–B区間ループ</string>
     <string name="ab_loop_set_a">Aを設定</string>
     <string name="ab_loop_set_b">Bを設定</string>
@@ -760,7 +719,6 @@
     <string name="ab_loop_inactive">再生中にA点とB点を設定すると、その区間を繰り返します。</string>
     <string name="ab_loop_need_b">開始A：%1$s — Bを設定をタップしてループ開始。</string>
     <string name="ab_loop_active_range">ループ再生 %1$s – %2$s</string>
-    <string name="ab_loop_bit_perfect_note">USBビットパーフェクト出力中はリバーブがバイパスされます。</string>
     <string name="pocket_lock">ポケットロック</string>
     <string name="pocket_lock_subtitle">視聴中の画面誤タッチを防止</string>
     <string name="lyrics_video_background">背景スタイル</string>

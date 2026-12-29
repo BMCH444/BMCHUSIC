@@ -53,7 +53,7 @@ import com.music.bitchord.playback.AudioRouting
  * `PlaybackService.resolveActiveOutputDevice` just handed the player — because
  * this function's own [AudioRouting.activeOf] and that resolution can name two
  * different devices: `activeOf` falls back through Bluetooth-then-wired-then-USB
- * on its own, while the player also weighs [com.music.bitchord.data.settings.AppSettings.preferUsbDac].
+ * on its own.
  * Two independent guesses is exactly what let the picker mark one output active
  * while the caption under the transport kept naming another. The picker still
  * decides *which devices exist to choose between*; only which one is lit comes

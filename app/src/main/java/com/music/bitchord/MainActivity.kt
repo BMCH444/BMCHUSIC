@@ -7,7 +7,6 @@ import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.view.KeyEvent
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -143,11 +142,7 @@ import com.music.bitchord.ui.AddonBlockedAlert
 import com.music.bitchord.data.settings.LibrarySort
 import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.ui.components.AccountProfileSelector
-import com.music.bitchord.ui.components.DacVolumeHud
-import com.music.bitchord.ui.components.DacVolumeKeys
 import com.music.bitchord.ui.components.LocalPlayingBarsMotion
-import com.music.bitchord.ui.components.handleDacVolumeKey
-import com.music.bitchord.ui.components.VolumeHud
 import com.music.bitchord.ui.navigation.AppDestination
 import com.music.bitchord.ui.navigation.AppRoute
 import com.music.bitchord.ui.screens.CrashReportsScreen
@@ -164,7 +159,6 @@ import com.music.bitchord.playback.QueueCoordinator
 import com.music.bitchord.playback.QueueCoordinator.asQueueEntry
 import com.music.bitchord.playback.QueueShuffle
 import com.music.bitchord.playback.QueueSource
-import com.music.bitchord.playback.cast.CastController
 import com.music.bitchord.data.model.QueueTier
 import com.music.bitchord.playback.beginRadioQueue
 import com.music.bitchord.playback.commitRadioQueue
@@ -418,17 +412,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     /**
-     * The volume keys move the DAC's own volume while direct USB output owns
-     * it: Android's music stream no longer reaches that DAC, so the system
-     * volume would change nothing anyone hears. Handled here rather than left
-     * to the media session so the app's own HUD answers instead of Android's
-     * remote-volume panel; in the background the session takes them. A sheet
-     * in a window of its own asks the same through [DacVolumeKeys].
-     */
-    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
-        handleDacVolumeKey(event) || super.dispatchKeyEvent(event)
-
-    /**
      * The other half of the relay. This activity is `singleTask`, so once it is
      * running a second tap on the widget does not rebuild anything — it arrives
      * here, and [onCreate] never runs again.
@@ -492,9 +475,6 @@ private fun BitChordApp(
      * permanent pane.
      */
     var showNowPlaying by remember { mutableStateOf(false) }
-    // The DAC's own volume while direct USB output owns it; the full player
-    // has its own bar for that, so the HUD stays out of its way.
-    androidx.compose.runtime.SideEffect { VolumeHud.suppressed = showNowPlaying }
     // The Top Picks and mood artwork loop forever; nobody sees it with the
     // app in the background or Now Playing pulled up over the page.
     val appForeground = com.music.bitchord.ui.rememberIsForeground()
@@ -1127,16 +1107,11 @@ private fun BitChordApp(
                 ?: (0 until c.mediaItemCount).map { c.getMediaItemAt(it).toSong() }
             val currentIndex = c.currentMediaItemIndex
 
-            // A Cast session still owns the full queue on the phone so the
-            // receiver can follow its existing queue semantics. The bounded
-            // service path is local-player-only; the service repeats this
-            // guard for commands that race a newly connected receiver.
-            //
             // Any list too long to fit the window goes this way too, whatever
             // page it came from: a whole library in the player is a whole
             // library re-sent to every media controller on each queue edit.
             val bounded = boundedContext || songs.size > BoundedQueuePlanner.MAX_PHYSICAL_CONTEXT
-            if (bounded && !CastController.state.value.casting) {
+            if (bounded) {
                 c.playBoundedContext(songs, index, source, continuationToken)
             } else {
                 val result = QueueCoordinator.buildContextQueue(
@@ -2494,8 +2469,7 @@ private fun BitChordApp(
                             // The visible list can be one render behind the page
                             // while fill-in is completing. For a local release
                             // handoff, cancel that fill and use the newest complete
-                            // page snapshot; Cast deliberately keeps the old full
-                            // queue path.
+                            // page snapshot.
                             fun playDetailSongs(songs: List<Song>, index: Int) {
                                 val source = QueueSource(
                                     page.title,
@@ -2510,8 +2484,7 @@ private fun BitChordApp(
                                     (page.type == BrowseType.ALBUM || page.type == BrowseType.PLAYLIST) &&
                                         selected?.contextEntryKey()?.let(pageSongKeys::contains) == true &&
                                         // A sorted list plays as sorted, not in the page's order.
-                                        inPageOrder(songs.map { it.contextEntryKey() }, pageKeys) &&
-                                        !CastController.state.value.casting
+                                        inPageOrder(songs.map { it.contextEntryKey() }, pageKeys)
                                 val latestPage = if (useBounded) {
                                     viewModel.takePlaybackContext(page.browseId)
                                 } else {
@@ -3870,9 +3843,6 @@ private fun BitChordApp(
                 // scroll from taking the next touch meant for that list.
                 // See [PlayerSheetMotion.attachWindow].
                 val sheetWindow = (LocalView.current.parent as? DialogWindowProvider)?.window
-                // The player's window holds focus while it is up, so the volume
-                // keys reach it rather than the activity.
-                DacVolumeKeys()
                 DisposableEffect(sheetWindow, reducePlayerMotion) {
                     if (!reducePlayerMotion) playerSheetMotion.attachWindow(sheetWindow)
                     onDispose { }
@@ -4705,9 +4675,6 @@ private fun BitChordApp(
                 onDismiss = { showTranslationLanguage = false },
             )
         }
-
-        // Over the page and its frosted bars, under nothing but the alerts.
-        DacVolumeHud(hazeState)
 
         blockedAddonSong?.let { song ->
             AddonBlockedAlert(

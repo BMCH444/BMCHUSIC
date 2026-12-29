@@ -102,11 +102,6 @@ data class OutputNegotiationResult(
  * 3. Highest-quality normal AudioTrack route supported by the active route.
  * 4. Safe fallback.
  *
- * This describes the ordinary sink only. A track on the bit-perfect output
- * ([com.music.bitchord.playback.audio.bitperfect.BitPerfectRoutingSink])
- * never reaches it, and reports through
- * [com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput.status].
- *
  * Core Rules:
  * - Internal DSP is ALWAYS canonical Float32.
  * - Built-in phone speaker is strictly capped at 16-bit PCM for hardware safety.

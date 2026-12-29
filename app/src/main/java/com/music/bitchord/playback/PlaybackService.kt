@@ -10,7 +10,6 @@ import android.media.AudioManager
 import android.media.MediaMetadataRetriever
 import android.media.audiofx.AudioEffect
 import android.net.Uri
-import android.widget.Toast
 import android.os.Bundle
 import android.os.Handler
 import android.os.SystemClock
@@ -20,7 +19,6 @@ import kotlinx.coroutines.sync.withLock
 import android.util.Log
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
-import androidx.media3.common.DeviceInfo
 import androidx.media3.common.FlagSet
 import androidx.media3.common.ForwardingPlayer
 import androidx.media3.common.Format
@@ -30,7 +28,6 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.PlaybackParameters
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
-import androidx.core.net.toUri
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.SonicAudioProcessor
@@ -61,6 +58,7 @@ import androidx.media3.exoplayer.upstream.BandwidthMeter
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
 import androidx.media3.exoplayer.upstream.DefaultLoadErrorHandlingPolicy
 import androidx.media3.exoplayer.upstream.LoadErrorHandlingPolicy
+import androidx.media3.extractor.DefaultExtractorsFactory
 import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.LibraryResult
@@ -78,24 +76,11 @@ import com.google.common.util.concurrent.ListenableFuture
 import kotlinx.coroutines.guava.future
 import com.music.bitchord.playback.audio.DspChain
 import com.music.bitchord.playback.audio.ReverbAudioProcessor
-import com.music.bitchord.playback.cast.CastController
-import com.music.bitchord.playback.cast.CastPlayback
-import com.music.bitchord.playback.cast.CastSink
-import com.music.bitchord.playback.cast.RemoteSpeaker
-import com.music.bitchord.playback.cast.Speakers
-import com.music.bitchord.playback.cast.CastStream
 import com.music.bitchord.playback.audio.PrecisionAudioSink
-import com.music.bitchord.playback.dsd.DsdExtractorsFactory
 import com.music.bitchord.playback.audio.DirectAudioProbe
 import com.music.bitchord.playback.audio.OutputNegotiator
 import com.music.bitchord.playback.audio.PcmEncoding
 import com.music.bitchord.playback.audio.SourceDescriptor
-import com.music.bitchord.playback.audio.bitperfect.AndroidIdleReleaseScheduler
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectAudioSink
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput
-import com.music.bitchord.playback.audio.bitperfect.BitPerfectRoutingSink
-import com.music.bitchord.playback.audio.bitperfect.DacVolume
-import com.music.bitchord.playback.audio.bitperfect.usb.UsbDirectDevices
 import com.music.bitchord.playback.audio.bluetooth.BluetoothAudioTracker
 import com.music.bitchord.MainActivity
 import com.music.bitchord.R
@@ -134,7 +119,6 @@ import com.music.bitchord.data.model.LikeStatus
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.settings.AppSettings
 import com.music.bitchord.data.settings.AudioQuality
-import com.music.bitchord.data.settings.BitPerfectMode
 import com.music.bitchord.data.settings.permits
 import com.music.bitchord.data.settings.EqualizerMode
 import com.music.bitchord.data.sources.SourceKind
@@ -762,28 +746,6 @@ class PlaybackService : MediaLibraryService() {
     private val measuredBitrateCache = ConcurrentHashMap<String, Int>()
     private val measuringBitrate: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
-    /**
-     * The stream resolver the player's own data source runs, kept so a Cast
-     * receiver can be handed the URL it would have produced — see
-     * [resolveForCast]. Null until [onCreate] has built it.
-     */
-    private var streamResolver: ResolvingDataSource.Resolver? = null
-
-    /**
-     * What plays on a Cast receiver, when the music is on one. The phone's
-     * player keeps the queue and is held paused; this is what the session
-     * player answers with in the meantime. See [CastPlayback].
-     */
-    private val castPlayback = CastPlayback(
-        scope = scope,
-        localPlayer = { player },
-        resolve = ::resolveForCast,
-        say = { message -> Toast.makeText(applicationContext, message, Toast.LENGTH_SHORT).show() },
-    )
-
-    /** Every remote speaker, as the one the session player reports. */
-    private val speakers by lazy { Speakers(listOf(castPlayback)) }
-
     /** Commands exposed as the secondary buttons on the media notification. */
     private val boundedContextCommand = SessionCommand(ACTION_START_BOUNDED_CONTEXT, Bundle.EMPTY)
     private val clearBoundedContextCommand = SessionCommand(ACTION_CLEAR_BOUNDED_CONTEXT, Bundle.EMPTY)
@@ -819,7 +781,6 @@ class PlaybackService : MediaLibraryService() {
         val source: QueueSource?,
         val sourceConfigs: List<*>,
         val routeRevision: Long,
-        val castActive: Boolean,
         val outputId: Int?,
         val selectedOutputId: Int?,
     )
@@ -983,11 +944,6 @@ class PlaybackService : MediaLibraryService() {
             if (!playWhenReady && reason != Player.PLAY_WHEN_READY_CHANGE_REASON_END_OF_MEDIA_ITEM) {
                 crossfade?.cancelAutoMixVisual()
             }
-            // Something started the phone's own player while a receiver is the
-            // speaker — an internal path, since the session player's door
-            // already sends a listener's play to the receiver. The phone goes
-            // quiet again and the receiver is asked instead.
-            if (playWhenReady) player?.let(speakers::onLocalStartedPlaying)
             publishWidgetState(playing = playWhenReady)
         }
 
@@ -1024,13 +980,6 @@ class PlaybackService : MediaLibraryService() {
                 swappingMediaId = null
                 return
             }
-
-            // A receiver, if it is the speaker, is put on whatever became
-            // current — or it is the one that moved, and this is the phone
-            // catching up, which [CastPlayback] tells apart by track.
-            // A queue inverse loads the receiver explicitly with the saved clock/play state.
-            // Do not let the ordinary transition path race it with a zero-position load.
-            if (!isQueueUndoRestoring(exoPlayer)) speakers.onLocalTransition(mediaItem, reason)
 
             // No crossfade case to allow for here any more. A blended advance
             // never reaches this callback — the incoming track starts as the
@@ -1100,7 +1049,6 @@ class PlaybackService : MediaLibraryService() {
             invalidateQueueUndo()
             val previous = lastRepeatMode
             lastRepeatMode = repeatMode
-            speakers.onLocalRepeatChanged(repeatMode)
             // Repeat-one makes the "next" track this one again.
             player?.let { activeLoudness().nextMediaId = nextMediaIdOf(it) }
             // Repeat-all loops the queue as it stands; AutoPlay's tracks are the
@@ -1150,7 +1098,6 @@ class PlaybackService : MediaLibraryService() {
             activeLoudness().nextMediaId = nextMediaIdOf(exoPlayer)
             if (reason == Player.TIMELINE_CHANGE_REASON_PLAYLIST_CHANGED) {
                 crossfade?.checkAutoMixVisualTimeline(exoPlayer)
-                speakers.onLocalQueueChanged()
                 saveQueueSnapshot(exoPlayer)
                 refreshCustomLayouts()
                 // Queue edits can remove AutoPlay's whole tail while leaving
@@ -1707,8 +1654,6 @@ class PlaybackService : MediaLibraryService() {
             }
         }
 
-        this.streamResolver = streamResolver
-
         // No user agent on the factory: the right one depends on which client
         // minted the URL, so it is set per request below. Setting it here as
         // well would not override that — OkHttpDataSource *appends* the
@@ -1738,11 +1683,9 @@ class PlaybackService : MediaLibraryService() {
         // Read-ahead resolves streams through the same chain the player does.
         val defaultDataSourceFactory = DefaultDataSource.Factory(this, resolvingFactory)
         AudioCache.setUpstream(defaultDataSourceFactory)
-        // DsdExtractorsFactory: the stock extractors plus DSF/DFF, which Media3
-        // cannot open at all. A DSD file leaves the extractor as float PCM.
         mediaSourceFactory = DefaultMediaSourceFactory(
             MusicOnlyPlayback.holdingFactory(AudioCache.playbackFactory(defaultDataSourceFactory)),
-            DsdExtractorsFactory(),
+            DefaultExtractorsFactory(),
         )
             .setLoadErrorHandlingPolicy(PermanentAwareLoadErrorPolicy())
 
@@ -1822,11 +1765,6 @@ class PlaybackService : MediaLibraryService() {
             .setSessionExtras(transportSlotReservations())
             .build()
         refreshCustomLayouts()
-
-        // Last, so a receiver that outlived the app is adopted by a service
-        // whose queue is already restored.
-        CastController.ensureStarted(this)
-        CastController.attach(castPlayback)
     }
 
     /**
@@ -1853,8 +1791,6 @@ class PlaybackService : MediaLibraryService() {
         player,
         crossfade,
         onUserIntent = ::invalidateQueueUndo,
-        onQueueUndoRouteChanged = { queueUndoRouteRevision++; invalidateQueueUndo() },
-        cast = speakers,
         onShuffleRequest = ::toggleShuffleFromSession,
     ) { lastPublishedSubtitle }
 
@@ -1872,42 +1808,6 @@ class PlaybackService : MediaLibraryService() {
             val replacement = StableSessionPlayer(next)
             sessionFacade = replacement
             mediaSession?.player = replacement
-        }
-    }
-
-    /**
-     * The stream a Cast receiver can open for [item], or null when there is none
-     * it can: a file on this phone, or a source that needs headers the
-     * receiver cannot send. Runs the same resolver the player's own data source
-     * does, so the receiver is handed the URL the phone would have played.
-     */
-    private suspend fun resolveForCast(item: MediaItem): CastStream? = withContext(Dispatchers.IO) {
-        val uri = item.localConfiguration?.uri ?: return@withContext null
-        val resolver = streamResolver ?: return@withContext null
-        // Ungated: the receiver plays items this player is not on.
-        val resolved = DirectSourceGate.ungated { resolver.resolveDataSpec(DataSpec(uri)) }.uri
-        if (resolved.scheme == "http" || resolved.scheme == "https") {
-            CastStream(resolved.toString(), CastPlayback.mimeTypeOf(resolved))
-        } else {
-            // The item's URI may be a local/offline path for a downloaded track.
-            // Fall back to resolving the remote stream URL using the same path
-            // non-downloaded tracks use, so the receiver gets an HTTP URL it can
-            // reach — see #1085. Only allow this when the videoId is a known
-            // downloaded YouTube id (key in Downloads.saved); reject external
-            // local files whose videoId is a content:// URI that cannot resolve.
-            val fallback = if (uri.scheme == "content" || uri.scheme == "file") {
-                item.mediaId.takeIf { it.isNotBlank() }?.let { vid ->
-                    if (Downloads.saved.value.containsKey(vid)) "bitchord://watch?v=$vid" else null
-                }
-            } else null
-            if (fallback != null) {
-                runCatching {
-                    DirectSourceGate.ungated { resolver.resolveDataSpec(DataSpec(fallback.toUri())) }.uri
-                        .takeIf { it.scheme == "http" || it.scheme == "https" }
-                }.getOrNull()?.let { url ->
-                    CastStream(url.toString(), CastPlayback.mimeTypeOf(url))
-                }
-            } else null
         }
     }
 
@@ -2278,12 +2178,6 @@ class PlaybackService : MediaLibraryService() {
         // guarded symmetrically in [createCrossfadeController].
         if (crossfade?.isTransitioning() == true) {
             TrackLog.d("BitChord", "version swap deferred: Automix is mid-transition", about = currentItem.mediaId)
-            return
-        }
-        // A receiver or watch owns the audio path; swapping the local player
-        // underneath it would restart/desync the remote stream.
-        if (shouldDeferVersionSwap(remoteSpeakerActive = speakers.active)) {
-            TrackLog.d("BitChord", "version swap deferred: remote speaker is active", about = currentItem.mediaId)
             return
         }
 
@@ -2789,7 +2683,7 @@ class PlaybackService : MediaLibraryService() {
             items = (0 until raw.mediaItemCount).map(raw::getMediaItemAt),
             currentIndex = raw.currentMediaItemIndex,
             repeatMode = raw.repeatMode,
-            playWhenReady = if (speakers.active) speakers.playWhenReady else raw.playWhenReady,
+            playWhenReady = raw.playWhenReady,
             contextToken = boundedContextToken,
             contextRegistryToken = context?.contextToken,
             contextVersion = context?.version,
@@ -2798,7 +2692,6 @@ class PlaybackService : MediaLibraryService() {
             source = boundedContextSource,
             sourceConfigs = SourceRegistry.configs.value.toList(),
             routeRevision = queueUndoRouteRevision,
-            castActive = castPlayback.active,
             outputId = resolveActiveOutputDevice()?.id,
             selectedOutputId = AudioRouting.selectedId.value,
         )
@@ -2892,7 +2785,6 @@ class PlaybackService : MediaLibraryService() {
         before.source == current.source &&
         before.sourceConfigs == current.sourceConfigs &&
         before.routeRevision == current.routeRevision &&
-        before.castActive == current.castActive &&
         before.outputId == current.outputId &&
         before.selectedOutputId == current.selectedOutputId
 
@@ -2951,7 +2843,7 @@ class PlaybackService : MediaLibraryService() {
         val indices = resolveQueueEntryIndices(before, identities, contextWindow)
         if (indices.isEmpty()) return false
         val raw = before.player
-        val oldPosition = (if (speakers.active) speakers.positionMs else raw.currentPosition).coerceAtLeast(0L)
+        val oldPosition = raw.currentPosition.coerceAtLeast(0L)
         val removedCurrent = before.currentIndex in indices
         invalidateQueueUndo()
         boundedContextWindow = contextWindow
@@ -3009,7 +2901,7 @@ class PlaybackService : MediaLibraryService() {
             }
         } else listOf(requestedIndex)
         if (indices.isEmpty()) return false
-        val oldPosition = (if (speakers.active) speakers.positionMs else raw.currentPosition).coerceAtLeast(0L)
+        val oldPosition = raw.currentPosition.coerceAtLeast(0L)
         val removedCurrent = before.currentIndex in indices
         invalidateQueueUndo()
         val mutationSettled = CompletableDeferred<Unit>()
@@ -3063,7 +2955,7 @@ class PlaybackService : MediaLibraryService() {
         val reinsertOnly = !edit.removedCurrent &&
             isQueueUndoSubsequence(edit.after.items, before.items)
         val position = if (edit.removedCurrent) edit.positionMs else
-            (if (speakers.active) speakers.positionMs else raw.currentPosition).coerceAtLeast(0L)
+            raw.currentPosition.coerceAtLeast(0L)
         invalidateQueueUndo() // Consume before any callbacks: an inverse is never itself undoable.
         boundedTopUpJob?.cancel()
         boundedTopUpJob = null
@@ -3088,10 +2980,7 @@ class PlaybackService : MediaLibraryService() {
                 // Never use the session wrapper's indexed seek: that is a semantic jump.
                 raw.setMediaItems(before.items, before.currentIndex, position)
                 raw.prepare()
-                raw.playWhenReady = !speakers.active && before.playWhenReady
-                if (speakers.active &&
-                    !speakers.restoreQueueCurrent(raw.currentMediaItem, position, before.playWhenReady)
-                ) return false
+                raw.playWhenReady = before.playWhenReady
             }
             // Keep the guard through the queued onEvents batch, not just the setters.
             batch.applying = false
@@ -3310,10 +3199,6 @@ class PlaybackService : MediaLibraryService() {
         request: BoundedContextRequests.Request,
     ): MediaSession.MediaItemsWithStartPosition? {
         val exoPlayer = player ?: return null
-        if (CastController.state.value.casting || castPlayback.active) {
-            request.handoffToken?.let(BoundedContextRequests::discard)
-            return null
-        }
         BoundedContextPersistence.clearImmediately()
         boundedEditState = BoundedQueueEdits.invalidateContext(boundedEditState)
 
@@ -3852,8 +3737,6 @@ class PlaybackService : MediaLibraryService() {
         .setLoadControl(farBufferingLoadControl())
         .setAudioAttributes(AUDIO_ATTRIBUTES, /* handleAudioFocus = */ ownsSession)
         .setHandleAudioBecomingNoisy(ownsSession)
-        // Wake lock is held only for the session owner while direct/exclusive DAC modes need it.
-        .setWakeMode(wakeModeForOutput(ownsSession, AppSettings.bitPerfectMode.value))
         // Back restarts the track once you're this far into it; only a
         // press before that steps to the previous one.
         .setMaxSeekToPreviousPositionMs(BACK_RESTARTS_AFTER_MS)
@@ -3934,7 +3817,6 @@ class PlaybackService : MediaLibraryService() {
     private fun setSessionOwner(target: ExoPlayer, owns: Boolean) {
         target.setAudioAttributes(AUDIO_ATTRIBUTES, /* handleAudioFocus = */ owns)
         target.setHandleAudioBecomingNoisy(owns)
-        target.setWakeMode(wakeModeForOutput(owns, AppSettings.bitPerfectMode.value))
     }
 
     /**
@@ -6351,14 +6233,7 @@ class PlaybackService : MediaLibraryService() {
         val mediaId = player.currentMediaItem?.mediaId
         val generation = NerdStats.currentGeneration
         val measured = format?.measure()
-        // DSD reaches the renderer already decimated to PCM (DsdExtractor), so
-        // its sample mime is `audio/raw`; the extractor leaves `dsd64` and the
-        // like in `codecs`, and that is the name worth showing — with the DSD
-        // stream's own bitrate and rate (2.8224 MHz for DSD64) rather than the
-        // 176.4 kHz PCM it became.
-        val dsd = format?.codecs?.takeIf { it.startsWith("dsd") }
-        val dsdRateHz = dsd?.removePrefix("dsd")?.toIntOrNull()?.times(44_100)
-        val isLossless = dsd != null || NerdStats.isLosslessMime(format?.sampleMimeType)
+        val isLossless = NerdStats.isLosslessMime(format?.sampleMimeType)
         val isRawPcm = NerdStats.isRawPcm(format?.sampleMimeType)
         val pcmDataRate = measured?.pcmBitrateKbps
 
@@ -6369,7 +6244,7 @@ class PlaybackService : MediaLibraryService() {
                 Pair((format.bitrate + 500) / 1000, TelemetryProvenance.AUTHORITATIVE)
             mediaId != null && localBitrateCache.containsKey(mediaId) ->
                 Pair(localBitrateCache[mediaId], TelemetryProvenance.AUTHORITATIVE)
-            dsd == null && isRawPcm && pcmDataRate != null ->
+            isRawPcm && pcmDataRate != null ->
                 Pair(pcmDataRate, TelemetryProvenance.DERIVED)
             else ->
                 NerdStats.sourceBitrate(mediaId) { measuredStreamKbps(player) }
@@ -6377,20 +6252,15 @@ class PlaybackService : MediaLibraryService() {
         }
 
         NerdStats.publish(NerdStats.Snapshot(
-            mimeType = dsd?.let { "audio/$it" } ?: format?.sampleMimeType,
+            mimeType = format?.sampleMimeType,
             bitrateKbps = bitrate,
             bitrateProvenance = provenance,
             pcmDataRateKbps = if (isLossless) pcmDataRate else null,
-            sampleRateHz = dsdRateHz ?: measured?.sampleRateHz,
+            sampleRateHz = measured?.sampleRateHz,
             channels = measured?.channels,
-            bitDepth = if (dsd != null) 1 else if (isLossless) measured?.bitDepth else null,
+            bitDepth = if (isLossless) measured?.bitDepth else null,
             claimed = NerdStats.declaredFormat(mediaId),
             sourceName = currentSourceName(mediaId, player.currentMediaItem),
-            container = when (format?.containerMimeType) {
-                "audio/x-dsf" -> "DSF"
-                "audio/x-dff" -> "DFF"
-                else -> null
-            },
             mediaId = mediaId,
         ), expectedGeneration = generation)
     }
@@ -6663,8 +6533,6 @@ class PlaybackService : MediaLibraryService() {
             artist = song.artist,
             artworkUrl = song.thumbnailUrl,
             // playWhenReady, not isPlaying — see MediaWidgetSnapshot.isPlaying.
-            // Through the session player, which answers for Cast while it is
-            // the speaker.
             isPlaying = playing ?: reported.playWhenReady,
             hasPrevious = exoPlayer.hasPreviousMediaItem(),
             hasNext = exoPlayer.hasNextMediaItem(),
@@ -7031,8 +6899,6 @@ class PlaybackService : MediaLibraryService() {
      */
     private fun reportProgress() {
         scope.launch {
-            // Whether the last tick counted listening on a remote speaker: see below.
-            var remoteSampling = false
             while (isActive) {
                 // Re-read every tick rather than captured once: the session
                 // moves between two players, and a sampler pinned to the one
@@ -7066,30 +6932,8 @@ class PlaybackService : MediaLibraryService() {
                     // repeat: it returns immediately unless the track is
                     // pending and nothing is already looking.
                     lookForBetterCopy(player)
-                } else if (speakers.active) {
-                    // On a speaker (Cast, the watch) the phone's player is held paused on
-                    // purpose and the receiver owns the clock, so the branch above never runs and
-                    // none of that listening reached the listening record. The receiver's own
-                    // isPlaying is the tick here; the phone's current item is the receiver's track
-                    // (it follows the receiver), and the receiver knows the real length.
-                    val playingRemotely = speakers.isPlaying
-                    if (playingRemotely) {
-                        player?.currentMediaItem?.toSong()?.let {
-                            val length = speakers.durationMs.takeIf { d -> d != C.TIME_UNSET && d > 0 }
-                                ?: (player?.duration ?: 0L)
-                            ListeningRecorder.onSample(it, length)
-                        }
-                    } else if (remoteSampling) {
-                        // Paused on the speaker: close the gap like a local pause does.
-                        ListeningRecorder.onStopped()
-                    }
-                    remoteSampling = playingRemotely
-                } else if (remoteSampling) {
-                    remoteSampling = false
-                    ListeningRecorder.onStopped()
                 }
-                val activeSampling = (player?.isPlaying == true) || speakers.active || remoteSampling
-                if (activeSampling) {
+                if (player?.isPlaying == true) {
                     delay(PROGRESS_SAMPLE_MS)
                 } else {
                     withTimeoutOrNull(IDLE_PROGRESS_SAMPLE_MS) {
@@ -7106,10 +6950,7 @@ class PlaybackService : MediaLibraryService() {
      * `collectLatest` is what makes re-setting the timer work: the pending wait
      * is cancelled and restarted on the new deadline instead of both firing.
      */
-    /**
-     * Pauses through the session wrapper, so a sleep timer stops whichever
-     * destination is actually sounding: the phone, Cast, or the watch.
-     */
+    /** Through the session wrapper, like any pause the listener asks for. */
     private fun pauseActiveForSleep() {
         sleepPauseTarget(mediaSession?.player, player)?.pause()
     }
@@ -7345,9 +7186,7 @@ class PlaybackService : MediaLibraryService() {
                 // cannot publish "not exact" over the playing track's verdict.
                 isAudible = { transition === activeFilter },
             )
-            // In front of everything above: a track the bit-perfect output can
-            // carry skips the DSP chain and Media3's sink altogether.
-            return BitPerfectRoutingSink(precision, BitPerfectAudioSink(BitPerfectOutput.forContext(context), idleScheduler = AndroidIdleReleaseScheduler()))
+            return precision
         }
     }
 
@@ -7397,17 +7236,9 @@ class PlaybackService : MediaLibraryService() {
             ?: status.negotiationResult?.output?.channelCount?.takeIf { it > 0 }
     }
 
-    /**
-     * Applies the user's USB-DAC preference through the public Android routing
-     * API. This does not bypass the system USB driver: it intentionally lets
-     * Android negotiate only formats the connected DAC actually advertises.
-     */
-    private fun preferredAudioDevice(): AudioDeviceInfo? {
-        val manager = audioManager ?: return null
-        val usb = preferredUsbDevice()
-        val chosen = AudioRouting.infoFor(manager, AudioRouting.selectedId.value)
-        return chosen ?: usb.takeIf { AppSettings.preferUsbDac.value }
-    }
+    /** The output the listener picked, or null to follow the system. */
+    private fun preferredAudioDevice(): AudioDeviceInfo? =
+        audioManager?.let { AudioRouting.infoFor(it, AudioRouting.selectedId.value) }
 
     private fun applyOutputRoute() {
         val manager = audioManager ?: return
@@ -7649,20 +7480,10 @@ class PlaybackService : MediaLibraryService() {
         )
     }
 
-    private fun preferredUsbDevice(): AudioDeviceInfo? = audioManager
-        ?.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
-        ?.firstOrNull { device ->
-            device.type == AudioDeviceInfo.TYPE_USB_DEVICE ||
-                device.type == AudioDeviceInfo.TYPE_USB_HEADSET ||
-                device.type == AudioDeviceInfo.TYPE_USB_ACCESSORY
-        }
-
     private fun resolveActiveOutputDevice(): AudioDeviceInfo? {
         val manager = audioManager ?: return null
         val infos = runCatching { manager.getDevices(AudioManager.GET_DEVICES_OUTPUTS) }.getOrNull() ?: return null
-        val chosen = AudioRouting.infoFor(manager, AudioRouting.selectedId.value)
-        val preferred = chosen ?: preferredUsbDevice().takeIf { AppSettings.preferUsbDac.value }
-        return preferred ?: AudioRouting.activeOf(infos, null)
+        return preferredAudioDevice() ?: AudioRouting.activeOf(infos, null)
     }
 
     private fun resolveActiveRouteKind(device: AudioDeviceInfo?): AudioRouting.Kind {
@@ -7732,61 +7553,10 @@ class PlaybackService : MediaLibraryService() {
             }
         }
         scope.launch {
-            AppSettings.preferUsbDac.drop(1).collect { requestOutputReconfiguration() }
-        }
-        scope.launch {
             AudioRouting.selectedId.drop(1).collect { requestOutputReconfiguration() }
         }
         scope.launch {
             AppSettings.outputPcmMode.drop(1).collect { requestOutputReconfiguration() }
-        }
-        // Direct USB needs Android's permission to the DAC, asked for when the
-        // mode is chosen and again whenever a DAC is attached; an answer, an
-        // attach or a detach all send the playing track back to be re-routed.
-        UsbDirectDevices.init(this)
-        BitPerfectOutput.watch(this)
-        scope.launch {
-            var available = false
-            DacVolume.level.collect { level ->
-                val now = level != null
-                activeSessionPlayer()?.onDacVolumeChanged(routeChanged = now != available)
-                available = now
-            }
-        }
-        UsbDirectDevices.onChanged = {
-            BitPerfectOutput.refreshReady(this)
-            scope.launch {
-                if (AppSettings.bitPerfectMode.value == BitPerfectMode.USB_DIRECT) {
-                    UsbDirectDevices.requestPermission(this@PlaybackService)
-                    requestOutputReconfiguration(rebuild = true)
-                }
-            }
-        }
-        scope.launch {
-            // The sinks decide per format, so the playing track only moves on
-            // or off the exclusive output when its sink is configured again.
-            AppSettings.bitPerfectMode.collect { mode ->
-                BitPerfectOutput.refreshReady(this@PlaybackService)
-                if (mode == BitPerfectMode.USB_DIRECT) UsbDirectDevices.requestPermission(this@PlaybackService)
-                eachPlayer { target -> target.setWakeMode(wakeModeForOutput(target === player, mode)) }
-            }
-        }
-        scope.launch {
-            AppSettings.bitPerfectMode.drop(1).collect { requestOutputReconfiguration(rebuild = true) }
-        }
-        scope.launch {
-            AppSettings.usbAllowFixedVolume.drop(1).collect {
-                if (AppSettings.bitPerfectMode.value == BitPerfectMode.USB_DIRECT) {
-                    requestOutputReconfiguration(rebuild = true)
-                }
-            }
-        }
-        scope.launch {
-            AppSettings.convertForLimitedDac.drop(1).collect {
-                if (AppSettings.bitPerfectMode.value != BitPerfectMode.OFF) {
-                    requestOutputReconfiguration(rebuild = true)
-                }
-            }
         }
         scope.launch {
             // Not applied to a player mid-transition: [CrossfadeController]
@@ -8005,10 +7775,6 @@ class PlaybackService : MediaLibraryService() {
     override fun onTaskRemoved(rootIntent: Intent?) {
         super.onTaskRemoved(rootIntent)
         crossfade?.cancelAutoMixVisual()
-        // A receiver left playing with nothing on the phone to drive it
-        // would run out its few queued tracks and stop on its own anyway;
-        // better to say so now than leave the TV on a casting screen.
-        if (castPlayback.active) CastController.disconnect(resumeHere = false)
         // Both, or a swipe-away mid-crossfade leaves the outgoing track
         // playing on its own out of a service that is on its way out.
         eachPlayer { it.stop() }
@@ -8017,16 +7783,10 @@ class PlaybackService : MediaLibraryService() {
 
 
     override fun onDestroy() {
-        UsbDirectDevices.onChanged = null
         crossfade?.cancelAutoMixVisual()
         invalidateQueueUndo()
         queueUndoRestoreBatch = null
         queueUndoMutationSettled = null
-        // Let go of the receiver's player but leave its session alone: a
-        // service that idles out while casting is not the listener choosing to
-        // stop, and the next one picks the session up where it was.
-        CastController.detach(castPlayback)
-        castPlayback.release()
         closeAudioEffectSession()
         bluetoothTracker.stop()
         audioManager?.unregisterAudioDeviceCallback(outputDeviceCallback)
@@ -8220,83 +7980,15 @@ class PlaybackService : MediaLibraryService() {
          * underneath it.
          */
         private val onUserIntent: () -> Unit,
-        /** Cast or the watch, whichever is the speaker — its clock is what this reports. */
-        private val cast: RemoteSpeaker,
-        private val onQueueUndoRouteChanged: () -> Unit,
         /** Flips the app's own shuffle — the queue edit in [QueueShuffle]. */
         private val onShuffleRequest: () -> Unit,
         private val getSubtitle: () -> String?,
-    ) : ForwardingPlayer(player), CastSink {
+    ) : ForwardingPlayer(player) {
 
-        // The listeners registered through this wrapper, kept so the receiver's
-        // changes can be announced to them. The phone's own player never
-        // announces them — it is paused, and as far as it knows nothing is
-        // happening.
+        // The listeners registered through this wrapper, kept so that what the
+        // phone's own player never announces — the app's shuffle, a loop mix's
+        // playhead — can be announced to them.
         private val listeners = CopyOnWriteArraySet<Player.Listener>()
-        private var reportedPlayWhenReady = false
-        private var reportedPlaybackState = Player.STATE_IDLE
-        private var reportedIsPlaying = false
-
-        init {
-            cast.sink = this
-        }
-
-        private companion object {
-            val CAST_DEVICE: DeviceInfo = DeviceInfo.Builder(DeviceInfo.PLAYBACK_TYPE_REMOTE)
-                .setMinVolume(0)
-                .setMaxVolume(100)
-                .build()
-
-            /** A hardware key press, as a share of the receiver's range. */
-            const val VOLUME_STEP = 0.05f
-
-            /**
-             * A DAC on direct USB output, whose volume is its own hardware
-             * attenuator: remote, as far as Android's volume keys are
-             * concerned, since the music stream no longer reaches it.
-             */
-            val DAC_DEVICE: DeviceInfo = DeviceInfo.Builder(DeviceInfo.PLAYBACK_TYPE_REMOTE)
-                .setMinVolume(0)
-                .setMaxVolume(100)
-                .build()
-
-            val DEVICE_VOLUME_COMMANDS = intArrayOf(
-                Player.COMMAND_GET_DEVICE_VOLUME,
-                Player.COMMAND_SET_DEVICE_VOLUME,
-                Player.COMMAND_SET_DEVICE_VOLUME_WITH_FLAGS,
-                Player.COMMAND_ADJUST_DEVICE_VOLUME,
-                Player.COMMAND_ADJUST_DEVICE_VOLUME_WITH_FLAGS,
-            )
-        }
-
-        /** The DAC's own volume stands in for the device's, unless a receiver is the speaker. */
-        private val dac: Boolean get() = !cast.active && DacVolume.level.value != null
-
-        private fun dacVolume(): Int = ((DacVolume.level.value ?: 0f) * 100).roundToInt()
-
-        override fun getAvailableCommands(): Player.Commands =
-            if (dac) super.getAvailableCommands().buildUpon().addAll(*DEVICE_VOLUME_COMMANDS).build()
-            else super.getAvailableCommands()
-
-        override fun isCommandAvailable(command: Int): Boolean =
-            (dac && command in DEVICE_VOLUME_COMMANDS) || super.isCommandAvailable(command)
-
-        /**
-         * The DAC volume came or went ([routeChanged]), or moved. Told by the
-         * service, since this wrapper is replaced at every handoff.
-         */
-        fun onDacVolumeChanged(routeChanged: Boolean) {
-            if (cast.active) return
-            if (routeChanged) {
-                val commands = availableCommands
-                listeners.forEach { it.onAvailableCommandsChanged(commands) }
-                val events = Player.Events(FlagSet.Builder().add(Player.EVENT_AVAILABLE_COMMANDS_CHANGED).build())
-                listeners.forEach { it.onEvents(this, events) }
-                onRemoteRouteChanged()
-            } else {
-                onRemoteVolumeChanged()
-            }
-        }
 
         override fun addListener(listener: Player.Listener) {
             listeners += listener
@@ -8308,24 +8000,14 @@ class PlaybackService : MediaLibraryService() {
             super.removeListener(listener)
         }
 
-        // While a receiver is the speaker the phone's player is paused and its
-        // clock is stale, so everything that describes playback is the
-        // receiver's. The queue, the metadata and the commands stay the
-        // phone's.
-        override fun getPlayWhenReady() = if (cast.active) cast.playWhenReady else super.getPlayWhenReady()
-
-        override fun isPlaying() = if (cast.active) cast.isPlaying else super.isPlaying()
-
-        override fun getPlaybackState() = if (cast.active) cast.playbackState else super.getPlaybackState()
-
         // During a loop mix the song loops and follows the tempo ramp, so its
         // playhead is the mix's own, not the player's: the seek bar, the
         // lyrics and every controller read it here.
         override fun getCurrentPosition() =
-            if (cast.active) cast.positionMs else crossfade.loopPositionMs() ?: super.getCurrentPosition()
+            crossfade.loopPositionMs() ?: super.getCurrentPosition()
 
         override fun getContentPosition() =
-            if (cast.active) cast.positionMs else crossfade.loopPositionMs() ?: super.getContentPosition()
+            crossfade.loopPositionMs() ?: super.getContentPosition()
 
         private var lastMixPositionMs = C.TIME_UNSET
 
@@ -8357,181 +8039,13 @@ class PlaybackService : MediaLibraryService() {
             listeners.forEach { it.onEvents(this, events) }
         }
 
-        override fun getBufferedPosition() = if (cast.active) cast.positionMs else super.getBufferedPosition()
-
-        override fun getContentBufferedPosition() =
-            if (cast.active) cast.positionMs else super.getContentBufferedPosition()
-
-        override fun getDuration(): Long =
-            if (cast.active && cast.durationMs != C.TIME_UNSET) cast.durationMs else super.getDuration()
-
-        override fun getContentDuration(): Long =
-            if (cast.active && cast.durationMs != C.TIME_UNSET) cast.durationMs else super.getContentDuration()
-
-        // The receiver is a remote output with a volume of its own, which is
-        // what makes the hardware keys move it instead of the phone's.
-        override fun getDeviceInfo(): DeviceInfo = when {
-            cast.active -> CAST_DEVICE
-            dac -> DAC_DEVICE
-            else -> super.getDeviceInfo()
-        }
-
-        override fun getDeviceVolume(): Int = when {
-            cast.active -> cast.deviceVolume
-            dac -> dacVolume()
-            else -> super.getDeviceVolume()
-        }
-
-        override fun isDeviceMuted(): Boolean = if (cast.active || dac) false else super.isDeviceMuted()
-
-        override fun setDeviceVolume(volume: Int, flags: Int) {
-            when {
-                cast.active -> cast.setVolume(volume / 100f)
-                dac -> DacVolume.set(volume / 100f)
-                else -> super.setDeviceVolume(volume, flags)
-            }
-        }
-
-        @Suppress("DEPRECATION")
-        override fun setDeviceVolume(volume: Int) {
-            when {
-                cast.active -> cast.setVolume(volume / 100f)
-                dac -> DacVolume.set(volume / 100f)
-                else -> super.setDeviceVolume(volume)
-            }
-        }
-
-        override fun increaseDeviceVolume(flags: Int) {
-            when {
-                cast.active -> nudgeReceiverVolume(+VOLUME_STEP)
-                dac -> DacVolume.step(+1)
-                else -> super.increaseDeviceVolume(flags)
-            }
-        }
-
-        @Suppress("DEPRECATION")
-        override fun increaseDeviceVolume() {
-            when {
-                cast.active -> nudgeReceiverVolume(+VOLUME_STEP)
-                dac -> DacVolume.step(+1)
-                else -> super.increaseDeviceVolume()
-            }
-        }
-
-        override fun decreaseDeviceVolume(flags: Int) {
-            when {
-                cast.active -> nudgeReceiverVolume(-VOLUME_STEP)
-                dac -> DacVolume.step(-1)
-                else -> super.decreaseDeviceVolume(flags)
-            }
-        }
-
-        @Suppress("DEPRECATION")
-        override fun decreaseDeviceVolume() {
-            when {
-                cast.active -> nudgeReceiverVolume(-VOLUME_STEP)
-                dac -> DacVolume.step(-1)
-                else -> super.decreaseDeviceVolume()
-            }
-        }
-
-        override fun setDeviceMuted(muted: Boolean, flags: Int) {
-            if (!cast.active && !dac) super.setDeviceMuted(muted, flags)
-        }
-
-        @Suppress("DEPRECATION")
-        override fun setDeviceMuted(muted: Boolean) {
-            if (!cast.active && !dac) super.setDeviceMuted(muted)
-        }
-
-        private fun nudgeReceiverVolume(delta: Float) =
-            cast.setVolume(cast.deviceVolume / 100f + delta)
-
-        override fun onRemotePlaybackChanged() {
-            val flags = FlagSet.Builder()
-            val playWhenReady = getPlayWhenReady()
-            val state = getPlaybackState()
-            val playing = isPlaying()
-            if (playWhenReady != reportedPlayWhenReady) {
-                reportedPlayWhenReady = playWhenReady
-                flags.add(Player.EVENT_PLAY_WHEN_READY_CHANGED)
-                listeners.forEach {
-                    it.onPlayWhenReadyChanged(playWhenReady, Player.PLAY_WHEN_READY_CHANGE_REASON_REMOTE)
-                }
-            }
-            if (state != reportedPlaybackState) {
-                reportedPlaybackState = state
-                flags.add(Player.EVENT_PLAYBACK_STATE_CHANGED)
-                listeners.forEach { it.onPlaybackStateChanged(state) }
-            }
-            if (playing != reportedIsPlaying) {
-                reportedIsPlaying = playing
-                flags.add(Player.EVENT_IS_PLAYING_CHANGED)
-                listeners.forEach { it.onIsPlayingChanged(playing) }
-            }
-            // Always: a controller extrapolates the position from the last one
-            // it was given, and has to be re-anchored whenever the receiver
-            // has been seeked, stalled or resumed.
-            flags.add(Player.EVENT_POSITION_DISCONTINUITY)
-            val position = Player.PositionInfo(
-                null,
-                currentMediaItemIndex,
-                currentMediaItem,
-                null,
-                currentPeriodIndex,
-                currentPosition,
-                contentPosition,
-                C.INDEX_UNSET,
-                C.INDEX_UNSET,
-            )
-            listeners.forEach {
-                it.onPositionDiscontinuity(position, position, Player.DISCONTINUITY_REASON_INTERNAL)
-            }
-            val events = Player.Events(flags.build())
-            listeners.forEach { it.onEvents(this, events) }
-        }
-
-        override fun onRemoteRouteChanged() {
-            onQueueUndoRouteChanged()
-            val info = getDeviceInfo()
-            listeners.forEach { it.onDeviceInfoChanged(info) }
-            val events = Player.Events(FlagSet.Builder().add(Player.EVENT_DEVICE_INFO_CHANGED).build())
-            listeners.forEach { it.onEvents(this, events) }
-            onRemoteVolumeChanged()
-        }
-
-        override fun onRemoteVolumeChanged() {
-            val volume = getDeviceVolume()
-            val muted = isDeviceMuted()
-            listeners.forEach { it.onDeviceVolumeChanged(volume, muted) }
-            val events = Player.Events(FlagSet.Builder().add(Player.EVENT_DEVICE_VOLUME_CHANGED).build())
-            listeners.forEach { it.onEvents(this, events) }
-        }
-
-        /** Back, on a receiver: restart past the first seconds, else the previous track. */
-        private fun castPrevious() {
-            if (cast.positionMs > wrappedPlayer.maxSeekToPreviousPosition || !wrappedPlayer.hasPreviousMediaItem()) {
-                cast.seekTo(0L)
-            } else {
-                wrappedPlayer.seekToPreviousMediaItem()
-            }
-        }
-
         override fun play() {
             onUserIntent()
-            if (cast.active) {
-                cast.play()
-                return
-            }
             super.play()
         }
 
         override fun pause() {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                cast.pause()
-                return
-            }
             super.pause()
         }
 
@@ -8570,10 +8084,6 @@ class PlaybackService : MediaLibraryService() {
 
         override fun setPlayWhenReady(playWhenReady: Boolean) {
             if (playWhenReady) onUserIntent() else onAutoMixInterruptingIntent()
-            if (cast.active) {
-                if (playWhenReady) cast.play() else cast.pause()
-                return
-            }
             super.setPlayWhenReady(playWhenReady)
         }
 
@@ -8584,46 +8094,26 @@ class PlaybackService : MediaLibraryService() {
 
         override fun seekTo(positionMs: Long) {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                cast.seekTo(positionMs)
-                return
-            }
             super.seekTo(positionMs)
         }
 
         override fun seekBack() {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                cast.seekTo(cast.positionMs - seekBackIncrement)
-                return
-            }
             super.seekBack()
         }
 
         override fun seekForward() {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                cast.seekTo(cast.positionMs + seekForwardIncrement)
-                return
-            }
             super.seekForward()
         }
 
         override fun seekToPrevious() {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                castPrevious()
-                return
-            }
             super.seekToPrevious()
         }
 
         override fun seekToDefaultPosition() {
             onAutoMixInterruptingIntent()
-            if (cast.active) {
-                cast.seekTo(0L)
-                return
-            }
             super.seekToDefaultPosition()
         }
 
@@ -8706,12 +8196,6 @@ class PlaybackService : MediaLibraryService() {
             onUserIntent()
             crossfade.onSkipRequested()
             if (mediaItemIndex !in 0 until wrappedPlayer.mediaItemCount) return
-            // The track already on the receiver: a position in it is the
-            // receiver's to seek, not the paused phone's.
-            if (cast.active && mediaItemIndex == wrappedPlayer.currentMediaItemIndex) {
-                cast.seekTo(positionMs)
-                return
-            }
             if (mediaItemIndex <= wrappedPlayer.currentMediaItemIndex) {
                 wrappedPlayer.seekTo(mediaItemIndex, positionMs)
                 return
@@ -8748,10 +8232,6 @@ class PlaybackService : MediaLibraryService() {
         override fun seekToPreviousMediaItem() {
             onUserIntent()
             crossfade.onSkipRequested()
-            if (cast.active) {
-                castPrevious()
-                return
-            }
             wrappedPlayer.seekToPrevious()
         }
 
@@ -9348,7 +8828,6 @@ class PlaybackService : MediaLibraryService() {
                             "Account changed; reopen the folder"
                         }
                     }
-                    if (CastController.state.value.casting || castPlayback.active) return@withContext null
                     val token = BoundedContextRequests.put(
                         BoundedContextRequests.Request(
                             songs = context.page.songs,
@@ -9368,12 +8847,7 @@ class PlaybackService : MediaLibraryService() {
                         result.mediaItems, result.startIndex, startPositionMs.coerceAtLeast(0L),
                     )
                 }
-                if (bounded != null) return@future bounded
-                // Cast uses an explicit queue. Resolve browser-only ids to real tracks.
-                val items = context.page.songs.map { it.toMediaItem() }
-                return@future MediaSession.MediaItemsWithStartPosition(
-                    ImmutableList.copyOf(items), index, startPositionMs.coerceAtLeast(0L),
-                )
+                return@future bounded
             }
             val resolved = resolveMediaItems(mediaItems)
             val validIndex = startIndex.coerceIn(0, (resolved.size - 1).coerceAtLeast(0))
@@ -10205,17 +9679,6 @@ internal fun sleepPauseTarget(sessionPlayer: Player?, localPlayer: Player?): Pla
 /** A valid index even when the player is empty. */
 internal fun safeCurrentIndex(current: Int, count: Int): Int =
     if (count <= 0) 0 else current.coerceIn(0, count - 1)
-
-/** Version swaps are local-only; a remote speaker would be left playing the old cut. */
-internal fun shouldDeferVersionSwap(remoteSpeakerActive: Boolean): Boolean = remoteSpeakerActive
-
-/** Hold CPU wake lock only on active exclusive DAC routes. */
-internal fun wakeModeForOutput(ownsSession: Boolean, bitPerfectMode: BitPerfectMode): Int =
-    if (ownsSession && (bitPerfectMode == BitPerfectMode.USB_DIRECT || bitPerfectMode == BitPerfectMode.DAP_EXCLUSIVE)) {
-        C.WAKE_MODE_LOCAL
-    } else {
-        C.WAKE_MODE_NONE
-    }
 
 /** Releases old focus owners before starting the replacement player. */
 internal fun retireThenStart(oldActive: ExoPlayer, oldSpare: ExoPlayer?, newActive: ExoPlayer, playWhenReady: Boolean) {

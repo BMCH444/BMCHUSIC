@@ -62,33 +62,6 @@ enum class OutputPcmMode(val label: String) {
 }
 
 /**
- * Which exclusive output, if any, a track is sent to unchanged. Declared in
- * the order the settings picker lists them; persisted by name, so the order
- * can change freely.
- *
- * Bit-perfect output bypasses the equalizer, loudness normalization,
- * crossfade, Automix, playback speed and software volume: any of them would
- * change the samples. Volume belongs to the DAC.
- *
- * See [com.music.bitchord.playback.audio.bitperfect.BitPerfectOutput].
- */
-enum class BitPerfectMode {
-    OFF,
-
-    /**
-     * BitChord's own USB Audio Class driver on libusb: any Android version,
-     * volume set on the DAC itself. Requires USB permission.
-     */
-    USB_DIRECT,
-
-    /** An AAudio exclusive stream to a built-in DAC, for digital audio players. */
-    DAP_EXCLUSIVE,
-
-    /** Android 14's bit-perfect mixer for a USB DAC. */
-    USB_ANDROID,
-}
-
-/**
  * What to keep when a track is saved to the device.
  *
  * Deliberately not [AudioQuality]. That enum budgets a *stream*, and is priced
@@ -265,26 +238,6 @@ object AppSettings {
 
     /** Requested PCM representation at the Android AudioTrack boundary. */
     val outputPcmMode = MutableStateFlow(OutputPcmMode.PCM_16)
-
-    /** Prefer an attached USB audio output over the system's normal route. */
-    val preferUsbDac = MutableStateFlow(false)
-
-    /** Unprocessed output to a DAC; see [BitPerfectMode]. */
-    val bitPerfectMode = MutableStateFlow(BitPerfectMode.OFF)
-
-    /**
-     * Lets direct USB play to a DAC with no volume control BitChord can set:
-     * full scale, with the DAC's own knob (if any) the only volume. Off unless
-     * the listener accepts a second warning.
-     */
-    val usbAllowFixedVolume = MutableStateFlow(false)
-
-    /**
-     * Lets the exclusive output convert a track its DAC can't take as it is, to
-     * the DAC's highest format. Off, such a track goes to normal output and no
-     * sample on the exclusive path is ever changed.
-     */
-    val convertForLimitedDac = MutableStateFlow(false)
 
     /**
      * Level every track to the same loudness, using YouTube's own

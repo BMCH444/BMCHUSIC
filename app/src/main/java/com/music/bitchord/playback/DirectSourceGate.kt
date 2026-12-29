@@ -109,15 +109,15 @@ object DirectSourceGate {
 
     /**
      * Blocks a resolve for [mediaId] until it is playing or next inside the
-     * window. Returns at once when the gate is off, the track is already
-     * admitted, or the calling thread is inside [ungated].
+     * window. Returns at once when the gate is off or the track is already
+     * admitted.
      *
      * Runs on a loader thread under `runBlocking`. A released media period
      * interrupts that thread, which cancels the wait, so a skipped track never
      * leaves a loader parked here.
      */
     suspend fun awaitOpen(mediaId: String) {
-        if (bypass.get() == true || !isActive() || open.value.admits(mediaId)) return
+        if (!isActive() || open.value.admits(mediaId)) return
         TrackLog.d(TAG, "holding $mediaId until it is within ${WINDOW_MS / 1000}s of playing", about = mediaId)
         combine(open, AppSettings.directSourceStream) { state, on ->
             !on || state.admits(mediaId)
@@ -158,23 +158,6 @@ object DirectSourceGate {
         val ready = AudioCache.cachedPrefixBytes(uri) >= READY_BYTES || AudioCache.isFullyCached(uri)
         readyCheck = Triple(item.mediaId, ready, now)
         return ready
-    }
-
-    private val bypass = ThreadLocal<Boolean>()
-
-    /**
-     * Runs [block] with the gate open, for a resolve made on behalf of
-     * something other than this device's player. A Cast receiver is handed
-     * URLs for items the phone is not playing.
-     */
-    fun <T> ungated(block: () -> T): T {
-        val was = bypass.get()
-        bypass.set(true)
-        try {
-            return block()
-        } finally {
-            bypass.set(was)
-        }
     }
 
     private val scope = CoroutineScope(Dispatchers.IO + SupervisorJob())

@@ -88,9 +88,6 @@ interface PlayerHost {
 
     fun selectAudioOutput(id: Int?)
 
-    /** The negotiated output format, as the pipeline row and the hi-res shine read it. */
-    val outputFormat: StateFlow<OutputFormatUi>
-
     suspend fun translateLyrics(
         trackId: String,
         lines: List<LyricLine>,
@@ -105,17 +102,6 @@ interface PlayerHost {
 
     /** A short, non-blocking notice — a Toast on the phone. */
     fun showMessage(message: String)
-
-    /** The full signal-chain readout, opened from the output drawer. */
-    @Composable
-    fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit)
-
-    /** Casting to a network receiver. Absent, and so never drawn, where the platform has none. */
-    val castState: StateFlow<CastUi> get() = NoCast
-
-    /** The device picker the output drawer's Cast row opens, in the pipeline dialog's card. */
-    @Composable
-    fun CastDialog(hazeState: HazeState, onDismiss: () -> Unit) = Unit
 
     /**
      * The ⋯ menu's frost for the player's drawers and popups — see
@@ -174,8 +160,6 @@ interface PlayerHost {
     fun clearAbLoop() = Unit
 }
 
-private val NoCast = MutableStateFlow(CastUi())
-
 private val NoAbLoop = MutableStateFlow(AbLoopUi())
 private val DefaultFalseFlow = MutableStateFlow(false)
 private val DefaultUnityFloatFlow = MutableStateFlow(1.0f)
@@ -184,15 +168,6 @@ private val DefaultLyricsFontSizeFlow = MutableStateFlow(LyricsFontSize.DEFAULT)
 private val DefaultLyricsAlignmentFlow = MutableStateFlow(LyricsTextAlignment.AUTO)
 private val DefaultEmptyIntMapFlow = MutableStateFlow<Map<String, Int>>(emptyMap())
 private val DefaultNullPresetFlow = MutableStateFlow<AudioEffectPreset?>(null)
-
-/** What the output drawer needs to know about casting to draw its row. */
-data class CastUi(
-    /** Whether this device can cast at all. False hides the row. */
-    val supported: Boolean = false,
-    /** The receiver the music is on now, or null when it is on this device. */
-    val connectedName: String? = null,
-    val connecting: Boolean = false,
-)
 
 /** Where the installed [PlayerHost] lives. */
 object PlayerPlatform {
@@ -232,7 +207,6 @@ interface PlayerSettingsSource {
     val meteredConnection: StateFlow<Boolean?>
     /** A temporary cap over both ceilings, null when none applies — the watch's, on the phone. */
     val streamCeilingOverride: StateFlow<AudioQuality?>
-    val preferUsbDac: StateFlow<Boolean>
     val disableSpotifyCanvas: StateFlow<Boolean> get() = off
     val prioritizeSpotifyCanvas: StateFlow<Boolean> get() = off
     val reduceAnimation: StateFlow<Boolean>
@@ -332,21 +306,6 @@ data class AudioOutputDevice(
 )
 
 enum class BluetoothForm { UNKNOWN, BUDS, HEADPHONES, SPEAKER, CAR }
-
-data class OutputFormatUi(
-    /** "24-bit PCM · 48 kHz" — whichever parts are known. */
-    val summary: String = "",
-    /**
-     * Whether the music is reaching the DAC bit-perfect right now: on the
-     * exclusive output, with every sample of the track carried exactly.
-     */
-    val bitPerfect: Boolean = false,
-    /**
-     * On the exclusive output, converted to the best format the DAC has because
-     * it can't take the track's own. As good as this DAC gets, but not bit-perfect.
-     */
-    val dacLimited: Boolean = false,
-)
 
 sealed interface LyricsTranslationResult {
     data class Translated(val lines: List<LyricLine>) : LyricsTranslationResult
@@ -511,6 +470,3 @@ internal fun rememberAudioOutputs(): List<AudioOutputDevice> = PlayerPlatform.ho
 internal fun rememberOutputPicker(onOpen: () -> Unit): () -> Unit =
     PlayerPlatform.host.rememberOutputPicker(onOpen)
 
-@Composable
-internal fun AudioPipelineDialog(hazeState: HazeState, isPlaying: Boolean, onDismiss: () -> Unit) =
-    PlayerPlatform.host.AudioPipelineDialog(hazeState, isPlaying, onDismiss)

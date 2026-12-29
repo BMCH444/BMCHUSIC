@@ -5,7 +5,6 @@
     <string name="analysis_refining">analiz edildi, iyileştiriliyor…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
-    <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">Automix · bu şarkı: %1$s · sonraki: %2$s</string>
     <string name="automix_not_supported_video">Automix video şarkılarında desteklenmiyor</string>
     <string name="autoplay">AutoPlay</string>
@@ -15,10 +14,6 @@
     <string name="autoplay_queue_description">Sonra çalmak üzere seçilen benzer müzikler</string>
     <string name="bit_depth">%1$d bit</string>
     <string name="cancel">İptal</string>
-    <string name="cast">Cast</string>
-    <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connecting…</string>
-    <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d kanal</string>
     <string name="choose_lyrics_provider">Söz sağlayıcısını seç</string>
     <string name="clear">Temizle</string>

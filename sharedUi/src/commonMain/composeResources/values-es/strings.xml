@@ -5,7 +5,6 @@
     <string name="analysis_refining">analizada, ajustando…</string>
     <string name="audio_output">Audio output</string>
     <string name="audio_output_playing">Playing here</string>
-    <string name="audio_pipeline">Audio Pipeline</string>
     <string name="automix_analysis_status">Automix · canción actual: %1$s · siguiente: %2$s</string>
     <string name="automix_not_supported_video">Automix no es compatible con canciones en formato de vídeo</string>
     <string name="autoplay">Reproducción automática</string>
@@ -15,10 +14,6 @@
     <string name="autoplay_queue_description">Música similar elegida para reproducirse a continuación</string>
     <string name="bit_depth">%1$d bits</string>
     <string name="cancel">Cancelar</string>
-    <string name="cast">Cast</string>
-    <string name="cast_casting">Casting</string>
-    <string name="cast_connecting">Connecting…</string>
-    <string name="cast_row_subtitle">Chromecast and Google Cast speakers</string>
     <string name="channel_count">%1$d canales</string>
     <string name="choose_lyrics_provider">Elegir proveedor de letras</string>
     <string name="clear">Borrar</string>

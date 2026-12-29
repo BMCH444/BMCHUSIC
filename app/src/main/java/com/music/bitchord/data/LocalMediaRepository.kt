@@ -29,10 +29,9 @@ object LocalMediaRepository {
 
     // `mp4` only ever reaches this list as an audio row — MediaStore files a
     // video .mp4 under Video, not Audio — so it is the audio-only MP4s Dolby
-    // and Apple music downloads come as (AC-4, E-AC-3, ALAC). `dsf`/`dff` are
-    // DSD, which DsdExtractor plays.
+    // and Apple music downloads come as (AC-4, E-AC-3, ALAC).
     private val localMusicExtensions = setOf(
-        "mp3", "m4a", "mp4", "flac", "ogg", "opus", "aac", "webm", "dsf", "dff",
+        "mp3", "m4a", "mp4", "flac", "ogg", "opus", "aac", "webm",
     )
 
     private val nonMusicPathSegments = listOf(
@@ -205,7 +204,7 @@ object LocalMediaRepository {
             append("${MediaStore.Audio.Media.IS_MUSIC} != 0")
             // A duration of 0 or NULL is the scanner failing to read one,
             // not a short clip — fragmented MP4 (how ALAC downloads often
-            // come) reads as 0, high-rate DSD as NULL — so it is let
+            // come) reads as 0 — so it is let
             // through to the extension and path checks rather than
             // dropped as too short.
             append(
